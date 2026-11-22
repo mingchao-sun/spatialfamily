@@ -123,7 +123,9 @@ sregClass <- R6::R6Class(
                 for (m in names(labs)) {
                     f <- tryCatch(sp_sreg(y, X, W, m, dz$lagcols, wt$rowstd, ldeng = ldeng), error = function(e) NULL)
                     if (is.null(f)) { cm$addRow(rowKey = m, values = list(model = labs[[m]])); next }
-                    cm$addRow(rowKey = m, values = list(model = labs[[m]], rho = f$rho, lambda = f$lambda, ll = f$ll, k = f$k, aic = -2 * f$ll + 2 * f$k, bic = -2 * f$ll + f$k * log(n)))
+                    vals <- list(model = labs[[m]], rho = f$rho, lambda = f$lambda, ll = f$ll, k = f$k, aic = -2 * f$ll + 2 * f$k, bic = -2 * f$ll + f$k * log(n))
+                    vals <- vals[!vapply(vals, function(x) length(x) != 1L || (is.numeric(x) && is.na(x)), logical(1))]
+                    cm$addRow(rowKey = m, values = vals)
                 }
                 cm$setNote("n", "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better.")
             }
