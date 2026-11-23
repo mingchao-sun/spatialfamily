@@ -23,7 +23,7 @@ sp_wopts <- function(o) {
 sp_sample <- function(data, vars, o) {
     need <- vars
     if (identical(o$wSource, "coords")) {
-        if (is.null(o$xVar) || is.null(o$yVar)) stop("Select the two coordinate variables (x / longitude and y / latitude).", call. = FALSE)
+        if (is.null(o$xVar) || is.null(o$yVar)) stop(xl("Select the two coordinate variables (x / longitude and y / latitude)."), call. = FALSE)
         need <- c(need, o$xVar, o$yVar)
     }
     if (!is.null(o$idVar)) need <- c(need, o$idVar)
@@ -32,7 +32,7 @@ sp_sample <- function(data, vars, o) {
     keep <- stats::complete.cases(df)
     n_drop <- sum(!keep)
     df <- df[keep, , drop = FALSE]
-    if (nrow(df) < 10) stop("Fewer than 10 complete observations.", call. = FALSE)
+    if (nrow(df) < 10) stop(xl("Fewer than 10 complete observations."), call. = FALSE)
     list(df = df, n_drop = n_drop)
 }
 
@@ -47,11 +47,11 @@ sp_weights <- function(df, o) {
 
 sp_weights_note <- function(wt, n_drop) {
     sm <- sp_summary(wt$w$B)
-    txt <- sprintf("Weights: %s; style %s; %d units, mean %.1f neighbours.", wt$w$desc,
-                   switch(wt$s$style, W = "row-standardised", B = "as built (binary or distance-based)", C = "globally standardised", wt$s$style), sm$n, sm$mean)
+    txt <- sprintf(xl("Weights: %s; style %s; %d units, mean %.1f neighbours."), wt$w$desc,
+                   switch(wt$s$style, W = xl("row-standardised"), B = xl("as built (binary or distance-based)"), C = xl("globally standardised"), wt$s$style), sm$n, sm$mean)
     if (sm$islands > 0)
-        txt <- paste0(txt, sprintf(" %d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones.", sm$islands))
-    if (n_drop > 0) txt <- paste0(txt, sprintf(" %d observation(s) with missing values were dropped.", n_drop))
+        txt <- paste0(txt, sprintf(xl(" %d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."), sm$islands))
+    if (n_drop > 0) txt <- paste0(txt, sprintf(xl(" %d observation(s) with missing values were dropped."), n_drop))
     paste0("<p>", txt, "</p>")
 }
 
@@ -128,13 +128,14 @@ sp_scatter_plot <- function(z, Wz, ggtheme, varname, slope = NULL, cls = NULL) {
     p <- ggplot2::ggplot(d, ggplot2::aes(x = z, y = Wz)) +
         ggplot2::geom_hline(yintercept = 0, colour = "#999999", linewidth = 0.3) + ggplot2::geom_vline(xintercept = 0, colour = "#999999", linewidth = 0.3)
     if (!is.null(cls)) {
-        d$cls <- factor(cls, levels = names(sp_cols_lisa))
+        lv <- xlv(names(sp_cols_lisa))
+        d$cls <- factor(cls, levels = lv)
         p <- p + ggplot2::geom_point(data = d, ggplot2::aes(colour = cls), size = 1.8, alpha = 0.85) +
-            ggplot2::scale_colour_manual(values = sp_cols_lisa, drop = TRUE, name = NULL)
+            ggplot2::scale_colour_manual(values = stats::setNames(unname(sp_cols_lisa), lv), drop = TRUE, name = NULL)
     } else p <- p + ggplot2::geom_point(size = 1.8, alpha = 0.7, colour = "#2c7bb6")
     b <- if (is.null(slope)) unname(stats::coef(stats::lm(Wz ~ z, d))[2]) else slope
     p + ggplot2::geom_abline(intercept = 0, slope = b, colour = "#d7191c", linewidth = 0.7) +
-        ggplot2::labs(x = paste0(varname, " (standardised)"), y = "Spatial lag of the standardised value") + ggtheme
+        ggplot2::labs(x = paste0(varname, xl(" (standardised)")), y = xl("Spatial lag of the standardised value")) + ggtheme
 }
 
 # Is the weights source set up well enough to run?
@@ -144,16 +145,16 @@ sp_ready <- function(o) {
 }
 
 sp_ready_msg <- function(o, extra = "") {
-    what <- if (identical(o$wSource, "coords")) "the two coordinate variables (X / longitude and Y / latitude)"
-            else "the unit id variable and the path of the file"
-    paste0("<p>", extra, "Select ", what, " under <i>Spatial weights</i> to begin.</p>")
+    what <- if (identical(o$wSource, "coords")) xl("the two coordinate variables (X / longitude and Y / latitude)")
+            else xl("the unit id variable and the path of the file")
+    sprintf(xl("<p>%sSelect %s under <i>Spatial weights</i> to begin.</p>"), extra, what)
 }
 
 sp_hist_plot <- function(nnb, ggtheme) {
     d <- data.frame(k = nnb)
     ggplot2::ggplot(d, ggplot2::aes(x = k)) +
         ggplot2::geom_bar(fill = "#2c7bb6", width = 0.8) +
-        ggplot2::labs(x = "Number of neighbours", y = "Units") + ggtheme
+        ggplot2::labs(x = xl("Number of neighbours"), y = xl("Units")) + ggtheme
 }
 
 # Map of a numeric value at point locations (GWR coefficients or t values), diverging scale centred at zero.
@@ -171,3 +172,18 @@ sp_value_map <- function(s, ggtheme) {
     }
     p + ggplot2::coord_fixed(ratio = asp) + ggplot2::labs(x = NULL, y = NULL)
 }
+
+
+# ---- translation of strings built in R code -----------------------------------------------
+# jmvcore::. () only works inside an R6 method; the helpers of this module are plain functions,
+# so every analysis entry point and plot method stores a translator here first (sp_tr_set(self)).
+.sp_i18n <- new.env()
+sp_tr_set <- function(self) {
+    .sp_i18n$f <- function(text) tryCatch(self$options$translate(text), error = function(e) text)
+    invisible(NULL)
+}
+xl <- function(text) {
+    f <- .sp_i18n$f
+    if (is.null(f)) text else f(text)
+}
+xlv <- function(v) vapply(as.character(v), xl, "", USE.NAMES = FALSE)

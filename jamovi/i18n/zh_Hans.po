@@ -1,0 +1,3069 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0
+"
+"Content-Type: text/plain; charset=utf-8
+"
+"Content-Transfer-Encoding: 8bit
+"
+"POT-Creation-Date: 2026-11-23 00:00:00+0900
+"
+"Plural-Forms: nplurals=2; plural=(n!=1);
+"
+"Language: zh_Hans
+"
+
+#: gravity/results/coef.columns.title
+msgid "% change in flow"
+msgstr "流量变化百分比（%）"
+
+#: gwr/results/summary.columns.title
+msgid "% units |t| > 1.96"
+msgstr "|t| > 1.96 的个体占比（%）"
+
+#: package/datasets/NorthCarolina:SIDSbycounty.description
+msgid "100 counties (Cressie, 1993; sf package). fips id, lon / lat of the centroids, births, sudden infant deaths 1974 and 1979 and non-white births. Spatial weights: use the coordinates lon, lat (tick longitude / latitude), or type sample:nc.shp or sample:nc.geojson (Boundary file, id field fips, queen contiguity) in File path, with fips as the unit id."
+msgstr "100 个县（Cressie, 1993；sf 包）。fips 为标识符，lon / lat 为质心的经纬度，births 为出生数，sudden infant deaths 为 1974 年和 1979 年的婴儿猝死数，non-white births 为非白人出生数。空间权重：使用坐标 lon、lat（勾选经度 / 纬度），或在文件路径中输入 sample:nc.shp 或 sample:nc.geojson（边界文件，标识字段 fips，Queen 邻接），并把 fips 作为个体标识符。"
+
+#: package/datasets/SpatialDID:simulatedpolicywithspillovers.description
+msgid "100 units on a 100 x 100 km square (cx, cy in km) over 2001-2010; the 20 units nearest to a point are treated from 2006 (treat). Simulated effect 2 on the treated, spillovers 1.0 within 10 km and 0.4 within 10-20 km. Use Spatial DID with outcome, treatment treat, covariate x1, period year, unit id unit, coordinates cx and cy, and rings 10, 20."
+msgstr "100 km × 100 km 正方形内的 100 个个体（cx、cy 的单位为 km），2001–2010 年；离某点最近的 20 个个体从 2006 年起接受处理（treat）。模拟的效应为：处理个体 2，10 km 内的溢出效应 1.0，10–20 km 内为 0.4。使用空间双重差分，结果变量、处理 treat、协变量 x1、时期 year、个体标识符 unit、坐标 cx 和 cy、距离环 10、20。"
+
+#: gwr/results/summary.columns.title
+msgid "1st quartile"
+msgstr "第一四分位数"
+
+#: package/datasets/Industrialagglomeration:simulatedregionsandindustries.description
+msgid "25 regions x 6 industries (long format): employment and number of establishments. Mining (one region), Textiles, Software and Autos are concentrated, Food and Retail follow total employment. Use Industrial Agglomeration with region, industry, employment and establishments."
+msgstr "25 个地区 × 6 个行业（长格式）：就业人数和企业数。采矿业（集中在一个地区）、纺织、软件和汽车业是集中的，食品和零售业与总就业成比例。使用产业集聚，指定地区、行业、就业人数和企业数。"
+
+#: package/datasets/Gravity:simulatedbilateraltradeof20countries.description
+msgid "380 country pairs with trade flows (157 zeros), distance (dist, ldist), sameRegion and language dummies. Simulated with distance elasticity -0.9, sameRegion +0.6, language +0.4 and origin and destination effects. Use Gravity Model (PPML) with flow trade, covariates ldist, sameRegion and language, origin and destination, and origin and destination fixed effects."
+msgstr "380 个国家对。贸易流量（其中 157 个为零）、距离（dist、ldist）、sameRegion 和语言虚拟变量。模拟时设定距离弹性为 −0.9，sameRegion 为 +0.6，语言为 +0.4，并包含来源地和目的地效应。使用引力模型（PPML），流量 trade，协变量 ldist、sameRegion 和 language，来源地和目的地，以及来源地和目的地固定效应。"
+
+#: gwr/results/summary.columns.title
+msgid "3rd quartile"
+msgstr "第三四分位数"
+
+#: package/datasets/Columbus,Ohio:neighbourhoodcrime.description
+msgid "49 neighbourhoods (Anselin, 1988; spdep package). CRIME burglaries and vehicle thefts per 1000 households, INC income, HOVAL house value, DISCBD distance to the centre, X and Y coordinates. Spatial weights: use the coordinates X, Y, or type sample:columbus.geojson (Boundary file, id field id, queen contiguity) or sample:columbus_edges.csv (Neighbour list file, the textbook weights) in File path, with id as the unit id."
+msgstr "49 个社区（Anselin, 1988；spdep 包）。CRIME 为每千户的入室盗窃和汽车盗窃数，INC 为收入，HOVAL 为住房价值，DISCBD 为到市中心的距离，X 和 Y 为坐标。空间权重：使用坐标 X、Y，或在文件路径中输入 sample:columbus.geojson（边界文件，标识字段 id，Queen 邻接）或 sample:columbus_edges.csv（邻接列表文件，即教科书中的权重），并把 id 作为个体标识符。"
+
+#: package/datasets/Spatialpanel:simulated,Columbuslayout.description
+msgid "49 units x 6 periods (long format, unit id id, period time), simulated with unit and time effects and a spatial lag (rho = 0.4) on the Columbus neighbourhoods; y depends on x1 (1.5) and x2 (-0.8). Use Spatial Panel Regression with the neighbour list sample:columbus_edges.csv, the unit id id and the period time."
+msgstr "49 个个体 × 6 个时期（长格式，个体标识符 id，时期 time），在哥伦布社区上模拟，含个体效应、时间效应和空间滞后（rho = 0.4）；y 取决于 x1（1.5）和 x2（−0.8）。使用空间面板回归，邻接列表为 sample:columbus_edges.csv，个体标识符 id，时期 time。"
+
+#: gwr/options/bwType/adaptive.title
+msgid "Adaptive (number of nearest neighbours)"
+msgstr "自适应（近邻个数）"
+
+#: spdid/options/lagTreat.title
+msgid "Add the spatially lagged treatment (W x treatment)"
+msgstr "加入处理的空间滞后（W × 处理）"
+
+#: package/analyses/agg.menuSubgroup
+#: agg/options.menuSubgroup
+msgid "Agglomeration"
+msgstr "集聚"
+
+#: moran/options/alt.title
+msgid "Alternative hypothesis"
+msgstr "备择假设"
+
+#: lisa/options/wStyle/B.title
+#: moran/options/wStyle/B.title
+#: span/options/wStyle/B.title
+#: spdid/options/wStyle/B.title
+#: sreg/options/wStyle/B.title
+#: swm/options/wStyle/B.title
+msgid "As built (binary or distance)"
+msgstr "保持原样（0/1 或距离）"
+
+#: package/analyses/moran.menuSubgroup
+#: package/analyses/lisa.menuSubgroup
+#: lisa/options.menuSubgroup
+#: moran/options.menuSubgroup
+msgid "Autocorrelation"
+msgstr "自相关"
+
+#: span/results/effectsTable.title
+#: sreg/results/effectsTable.title
+msgid "Average effects of the covariates"
+msgstr "协变量的平均效应"
+
+#: gwr/options/bwMethod.title
+msgid "Bandwidth"
+msgstr "带宽"
+
+#: gwr/options/bwType.title
+msgid "Bandwidth type"
+msgstr "带宽类型"
+
+#: gwr/options/kernel/bisquare.title
+msgid "Bi-square"
+msgstr "双平方"
+
+#: lisa/options/wSource/boundary.title
+#: moran/options/wSource/boundary.title
+#: span/options/wSource/boundary.title
+#: spdid/options/wSource/boundary.title
+#: sreg/options/wSource/boundary.title
+#: swm/options/wSource/boundary.title
+msgid "Boundary file (shapefile or GeoJSON)"
+msgstr "边界文件（shapefile 或 GeoJSON）"
+
+#: gwr/options/kernel/boxcar.title
+msgid "Box-car"
+msgstr "矩形"
+
+#: package/analyses/spdid.menuSubgroup
+#: spdid/options.menuSubgroup
+msgid "Causal"
+msgstr "因果"
+
+#: lisa/ui[1][3].label
+#: moran/ui[1][3].label
+#: span/ui[1][3].label
+#: spdid/ui[1][3].label
+#: sreg/ui[1][3].label
+#: swm/ui[1][3].label
+msgid "choose Copy as path, then paste it here (or sample:nc.shp)."
+msgstr "选择“复制为路径”，然后粘贴到此处（或输入 sample:nc.shp）。"
+
+#: lisa/results/counts.columns.title
+#: lisa/results/units.columns.title
+msgid "Class"
+msgstr "类别"
+
+#: lisa/options/saveCluster.title
+#: lisa/results/saveCluster.title
+msgid "Cluster class"
+msgstr "聚类类别"
+
+#: lisa/options/map.title
+#: lisa/results/clusterMap.title
+msgid "Cluster map"
+msgstr "集聚图"
+
+#: gravity/options/cluster/dest.title
+msgid "Clustered by destination"
+msgstr "按目的地聚类"
+
+#: gravity/options/cluster/origin.title
+msgid "Clustered by origin"
+msgstr "按来源地聚类"
+
+#: gravity/options/cluster/pair.title
+msgid "Clustered by origin-destination pair"
+msgstr "按来源地-目的地对聚类"
+
+#: spdid/options/se/cluster.title
+msgid "Clustered by unit"
+msgstr "按个体聚类"
+
+#: lisa/results/counts.title
+msgid "Clusters"
+msgstr "聚类"
+
+#: span/results/coef.title
+#: sreg/results/coef.title
+msgid "Coefficients"
+msgstr "系数"
+
+#: gwr/results/summary.title
+msgid "Coefficients: global (OLS) and geographically weighted"
+msgstr "系数：全局（OLS）与地理加权"
+
+#: sreg/options/compare.title
+msgid "Compare all models"
+msgstr "比较所有模型"
+
+#: sreg/results/compareTable.title
+msgid "Comparison of models"
+msgstr "模型比较"
+
+#: agg/results/industryTable.title
+msgid "Concentration of the industries"
+msgstr "各行业的集中度"
+
+#: gravity/options/level.title
+#: gravity/ui[2]/level.label
+#: span/options/level.title
+#: span/ui[2]/level.label
+#: spdid/options/level.title
+#: spdid/ui[3]/level.label
+#: sreg/options/level.title
+#: sreg/ui[2]/level.label
+msgid "Confidence level (%)"
+msgstr "置信水平（%）"
+
+#: spdid/options/conleyBw.title
+#: spdid/ui[3]/conleyBw.label
+msgid "Conley distance bandwidth"
+msgstr "Conley 距离带宽"
+
+#: spdid/ui[3]/conleyLag.label
+msgid "Conley serial correlation lag"
+msgstr "Conley 序列相关滞后"
+
+#: spdid/options/conleyLag.title
+msgid "Conley serial correlation lag (periods)"
+msgstr "Conley 序列相关滞后（时期数）"
+
+#: spdid/options/se/conley.title
+msgid "Conley spatial HAC"
+msgstr "Conley 空间 HAC 标准误"
+
+#: swm/options/linkPlot.title
+#: swm/results/linkMap.title
+msgid "Connectivity map"
+msgstr "连接图"
+
+#: lisa/options/wSource/coords.title
+#: moran/options/wSource/coords.title
+#: span/options/wSource/coords.title
+#: spdid/options/wSource/coords.title
+#: sreg/options/wSource/coords.title
+#: swm/options/wSource/coords.title
+msgid "Coordinates (x, y columns)"
+msgstr "坐标（x、y 列）"
+
+#: gwr/options/wLonLat.title
+#: lisa/options/wLonLat.title
+#: moran/options/wLonLat.title
+#: span/options/wLonLat.title
+#: spdid/options/wLonLat.title
+#: sreg/options/wLonLat.title
+#: swm/options/wLonLat.title
+msgid "Coordinates are longitude / latitude (distances in km)"
+msgstr "坐标为经度 / 纬度（距离以 km 计）"
+
+#: span/results/effectsTable.columns.title
+#: sreg/results/effectsTable.columns.title
+msgid "Covariate"
+msgstr "协变量"
+
+#: gwr/options/covs.title
+#: gwr/ui[0][1].label
+msgid "Covariates"
+msgstr "协变量"
+
+#: gravity/options/covs.title
+#: gravity/ui[0][1].label
+msgid "Covariates (e.g. log distance, contiguity)"
+msgstr "协变量（例如距离的对数、邻接）"
+
+#: span/options/covs.title
+#: span/ui[0][1].label
+#: sreg/options/covs.title
+#: sreg/ui[0][1].label
+msgid "Covariates (lagged in SLX / SDM / SDEM)"
+msgstr "协变量（在 SLX / SDM / SDEM 中取滞后）"
+
+#: spdid/options/covs.title
+#: spdid/ui[0][2].label
+msgid "Covariates (optional)"
+msgstr "协变量（可选）"
+
+#: span/options/noLag.title
+#: span/ui[0][2].label
+#: sreg/options/noLag.title
+#: sreg/ui[0][2].label
+msgid "Covariates not to be lagged"
+msgstr "不取滞后的协变量"
+
+#: agg/options/showGuide.title
+#: agg/results/guide.title
+#: gravity/options/showGuide.title
+#: gravity/results/guide.title
+#: gwr/options/showGuide.title
+#: gwr/results/guide.title
+#: lisa/options/showGuide.title
+#: lisa/results/guide.title
+#: moran/options/showGuide.title
+#: moran/results/guide.title
+#: span/options/showGuide.title
+#: span/results/guide.title
+#: spdid/options/showGuide.title
+#: spdid/results/guide.title
+#: sreg/options/showGuide.title
+#: sreg/results/guide.title
+#: swm/options/showGuide.title
+#: swm/results/guide.title
+msgid "Data and setup guide"
+msgstr "数据与设置指南"
+
+#: lisa/options/wMethod/auto.title
+#: moran/options/wMethod/auto.title
+#: span/options/wMethod/auto.title
+#: spdid/options/wMethod/auto.title
+#: sreg/options/wMethod/auto.title
+#: swm/options/wMethod/auto.title
+msgid "Default for the source (k nearest / queen)"
+msgstr "按数据来源的默认设置（k 近邻 / Queen 邻接）"
+
+#: gwr/options/dep.title
+#: gwr/ui[0][0].label
+#: span/options/dep.title
+#: span/ui[0][0].label
+#: sreg/options/dep.title
+#: sreg/ui[0][0].label
+msgid "Dependent variable"
+msgstr "因变量"
+
+#: gravity/options/dest.title
+#: gravity/ui[0][3].label
+msgid "Destination"
+msgstr "目的地"
+
+#: gravity/options/feDest.title
+msgid "Destination fixed effects"
+msgstr "目的地固定效应"
+
+#: gravity/options/feDestTime.title
+msgid "Destination x period fixed effects"
+msgstr "目的地 × 时期固定效应"
+
+#: gwr/results/diag.title
+msgid "Diagnostics"
+msgstr "诊断"
+
+#: sreg/options/diag.title
+msgid "Diagnostics for OLS (LM tests)"
+msgstr "OLS 诊断（LM 检验）"
+
+#: sreg/results/lmTests.title
+msgid "Diagnostics for spatial dependence in the OLS residuals"
+msgstr "OLS 残差空间依赖的诊断"
+
+#: span/options/showEffects.title
+#: sreg/options/effects.title
+msgid "Direct, indirect and total effects"
+msgstr "直接效应、间接效应和总效应"
+
+#: lisa/options/wMethod/dist.title
+#: moran/options/wMethod/dist.title
+#: span/options/wMethod/dist.title
+#: spdid/options/wMethod/dist.title
+#: sreg/options/wMethod/dist.title
+#: swm/options/wMethod/dist.title
+msgid "Distance band"
+msgstr "距离带"
+
+#: lisa/ui[1]/wCutoff.label
+#: moran/ui[1]/wCutoff.label
+#: span/ui[1]/wCutoff.label
+#: spdid/ui[1]/wCutoff.label
+#: sreg/ui[1]/wCutoff.label
+#: swm/ui[1]/wCutoff.label
+msgid "Distance cutoff (0 = none)"
+msgstr "距离截断（0 = 无）"
+
+#: lisa/options/wCutoff.title
+#: moran/options/wCutoff.title
+#: span/options/wCutoff.title
+#: spdid/options/wCutoff.title
+#: sreg/options/wCutoff.title
+#: swm/options/wCutoff.title
+msgid "Distance cutoff for inverse distance (0 = none)"
+msgstr "反距离的距离截断（0 = 无）"
+
+#: lisa/options/wPower.title
+#: lisa/ui[1]/wPower.label
+#: moran/options/wPower.title
+#: moran/ui[1]/wPower.label
+#: span/options/wPower.title
+#: span/ui[1]/wPower.label
+#: spdid/options/wPower.title
+#: spdid/ui[1]/wPower.label
+#: sreg/options/wPower.title
+#: sreg/ui[1]/wPower.label
+#: swm/options/wPower.title
+#: swm/ui[1]/wPower.label
+msgid "Distance decay exponent"
+msgstr "距离衰减指数"
+
+#: spdid/options/rings.title
+#: spdid/ui[2]/rings.label
+msgid "Distance rings (upper limits, e.g. 5, 10, 20)"
+msgstr "距离环（上限，例如 5, 10, 20）"
+
+#: lisa/options/wDist.title
+#: lisa/ui[1]/wDist.label
+#: moran/options/wDist.title
+#: moran/ui[1]/wDist.label
+#: span/options/wDist.title
+#: span/ui[1]/wDist.label
+#: spdid/options/wDist.title
+#: spdid/ui[1]/wDist.label
+#: sreg/options/wDist.title
+#: sreg/ui[1]/wDist.label
+#: swm/options/wDist.title
+#: swm/ui[1]/wDist.label
+msgid "Distance threshold (0 = automatic)"
+msgstr "距离阈值（0 = 自动）"
+
+#: swm/results/nbTable.title
+msgid "Distribution of the number of neighbours"
+msgstr "邻居个数的分布"
+
+#: span/results/effectsTable.columns.title
+#: sreg/results/effectsTable.columns.title
+msgid "Effect"
+msgstr "效应"
+
+#: span/ui[3].label
+#: sreg/ui[3].label
+msgid "Effects"
+msgstr "效应"
+
+#: agg/results/industryTable.columns.title
+msgid "EG gamma"
+msgstr "EG 指数（gamma）"
+
+#: agg/options/sortBy/gamma.title
+msgid "Ellison-Glaeser gamma"
+msgstr "Ellison-Glaeser 的 gamma"
+
+#: agg/options/value.title
+#: agg/ui[0][2].label
+msgid "Employment (or output)"
+msgstr "就业人数（或产出）"
+
+#: agg/results/regionTable.columns.title
+msgid "Entropy"
+msgstr "熵"
+
+#: gravity/results/coef.columns.title
+#: moran/results/global.columns.title
+#: span/results/coef.columns.title
+#: span/results/effectsTable.columns.title
+#: spdid/results/coef.columns.title
+#: sreg/results/coef.columns.title
+#: sreg/results/effectsTable.columns.title
+msgid "Estimate"
+msgstr "估计值"
+
+#: spdid/ui[3].label
+msgid "Estimation"
+msgstr "估计"
+
+#: moran/results/global.columns.title
+#: sreg/results/moranTable.columns.title
+msgid "Expected"
+msgstr "期望值"
+
+#: gwr/options/kernel/exponential.title
+msgid "Exponential"
+msgstr "指数"
+
+#: lisa/options/adjust/fdr.title
+msgid "False discovery rate (Benjamini-Hochberg)"
+msgstr "错误发现率（Benjamini-Hochberg）"
+
+#: lisa/options/wFile.title
+#: lisa/ui[1]/wFile.label
+#: moran/options/wFile.title
+#: moran/ui[1]/wFile.label
+#: span/options/wFile.title
+#: span/ui[1]/wFile.label
+#: spdid/options/wFile.title
+#: spdid/ui[1]/wFile.label
+#: sreg/options/wFile.title
+#: sreg/ui[1]/wFile.label
+#: swm/options/wFile.title
+#: swm/ui[1]/wFile.label
+msgid "File path"
+msgstr "文件路径"
+
+#: gwr/results/local.columns.title
+msgid "Fitted"
+msgstr "拟合值"
+
+#: sreg/options/saveFitted.title
+#: sreg/results/saveFitted.title
+msgid "Fitted values"
+msgstr "拟合值"
+
+#: gwr/options/bwType/fixed.title
+msgid "Fixed (distance)"
+msgstr "固定（距离）"
+
+#: gravity/ui[1].label
+#: span/options/panelEffects.title
+#: spdid/options/effects.title
+msgid "Fixed effects"
+msgstr "固定效应"
+
+#: package/analyses/span.menuSubtitle
+#: span/options.menuSubtitle
+msgid "Fixed effects SAR, SEM, SDM, SDEM, SLX (maximum likelihood)"
+msgstr "固定效应 SAR、SEM、SDM、SDEM、SLX（极大似然）"
+
+#: gravity/options/dep.title
+#: gravity/ui[0][0].label
+msgid "Flow"
+msgstr "流量"
+
+#: gwr/options/kernel/gaussian.title
+msgid "Gaussian"
+msgstr "高斯"
+
+#: moran/options/geary.title
+msgid "Geary's C"
+msgstr "Geary's C（吉尔里指数）"
+
+#: package/analyses/gwr.title
+#: package/analyses/gwr.menuTitle
+#: gwr/options.title
+#: gwr/options.menuTitle
+#: gwr/ui.title
+#: gwr/results.title
+msgid "Geographically Weighted Regression"
+msgstr "地理加权回归（GWR）"
+
+#: moran/options/getisG.title
+msgid "Getis-Ord general G"
+msgstr "Getis-Ord 全局 G"
+
+#: lisa/options/stat/gi.title
+msgid "Getis-Ord Gi (own value excluded)"
+msgstr "Getis-Ord Gi（不含自身的值）"
+
+#: lisa/options/stat/gistar.title
+msgid "Getis-Ord Gi* (own value included)"
+msgstr "Getis-Ord Gi*（含自身的值）"
+
+#: package/analyses/moran.menuTitle
+#: moran/options.menuTitle
+msgid "Global (Moran, Geary, G)"
+msgstr "全局（Moran、Geary、G）"
+
+#: package/analyses/moran.title
+#: moran/options.title
+#: moran/ui.title
+#: moran/results.title
+msgid "Global Spatial Autocorrelation"
+msgstr "全局空间自相关"
+
+#: moran/results/global.title
+msgid "Global spatial autocorrelation"
+msgstr "全局空间自相关"
+
+#: lisa/options/wStyle/C.title
+#: moran/options/wStyle/C.title
+#: span/options/wStyle/C.title
+#: spdid/options/wStyle/C.title
+#: sreg/options/wStyle/C.title
+#: swm/options/wStyle/C.title
+msgid "Globally standardised"
+msgstr "全局标准化"
+
+#: package/analyses/gravity.menuSubgroup
+#: gravity/options.menuSubgroup
+msgid "Gravity"
+msgstr "引力模型"
+
+#: package/analyses/gravity.title
+#: package/analyses/gravity.menuTitle
+#: gravity/options.title
+#: gravity/options.menuTitle
+#: gravity/ui.title
+#: gravity/results.title
+msgid "Gravity Model (PPML)"
+msgstr "引力模型（PPML）"
+
+#: agg/results/regionTable.columns.title
+msgid "Herfindahl (industry shares)"
+msgstr "赫芬达尔指数（行业占比）"
+
+#: agg/results/industryTable.columns.title
+msgid "Herfindahl (regional shares)"
+msgstr "赫芬达尔指数（地区占比）"
+
+#: gravity/options/cluster/robust.title
+#: spdid/options/se/robust.title
+msgid "Heteroskedasticity-robust"
+msgstr "异方差稳健"
+
+#: swm/options/histPlot.title
+msgid "Histogram of the number of neighbours"
+msgstr "邻居个数的直方图"
+
+#: lisa/options/wIdField.title
+#: lisa/ui[1]/wIdField.label
+#: moran/options/wIdField.title
+#: moran/ui[1]/wIdField.label
+#: span/options/wIdField.title
+#: span/ui[1]/wIdField.label
+#: spdid/options/wIdField.title
+#: spdid/ui[1]/wIdField.label
+#: sreg/options/wIdField.title
+#: sreg/ui[1]/wIdField.label
+#: swm/options/wIdField.title
+#: swm/ui[1]/wIdField.label
+msgid "Id field in the boundary file"
+msgstr "边界文件中的标识字段"
+
+#: lisa/options/wCumul.title
+#: moran/options/wCumul.title
+#: span/options/wCumul.title
+#: spdid/options/wCumul.title
+#: sreg/options/wCumul.title
+#: swm/options/wCumul.title
+msgid "Include lower orders"
+msgstr "包含较低阶"
+
+#: package/analyses/agg.title
+#: package/analyses/agg.menuTitle
+#: agg/options.title
+#: agg/options.menuTitle
+#: agg/ui.title
+#: agg/results.title
+msgid "Industrial Agglomeration"
+msgstr "产业集聚"
+
+#: agg/options/industry.title
+#: agg/ui[0][1].label
+#: agg/results/industryTable.columns.title
+msgid "Industry"
+msgstr "行业"
+
+#: gravity/ui[2].label
+#: moran/options/inference.title
+#: moran/ui[3].label
+msgid "Inference"
+msgstr "推断"
+
+#: gwr/results/mapInt.title
+msgid "Intercept"
+msgstr "截距"
+
+#: lisa/options/wMethod/idw.title
+#: moran/options/wMethod/idw.title
+#: span/options/wMethod/idw.title
+#: spdid/options/wMethod/idw.title
+#: sreg/options/wMethod/idw.title
+#: swm/options/wMethod/idw.title
+msgid "Inverse distance"
+msgstr "反距离"
+
+#: package/analyses/moran.menuSubtitle
+#: moran/options.menuSubtitle
+msgid "Is the variable spatially clustered?"
+msgstr "变量在空间上是否聚集？"
+
+#: lisa/options/wMethod/knn.title
+#: moran/options/wMethod/knn.title
+#: span/options/wMethod/knn.title
+#: spdid/options/wMethod/knn.title
+#: sreg/options/wMethod/knn.title
+#: swm/options/wMethod/knn.title
+msgid "k nearest neighbours"
+msgstr "k 近邻"
+
+#: gwr/options/kernel.title
+msgid "Kernel"
+msgstr "核函数"
+
+#: gwr/ui[2].label
+msgid "Kernel and bandwidth"
+msgstr "核函数与带宽"
+
+#: agg/results/regionTable.columns.title
+msgid "Krugman index"
+msgstr "克鲁格曼指数"
+
+#: package/analyses/lisa.menuTitle
+#: lisa/options.menuTitle
+msgid "Local (LISA, Getis-Ord Gi*)"
+msgstr "局部（LISA、Getis-Ord Gi*）"
+
+#: gwr/options/mapStat/coef.title
+msgid "Local coefficient"
+msgstr "局部系数"
+
+#: package/analyses/gwr.menuSubtitle
+#: gwr/options.menuSubtitle
+msgid "Local coefficients that vary over space (GWR)"
+msgstr "随空间变化的局部系数（GWR）"
+
+#: gwr/results/local.title
+msgid "Local estimates"
+msgstr "局部估计值"
+
+#: lisa/options/stat/localmoran.title
+msgid "Local Moran's I (LISA)"
+msgstr "局部莫兰指数（LISA）"
+
+#: gwr/options/saveR2.title
+#: gwr/results/saveR2.title
+msgid "Local R-squared"
+msgstr "局部 R 方"
+
+#: gwr/results/local.columns.title
+msgid "Local R2"
+msgstr "局部 R2"
+
+#: package/analyses/lisa.title
+#: lisa/options.title
+#: lisa/ui.title
+#: lisa/results.title
+msgid "Local Spatial Autocorrelation"
+msgstr "局部空间自相关"
+
+#: lisa/options/saveStat.title
+#: lisa/results/saveStat.title
+msgid "Local statistic"
+msgstr "局部统计量"
+
+#: gwr/options/mapStat/t.title
+msgid "Local t value"
+msgstr "局部 t 值"
+
+#: agg/options/saveLQ.title
+#: agg/results/saveLQ.title
+msgid "Location quotient"
+msgstr "区位熵"
+
+#: package/analyses/agg.menuSubtitle
+#: agg/options.menuSubtitle
+msgid "Location quotients, Gini, Ellison-Glaeser, Krugman"
+msgstr "区位熵、基尼系数、Ellison-Glaeser 指数、克鲁格曼指数"
+
+#: agg/options/sortBy/gini.title
+#: agg/results/industryTable.columns.title
+msgid "Locational Gini"
+msgstr "区位基尼系数"
+
+#: sreg/results/compareTable.columns.title
+msgid "Log-likelihood"
+msgstr "对数似然值"
+
+#: gravity/results/coef.columns.title
+#: span/results/coef.columns.title
+#: spdid/results/coef.columns.title
+#: sreg/results/coef.columns.title
+msgid "Lower"
+msgstr "下限"
+
+#: lisa/options/wSymm.title
+#: moran/options/wSymm.title
+#: span/options/wSymm.title
+#: spdid/options/wSymm.title
+#: sreg/options/wSymm.title
+#: swm/options/wSymm.title
+msgid "Make links symmetric"
+msgstr "使连接对称"
+
+#: gwr/options/bw.title
+msgid "Manual bandwidth"
+msgstr "手动设置带宽"
+
+#: gwr/ui[2]/bw.label
+msgid "Manual bandwidth (neighbours, or distance)"
+msgstr "手动设置带宽（近邻个数或距离）"
+
+#: gwr/results/mapPlots.title
+msgid "Map"
+msgstr "地图"
+
+#: gwr/options/mapStat.title
+msgid "Map shows"
+msgstr "地图显示"
+
+#: gwr/options/maps.title
+msgid "Maps of the local coefficients"
+msgstr "局部系数地图"
+
+#: gwr/results/summary.columns.title
+msgid "Maximum"
+msgstr "最大值"
+
+#: gwr/results/summary.columns.title
+msgid "Median"
+msgstr "中位数"
+
+#: agg/options/showHelp.title
+#: agg/results/helpText.title
+#: gravity/options/showHelp.title
+#: gravity/results/helpText.title
+#: gwr/options/showHelp.title
+#: gwr/results/helpText.title
+#: lisa/options/showHelp.title
+#: lisa/results/helpText.title
+#: moran/options/showHelp.title
+#: moran/results/helpText.title
+#: span/options/showHelp.title
+#: span/results/helpText.title
+#: spdid/options/showHelp.title
+#: spdid/results/helpText.title
+#: sreg/options/showHelp.title
+#: sreg/results/helpText.title
+#: swm/options/showHelp.title
+#: swm/results/helpText.title
+msgid "Method notes"
+msgstr "方法说明"
+
+#: gwr/results/summary.columns.title
+msgid "Minimum"
+msgstr "最小值"
+
+#: span/options/model.title
+#: span/ui[2].label
+#: sreg/options/model.title
+#: sreg/ui[2].label
+#: sreg/results/compareTable.columns.title
+msgid "Model"
+msgstr "模型"
+
+#: gravity/results/fit.title
+#: span/results/fit.title
+#: sreg/results/fit.title
+msgid "Model fit"
+msgstr "模型拟合"
+
+#: lisa/options/scatter.title
+#: lisa/results/scatterPlot.title
+#: moran/options/scatter.title
+#: moran/results/scatterPlots.title
+msgid "Moran scatterplot"
+msgstr "莫兰散点图"
+
+#: sreg/options/moranRes.title
+#: sreg/results/moranTable.title
+msgid "Moran's I of the residuals"
+msgstr "残差的莫兰指数"
+
+#: lisa/options/adjust.title
+msgid "Multiple testing"
+msgstr "多重检验"
+
+#: agg/options/sortBy/name.title
+msgid "Name"
+msgstr "名称"
+
+#: moran/options/alt/less.title
+msgid "Negative autocorrelation"
+msgstr "负自相关"
+
+#: lisa/options/wSource/adjacency.title
+#: moran/options/wSource/adjacency.title
+#: span/options/wSource/adjacency.title
+#: spdid/options/wSource/adjacency.title
+#: sreg/options/wSource/adjacency.title
+#: swm/options/wSource/adjacency.title
+msgid "Neighbour list file (edge list, GAL, GWT)"
+msgstr "邻接列表文件（边列表、GAL、GWT）"
+
+#: lisa/results/units.columns.title
+msgid "Neighbour mean"
+msgstr "邻居均值"
+
+#: swm/results/nbTable.columns.title
+msgid "Neighbours"
+msgstr "邻居个数"
+
+#: package/analyses/swm.menuSubtitle
+#: swm/options.menuSubtitle
+msgid "Neighbours and weights matrix"
+msgstr "邻接关系与权重矩阵"
+
+#: lisa/options/wMethod.title
+#: moran/options/wMethod.title
+#: span/options/wMethod.title
+#: spdid/options/wMethod.title
+#: sreg/options/wMethod.title
+#: swm/options/wMethod.title
+msgid "Neighbours defined by"
+msgstr "邻接关系的定义方式"
+
+#: span/options/model/ols.title
+msgid "Non-spatial panel (OLS)"
+msgstr "非空间面板（OLS）"
+
+#: lisa/options/adjust/none.title
+msgid "None"
+msgstr "无"
+
+#: span/options/panelEffects/none.title
+msgid "None (pooled, with a constant)"
+msgstr "无（混合，含常数项）"
+
+#: moran/options/inference/normality.title
+msgid "Normality"
+msgstr "正态性"
+
+#: agg/results/notes.title
+#: gravity/results/notes.title
+#: gwr/results/notes.title
+#: lisa/results/notes.title
+#: moran/results/notes.title
+#: span/results/notes.title
+#: spdid/results/notes.title
+#: sreg/results/notes.title
+#: swm/results/notes.title
+msgid "Notes"
+msgstr "说明"
+
+#: agg/options/firms.title
+#: agg/ui[0][3].label
+msgid "Number of establishments (optional)"
+msgstr "企业数（可选）"
+
+#: swm/results/nbHist.title
+msgid "Number of neighbours"
+msgstr "邻居个数"
+
+#: lisa/options/wK.title
+#: lisa/ui[1]/wK.label
+#: moran/options/wK.title
+#: moran/ui[1]/wK.label
+#: span/options/wK.title
+#: span/ui[1]/wK.label
+#: spdid/options/wK.title
+#: spdid/ui[1]/wK.label
+#: sreg/options/wK.title
+#: sreg/ui[1]/wK.label
+#: swm/options/wK.title
+#: swm/ui[1]/wK.label
+msgid "Number of neighbours (k)"
+msgstr "邻居个数（k）"
+
+#: lisa/options/nperm.title
+#: lisa/ui[2]/nperm.label
+#: moran/options/nperm.title
+#: moran/ui[3]/nperm.label
+msgid "Number of permutations"
+msgstr "排列次数"
+
+#: sreg/options/model/ols.title
+msgid "OLS (no spatial terms)"
+msgstr "OLS（无空间项）"
+
+#: gwr/results/summary.columns.title
+msgid "OLS s.e."
+msgstr "OLS 标准误"
+
+#: lisa/options/wOrder.title
+#: lisa/ui[1]/wOrder.label
+#: moran/options/wOrder.title
+#: moran/ui[1]/wOrder.label
+#: span/options/wOrder.title
+#: span/ui[1]/wOrder.label
+#: spdid/options/wOrder.title
+#: spdid/ui[1]/wOrder.label
+#: sreg/options/wOrder.title
+#: sreg/ui[1]/wOrder.label
+#: swm/options/wOrder.title
+#: swm/ui[1]/wOrder.label
+msgid "Order of neighbours"
+msgstr "邻接阶数"
+
+#: gravity/options/origin.title
+#: gravity/ui[0][2].label
+msgid "Origin"
+msgstr "来源地"
+
+#: gravity/options/feOrigin.title
+msgid "Origin fixed effects"
+msgstr "来源地固定效应"
+
+#: gravity/options/feOrigTime.title
+msgid "Origin x period fixed effects"
+msgstr "来源地 × 时期固定效应"
+
+#: gravity/options/fePair.title
+msgid "Origin-destination pair fixed effects"
+msgstr "来源地-目的地对固定效应"
+
+#: spdid/options/dep.title
+#: spdid/ui[0][0].label
+msgid "Outcome"
+msgstr "结果变量"
+
+#: agg/ui[3].label
+#: gravity/ui[3].label
+#: gwr/ui[5].label
+#: lisa/ui[5].label
+#: moran/ui[4].label
+#: span/ui[4].label
+#: spdid/ui[4].label
+#: sreg/ui[5].label
+#: swm/ui[4].label
+msgid "Output"
+msgstr "输出"
+
+#: lisa/results/units.columns.title
+msgid "p (adjusted)"
+msgstr "p 值（调整后）"
+
+#: lisa/results/units.columns.title
+msgid "p (permutation)"
+msgstr "p 值（排列）"
+
+#: sreg/results/compareTable.columns.title
+msgid "Parameters"
+msgstr "参数"
+
+#: gravity/options/timeVar.title
+#: gravity/ui[0][4].label
+msgid "Period (optional)"
+msgstr "时期（可选）"
+
+#: gravity/options/feTime.title
+msgid "Period fixed effects"
+msgstr "时期固定效应"
+
+#: moran/options/inference/permutation.title
+msgid "Permutation"
+msgstr "排列"
+
+#: agg/results/industryTable.columns.title
+msgid "Plant Herfindahl H"
+msgstr "企业赫芬达尔指数 H"
+
+#: package/analyses/gravity.menuSubtitle
+#: gravity/options.menuSubtitle
+msgid "Poisson pseudo-ML with high-dimensional fixed effects"
+msgstr "带高维固定效应的泊松伪极大似然"
+
+#: moran/options/alt/greater.title
+msgid "Positive autocorrelation"
+msgstr "正自相关"
+
+#: gravity/results/coef.title
+msgid "PPML coefficients"
+msgstr "PPML 系数"
+
+#: lisa/options/saveP.title
+#: lisa/results/saveP.title
+msgid "Pseudo p-value"
+msgstr "伪 p 值"
+
+#: lisa/options/wMethod/queen.title
+#: moran/options/wMethod/queen.title
+#: span/options/wMethod/queen.title
+#: spdid/options/wMethod/queen.title
+#: sreg/options/wMethod/queen.title
+#: swm/options/wMethod/queen.title
+msgid "Queen contiguity (boundary file)"
+msgstr "Queen 邻接（边界文件）"
+
+#: lisa/options/seed.title
+#: lisa/ui[2]/seed.label
+#: moran/options/seed.title
+#: moran/ui[3]/seed.label
+#: span/options/seed.title
+#: span/ui[3]/seed.label
+#: sreg/options/seed.title
+#: sreg/ui[3]/seed.label
+msgid "Random seed"
+msgstr "随机种子"
+
+#: moran/options/inference/randomisation.title
+msgid "Randomisation"
+msgstr "随机化"
+
+#: agg/results/industryTable.columns.title
+msgid "Raw concentration G"
+msgstr "原始集中度 G"
+
+#: agg/options/region.title
+#: agg/ui[0][0].label
+#: agg/results/regionTable.columns.title
+msgid "Region"
+msgstr "地区"
+
+#: agg/options/showRegion.title
+msgid "Regional specialisation (Krugman index, Herfindahl)"
+msgstr "地区专业化（克鲁格曼指数、赫芬达尔指数）"
+
+#: agg/results/industryTable.columns.title
+msgid "Regions present"
+msgstr "有该行业的地区数"
+
+#: package/analyses/sreg.menuSubgroup
+#: package/analyses/span.menuSubgroup
+#: package/analyses/gwr.menuSubgroup
+#: gwr/options.menuSubgroup
+#: span/options.menuSubgroup
+#: sreg/options.menuSubgroup
+msgid "Regression"
+msgstr "回归"
+
+#: gwr/options/saveResid.title
+#: gwr/results/saveResid.title
+#: sreg/options/saveResid.title
+#: sreg/results/saveResid.title
+msgid "Residuals"
+msgstr "残差"
+
+#: agg/ui[1].label
+#: gwr/ui[3].label
+#: lisa/ui[3].label
+msgid "Results"
+msgstr "结果"
+
+#: lisa/options/wMethod/rook.title
+#: moran/options/wMethod/rook.title
+#: span/options/wMethod/rook.title
+#: spdid/options/wMethod/rook.title
+#: sreg/options/wMethod/rook.title
+#: swm/options/wMethod/rook.title
+msgid "Rook contiguity (boundary file)"
+msgstr "Rook 邻接（边界文件）"
+
+#: lisa/options/wStyle/W.title
+#: moran/options/wStyle/W.title
+#: span/options/wStyle/W.title
+#: spdid/options/wStyle/W.title
+#: sreg/options/wStyle/W.title
+#: swm/options/wStyle/W.title
+msgid "Row-standardised"
+msgstr "行标准化"
+
+#: spdid/results/fit.title
+msgid "Sample and fit"
+msgstr "样本与拟合"
+
+#: package/analyses/sreg.menuSubtitle
+#: sreg/options.menuSubtitle
+msgid "SAR, SEM, SDM, SDEM, SAC, SLX (maximum likelihood)"
+msgstr "SAR、SEM、SDM、SDEM、SAC、SLX（极大似然）"
+
+#: agg/ui[2].label
+#: gwr/ui[4].label
+#: lisa/ui[4].label
+#: sreg/ui[4].label
+msgid "Save to the dataset"
+msgstr "保存到数据集"
+
+#: gwr/options/bwMethod/aicc.title
+msgid "Select by AICc"
+msgstr "按 AICc 选择"
+
+#: gwr/options/bwMethod/cv.title
+msgid "Select by cross-validation"
+msgstr "按交叉验证选择"
+
+#: gwr/options/bwMethod/manual.title
+msgid "Set manually"
+msgstr "手动设置"
+
+#: agg/results/industryTable.columns.title
+#: agg/results/regionTable.columns.title
+msgid "Share of the total"
+msgstr "占总数的比例"
+
+#: lisa/options/alpha.title
+#: lisa/ui[2]/alpha.label
+msgid "Significance level"
+msgstr "显著性水平"
+
+#: span/ui[3]/nsim.label
+#: sreg/ui[3]/nsim.label
+msgid "Simulations"
+msgstr "模拟次数"
+
+#: span/options/nsim.title
+#: sreg/options/nsim.title
+msgid "Simulations for the effects"
+msgstr "效应的模拟次数"
+
+#: agg/options/sortBy/total.title
+msgid "Size"
+msgstr "规模"
+
+#: agg/options/sortBy.title
+msgid "Sort industries by"
+msgstr "行业排序依据"
+
+#: package/analyses/swm.menuGroup
+#: package/analyses/moran.menuGroup
+#: package/analyses/lisa.menuGroup
+#: package/analyses/sreg.menuGroup
+#: package/analyses/span.menuGroup
+#: package/analyses/gwr.menuGroup
+#: package/analyses/agg.menuGroup
+#: package/analyses/gravity.menuGroup
+#: package/analyses/spdid.menuGroup
+#: agg/options.menuGroup
+#: gravity/options.menuGroup
+#: gwr/options.menuGroup
+#: lisa/options.menuGroup
+#: moran/options.menuGroup
+#: span/options.menuGroup
+#: spdid/options.menuGroup
+#: sreg/options.menuGroup
+#: swm/options.menuGroup
+msgid "Spatial"
+msgstr "空间"
+
+#: package.description
+msgid "Spatial analysis for urban, regional and spatial economics: spatial weights from coordinates, boundary files (shapefile, GeoJSON) or neighbour lists; Moran's I, Geary's C and Getis-Ord G; local indicators (LISA, Gi*); spatial regression by maximum likelihood for cross-sections and fixed-effects panels (SAR, SEM, SDM, SDEM, SAC, SLX) with direct, indirect and total effects; geographically weighted regression; industrial agglomeration indices (Gini, Ellison-Glaeser, Krugman); PPML gravity models; and difference-in-differences with spatial spillovers (distance rings, Conley standard errors)."
+msgstr "面向城市、区域和空间经济学的空间分析：由坐标、边界文件（shapefile、GeoJSON）或邻接列表生成空间权重；Moran's I、Geary's C 和 Getis-Ord G；局部指标（LISA、Gi*）；针对截面数据和固定效应面板的极大似然空间回归（SAR、SEM、SDM、SDEM、SAC、SLX，含直接效应、间接效应和总效应）；地理加权回归；产业集聚指标（基尼系数、Ellison-Glaeser 指数、克鲁格曼指数）；PPML 引力模型；以及含空间溢出效应的双重差分（距离环、Conley 标准误）。"
+
+#: package/analyses/spdid.title
+#: package/analyses/spdid.menuTitle
+#: spdid/options.title
+#: spdid/options.menuTitle
+#: spdid/ui.title
+#: spdid/results.title
+msgid "Spatial DID (Spillovers)"
+msgstr "空间双重差分（溢出效应）"
+
+#: span/options/model/sdm.title
+#: sreg/options/model/sdm.title
+msgid "Spatial Durbin (SDM)"
+msgstr "空间杜宾（SDM）"
+
+#: span/options/model/sdem.title
+#: sreg/options/model/sdem.title
+msgid "Spatial Durbin error (SDEM)"
+msgstr "空间杜宾误差（SDEM）"
+
+#: span/options/model/sem.title
+#: sreg/options/model/sem.title
+msgid "Spatial error (SEM)"
+msgstr "空间误差（SEM）"
+
+#: span/options/model/sar.title
+#: sreg/options/model/sar.title
+msgid "Spatial lag (SAR)"
+msgstr "空间滞后（SAR）"
+
+#: sreg/options/model/sac.title
+msgid "Spatial lag + error (SAC)"
+msgstr "空间滞后＋误差（SAC）"
+
+#: package/analyses/span.title
+#: package/analyses/span.menuTitle
+#: span/options.title
+#: span/options.menuTitle
+#: span/ui.title
+#: span/results.title
+msgid "Spatial Panel Regression"
+msgstr "空间面板回归"
+
+#: package/analyses/sreg.title
+#: package/analyses/sreg.menuTitle
+#: sreg/options.title
+#: sreg/options.menuTitle
+#: sreg/ui.title
+#: sreg/results.title
+msgid "Spatial Regression"
+msgstr "空间回归"
+
+#: package.title
+msgid "Spatial Statistics Family"
+msgstr "空间统计家族"
+
+#: package/analyses/swm.title
+#: package/analyses/swm.menuTitle
+#: swm/options.title
+#: swm/options.menuTitle
+#: swm/ui.title
+#: swm/results.title
+msgid "Spatial Weights"
+msgstr "空间权重"
+
+#: lisa/ui[1].label
+#: moran/ui[1].label
+#: span/ui[1].label
+#: spdid/ui[1].label
+#: sreg/ui[1].label
+#: swm/ui[1].label
+#: swm/results/summary.title
+msgid "Spatial weights"
+msgstr "空间权重"
+
+#: lisa/options/wSource.title
+#: moran/options/wSource.title
+#: span/options/wSource.title
+#: spdid/options/wSource.title
+#: sreg/options/wSource.title
+#: swm/options/wSource.title
+msgid "Spatial weights from"
+msgstr "空间权重的来源"
+
+#: span/options/model/slx.title
+#: sreg/options/model/slx.title
+msgid "Spatially lagged covariates (SLX)"
+msgstr "协变量的空间滞后（SLX）"
+
+#: agg/results/regionTable.title
+msgid "Specialisation of the regions"
+msgstr "各地区的专业化程度"
+
+#: spdid/ui[2].label
+msgid "Spillovers"
+msgstr "溢出效应"
+
+#: gravity/options/cluster.title
+#: spdid/options/se.title
+msgid "Standard errors"
+msgstr "标准误"
+
+#: lisa/options/stat.title
+#: lisa/results/units.columns.title
+#: moran/results/global.columns.title
+#: sreg/results/lmTests.columns.title
+#: sreg/results/moranTable.columns.title
+msgid "Statistic"
+msgstr "统计量"
+
+#: lisa/ui[2].label
+msgid "Statistic and inference"
+msgstr "统计量与推断"
+
+#: moran/ui[2].label
+msgid "Statistics"
+msgstr "统计量"
+
+#: moran/results/global.columns.title
+msgid "Std. deviate"
+msgstr "标准化偏差"
+
+#: gravity/results/coef.columns.title
+#: span/results/coef.columns.title
+#: span/results/effectsTable.columns.title
+#: spdid/results/coef.columns.title
+#: sreg/results/coef.columns.title
+#: sreg/results/effectsTable.columns.title
+msgid "Std. error"
+msgstr "标准误"
+
+#: lisa/options/showUnits.title
+msgid "Table of all units"
+msgstr "全部个体表"
+
+#: gwr/options/showLocal.title
+msgid "Table of local estimates"
+msgstr "局部估计值表"
+
+#: sreg/results/lmTests.columns.title
+msgid "Test"
+msgstr "检验"
+
+#: span/options/panelEffects/time.title
+msgid "Time fixed effects"
+msgstr "时间固定效应"
+
+#: spdid/options/effects/time.title
+msgid "Time only"
+msgstr "仅时间"
+
+#: span/options/timeVar.title
+#: span/ui[0][3].label
+#: spdid/options/timeVar.title
+#: spdid/ui[0][3].label
+msgid "Time period"
+msgstr "时期"
+
+#: lisa/ui[1][2].label
+#: moran/ui[1][2].label
+#: span/ui[1][2].label
+#: spdid/ui[1][2].label
+#: sreg/ui[1][2].label
+#: swm/ui[1][2].label
+msgid "Tip: Shift + right-click the file in File Explorer,"
+msgstr "提示：在文件资源管理器中按住 Shift 并右键单击文件，"
+
+#: agg/results/industryTable.columns.title
+#: agg/results/regionTable.columns.title
+msgid "Total"
+msgstr "合计"
+
+#: spdid/options/treat.title
+#: spdid/ui[0][1].label
+msgid "Treatment (1 when the unit is treated in the period)"
+msgstr "处理（该时期个体被处理时为 1）"
+
+#: spdid/results/coef.title
+msgid "Treatment and spillover effects"
+msgstr "处理效应与溢出效应"
+
+#: gwr/options/kernel/tricube.title
+msgid "Tricube"
+msgstr "三次立方"
+
+#: package/analyses/spdid.menuSubtitle
+#: spdid/options.menuSubtitle
+msgid "TWFE with distance rings and spillover to neighbours"
+msgstr "含距离环和对邻居溢出效应的双向固定效应"
+
+#: moran/options/alt/two.sided.title
+msgid "Two-sided"
+msgstr "双侧"
+
+#: gravity/options/cluster/twoway.title
+msgid "Two-way clustered (origin and destination)"
+msgstr "双向聚类（来源地和目的地）"
+
+#: gwr/results/local.columns.title
+#: lisa/results/units.columns.title
+msgid "Unit"
+msgstr "个体"
+
+#: spdid/options/effects/twoway.title
+msgid "Unit and time"
+msgstr "个体与时间"
+
+#: span/options/panelEffects/twoway.title
+msgid "Unit and time fixed effects"
+msgstr "个体和时间固定效应"
+
+#: span/options/panelEffects/individual.title
+msgid "Unit fixed effects"
+msgstr "个体固定效应"
+
+#: lisa/options/idVar.title
+#: moran/options/idVar.title
+#: span/options/idVar.title
+#: spdid/options/idVar.title
+#: spdid/ui[0][4].label
+#: sreg/options/idVar.title
+#: swm/options/idVar.title
+msgid "Unit id"
+msgstr "个体标识符"
+
+#: lisa/ui[0][1].label
+#: moran/ui[0][1].label
+#: sreg/ui[0][3].label
+#: swm/ui[0][0].label
+msgid "Unit id (needed for files, optional for coordinates)"
+msgstr "个体标识符（使用文件时必需，使用坐标时可选）"
+
+#: span/ui[0][4].label
+msgid "Unit id (one value per unit)"
+msgstr "个体标识符（每个个体一个值）"
+
+#: gwr/options/idVar.title
+#: gwr/ui[0][4].label
+msgid "Unit id (optional, labels the local table)"
+msgstr "个体标识符（可选，用作局部估计值表的标签）"
+
+#: spdid/options/effects/unit.title
+msgid "Unit only"
+msgstr "仅个体"
+
+#: lisa/results/counts.columns.title
+#: lisa/results/units.title
+#: swm/results/nbTable.columns.title
+msgid "Units"
+msgstr "个体数"
+
+#: gravity/results/coef.columns.title
+#: span/results/coef.columns.title
+#: spdid/results/coef.columns.title
+#: sreg/results/coef.columns.title
+msgid "Upper"
+msgstr "上限"
+
+#: lisa/results/units.columns.title
+msgid "Value"
+msgstr "值"
+
+#: lisa/options/var.title
+#: lisa/ui[0][0].label
+#: moran/results/global.columns.title
+msgid "Variable"
+msgstr "变量"
+
+#: moran/options/vars.title
+#: moran/ui[0][0].label
+msgid "Variables"
+msgstr "变量"
+
+#: package/analyses/swm.menuSubgroup
+#: swm/options.menuSubgroup
+msgid "Weights"
+msgstr "权重"
+
+#: lisa/options/wStyle.title
+#: moran/options/wStyle.title
+#: span/options/wStyle.title
+#: spdid/options/wStyle.title
+#: sreg/options/wStyle.title
+#: swm/options/wStyle.title
+msgid "Weights style"
+msgstr "权重形式"
+
+#: package/analyses/lisa.menuSubtitle
+#: lisa/options.menuSubtitle
+msgid "Where are the clusters and hot spots?"
+msgstr "聚集区和热点在哪里？"
+
+#: gwr/options/xVar.title
+#: gwr/ui[0][2].label
+#: lisa/options/xVar.title
+#: moran/options/xVar.title
+#: span/options/xVar.title
+#: spdid/options/xVar.title
+#: sreg/options/xVar.title
+#: swm/options/xVar.title
+msgid "X / longitude"
+msgstr "X / 经度"
+
+#: lisa/ui[0][2].label
+#: moran/ui[0][2].label
+#: span/ui[0][5].label
+#: spdid/ui[0][5].label
+#: sreg/ui[0][4].label
+#: swm/ui[0][1].label
+msgid "X / longitude (coordinates)"
+msgstr "X / 经度（坐标）"
+
+#: gwr/options/yVar.title
+#: gwr/ui[0][3].label
+#: lisa/options/yVar.title
+#: moran/options/yVar.title
+#: span/options/yVar.title
+#: spdid/options/yVar.title
+#: sreg/options/yVar.title
+#: swm/options/yVar.title
+msgid "Y / latitude"
+msgstr "Y / 纬度"
+
+#: lisa/ui[0][3].label
+#: moran/ui[0][3].label
+#: span/ui[0][6].label
+#: spdid/ui[0][6].label
+#: sreg/ui[0][5].label
+#: swm/ui[0][2].label
+msgid "Y / latitude (coordinates)"
+msgstr "Y / 纬度（坐标）"
+
+#: R code
+msgid "<p>Select the region, the industry and the employment (or output) variable to begin.</p>"
+msgstr "<p>请选择地区、行业和就业人数（或产出）变量，以开始分析。</p>"
+
+#: R code
+msgid "The employment (or output) variable must not be negative."
+msgstr "就业人数（或产出）变量不能为负。"
+
+#: R code
+msgid "The number of establishments must not be negative."
+msgstr "企业数不能为负。"
+
+#: R code
+msgid "At least three regions are needed."
+msgstr "至少需要三个地区。"
+
+#: R code
+msgid "At least two industries are needed."
+msgstr "至少需要两个行业。"
+
+#: R code
+msgid "The total employment is zero."
+msgstr "总就业人数为零。"
+
+#: R code
+msgid " %d repeated region-industry rows were summed."
+msgstr " 有 %d 行重复的“地区-行业”记录，已加总。"
+
+#: R code
+msgid " %d row(s) with missing values were dropped."
+msgstr " 已剔除有缺失值的 %d 行。"
+
+#: R code
+msgid "<p>No establishment counts were given, so the plant Herfindahl H is taken as 0 and gamma = G / (1 - &sum;x<sup>2</sup>); this overstates concentration in industries with few large plants.</p>"
+msgstr "<p>未提供企业数，因此企业赫芬达尔指数 H 取 0，gamma = G / (1 − &sum;x<sup>2</sup>)；对于由少数大企业构成的行业，这会高估集聚程度。</p>"
+
+#: R code
+msgid "<p>H is approximated from the establishment counts, assuming equal-sized plants within a region-industry cell.</p>"
+msgstr "<p>H 由企业数近似得到，假设同一“地区-行业”单元内各企业规模相等。</p>"
+
+#: R code
+msgid "G = sum of squared differences between the industry's regional shares and the regions' shares of total employment; gamma = Ellison-Glaeser index (about 0 = as concentrated as a random allocation, above 0.05 clearly concentrated, above 0.02 moderately); Gini = locational Gini of Krugman (0 = the industry is spread like total employment, 1 = all in one region)."
+msgstr "G = 该行业的地区占比与各地区占总就业比重之差的平方和；gamma = Ellison-Glaeser 指数（约 0 = 与随机分配的集中程度相当，大于 0.05 表示明显集中，大于 0.02 表示中等集中）；Gini = Krugman 的区位基尼系数（0 = 与总就业同样分散，1 = 全部集中在一个地区）。"
+
+#: R code
+msgid "Krugman index = sum over industries of |industry share in the region - industry share in the rest of the economy| (0 = same structure as the rest, 2 = completely different)."
+msgstr "克鲁格曼指数 = 各行业“该行业在本地区的占比 − 该行业在其余经济中的占比”的绝对值之和（0 = 结构与其余部分相同，2 = 完全不同）。"
+
+#: R code
+msgid "Select the two coordinate variables (x / longitude and y / latitude)."
+msgstr "请选择两个坐标变量（x / 经度和 y / 纬度）。"
+
+#: R code
+msgid "Fewer than 10 complete observations."
+msgstr "完整的观测少于 10 个。"
+
+#: R code
+msgid "Weights: %s; style %s; %d units, mean %.1f neighbours."
+msgstr "权重：%s；形式 %s；%d 个个体，平均邻居个数 %.1f。"
+
+#: R code
+msgid "as built (binary or distance-based)"
+msgstr "保持原样（0/1 或基于距离）"
+
+#: R code
+msgid "globally standardised"
+msgstr "全局标准化"
+
+#: R code
+msgid " %d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."
+msgstr " 有 %d 个个体没有邻居；它们的局部统计量没有定义，对全局统计量也没有贡献。"
+
+#: R code
+msgid " %d observation(s) with missing values were dropped."
+msgstr " 已剔除有缺失值的 %d 个观测。"
+
+#: R code
+msgid "Spatial lag of the standardised value"
+msgstr "标准化值的空间滞后"
+
+#: R code
+msgid "The dependent variable (flow) must not be negative."
+msgstr "因变量（流量）不能为负。"
+
+#: R code
+msgid "Too few observations are left after removing groups with only zero flows."
+msgstr "剔除流量全为零的分组后，剩余观测太少。"
+
+#: R code
+msgid "Covariate(s) absorbed by the fixed effects (they do not vary within the fixed-effect groups): %s."
+msgstr "被固定效应吸收的协变量（在固定效应分组内没有变化）：%s。"
+
+#: R code
+msgid "The covariates are collinear (or absorbed by the fixed effects)."
+msgstr "协变量之间存在共线性（或被固定效应吸收）。"
+
+#: R code
+msgid "Regressor(s) without variation after removing the fixed effects: %s."
+msgstr "去除固定效应之后没有变化的回归变量：%s。"
+
+#: R code
+msgid "The regressors are collinear after removing the fixed effects."
+msgstr "去除固定效应之后，回归变量之间存在共线性。"
+
+#: R code
+msgid "Conley standard errors need coordinates and a distance bandwidth."
+msgstr "Conley 标准误需要坐标和距离带宽。"
+
+#: R code
+msgid "Geographically weighted regression is limited to 4000 units (it needs the full distance matrix)."
+msgstr "地理加权回归最多支持 4000 个个体（它需要完整的距离矩阵）。"
+
+#: R code
+msgid "Unknown kernel."
+msgstr "未知的核函数。"
+
+#: R code
+msgid "The bandwidth is too small: a local regression has too few observations with positive weight. Increase the bandwidth."
+msgstr "带宽太小：局部回归中权重为正的观测太少。请增大带宽。"
+
+#: R code
+msgid "Select at least one numeric covariate to lag (a spatially lagged covariate WX)."
+msgstr "请至少选择一个要取滞后的数值协变量（协变量的空间滞后 WX）。"
+
+#: R code
+msgid "Covariate(s) without variation after removing the fixed effects: %s. Remove them (a time-invariant covariate cannot be estimated with unit fixed effects)."
+msgstr "去除固定效应之后没有变化的协变量：%s。请把它们去掉（不随时间变化的协变量无法在个体固定效应下估计）。"
+
+#: R code
+msgid "With more than 1500 units the spatial regression needs row-standardised weights (style W)."
+msgstr "个体数超过 1500 时，空间回归需要行标准化权重（形式 W）。"
+
+#: R code
+msgid "Robust LM error"
+msgstr "稳健 LM 检验（误差）"
+
+#: R code
+msgid "Robust LM lag"
+msgstr "稳健 LM 检验（滞后）"
+
+#: R code
+msgid "The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged."
+msgstr "回归变量（包括空间滞后项）存在共线性；请去掉一个协变量，或更改要取滞后的协变量。"
+
+#: R code
+msgid "The spatial lag + error model did not converge."
+msgstr "空间滞后＋误差模型没有收敛。"
+
+#: R code
+msgid "The variable has no variation."
+msgstr "变量没有变化。"
+
+#: R code
+msgid "Getis-Ord G needs a variable without negative values."
+msgstr "Getis-Ord G 要求变量不含负值。"
+
+#: R code
+msgid "At least 3 units are needed to build spatial weights."
+msgstr "构造空间权重至少需要 3 个个体。"
+
+#: R code
+msgid "The number of nearest neighbours must be between 1 and %d."
+msgstr "k 近邻的个数必须在 1 到 %d 之间。"
+
+#: R code
+msgid "%d nearest neighbours"
+msgstr "%d 近邻"
+
+#: R code
+msgid "distance band, automatic threshold %s (smallest value that leaves no unit without a neighbour)"
+msgstr "距离带，自动阈值 %s（使每个个体都至少有一个邻居的最小值）"
+
+#: R code
+msgid "distance band, threshold %s"
+msgstr "距离带，阈值 %s"
+
+#: R code
+msgid "Inverse distance weights without a distance cutoff make a dense matrix; set a cutoff for more than 3000 units."
+msgstr "不设距离截断的反距离权重会形成稠密矩阵；个体数超过 3000 时请设置截断距离。"
+
+#: R code
+msgid "The distance decay exponent must be positive."
+msgstr "距离衰减指数必须为正。"
+
+#: R code
+msgid "Two units have the same location, so inverse distance is undefined; remove duplicates or use nearest neighbours."
+msgstr "有两个个体位于同一位置，反距离无法定义；请删除重复个体，或改用 k 近邻。"
+
+#: R code
+msgid "inverse distance, exponent %s%s"
+msgstr "反距离，指数 %s%s"
+
+#: R code
+msgid ", cutoff %s"
+msgstr "，截断 %s"
+
+#: R code
+msgid ", no cutoff"
+msgstr "，无截断"
+
+#: R code
+msgid "Unknown weights method for coordinates."
+msgstr "未知的基于坐标的权重构造方法。"
+
+#: R code
+msgid "This does not look like a shapefile (.shp)."
+msgstr "这看起来不是 shapefile（.shp）。"
+
+#: R code
+msgid "The shapefile has geometry type %d; only polygon files are supported."
+msgstr "该 shapefile 的几何类型为 %d；仅支持多边形文件。"
+
+#: R code
+msgid "Reading GeoJSON needs the jsonlite package."
+msgstr "读取 GeoJSON 需要 jsonlite 包。"
+
+#: R code
+msgid "The file is not a GeoJSON FeatureCollection."
+msgstr "该文件不是 GeoJSON 的 FeatureCollection。"
+
+#: R code
+msgid "GeoJSON geometry '%s' is not supported; use Polygon or MultiPolygon features."
+msgstr "不支持 GeoJSON 几何类型“%s”；请使用 Polygon 或 MultiPolygon 要素。"
+
+#: R code
+msgid "The file was not found: %s"
+msgstr "找不到文件：%s"
+
+#: R code
+msgid "The boundary file must be a shapefile (.shp, with its .dbf next to it) or a GeoJSON file (.geojson / .json)."
+msgstr "边界文件必须是 shapefile（.shp，旁边要有对应的 .dbf）或 GeoJSON 文件（.geojson / .json）。"
+
+#: R code
+msgid "The boundary file has units without geometry."
+msgstr "边界文件中有些个体没有几何信息。"
+
+#: R code
+msgid "The GAL file is not in the expected format."
+msgstr "GAL 文件不符合预期的格式。"
+
+#: R code
+msgid "Each line of the edge list needs at least two ids (from, to)."
+msgstr "边列表的每一行至少需要两个标识符（from、to）。"
+
+#: R code
+msgid "A weight in the edge list is not a number."
+msgstr "边列表中有权重不是数字。"
+
+#: R code
+msgid "With coordinates choose nearest neighbours, distance band or inverse distance."
+msgstr "使用坐标时，请选择 k 近邻、距离带或反距离。"
+
+#: R code
+msgid "The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates."
+msgstr "坐标不是有效的经度 / 纬度（度）；若使用投影坐标，请取消勾选经度/纬度选项。"
+
+#: R code
+msgid "Enter the path of the file."
+msgstr "请输入文件路径。"
+
+#: R code
+msgid "Select the unit id variable that links the data to the file."
+msgstr "请选择把数据与文件联系起来的个体标识符变量。"
+
+#: R code
+msgid "The id variable has repeated values (e.g. '%s'); the weights need one row per unit."
+msgstr "标识符变量中有重复的取值（例如“%s”）；构造权重需要每个个体一行。"
+
+#: R code
+msgid "The file has no attribute table to read the id field from."
+msgstr "文件中没有可供读取标识字段的属性表。"
+
+#: R code
+msgid "The id field '%s' is not in the file. Fields: %s."
+msgstr "文件中没有标识字段“%s”。文件中的字段有：%s。"
+
+#: R code
+msgid "Without an id field the file's %d units must match the %d data rows in the same order; enter the id field name instead."
+msgstr "没有标识字段时，文件中的 %d 个个体必须与数据的 %d 行按相同顺序对应；请改为输入标识字段的名称。"
+
+#: R code
+msgid "The id field in the file has repeated values."
+msgstr "文件中的标识字段有重复的取值。"
+
+#: R code
+msgid "%d unit(s) in the data have no match in the file (e.g. '%s'). Check the id variable and the id field (text and numbers must look the same)."
+msgstr "数据中有 %d 个个体在文件中找不到对应项（例如“%s”）。请检查标识符变量和标识字段（文本和数字的写法必须一致）。"
+
+#: R code
+msgid "%s contiguity from the boundary file"
+msgstr "由边界文件得到的 %s 邻接"
+
+#: R code
+msgid "polygon centroids: "
+msgstr "多边形质心："
+
+#: R code
+msgid "None of the ids in the file match the id variable in the data. Check that they use the same codes."
+msgstr "文件中的标识符没有一个与数据中的标识符变量相匹配；请检查两者是否使用了相同的编码。"
+
+#: R code
+msgid "neighbour list from file (%d links read, %d with both units in the data)"
+msgstr "来自文件的邻接列表（读取了 %d 条连接，其中两个个体都在数据中的有 %d 条）"
+
+#: R code
+msgid "Unknown weights source."
+msgstr "未知的权重来源。"
+
+#: R code
+msgid "The weights have no links at all; check the settings (for example a larger distance band)."
+msgstr "权重中没有任何连接；请检查设置（例如增大距离带）。"
+
+#: R code
+msgid "<p>Select the flow, at least one covariate, the origin and the destination to begin.</p>"
+msgstr "<p>请选择流量、至少一个协变量、来源地和目的地，以开始分析。</p>"
+
+#: R code
+msgid "Select the period variable for fixed effects that involve time."
+msgstr "涉及时间的固定效应需要选择时期变量。"
+
+#: R code
+msgid "Fewer than 20 complete observations."
+msgstr "完整的观测少于 20 个。"
+
+#: R code
+msgid "The flow must not be negative (zero flows are fine)."
+msgstr "流量不能为负（零流量是允许的）。"
+
+#: R code
+msgid "All flows are zero."
+msgstr "所有流量都为零。"
+
+#: R code
+msgid "origin-destination pair"
+msgstr "来源地-目的地对"
+
+#: R code
+msgid "origin x period"
+msgstr "来源地 × 时期"
+
+#: R code
+msgid "destination x period"
+msgstr "目的地 × 时期"
+
+#: R code
+msgid "<p>%d observations%s; %d used%s. Fixed effects: %s. Standard errors: %s.</p>"
+msgstr "<p>观测 %d 个%s，使用 %d 个%s。固定效应：%s。标准误：%s。</p>"
+
+#: R code
+msgid " (%d with missing values dropped)"
+msgstr "（剔除了有缺失值的 %d 个）"
+
+#: R code
+msgid " (%d dropped because their fixed-effect group has only zero flows)"
+msgstr "（因其固定效应分组的流量全为零而剔除了 %d 个）"
+
+#: R code
+msgid "none (a constant is included)"
+msgstr "无（含常数项）"
+
+#: R code
+msgid "clustered by origin"
+msgstr "按来源地聚类"
+
+#: R code
+msgid "clustered by destination"
+msgstr "按目的地聚类"
+
+#: R code
+msgid "clustered by origin-destination pair"
+msgstr "按来源地-目的地对聚类"
+
+#: R code
+msgid "two-way clustered by origin and destination"
+msgstr "按来源地和目的地双向聚类"
+
+#: R code
+msgid "<p>Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for.</p>"
+msgstr "<p>有些“来源地-目的地”对出现在多行中（多个时期），按对聚类正是为此设计的。</p>"
+
+#: R code
+msgid "<p><b>Warning:</b> the estimation did not converge in 100 iterations; check for separation or extreme values.</p>"
+msgstr "<p><b>警告：</b>估计在 100 次迭代内没有收敛；请检查是否存在完全分离或极端值。</p>"
+
+#: R code
+msgid "<p><b>Warning:</b> fewer than 10 clusters; the clustered standard errors are unreliable.</p>"
+msgstr "<p><b>警告：</b>聚类数少于 10；聚类稳健标准误不可靠。</p>"
+
+#: R code
+msgid "Poisson pseudo maximum likelihood on the flow in levels (zeros are kept). For a covariate in logs the coefficient is an elasticity; for a dummy or a level covariate exp(b) - 1 is the proportional change in the expected flow (last column)."
+msgstr "对水平值的流量使用泊松伪极大似然（保留零值）。对取对数的协变量，系数是弹性；对虚拟变量或水平值协变量，exp(b) − 1 是预期流量的变化比例（最后一列）。"
+
+#: R code
+msgid "Observations used"
+msgstr "使用的观测数"
+
+#: R code
+msgid "Pseudo log-likelihood"
+msgstr "伪对数似然值"
+
+#: R code
+msgid "Deviance"
+msgstr "偏差"
+
+#: R code
+msgid "Squared correlation of flow and fitted flow"
+msgstr "流量与拟合流量相关系数的平方"
+
+#: R code
+msgid "Fixed effects: %s (groups)"
+msgstr "固定效应：%s（分组数）"
+
+#: R code
+msgid "Clusters (smallest)"
+msgstr "聚类数（最小）"
+
+#: R code
+msgid "Iterations"
+msgstr "迭代次数"
+
+#: R code
+msgid "<p>Select a dependent variable, at least one covariate and the two coordinate variables to begin.</p>"
+msgstr "<p>请选择因变量、至少一个协变量和两个坐标变量，以开始分析。</p>"
+
+#: R code
+msgid "A covariate has no variation."
+msgstr "有协变量没有变化。"
+
+#: R code
+msgid "Many units share the same location; geographically weighted regression needs distinct locations."
+msgstr "许多个体位于同一位置；地理加权回归要求位置各不相同。"
+
+#: R code
+msgid "Enter a positive bandwidth."
+msgstr "请输入正的带宽。"
+
+#: R code
+msgid " (coordinate units)"
+msgstr "（坐标单位）"
+
+#: R code
+msgid ", selected by %s"
+msgstr "，选择方式：%s"
+
+#: R code
+msgid " (set manually)"
+msgstr "（手动设置）"
+
+#: R code
+msgid "<p><b>Warning:</b> the bandwidth is small relative to the number of coefficients; local estimates may be unstable.</p>"
+msgstr "<p><b>警告：</b>相对于系数的个数，带宽偏小，局部估计值可能不稳定。</p>"
+
+#: R code
+msgid "Quartiles of the local coefficients over the units; the last column is the share of units where the local coefficient is significant at about 5% (|t| > 1.96; not adjusted for multiple testing)."
+msgstr "各个体上局部系数的四分位数；最后一列是局部系数在约 5% 水平上显著的个体占比（|t| > 1.96，未做多重检验调整）。"
+
+#: R code
+msgid "Observations"
+msgstr "观测数"
+
+#: R code
+msgid "Effective number of parameters"
+msgstr "有效参数个数"
+
+#: R code
+msgid "Residual sum of squares"
+msgstr "残差平方和"
+
+#: R code
+msgid "A lower AICc than OLS means the spatially varying model fits better after the extra flexibility is penalised. The effective number of parameters is 2 tr(S) - tr(S'S)."
+msgstr "AICc 低于 OLS，说明在扣除额外灵活性的代价之后，随空间变化的模型拟合更好。有效参数个数为 2 tr(S) − tr(S'S)。"
+
+#: R code
+msgid "Select a variable and set up the spatial weights. "
+msgstr "请选择变量并设置空间权重。"
+
+#: R code
+msgid "<p>%s, %d permutations (conditional on each unit's own value), significance level %s%s.</p>"
+msgstr "<p>%s，%d 次排列（以各个体自身的值为条件），显著性水平 %s%s。</p>"
+
+#: R code
+msgid "Local Moran's I"
+msgstr "局部莫兰指数"
+
+#: R code
+msgid "Getis-Ord Gi*"
+msgstr "Getis-Ord Gi*"
+
+#: R code
+msgid "Getis-Ord Gi"
+msgstr "Getis-Ord Gi"
+
+#: R code
+msgid ", no multiple-testing adjustment"
+msgstr "，未做多重检验调整"
+
+#: R code
+msgid ", Benjamini-Hochberg false discovery rate"
+msgstr "，Benjamini-Hochberg 错误发现率"
+
+#: R code
+msgid ", Bonferroni adjustment"
+msgstr "，Bonferroni 调整"
+
+#: R code
+msgid "<p>A map needs coordinates or a boundary file.</p>"
+msgstr "<p>绘制地图需要坐标或边界文件。</p>"
+
+#: R code
+msgid "Select one or more variables and set up the spatial weights. "
+msgstr "请选择一个或多个变量并设置空间权重。"
+
+#: R code
+msgid "The variable '%s' has no variation."
+msgstr "变量“%s”没有变化。"
+
+#: R code
+msgid "Moran's I"
+msgstr "莫兰指数（Moran's I）"
+
+#: R code
+msgid "Getis-Ord G for '%s': %s"
+msgstr "“%s”的 Getis-Ord G：%s"
+
+#: R code
+msgid "Getis-Ord G"
+msgstr "Getis-Ord G"
+
+#: R code
+msgid "Inference: analytical, under randomisation."
+msgstr "推断：解析法，在随机化假设下。"
+
+#: R code
+msgid "Inference: analytical, under normality."
+msgstr "推断：解析法，在正态性假设下。"
+
+#: R code
+msgid "Inference: %d random permutations (pseudo p-values)."
+msgstr "推断：%d 次随机排列（伪 p 值）。"
+
+#: R code
+msgid "A unit appears more than once in the same period; the data need one row per unit and period."
+msgstr "同一个体在同一时期出现了多次；数据必须每个个体每个时期一行。"
+
+#: R code
+msgid "The panel needs at least two time periods."
+msgstr "面板至少需要两个时期。"
+
+#: R code
+msgid "Fewer than 10 units are observed in every period."
+msgstr "在每个时期都被观测到的个体少于 10 个。"
+
+#: R code
+msgid "Select a dependent variable, covariates, the unit id and the time period, and set up the spatial weights. "
+msgstr "请选择因变量、协变量、个体标识符和时期，并设置空间权重。"
+
+#: R code
+msgid "Put at least one numeric covariate in the first covariate box to lag it."
+msgstr "要取滞后，请在第一个协变量框中至少放入一个数值协变量。"
+
+#: R code
+msgid "With more than 1500 units the spatial regression needs row-standardised weights."
+msgstr "个体数超过 1500 时，空间回归需要行标准化权重。"
+
+#: R code
+msgid "<p>Balanced panel: %d units x %d periods = %d observations.%s</p>"
+msgstr "<p>平衡面板：%d 个个体 × %d 个时期 = %d 个观测。%s</p>"
+
+#: R code
+msgid " %d unit(s) not observed in every period and %d row(s) with missing values were dropped."
+msgstr " 已剔除未在每个时期都被观测到的 %d 个个体，以及有缺失值的 %d 行。"
+
+#: R code
+msgid "<p><b>Warning:</b> units without neighbours are in the sample.</p>"
+msgstr "<p><b>警告：</b>样本中含有没有邻居的个体。</p>"
+
+#: R code
+msgid "<p><b>Warning:</b> the covariance matrix could not be computed; standard errors are missing.</p>"
+msgstr "<p><b>警告：</b>无法计算协方差矩阵，因此没有标准误。</p>"
+
+#: R code
+msgid "<p><b>Warning:</b> a spatial parameter is at the edge of its admissible range; check the weights.</p>"
+msgstr "<p><b>警告：</b>某个空间参数处于其允许范围的边界；请检查权重。</p>"
+
+#: R code
+msgid "<p>%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.</p>"
+msgstr "<p>%s。极大似然法（Elhorst, 2014）；空间滞后项在组内变换之前计算。</p>"
+
+#: R code
+msgid "Pooled model with a constant"
+msgstr "混合模型（含常数项）"
+
+#: R code
+msgid "rho (spatial lag of y)"
+msgstr "rho（y 的空间滞后）"
+
+#: R code
+msgid "lambda (spatial error)"
+msgstr "lambda（空间误差）"
+
+#: R code
+msgid "Dependent variable: %s. The statistic is %s."
+msgstr "因变量：%s。统计量为 %s。"
+
+#: R code
+msgid "t (degrees of freedom net of the fixed effects)"
+msgstr "t（自由度已扣除固定效应）"
+
+#: R code
+msgid "Periods"
+msgstr "时期数"
+
+#: R code
+msgid "Log-likelihood (within-transformed data)"
+msgstr "对数似然值（组内变换后的数据）"
+
+#: R code
+msgid "Residual standard deviation"
+msgstr "残差标准差"
+
+#: R code
+msgid "R-squared of the transformed model"
+msgstr "变换后模型的 R 方"
+
+#: R code
+msgid "Likelihood ratio test against the non-spatial model (%d df)"
+msgstr "相对于非空间模型的似然比检验（%d df）"
+
+#: R code
+msgid "Effects are defined for models with a spatial lag of y (SAR, SDM) or spatially lagged covariates (SLX, SDEM)."
+msgstr "只有含 y 的空间滞后的模型（SAR、SDM）或含协变量空间滞后的模型（SLX、SDEM）才定义这些效应。"
+
+#: R code
+msgid "Direct"
+msgstr "直接效应"
+
+#: R code
+msgid "Indirect"
+msgstr "间接效应"
+
+#: R code
+msgid "Point estimates only (no simulations)."
+msgstr "仅给出点估计（没有模拟）。"
+
+#: R code
+msgid "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."
+msgstr "平均效应（LeSage and Pace, 2009）；标准误来自对 rho 和系数的 %d 次模拟。"
+
+#: R code
+msgid "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum."
+msgstr "直接效应 = 自身的系数，间接效应 = 协变量空间滞后的系数，总效应 = 两者之和。"
+
+#: R code
+msgid "<p>Select the outcome, the treatment indicator, the time period and the unit id to begin.</p>"
+msgstr "<p>请选择结果变量、处理指示变量、时期和个体标识符，以开始分析。</p>"
+
+#: R code
+msgid "Enter the upper limits of the distance rings as increasing positive numbers separated by commas, for example 5, 10, 20."
+msgstr "请按递增的正数、用逗号分隔，输入距离环的上限，例如 5, 10, 20。"
+
+#: R code
+msgid "Distance rings and Conley standard errors need coordinates or a boundary file (polygon centroids), not a neighbour list."
+msgstr "距离环和 Conley 标准误需要坐标或边界文件（多边形质心），不能使用邻接列表。"
+
+#: R code
+msgid "Enter distance rings and/or tick the spatially lagged treatment; otherwise this is an ordinary two-way fixed effects DID."
+msgstr "请输入距离环，和/或勾选处理的空间滞后；否则这就只是普通的双向固定效应双重差分。"
+
+#: R code
+msgid "Enter a positive distance bandwidth for the Conley standard errors."
+msgstr "请为 Conley 标准误输入正的距离带宽。"
+
+#: R code
+msgid "The treatment must be a 0/1 indicator (or a variable with two levels; the second is treated)."
+msgstr "处理必须是 0/1 指示变量（或有两个水平的变量，第二个水平视为已处理）。"
+
+#: R code
+msgid "The treatment must be 0 or 1: 1 when the unit is treated in that period."
+msgstr "处理必须取 0 或 1：该时期个体被处理时为 1。"
+
+#: R code
+msgid "The treatment has no variation."
+msgstr "处理变量没有变化。"
+
+#: R code
+msgid "A unit appears more than once in the same period."
+msgstr "同一个体在同一时期出现了多次。"
+
+#: R code
+msgid "At least two periods are needed."
+msgstr "至少需要两个时期。"
+
+#: R code
+msgid "Coordinates or a boundary file are needed for distance rings and Conley standard errors."
+msgstr "距离环和 Conley 标准误需要坐标或边界文件。"
+
+#: R code
+msgid "Ring %s-%s%s"
+msgstr "距离环 %s–%s%s"
+
+#: R code
+msgid "No untreated unit-period falls in %s; change the ring limits."
+msgstr "没有未处理的“个体-时期”落在 %s 内；请更改距离环的上限。"
+
+#: R code
+msgid "<p>%d observations, %d units, %d periods%s. %s fixed effects; standard errors %s.</p>"
+msgstr "<p>%d 个观测，%d 个个体，%d 个时期%s。固定效应：%s。标准误：%s。</p>"
+
+#: R code
+msgid " (%d row(s) with missing values dropped)"
+msgstr "（剔除了有缺失值的 %d 行）"
+
+#: R code
+msgid "Time"
+msgstr "时间"
+
+#: R code
+msgid "clustered by unit (%d clusters)"
+msgstr "按个体聚类（%d 个聚类）"
+
+#: R code
+msgid "Conley spatial HAC (distance bandwidth %s%s, serial lag %d)"
+msgstr "Conley 空间 HAC（距离带宽 %s%s，序列相关滞后 %d）"
+
+#: R code
+msgid "<p>Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring.</p>"
+msgstr "<p>距离环效应比较的是：在该时期，离最近的处理个体处于该距离环内的未处理个体，与距离处理个体超过 %s%s 的未处理个体。处理个体本身没有距离环。</p>"
+
+#: R code
+msgid "<p>W x Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen).</p>"
+msgstr "<p>W × 处理 是个体的邻居中被处理者的加权占比（权重形式按所选设置）。</p>"
+
+#: R code
+msgid "<p>With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small.</p>"
+msgstr "<p>在采纳时点交叠或效应随时间变化时，双向固定效应可能有偏（Goodman-Bacon, 2021）；稳健估计量请参见 DiD 模块。距离环过小时，溢出效应还会污染控制组。</p>"
+
+#: R code
+msgid "Dependent variable: %s. t statistics with %d degrees of freedom (number of clusters or units minus one)."
+msgstr "因变量：%s。t 统计量的自由度为 %d（聚类数或个体数减 1）。"
+
+#: R code
+msgid "Treated unit-periods"
+msgstr "被处理的“个体-时期”数"
+
+#: R code
+msgid "Units ever treated"
+msgstr "曾被处理的个体数"
+
+#: R code
+msgid "Unit-periods in %s"
+msgstr "落在 %s 内的“个体-时期”数"
+
+#: R code
+msgid "Select at least one covariate."
+msgstr "请至少选择一个协变量。"
+
+#: R code
+msgid "A variable cannot be in both covariate boxes."
+msgstr "同一个变量不能同时放在两个协变量框中。"
+
+#: R code
+msgid "The covariate '%s' has fewer than two levels."
+msgstr "协变量“%s”的水平少于两个。"
+
+#: R code
+msgid "The covariate '%s' has no variation."
+msgstr "协变量“%s”没有变化。"
+
+#: R code
+msgid "Select a dependent variable, at least one covariate, and set up the spatial weights. "
+msgstr "请选择因变量和至少一个协变量，并设置空间权重。"
+
+#: R code
+msgid "The dependent variable has no variation."
+msgstr "因变量没有变化。"
+
+#: R code
+msgid "The covariates are collinear; remove a redundant variable."
+msgstr "协变量之间存在共线性；请去掉多余的变量。"
+
+#: R code
+msgid "<p><b>Warning:</b> units without neighbours are in the sample; the spatial terms are not identified for them.</p>"
+msgstr "<p><b>警告：</b>样本中含有没有邻居的个体；对它们来说，空间项无法识别。</p>"
+
+#: R code
+msgid "With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised)."
+msgstr "个体数超过 1500 时，空间回归需要行标准化权重（请把形式设为行标准化）。"
+
+#: R code
+msgid "<p><b>Warning:</b> the covariance matrix could not be computed (singular Hessian); standard errors are missing.</p>"
+msgstr "<p><b>警告：</b>无法计算协方差矩阵（海森矩阵奇异），因此没有标准误。</p>"
+
+#: R code
+msgid "<p>Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood.</p>"
+msgstr "<p>极大似然法；对数行列式的计算方式：%s。标准误由完整对数似然的海森矩阵得到。</p>"
+
+#: R code
+msgid "Dependent variable: %s; %d observations. The statistic is %s."
+msgstr "因变量：%s；%d 个观测。统计量为 %s。"
+
+#: R code
+msgid "t (ordinary least squares standard errors)"
+msgstr "t（普通最小二乘标准误）"
+
+#: R code
+msgid "Pseudo R-squared (squared correlation of y and fitted)"
+msgstr "伪 R 方（y 与拟合值相关系数的平方）"
+
+#: R code
+msgid "Likelihood ratio test against OLS (chi-squared, %d df)"
+msgstr "相对于 OLS 的似然比检验（卡方，%d df）"
+
+#: R code
+msgid "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags)."
+msgstr "对因变量关于协变量做 OLS 回归（不含空间滞后）所得残差的检验。"
+
+#: R code
+msgid "Direct, indirect and total effects are defined for models with a spatial lag (SAR, SDM, SAC) or spatially lagged covariates (SLX, SDEM)."
+msgstr "只有含空间滞后的模型（SAR、SDM、SAC）或含协变量空间滞后的模型（SLX、SDEM）才定义直接效应、间接效应和总效应。"
+
+#: R code
+msgid "Residuals y - fitted (for models with a spatial lag the fitted values include the spatial lag of y). The test treats the residuals as an observed variable."
+msgstr "残差 y − 拟合值（对含空间滞后的模型，拟合值包含 y 的空间滞后）。该检验把残差当作观测到的变量。"
+
+#: R code
+msgid "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better."
+msgstr "所有模型使用相同的权重和协变量；SLX、SDM 和 SDEM 对第一个框中的协变量取滞后。AIC 或 BIC 越低越好。"
+
+#: R code
+msgid " With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%)."
+msgstr " 个体数超过 1500 时，直接效应使用随机迹近似（误差低于 1%）。"
+
+#: R code
+msgid "Links (non-zero weights)"
+msgstr "连接数（非零权重）"
+
+#: R code
+msgid "Share of non-zero weights (%)"
+msgstr "非零权重占比（%）"
+
+#: R code
+msgid "Neighbours per unit: mean"
+msgstr "每个个体的邻居个数：平均值"
+
+#: R code
+msgid "Neighbours per unit: minimum"
+msgstr "每个个体的邻居个数：最小值"
+
+#: R code
+msgid "Neighbours per unit: maximum"
+msgstr "每个个体的邻居个数：最大值"
+
+#: R code
+msgid "Units without neighbours"
+msgstr "没有邻居的个体数"
+
+#: R code
+msgid "Connected components"
+msgstr "连通分量数"
+
+#: R code
+msgid "%d (largest has %d units)"
+msgstr "%d（最大的含 %d 个个体）"
+
+#: R code
+msgid "Links are symmetric"
+msgstr "连接是对称的"
+
+#: R code
+msgid "Sum of the weights (S0)"
+msgstr "权重之和（S0）"
+
+#: R code (class)
+msgid "High-High"
+msgstr "高-高（HH）"
+
+#: R code (class)
+msgid "Low-Low"
+msgstr "低-低（LL）"
+
+#: R code (class)
+msgid "High-Low"
+msgstr "高-低（HL）"
+
+#: R code (class)
+msgid "Low-High"
+msgstr "低-高（LH）"
+
+#: R code (class)
+msgid "Hot spot"
+msgstr "热点"
+
+#: R code (class)
+msgid "Cold spot"
+msgstr "冷点"
+
+#: R code (class)
+msgid "Not significant"
+msgstr "不显著"
+
+#: R code
+msgid "row-standardised"
+msgstr "行标准化"
+
+#: R code
+msgid "LM error"
+msgstr "LM 检验（误差）"
+
+#: R code
+msgid "LM lag"
+msgstr "LM 检验（滞后）"
+
+#: R code
+msgid "coordinates: "
+msgstr "坐标："
+
+#: R code
+msgid "%s; order %d%s"
+msgstr "%s；阶数 %d%s"
+
+#: R code
+msgid " (cumulative)"
+msgstr "（累计）"
+
+#: R code
+msgid "yes"
+msgstr "是"
+
+#: R code
+msgid "no"
+msgstr "否"
+
+#: R code
+msgid "heteroskedasticity-robust"
+msgstr "异方差稳健"
+
+#: R code
+msgid "<p>%d observations%s. %s kernel, %s bandwidth %s%s.</p>"
+msgstr "<p>%d 个观测%s。核函数为%s，带宽类型为%s：%s%s。</p>"
+
+#: R code
+msgid "adaptive"
+msgstr "自适应"
+
+#: R code
+msgid "fixed"
+msgstr "固定"
+
+#: R code
+msgid "cross-validation"
+msgstr "交叉验证"
+
+#: R code
+msgid "R-squared"
+msgstr "R 方"
+
+#: R code
+msgid "t value"
+msgstr "t 值"
+
+#: R code
+msgid "coefficient"
+msgstr "系数"
+
+#: R code
+msgid "z (asymptotic)"
+msgstr "z（渐近）"
+
+#: R code
+msgid "<p>%d regions, %d industries, total %s.%s%s</p>"
+msgstr "<p>%d 个地区，%d 个行业，合计 %s。%s%s</p>"
+
+#: R code
+msgid "<p>%sSelect %s under <i>Spatial weights</i> to begin.</p>"
+msgstr "<p>%s请在<i>空间权重</i>中选择%s。</p>"
+
+#: R code
+msgid "the two coordinate variables (X / longitude and Y / latitude)"
+msgstr "两个坐标变量（X / 经度和 Y / 纬度）"
+
+#: R code
+msgid "the unit id variable and the path of the file"
+msgstr "个体标识符变量和文件路径"
+
+#: R code
+msgid " (standardised)"
+msgstr "（标准化）"
+
+#: guide
+msgid "<h4>Where the neighbours come from</h4><ul>"
+msgstr "<h4>邻接关系从哪里来</h4><ul>"
+
+#: guide
+msgid "<li><b>Coordinates</b>: two numeric columns (x / longitude and y / latitude). Choose nearest neighbours (k), a distance band, or inverse distance. "
+msgstr "<li><b>坐标</b>：两个数值列（x / 经度和 y / 纬度）。可选择 k 近邻、距离带或反距离。"
+
+#: guide
+msgid "Tick <i>Coordinates are longitude / latitude</i> for degrees (distances are then great-circle kilometres); leave it unticked for projected coordinates.</li>"
+msgstr "若坐标为度，请勾选<i>坐标为经度 / 纬度</i>（此时距离为大圆距离，单位 km）；投影坐标则保持不勾选。</li>"
+
+#: guide
+msgid "<li><b>Boundary file</b>: a polygon shapefile (<code>.shp</code>, with its <code>.dbf</code> in the same folder) or a GeoJSON file. Enter the full path, choose the data column that holds the unit id, and type the name of the field in the file that holds the same id (for example <code>fips</code>). "
+msgstr "<li><b>边界文件</b>：多边形 shapefile（<code>.shp</code>，同一文件夹里要有对应的 <code>.dbf</code>）或 GeoJSON 文件。输入完整路径，选择数据中保存个体标识符的列，并输入文件中保存相同标识符的字段名（例如 <code>fips</code>）。"
+
+#: guide
+msgid "Queen contiguity (shared border or corner) and rook contiguity (shared border) are built from the polygons; k nearest neighbours, a distance band or inverse distance use the polygon centroids.</li>"
+msgstr "由多边形可生成 Queen 邻接（共享边或顶点）和 Rook 邻接（共享边）；k 近邻、距离带或反距离则使用多边形的质心。</li>"
+
+#: guide
+msgid "<li><b>Neighbour list file</b>: a text file with one link per line, <code>from,to</code> or <code>from,to,weight</code> (a header line is allowed), or a GeoDa/spdep <code>.gal</code> or <code>.gwt</code> file. "
+msgstr "<li><b>邻接列表文件</b>：每行一条连接的文本文件（<code>from,to</code> 或 <code>from,to,weight</code>，允许有标题行），或 GeoDa/spdep 的 <code>.gal</code>、<code>.gwt</code> 文件。"
+
+#: guide
+msgid "The ids in the file must be the same codes as the id column in the data.</li></ul>"
+msgstr "文件中的标识符必须与数据中的标识符列使用相同的编码。</li></ul>"
+
+#: guide
+msgid "<p>Type or paste the full path of the file on your computer. The easiest way: in File Explorer hold Shift, right-click the file, choose <i>Copy as path</i>, and paste it into the File path box (quotation marks are removed; <code>%APPDATA%</code> style variables work). The example files that come with the module can be addressed as <code>sample:columbus.geojson</code>, <code>sample:columbus_edges.csv</code>, <code>sample:nc.shp</code> or <code>sample:nc.geojson</code>. The data must have one row per unit. Rows with missing values in the analysis variables are dropped before the weights are built (for file-based weights the unit is removed from the neighbour structure).</p>"
+msgstr "<p>输入或粘贴文件在你电脑上的完整路径。最简单的做法：在文件资源管理器中按住 Shift 右键单击文件，选择<i>复制为路径</i>，然后粘贴到“文件路径”框中（引号会被去掉；<code>%APPDATA%</code> 这类环境变量也可用）。模块自带的示例文件可以写成 <code>sample:columbus.geojson</code>、<code>sample:columbus_edges.csv</code>、<code>sample:nc.shp</code> 或 <code>sample:nc.geojson</code>。数据必须每个个体一行。分析变量有缺失值的行会在构造权重之前被剔除（对基于文件的权重，该个体会从邻接结构中移除）。</p>"
+
+#: guide
+msgid "<h4>Style</h4><p><i>Row-standardised</i> (W) makes every row sum to 1, so the spatial lag is a weighted mean of the neighbours. <i>As built</i> (B) keeps binary links or distance weights. "
+msgstr "<h4>形式</h4><p><i>行标准化</i>（W）使每一行之和为 1，因此空间滞后是邻居的加权平均。<i>保持原样</i>（B）保留 0/1 连接或距离权重。"
+
+#: guide
+msgid "<i>Globally standardised</i> (C) rescales the weights so they sum to the number of units. <i>Order</i> above 1 links units that are that many steps apart (tick <i>cumulative</i> to include the closer neighbours).</p>"
+msgstr "<i>全局标准化</i>（C）把权重按比例缩放，使其总和等于个体数。<i>邻接阶数</i>大于 1 时，会连接相隔相应步数的个体（勾选<i>包含较低阶</i>则同时包含更近的邻居）。</p>"
+
+#: guide
+msgid "<h3>Spatial Weights: data and setup</h3>"
+msgstr "<h3>空间权重：数据与设置</h3>"
+
+#: guide
+msgid "<p>Builds the spatial weights matrix and describes it: how many neighbours each unit has, whether any unit is isolated, and whether the links form one connected map. Use it to check the weights before any spatial statistic or model.</p>"
+msgstr "<p>构造空间权重矩阵并描述其特征：每个个体有多少邻居、是否存在孤立个体、连接是否构成一张连通的地图。在使用任何空间统计量或模型之前，可用它来检查权重。</p>"
+
+#: guide
+msgid "<h4>Sample data</h4>"
+msgstr "<h4>示例数据</h4>"
+
+#: guide
+msgid "Coordinates"
+msgstr "坐标"
+
+#: guide
+msgid "lon / lat (tick longitude / latitude)"
+msgstr "lon / lat（勾选经度 / 纬度）"
+
+#: guide
+msgid "5 nearest neighbours"
+msgstr "5 近邻"
+
+#: guide
+msgid "<p>Or use the county polygons: weights from <b>Boundary file</b>, file <code>sample:nc.shp</code>, id field <code>fips</code>, Queen contiguity. Expected: 100 units, 490 links (average 4.9 neighbours, 2 to 9), one connected component.</p>"
+msgstr "<p>也可以使用各县的多边形：权重来源选<b>边界文件</b>，文件 <code>sample:nc.shp</code>，标识字段 <code>fips</code>，Queen 邻接。预期结果：100 个个体，490 条连接（平均 4.9 个邻居，范围 2 到 9），1 个连通分量。</p>"
+
+#: guide
+msgid "<h3>Global Spatial Autocorrelation: data and setup</h3>"
+msgstr "<h3>全局空间自相关：数据与设置</h3>"
+
+#: guide
+msgid "<p>Tests whether a variable is spatially clustered (positive autocorrelation) or dispersed (negative): Moran's I, Geary's C and the Getis-Ord general G.</p>"
+msgstr "<p>检验变量在空间上是聚集的（正自相关）还是分散的（负自相关）：Moran's I、Geary's C 和 Getis-Ord 全局 G。</p>"
+
+#: guide
+msgid "Neighbour list file <code>sample:columbus_edges.csv</code> (or Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, queen contiguity; or coordinates X, Y)"
+msgstr "邻接列表文件 <code>sample:columbus_edges.csv</code>（或边界文件 <code>sample:columbus.geojson</code>，标识字段 <code>id</code>，Queen 邻接；或坐标 X、Y）"
+
+#: guide
+msgid "<p>Expected with the neighbour list <code>columbus_edges.csv</code> (the textbook weights, 230 links) and row-standardised weights: Moran's I = 0.4858 (expected -0.0208), z = 5.34, p &lt; 0.001 (randomisation). With the polygons in <code>columbus.geojson</code> (queen contiguity, 236 links) I = 0.5002, z = 5.59.</p>"
+msgstr "<p>使用邻接列表 <code>columbus_edges.csv</code>（教科书中的权重，230 条连接）和行标准化权重时的预期结果：Moran's I = 0.4858（期望值 −0.0208），z = 5.34，p &lt; 0.001（随机化）。使用 <code>columbus.geojson</code> 中的多边形（Queen 邻接，236 条连接）时，I = 0.5002，z = 5.59。</p>"
+
+#: guide
+msgid "<h4>Options</h4><ul><li><b>Inference</b>: randomisation (the default in most software), normality, or a permutation test (the variable is shuffled over the units; set the number of permutations and a seed).</li>"
+msgstr "<h4>选项</h4><ul><li><b>推断</b>：随机化（多数软件的默认方式）、正态性，或排列检验（在个体之间打乱变量；可设置排列次数和随机种子）。</li>"
+
+#: guide
+msgid "<li><b>Alternative</b>: two-sided, or one-sided in the direction of clustering (greater) or dispersion (less).</li>"
+msgstr "<li><b>备择假设</b>：双侧，或朝聚集方向（greater）或分散方向（less）的单侧。</li>"
+
+#: guide
+msgid "<li><b>Getis-Ord G</b> needs a non-negative variable and tests whether high values or low values cluster; use it with binary or distance weights.</li>"
+msgstr "<li><b>Getis-Ord G</b> 要求变量非负，检验的是高值聚集还是低值聚集；请与 0/1 权重或距离权重一起使用。</li>"
+
+#: guide
+msgid "<li><b>Moran scatterplot</b>: each unit's standardised value against the average of its neighbours; the line's slope is Moran's I for row-standardised weights.</li></ul>"
+msgstr "<li><b>莫兰散点图</b>：每个个体的标准化值对其邻居平均值的散点图；在行标准化权重下，直线的斜率就是 Moran's I。</li></ul>"
+
+#: guide
+msgid "<h3>Local Spatial Autocorrelation: data and setup</h3>"
+msgstr "<h3>局部空间自相关：数据与设置</h3>"
+
+#: guide
+msgid "<p>Finds where the clusters are: local Moran's I (LISA) classifies each unit as High-High, Low-Low, High-Low or Low-High and Getis-Ord Gi* marks hot and cold spots. Significance comes from conditional permutation.</p>"
+msgstr "<p>找出聚集区所在的位置：局部莫兰指数（LISA）把每个个体分成高-高、低-低、高-低或低-高，Getis-Ord Gi* 则标出热点和冷点。显著性由条件排列得到。</p>"
+
+#: guide
+msgid "Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, Queen contiguity"
+msgstr "边界文件 <code>sample:columbus.geojson</code>，标识字段 <code>id</code>，Queen 邻接"
+
+#: guide
+msgid "<p>The map needs polygons (boundary file) or coordinates; with a neighbour list file only the table and the Moran scatterplot are available. Tick the Output options to add the cluster class (0 not significant, 1 High-High, 2 Low-Low, 3 Low-High, 4 High-Low), the statistic and the p-value to the dataset.</p>"
+msgstr "<p>绘制地图需要多边形（边界文件）或坐标；使用邻接列表文件时，只能得到表和莫兰散点图。勾选输出选项，可把聚类类别（0 = 不显著，1 = 高-高，2 = 低-低，3 = 低-高，4 = 高-低）、统计量和 p 值加入数据集。</p>"
+
+#: guide
+msgid "<p>With many units some will be significant by chance; use the false discovery rate or Bonferroni adjustment for the cluster classes.</p>"
+msgstr "<p>个体很多时，有些会因偶然而显著；对聚类类别请使用错误发现率或 Bonferroni 调整。</p>"
+
+#: guide
+msgid "<h3>Spatial Regression: data and setup</h3>"
+msgstr "<h3>空间回归：数据与设置</h3>"
+
+#: guide
+msgid "<p>Linear regression with spatial dependence, estimated by maximum likelihood: spatial lag (SAR), spatial error (SEM), spatial Durbin (SDM), spatial Durbin error (SDEM), spatial lag with spatial error (SAC) and spatially lagged covariates (SLX), with ordinary least squares as the benchmark.</p>"
+msgstr "<p>含空间依赖的线性回归，用极大似然估计：空间滞后（SAR）、空间误差（SEM）、空间杜宾（SDM）、空间杜宾误差（SDEM）、空间滞后＋空间误差（SAC）和协变量的空间滞后（SLX），并以普通最小二乘（OLS）作为基准。</p>"
+
+#: guide
+msgid "Neighbour list file <code>sample:columbus_edges.csv</code> (or Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, queen)"
+msgstr "邻接列表文件 <code>sample:columbus_edges.csv</code>（或边界文件 <code>sample:columbus.geojson</code>，标识字段 <code>id</code>，Queen 邻接）"
+
+#: guide
+msgid "<p>Expected for SAR with the neighbour list <code>columbus_edges.csv</code> and row-standardised weights: rho = 0.4039, INC = -1.0735, HOVAL = -0.2700, log-likelihood -183.168 (identical to R's spatialreg::lagsarlm). With the polygons (queen contiguity) rho = 0.4233, INC = -1.0487, HOVAL = -0.2663, log-likelihood -182.674.</p>"
+msgstr "<p>使用邻接列表 <code>columbus_edges.csv</code> 和行标准化权重时，SAR 的预期结果：rho = 0.4039，INC = −1.0735，HOVAL = −0.2700，对数似然值 −183.168（与 R 的 spatialreg::lagsarlm 一致）。使用多边形（Queen 邻接）时，rho = 0.4233，INC = −1.0487，HOVAL = −0.2663，对数似然值 −182.674。</p>"
+
+#: guide
+msgid "<h4>Reading the output</h4><ul>"
+msgstr "<h4>如何阅读输出</h4><ul>"
+
+#: guide
+msgid "<li><b>Diagnostics for OLS</b>: Lagrange multiplier tests of spatial error and spatial lag dependence in the OLS residuals, and their robust versions. If only one robust test is significant, choose that model; if both are, a Durbin model is the usual next step.</li>"
+msgstr "<li><b>OLS 诊断</b>：针对 OLS 残差中空间误差依赖和空间滞后依赖的拉格朗日乘数检验及其稳健版本。若只有一个稳健检验显著，就选择对应的模型；若两个都显著，下一步通常是杜宾模型。</li>"
+
+#: guide
+msgid "<li><b>Effects</b>: with a spatial lag, a change in a covariate in unit i spills over to the others, so the coefficient is not the marginal effect. The table gives the average direct, indirect (spillover) and total effects with simulated standard errors. Spatial lagged covariates (SLX, SDEM) have direct = own coefficient and indirect = the coefficient of the lagged variable.</li>"
+msgstr "<li><b>效应</b>：含空间滞后时，个体 i 上协变量的变化会溢出到其他个体，所以系数并不是边际效应。表中给出平均的直接效应、间接效应（溢出效应）和总效应，并附模拟得到的标准误。含协变量空间滞后的模型（SLX、SDEM）中，直接效应 = 自身的系数，间接效应 = 滞后变量的系数。</li>"
+
+#: guide
+msgid "<li><b>Compare models</b>: log-likelihood, AIC and BIC of all models on the same weights.</li></ul>"
+msgstr "<li><b>比较模型</b>：在同一权重下所有模型的对数似然值、AIC 和 BIC。</li></ul>"
+
+#: guide
+msgid "<p>Regressors listed in <i>Covariates</i> are lagged (WX) in the SLX, SDM and SDEM models when they are numeric; regressors in <i>Covariates not to be lagged</i> enter only as themselves. A constant is always included.</p>"
+msgstr "<p>放在<i>协变量</i>中的回归变量，若为数值型，会在 SLX、SDM 和 SDEM 模型中取滞后（WX）；放在<i>不取滞后的协变量</i>中的变量只以自身进入模型。常数项始终包含在内。</p>"
+
+#: guide
+msgid "<h3>Spatial Panel Regression: data and setup</h3>"
+msgstr "<h3>空间面板回归：数据与设置</h3>"
+
+#: guide
+msgid "<p>Panel regression with spatial dependence between units: unit and/or time fixed effects with a spatial lag (SAR), spatial error (SEM), spatial Durbin (SDM), spatial Durbin error (SDEM) or lagged covariates (SLX), estimated by maximum likelihood.</p>"
+msgstr "<p>个体之间存在空间依赖的面板回归：个体和/或时间固定效应，搭配空间滞后（SAR）、空间误差（SEM）、空间杜宾（SDM）、空间杜宾误差（SDEM）或协变量的空间滞后（SLX），用极大似然估计。</p>"
+
+#: guide
+msgid "Neighbour list file <code>sample:columbus_edges.csv</code>"
+msgstr "邻接列表文件 <code>sample:columbus_edges.csv</code>"
+
+#: guide
+msgid "<p>The data were simulated with rho = 0.4, coefficients 1.5 and -0.8, unit and time effects. Expected: rho and the coefficients close to those values (the estimates agree with R's splm::spml and Stata's spxtregress).</p>"
+msgstr "<p>数据按 rho = 0.4、系数 1.5 和 −0.8、含个体效应和时间效应模拟而成。预期结果：rho 和各系数接近这些值（估计值与 R 的 splm::spml 和 Stata 的 spxtregress 一致）。</p>"
+
+#: guide
+msgid "<h4>Data layout</h4><p>Long format: one row per unit and period, a unit id and a period variable. The spatial weights describe the N units (not the NT rows) and are matched through the unit id; with coordinates the first row of each unit gives its location, so coordinates must not change over time. The panel must be balanced: units that are not observed in every period (after dropping missing values) are removed and counted.</p>"
+msgstr "<h4>数据布局</h4><p>长格式：每个个体每个时期一行，需要个体标识符和时期变量。空间权重描述的是 N 个个体（而不是 NT 行），通过个体标识符对应；使用坐标时，以每个个体的第一行作为它的位置，所以坐标不能随时间变化。面板必须是平衡的：没有在每个时期都被观测到的个体（剔除缺失值之后）会被移除并给出个数。</p>"
+
+#: guide
+msgid "<h4>Options</h4><ul><li><b>Fixed effects</b>: unit effects (the usual choice), time effects, both, or none (pooled with a constant). A covariate that does not vary within units cannot be estimated with unit effects.</li>"
+msgstr "<h4>选项</h4><ul><li><b>固定效应</b>：个体效应（通常的选择）、时间效应、两者都要，或都不要（含常数项的混合回归）。在个体内部不变化的协变量，无法在个体效应下估计。</li>"
+
+#: guide
+msgid "<li><b>Lagged covariates</b>: numeric covariates in the first box are lagged in SLX, SDM and SDEM; those in the second box are not.</li>"
+msgstr "<li><b>取滞后的协变量</b>：第一个框中的数值协变量，在 SLX、SDM 和 SDEM 中取滞后；第二个框中的则不取。</li>"
+
+#: guide
+msgid "<li><b>Effects</b>: average direct, indirect and total effects as in the cross-section (SAR, SDM, SLX, SDEM).</li></ul>"
+msgstr "<li><b>效应</b>：与截面数据相同的平均直接效应、间接效应和总效应（SAR、SDM、SLX、SDEM）。</li></ul>"
+
+#: guide
+msgid "<h3>Geographically Weighted Regression: data and setup</h3>"
+msgstr "<h3>地理加权回归：数据与设置</h3>"
+
+#: guide
+msgid "<p>Estimates a separate regression around every unit, giving more weight to nearby units, so the coefficients can vary over space. Use it to see where a relationship is stronger or weaker or changes sign.</p>"
+msgstr "<p>围绕每个个体分别估计一个回归，并给附近的个体更大的权重，因此系数可以随空间变化。可用来观察某种关系在哪里更强、更弱，或在哪里变号。</p>"
+
+#: guide
+msgid "Bi-square, adaptive, bandwidth set manually to 25"
+msgstr "双平方，自适应，带宽手动设为 25"
+
+#: guide
+msgid "<p>Expected with a manual adaptive bandwidth of 25 (identical to GWmodel::gwr.basic): AICc 380.22 (OLS 383.66), 16.46 effective parameters, R-squared 0.785 (OLS 0.552); the local coefficient of INC runs from -2.71 to +1.49. With the bandwidth selected by AICc, 24 nearest neighbours are chosen.</p>"
+msgstr "<p>手动设置自适应带宽为 25 时的预期结果（与 GWmodel::gwr.basic 一致）：AICc 380.22（OLS 为 383.66），有效参数个数 16.46，R 方 0.785（OLS 为 0.552）；INC 的局部系数在 −2.71 到 +1.49 之间变化。按 AICc 选择带宽时，选出 24 个近邻。</p>"
+
+#: guide
+msgid "<h4>Data layout</h4><p>One row per location with numeric coordinates (x, y or longitude, latitude; tick the longitude/latitude option for degrees, distances are then great-circle kilometres). Rows with missing values are dropped. At most 4000 units.</p>"
+msgstr "<h4>数据布局</h4><p>每个位置一行，需有数值型坐标（x、y 或经度、纬度；坐标为度时请勾选经度/纬度选项，此时距离为大圆距离，单位 km）。有缺失值的行会被剔除。最多 4000 个个体。</p>"
+
+#: guide
+msgid "<h4>Options</h4><ul><li><b>Kernel</b>: how weight declines with distance. Bi-square, tricube and box-car give zero weight beyond the bandwidth, Gaussian and exponential never reach zero.</li>"
+msgstr "<h4>选项</h4><ul><li><b>核函数</b>：权重随距离下降的方式。双平方、三次立方和矩形核在超过带宽之后权重为零；高斯和指数核的权重永远不会降到零。</li>"
+
+#: guide
+msgid "<li><b>Bandwidth</b>: adaptive = the number of nearest neighbours that enter each local regression (the same number everywhere, so it adapts to sparse and dense areas), fixed = a distance. Select by AICc (the usual choice) or cross-validation, or set it by hand.</li>"
+msgstr "<li><b>带宽</b>：自适应 = 进入每个局部回归的近邻个数（各处相同，所以能适应稀疏和稠密的地区），固定 = 一个距离。可按 AICc（通常的选择）或交叉验证来选择，也可手动设定。</li>"
+
+#: guide
+msgid "<li><b>Maps</b>: the local coefficient (or its t value) at each unit.</li></ul>"
+msgstr "<li><b>地图</b>：每个个体上的局部系数（或其 t 值）。</li></ul>"
+
+#: guide
+msgid "<h3>Industrial Agglomeration: data and setup</h3>"
+msgstr "<h3>产业集聚：数据与设置</h3>"
+
+#: guide
+msgid "<p>Measures how strongly each industry is concentrated in space (Ellison-Glaeser gamma, locational Gini, Herfindahl) and how specialised each region is (Krugman index, Herfindahl, entropy), from a table of employment by region and industry.</p>"
+msgstr "<p>根据“地区 × 行业”的就业人数表，测量每个行业在空间上集中的程度（Ellison-Glaeser 的 gamma、区位基尼系数、赫芬达尔指数），以及每个地区的专业化程度（克鲁格曼指数、赫芬达尔指数、熵）。</p>"
+
+#: guide
+msgid "<p>Expected: the Ellison-Glaeser gamma is highest for Autos (0.0866), then Textiles (0.0766) and Software (0.0727); Mining is 0.0102 because its few large plants explain much of its concentration (H = 0.050); Food (0.0048) and Retail (0.0041) follow total employment.</p>"
+msgstr "<p>预期结果：Ellison-Glaeser 的 gamma 以汽车业最高（0.0866），其次是纺织（0.0766）和软件（0.0727）；采矿业为 0.0102，因为它的集中大部分由少数大企业解释（H = 0.050）；食品（0.0048）和零售（0.0041）与总就业成比例。</p>"
+
+#: guide
+msgid "<h4>Data layout</h4><p>Long format: one row per region and industry with the employment (or output, or value added) and, optionally, the number of establishments. Region-industry combinations that are missing count as zero; repeated rows are summed. Rows with missing values are dropped.</p>"
+msgstr "<h4>数据布局</h4><p>长格式：每个“地区 × 行业”一行，含就业人数（或产出、增加值），以及可选的企业数。缺失的“地区-行业”组合按零处理，重复的行会加总。有缺失值的行会被剔除。</p>"
+
+#: guide
+msgid "<h4>Reading the indices</h4><ul><li><b>Raw concentration G</b>: sum over regions of (industry share - region share of total employment)<sup>2</sup>.</li>"
+msgstr "<h4>如何阅读各指标</h4><ul><li><b>原始集中度 G</b>：对各地区求（行业占比 − 该地区占总就业的比重）<sup>2</sup>之和。</li>"
+
+#: guide
+msgid "<li><b>EG gamma</b> corrects G for the size of plants (Herfindahl H of the plant sizes) so that it is comparable across industries; above 0.05 an industry is highly localised, below 0.02 not very localised. Without establishment counts H is taken as 0.</li>"
+msgstr "<li><b>EG 指数（gamma）</b>用企业规模（企业规模的赫芬达尔指数 H）对 G 进行修正，使不同行业之间可以比较；大于 0.05 表示该行业高度集聚，小于 0.02 表示集聚程度不高。没有企业数时，H 取 0。</li>"
+
+#: guide
+msgid "<li><b>Locational Gini</b>: 0 when the industry is spread like total employment, close to 1 when it sits in few regions.</li>"
+msgstr "<li><b>区位基尼系数</b>：行业分布与总就业同样分散时为 0，集中在少数地区时接近 1。</li>"
+
+#: guide
+msgid "<li><b>Krugman index</b> of a region: how different its industry structure is from the rest of the economy.</li>"
+msgstr "<li>地区的<b>克鲁格曼指数</b>：该地区的产业结构与其余经济相比有多大差异。</li>"
+
+#: guide
+msgid "<li><b>Save</b>: the location quotient of each row (industry share in the region divided by the industry's national share) can be added to the dataset.</li></ul>"
+msgstr "<li><b>保存</b>：可把每一行的区位熵（该行业在地区内的占比除以该行业在全国的占比）加入数据集。</li></ul>"
+
+#: guide
+msgid "<h3>Gravity Model (PPML): data and setup</h3>"
+msgstr "<h3>引力模型（PPML）：数据与设置</h3>"
+
+#: guide
+msgid "<p>Estimates a gravity equation for bilateral flows (trade, migration, commuting, capital) by Poisson pseudo maximum likelihood, the estimator recommended by Santos Silva and Tenreyro (2006): it keeps zero flows and is consistent under heteroskedasticity. Fixed effects for origin and destination (or origin-by-period and destination-by-period) absorb multilateral resistance.</p>"
+msgstr "<p>用泊松伪极大似然（PPML）估计双边流量（贸易、迁移、通勤、资本）的引力方程。这是 Santos Silva and Tenreyro (2006) 推荐的估计量：它保留零流量，并且在异方差下仍然一致。来源地和目的地固定效应（或来源地 × 时期和目的地 × 时期固定效应）用来吸收多边阻力。</p>"
+
+#: guide
+msgid "Origin and destination"
+msgstr "来源地和目的地"
+
+#: guide
+msgid "<p>Expected (robust standard errors): ldist -0.9207, sameRegion 0.5602, language 0.4731, pseudo log-likelihood -472.34; the data were simulated with -0.9, 0.6 and 0.4. The results agree with fixest::fepois.</p>"
+msgstr "<p>预期结果（稳健标准误）：ldist −0.9207，sameRegion 0.5602，language 0.4731，伪对数似然值 −472.34；数据是按 −0.9、0.6 和 0.4 模拟的。结果与 fixest::fepois 一致。</p>"
+
+#: guide
+msgid "<h4>Data layout</h4><p>One row per origin-destination pair (and period). The flow is a non-negative number in levels (do not take logs); covariates such as log distance enter as ordinary variables. Variables that are constant within an origin or destination (such as GDP) cannot be estimated when origin and destination fixed effects are included; use them only without those fixed effects or interacted with the partner.</p>"
+msgstr "<h4>数据布局</h4><p>每个“来源地-目的地”对（及每个时期）一行。流量是非负的水平值（不要取对数）；距离的对数等协变量作为普通变量进入。在来源地或目的地内部为常数的变量（例如 GDP），在包含来源地和目的地固定效应时无法估计；请只在不含这些固定效应时使用，或把它们与对方变量交互。</p>"
+
+#: guide
+msgid "<h4>Options</h4><ul><li><b>Fixed effects</b>: origin, destination, pair (for panels), origin x period, destination x period, period. A covariate that is absorbed by the fixed effects is reported as an error.</li>"
+msgstr "<h4>选项</h4><ul><li><b>固定效应</b>：来源地、目的地、对（用于面板）、来源地 × 时期、目的地 × 时期、时期。被固定效应吸收的协变量会作为错误报告。</li>"
+
+#: guide
+msgid "<li><b>Standard errors</b>: robust, clustered by origin, destination or pair, or two-way clustered (Cameron, Gelbach and Miller, 2011). Clusters with fewer than about 10 groups are unreliable.</li>"
+msgstr "<li><b>标准误</b>：稳健、按来源地、目的地或对聚类，或双向聚类（Cameron, Gelbach and Miller, 2011）。分组数少于约 10 的聚类不可靠。</li>"
+
+#: guide
+msgid "<li>Groups whose flows are all zero (their fixed effect would be minus infinity) are dropped and counted.</li></ul>"
+msgstr "<li>流量全为零的分组（其固定效应会是负无穷）会被剔除并给出个数。</li></ul>"
+
+#: guide
+msgid "<h3>Spatial DID (Spillovers): data and setup</h3>"
+msgstr "<h3>空间双重差分（溢出效应）：数据与设置</h3>"
+
+#: guide
+msgid "<p>A two-way fixed effects difference-in-differences that also asks whether the policy affected <i>untreated</i> units near the treated ones. Distance rings around the treated units (and/or the spatially lagged treatment) measure the spillovers, so that the control group is not contaminated by them.</p>"
+msgstr "<p>双向固定效应的双重差分，同时考察政策是否影响了处理个体附近的<i>未处理</i>个体。处理个体周围的距离环（和/或处理的空间滞后）用来度量溢出效应，使控制组不受其污染。</p>"
+
+#: guide
+msgid "Coordinates: X cx, Y cy"
+msgstr "坐标：X cx，Y cy"
+
+#: guide
+msgid "<p>Expected: treatment effect 2.125 (simulated 2), ring 0-10 effect 0.873 (simulated 1.0), ring 10-20 effect 0.137 (simulated 0.4, not significant with these 75 unit-periods), x1 0.444 (0.5); clustered by unit, 99 degrees of freedom.</p>"
+msgstr "<p>预期结果：处理效应 2.125（模拟值 2），0–10 环的效应 0.873（模拟值 1.0），10–20 环的效应 0.137（模拟值 0.4，在这 75 个“个体-时期”下不显著），x1 为 0.444（0.5）；按个体聚类，自由度 99。</p>"
+
+#: guide
+msgid "<h4>Data layout</h4><p>Long format with a unit id, a period variable, the outcome, and a treatment indicator that is 1 in every period in which the unit is treated (0 before adoption). Locations come from coordinate columns (constant within a unit) or from a boundary file (polygon centroids). Distances are great-circle kilometres when the longitude/latitude option is ticked, otherwise in the units of the coordinates.</p>"
+msgstr "<h4>数据布局</h4><p>长格式，需要个体标识符、时期变量、结果变量，以及一个处理指示变量（个体被处理的每个时期都为 1，采纳之前为 0）。位置来自坐标列（在个体内为常数）或边界文件（多边形质心）。勾选经度/纬度选项时，距离为大圆距离（km），否则以坐标的单位计。</p>"
+
+#: guide
+msgid "<h4>Options</h4><ul><li><b>Distance rings</b>: upper limits, e.g. <code>10, 20</code> gives the rings 0-10 and 10-20. In every period an untreated unit is placed in the ring of its nearest treated unit; units farther than the last limit form the control group.</li>"
+msgstr "<h4>选项</h4><ul><li><b>距离环</b>：输入上限，例如 <code>10, 20</code> 得到 0–10 和 10–20 两个环。在每个时期，未处理个体被放入离它最近的处理个体所在的环；比最后一个上限更远的个体构成控制组。</li>"
+
+#: guide
+msgid "<li><b>Spatially lagged treatment</b>: the weighted share of a unit's neighbours that are treated (any weights source, including a neighbour list).</li>"
+msgstr "<li><b>处理的空间滞后</b>：个体的邻居中被处理者的加权占比（任何权重来源都可以，包括邻接列表）。</li>"
+
+#: guide
+msgid "<li><b>Standard errors</b>: clustered by unit (the default), robust, or Conley spatial HAC (distance bandwidth in the same units as the distances, Bartlett kernel, optional serial correlation lag; Conley, 1999; Hsiang, 2010).</li></ul>"
+msgstr "<li><b>标准误</b>：按个体聚类（默认）、稳健，或 Conley 空间 HAC（距离带宽的单位与距离相同，Bartlett 核，可选序列相关滞后；Conley, 1999; Hsiang, 2010）。</li></ul>"
+
+#: guide
+msgid "<h3>Spatial Weights: method notes</h3>"
+msgstr "<h3>空间权重：方法说明</h3>"
+
+#: guide
+msgid "<p>The weights matrix W has a row and column for each unit; w<sub>ij</sub> &gt; 0 when j is a neighbour of i. The diagonal is zero. "
+msgstr "<p>权重矩阵 W 的每个个体对应一行一列；当 j 是 i 的邻居时，w<sub>ij</sub> &gt; 0；对角线为 0。"
+
+#: guide
+msgid "Nearest-neighbour weights are not symmetric (i can be among j's neighbours without the reverse); tick <i>Make links symmetric</i> to add the reverse links.</p>"
+msgstr "k 近邻权重不是对称的（i 可能在 j 的邻居之中，反过来却不一定）；勾选<i>使连接对称</i>会补上反向连接。</p>"
+
+#: guide
+msgid "<p><b>Distance band.</b> With the threshold left at 0 the smallest distance is used that leaves no unit without a neighbour. A large threshold in a dense area gives some units very many neighbours.</p>"
+msgstr "<p><b>距离带。</b>阈值保持为 0 时，使用能让每个个体都至少有一个邻居的最小距离。在稠密地区使用很大的阈值，会让某些个体有非常多的邻居。</p>"
+
+#: guide
+msgid "<p><b>Islands.</b> A unit without neighbours has no spatial lag; statistics ignore it. Spatial regression needs every unit to have at least one neighbour in practice, so add links or use nearest neighbours.</p>"
+msgstr "<p><b>孤立个体。</b>没有邻居的个体没有空间滞后，统计量会忽略它。空间回归实际上要求每个个体至少有一个邻居，所以请增加连接或改用 k 近邻。</p>"
+
+#: guide
+msgid "<p><b>Connected components.</b> If the links split the map into several components, spatial statistics describe each component separately; a single large component is usually what you want.</p>"
+msgstr "<p><b>连通分量。</b>如果连接把地图分成了几个分量，空间统计量就会分别描述各个分量；通常希望只有一个大的连通分量。</p>"
+
+#: guide
+msgid "<h3>Global Spatial Autocorrelation: method notes</h3>"
+msgstr "<h3>全局空间自相关：方法说明</h3>"
+
+#: guide
+msgid "<p><b>Moran's I</b> = (n / S0) &sum;&sum; w<sub>ij</sub> z<sub>i</sub> z<sub>j</sub> / &sum; z<sub>i</sub><sup>2</sup>, with z the deviation from the mean and S0 the sum of the weights. Under no spatial pattern E[I] = -1/(n-1). "
+msgstr "<p><b>Moran's I</b> = (n / S0) &sum;&sum; w<sub>ij</sub> z<sub>i</sub> z<sub>j</sub> / &sum; z<sub>i</sub><sup>2</sup>，其中 z 为相对均值的偏差，S0 为权重之和。若没有空间模式，E[I] = −1/(n−1)。"
+
+#: guide
+msgid "Positive values mean that similar values are near each other.</p>"
+msgstr "正值表示相似的值彼此靠近。</p>"
+
+#: guide
+msgid "<p><b>Geary's C</b> compares squared differences between neighbours (E[C] = 1); values below 1 mean positive autocorrelation. The reported z is signed so that positive z means positive autocorrelation for both statistics.</p>"
+msgstr "<p><b>Geary's C</b> 比较的是邻居之间差异的平方（E[C] = 1）；小于 1 的值表示正自相关。报告的 z 经过符号处理，使两种统计量的 z 为正时都表示正自相关。</p>"
+
+#: guide
+msgid "<p><b>Getis-Ord G</b> = &sum;&sum; w<sub>ij</sub> x<sub>i</sub> x<sub>j</sub> / &sum;&sum; x<sub>i</sub> x<sub>j</sub> (i &ne; j). A value above its expectation means that high values cluster.</p>"
+msgstr "<p><b>Getis-Ord G</b> = &sum;&sum; w<sub>ij</sub> x<sub>i</sub> x<sub>j</sub> / &sum;&sum; x<sub>i</sub> x<sub>j</sub>（i &ne; j）。高于期望值，说明高值聚集。</p>"
+
+#: guide
+msgid "<p><b>Inference.</b> Randomisation and normality use the analytical variances of Cliff and Ord (1981); the permutation test reshuffles the values over the units (pseudo p-value). "
+msgstr "<p><b>推断。</b>随机化和正态性假设使用 Cliff and Ord (1981) 的解析方差；排列检验则在个体之间重新打乱数值（伪 p 值）。"
+
+#: guide
+msgid "Results agree with spdep's moran.test, geary.test and globalG.test.</p>"
+msgstr "结果与 spdep 的 moran.test、geary.test 和 globalG.test 一致。</p>"
+
+#: guide
+msgid "<h3>Local Spatial Autocorrelation: method notes</h3>"
+msgstr "<h3>局部空间自相关：方法说明</h3>"
+
+#: guide
+msgid "<p><b>Local Moran's I</b> (Anselin, 1995): I<sub>i</sub> = z<sub>i</sub> &sum;<sub>j</sub> w<sub>ij</sub> z<sub>j</sub> / m<sub>2</sub>. A unit is High-High when its value and its neighbours' average are both above the mean, Low-Low when both are below, and High-Low / Low-High when they differ (spatial outliers). "
+msgstr "<p><b>局部莫兰指数</b>（Anselin, 1995）：I<sub>i</sub> = z<sub>i</sub> &sum;<sub>j</sub> w<sub>ij</sub> z<sub>j</sub> / m<sub>2</sub>。个体自身的值与其邻居的平均值都高于均值时为高-高，都低于均值时为低-低，二者不一致时为高-低/低-高（空间异常值）。"
+
+#: guide
+msgid "Only units whose permutation p-value is below the chosen level (after adjustment) are classified.</p>"
+msgstr "只有（调整后）排列 p 值低于所选水平的个体才会被归类。</p>"
+
+#: guide
+msgid "<p><b>Getis-Ord Gi*</b> (Ord and Getis, 1995) is the z-score of the sum of a unit's value and its neighbours' values (Gi leaves the unit's own value out). Large positive z marks hot spots, large negative z cold spots.</p>"
+msgstr "<p><b>Getis-Ord Gi*</b>（Ord and Getis, 1995）是个体自身的值与其邻居的值之和的 z 得分（Gi 则不含个体自身的值）。较大的正 z 标出热点，较大的负 z 标出冷点。</p>"
+
+#: guide
+msgid "<p><b>Permutation inference.</b> For each unit its own value is held fixed and the other values are randomly assigned to its neighbours (conditional permutation); the p-value is (rank + 1) / (permutations + 1). "
+msgstr "<p><b>排列推断。</b>对每个个体，固定它自己的值，把其他值随机分配给它的邻居（条件排列）；p 值为（秩 + 1）/（排列次数 + 1）。"
+
+#: guide
+msgid "The analytical z-scores agree with spdep's localmoran (unconditional) and localG.</p>"
+msgstr "解析得到的 z 得分与 spdep 的 localmoran（无条件）和 localG 一致。</p>"
+
+#: guide
+msgid "<h3>Spatial Regression: method notes</h3>"
+msgstr "<h3>空间回归：方法说明</h3>"
+
+#: guide
+msgid "<p><b>Models.</b> y = &rho;Wy + X&beta; + WX&theta; + u, with u = &lambda;Wu + &epsilon;. SAR: only &rho;; SEM: only &lambda;; SDM: &rho; and &theta;; SDEM: &lambda; and &theta;; SAC: &rho; and &lambda;; SLX: only &theta; (estimated by OLS).</p>"
+msgstr "<p><b>模型。</b>y = &rho;Wy + X&beta; + WX&theta; + u，其中 u = &lambda;Wu + &epsilon;。SAR：只含 &rho;；SEM：只含 &lambda;；SDM：&rho; 和 &theta;；SDEM：&lambda; 和 &theta;；SAC：&rho; 和 &lambda;；SLX：只含 &theta;（用 OLS 估计）。</p>"
+
+#: guide
+msgid "<p><b>Estimation.</b> Maximum likelihood (Ord, 1975): the likelihood is concentrated over &rho; and &lambda; and the log-determinant ln|I - &rho;W| is computed from the eigenvalues of W (up to 1500 units) or from a sparse LU decomposition on a grid (larger samples, row-standardised weights only). "
+msgstr "<p><b>估计。</b>极大似然法（Ord, 1975）：似然函数对 &rho; 和 &lambda; 做集中化，对数行列式 ln|I − &rho;W| 由 W 的特征值计算（最多 1500 个个体），或在网格上用稀疏 LU 分解计算（更大的样本，仅限行标准化权重）。"
+
+#: guide
+msgid "&rho; and &lambda; are restricted to the range where I - &rho;W is invertible. Standard errors come from the numerical Hessian of the full log-likelihood (observed information); the estimates and log-likelihoods agree with spatialreg.</p>"
+msgstr "&rho; 和 &lambda; 被限制在使 I − &rho;W 可逆的范围内。标准误来自完整对数似然的数值海森矩阵（观测信息量）；估计值和对数似然值与 spatialreg 一致。</p>"
+
+#: guide
+msgid "<p><b>Effects.</b> In a model with &rho; the derivative &part;y/&part;x<sub>k</sub> is the matrix (I - &rho;W)<sup>-1</sup>(&beta;<sub>k</sub>I + &theta;<sub>k</sub>W). The average direct effect is the mean of its diagonal, the total effect the mean row sum, the indirect effect their difference (LeSage and Pace, 2009). Standard errors come from simulating &rho; and the coefficients from their joint asymptotic normal distribution.</p>"
+msgstr "<p><b>效应。</b>在含 &rho; 的模型中，导数 &part;y/&part;x<sub>k</sub> 是矩阵 (I − &rho;W)<sup>-1</sup>(&beta;<sub>k</sub>I + &theta;<sub>k</sub>W)。平均直接效应是其对角线的均值，总效应是行和的均值，间接效应是两者之差（LeSage and Pace, 2009）。标准误通过从 &rho; 和各系数的联合渐近正态分布中模拟得到。</p>"
+
+#: guide
+msgid "<p><b>Diagnostics.</b> LM tests of Anselin et al. (1996) use the OLS residuals; they test the null of no spatial dependence against error or lag alternatives.</p>"
+msgstr "<p><b>诊断。</b>Anselin et al. (1996) 的 LM 检验使用 OLS 残差，检验“不存在空间依赖”这一原假设，对立假设为误差型或滞后型。</p>"
+
+#: guide
+msgid "<h3>Spatial Panel Regression: method notes</h3>"
+msgstr "<h3>空间面板回归：方法说明</h3>"
+
+#: guide
+msgid "<p><b>Model.</b> y<sub>it</sub> = &rho; &sum;<sub>j</sub> w<sub>ij</sub> y<sub>jt</sub> + x<sub>it</sub>&beta; + &sum;<sub>j</sub> w<sub>ij</sub> x<sub>jt</sub>&theta; + &mu;<sub>i</sub> + &tau;<sub>t</sub> + &epsilon;<sub>it</sub> (SAR: &theta; = 0; SEM: spatially autocorrelated errors).</p>"
+msgstr "<p><b>模型。</b>y<sub>it</sub> = &rho; &sum;<sub>j</sub> w<sub>ij</sub> y<sub>jt</sub> + x<sub>it</sub>&beta; + &sum;<sub>j</sub> w<sub>ij</sub> x<sub>jt</sub>&theta; + &mu;<sub>i</sub> + &tau;<sub>t</sub> + &epsilon;<sub>it</sub>（SAR：&theta; = 0；SEM：误差存在空间自相关）。</p>"
+
+#: guide
+msgid "<p><b>Estimation.</b> Fixed effects are removed by the within transformation (unit means, time means or both) after the spatial lags are formed; the concentrated log-likelihood is -(NT/2) ln(&sigma;<sup>2</sup>) + T ln|I - &rho;W| (Elhorst, 2003, 2014), maximised over &rho; (or &lambda;). Standard errors come from the Hessian of the full log-likelihood, multiplied by NT / (NT - number of fixed effects) for the degrees of freedom used by the fixed effects (as Stata's spxtregress does). The bias corrections of Lee and Yu (2010) are not applied.</p>"
+msgstr "<p><b>估计。</b>在构造空间滞后项之后，用组内变换（减去个体均值、时间均值或两者）去除固定效应；集中化对数似然为 −(NT/2) ln(&sigma;<sup>2</sup>) + T ln|I − &rho;W|（Elhorst, 2003, 2014），对 &rho;（或 &lambda;）最大化。标准误来自完整对数似然的海森矩阵，并乘以 NT / (NT − 固定效应个数)，以反映固定效应所占用的自由度（与 Stata 的 spxtregress 相同）。没有应用 Lee and Yu (2010) 的偏误修正。</p>"
+
+#: guide
+msgid "<p><b>Checks.</b> Results agree with spml in the R package splm for unit and two-way fixed effects (SAR, SEM, SDM) and with spatialreg for the pooled model.</p>"
+msgstr "<p><b>核对。</b>对个体固定效应和双向固定效应（SAR、SEM、SDM），结果与 R 包 splm 的 spml 一致；对混合模型，与 spatialreg 一致。</p>"
+
+#: guide
+msgid "<h3>Geographically Weighted Regression: method notes</h3>"
+msgstr "<h3>地理加权回归：方法说明</h3>"
+
+#: guide
+msgid "<p>At each location i the model is fitted by weighted least squares with weights w<sub>ij</sub> = K(d<sub>ij</sub> / b<sub>i</sub>), giving &beta;(i) = (X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>y. The hat matrix S has rows x<sub>i</sub>'(X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>.</p>"
+msgstr "<p>在每个位置 i，用权重 w<sub>ij</sub> = K(d<sub>ij</sub> / b<sub>i</sub>) 做加权最小二乘拟合，得到 &beta;(i) = (X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>y。帽子矩阵 S 的各行为 x<sub>i</sub>'(X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>。</p>"
+
+#: guide
+msgid "<p><b>Diagnostics.</b> AICc = 2n ln(&sigma;) + n ln(2&pi;) + n (n + tr S) / (n - 2 - tr S) with &sigma;<sup>2</sup> = RSS / n; standard errors use &sigma;<sup>2</sup> = RSS / (n - 2 tr S + tr S'S); the effective number of parameters is 2 tr S - tr S'S (GWmodel conventions; the results agree with GWmodel::gwr.basic).</p>"
+msgstr "<p><b>诊断。</b>AICc = 2n ln(&sigma;) + n ln(2&pi;) + n (n + tr S) / (n − 2 − tr S)，其中 &sigma;<sup>2</sup> = RSS / n；标准误使用 &sigma;<sup>2</sup> = RSS / (n − 2 tr S + tr S'S)；有效参数个数为 2 tr S − tr S'S（沿用 GWmodel 的约定，结果与 GWmodel::gwr.basic 一致）。</p>"
+
+#: guide
+msgid "<p><b>Cautions.</b> Local estimates are correlated and the local t tests are many; read the maps as exploratory evidence of non-stationarity, not as separate hypothesis tests. Collinearity between covariates can produce local coefficients with opposite signs that cancel. The local R-squared is 1 - weighted RSS / weighted TSS around the weighted mean.</p>"
+msgstr "<p><b>注意事项。</b>局部估计值之间是相关的，局部 t 检验的数量也很多；请把地图当作非平稳性的探索性证据，而不要当作一个个独立的假设检验。协变量之间的共线性可能产生符号相反、相互抵消的局部系数。局部 R 方为 1 − 加权残差平方和 / 围绕加权均值的加权总平方和。</p>"
+
+#: guide
+msgid "<h3>Industrial Agglomeration: method notes</h3>"
+msgstr "<h3>产业集聚：方法说明</h3>"
+
+#: guide
+msgid "<p><b>Ellison and Glaeser (1997).</b> With s<sub>r</sub> the region's share of the industry and x<sub>r</sub> its share of total employment, G = &sum;(s<sub>r</sub> - x<sub>r</sub>)<sup>2</sup> and &gamma; = (G - (1 - &sum;x<sub>r</sub><sup>2</sup>) H) / ((1 - &sum;x<sub>r</sub><sup>2</sup>)(1 - H)), where H is the Herfindahl index of plant sizes. With establishment counts H is computed as &sum;<sub>r</sub> E<sub>r</sub><sup>2</sup> / (n<sub>r</sub> E<sup>2</sup>), which treats plants within a region as equally large; plant-level data give the exact value.</p>"
+msgstr "<p><b>Ellison and Glaeser (1997)。</b>设 s<sub>r</sub> 为地区在该行业中的占比，x<sub>r</sub> 为该地区占总就业的比重，则 G = &sum;(s<sub>r</sub> − x<sub>r</sub>)<sup>2</sup>，&gamma; = (G − (1 − &sum;x<sub>r</sub><sup>2</sup>) H) / ((1 − &sum;x<sub>r</sub><sup>2</sup>)(1 − H))，其中 H 为企业规模的赫芬达尔指数。有企业数时，H 按 &sum;<sub>r</sub> E<sub>r</sub><sup>2</sup> / (n<sub>r</sub> E<sup>2</sup>) 计算，即假设同一地区内各企业规模相等；有企业层面的数据则可得到精确值。</p>"
+
+#: guide
+msgid "<p><b>Locational Gini (Krugman, 1991).</b> Regions are ordered by location quotient; the Gini is twice the area between the Lorenz curve of the industry's cumulative share and the diagonal.</p>"
+msgstr "<p><b>区位基尼系数（Krugman, 1991）。</b>把地区按区位熵排序，基尼系数是行业累计占比的洛伦兹曲线与对角线之间面积的两倍。</p>"
+
+#: guide
+msgid "<p><b>Krugman specialisation index.</b> &sum;<sub>i</sub> |s<sub>ir</sub> - s<sub>i,rest</sub>| compares the industry shares of region r with those of all other regions.</p>"
+msgstr "<p><b>克鲁格曼专业化指数。</b>&sum;<sub>i</sub> |s<sub>ir</sub> − s<sub>i,rest</sub>| 把地区 r 的行业占比与所有其他地区的行业占比相比较。</p>"
+
+#: guide
+msgid "<p>The indices do not account for the distances between regions or for the size of the regions' area; the Duranton-Overman distance-based measure needs plant coordinates and is not included.</p>"
+msgstr "<p>这些指标没有考虑地区之间的距离，也没有考虑地区面积的大小；Duranton-Overman 基于距离的度量需要企业的坐标，因此没有包含。</p>"
+
+#: guide
+msgid "<h3>Gravity Model (PPML): method notes</h3>"
+msgstr "<h3>引力模型（PPML）：方法说明</h3>"
+
+#: guide
+msgid "<p>The expected flow is modelled as E[y<sub>ij</sub>] = exp(x<sub>ij</sub>&beta; + &alpha;<sub>i</sub> + &delta;<sub>j</sub>). The pseudo-likelihood is the Poisson likelihood but only the conditional mean needs to be correct. It is maximised by iteratively reweighted least squares, absorbing the fixed effects by alternating projections (Correia, Guimaraes and Zylkin, 2020), so thousands of fixed effects are no problem.</p>"
+msgstr "<p>期望流量建模为 E[y<sub>ij</sub>] = exp(x<sub>ij</sub>&beta; + &alpha;<sub>i</sub> + &delta;<sub>j</sub>)。伪似然就是泊松似然，但只要求条件均值设定正确。它用迭代加权最小二乘法最大化，并用交替投影吸收固定效应（Correia, Guimaraes and Zylkin, 2020），所以有成千上万个固定效应也没有问题。</p>"
+
+#: guide
+msgid "<p><b>Standard errors.</b> Sandwich estimator with scores x&#771;<sub>ij</sub> (y<sub>ij</sub> - &mu;<sub>ij</sub>); clustering sums the scores within clusters (with a G/(G-1) correction) and two-way clustering adds the two one-way matrices and subtracts the intersection. A small-sample correction for the number of fixed effects is not applied.</p>"
+msgstr "<p><b>标准误。</b>使用得分 x&#771;<sub>ij</sub> (y<sub>ij</sub> − &mu;<sub>ij</sub>) 的三明治估计量；聚类时在聚类内对得分求和（带 G/(G−1) 修正），双向聚类则把两个单向矩阵相加再减去交集矩阵。没有应用针对固定效应个数的小样本修正。</p>"
+
+#: guide
+msgid "<p><b>Checks.</b> Coefficients, the pseudo log-likelihood and clustered standard errors agree with fixest::fepois.</p>"
+msgstr "<p><b>核对。</b>系数、伪对数似然值和聚类稳健标准误与 fixest::fepois 一致。</p>"
+
+#: guide
+msgid "<h3>Spatial DID (Spillovers): method notes</h3>"
+msgstr "<h3>空间双重差分（溢出效应）：方法说明</h3>"
+
+#: guide
+msgid "<p>y<sub>it</sub> = &alpha;<sub>i</sub> + &gamma;<sub>t</sub> + &tau; D<sub>it</sub> + &sum;<sub>k</sub> &delta;<sub>k</sub> R<sup>k</sup><sub>it</sub> + &theta; (W D)<sub>it</sub> + x<sub>it</sub>&beta; + &epsilon;<sub>it</sub>. R<sup>k</sup><sub>it</sub> = 1 when unit i is untreated in period t and its nearest treated unit in t is in ring k. The coefficients are estimated by least squares after the two-way within transformation.</p>"
+msgstr "<p>y<sub>it</sub> = &alpha;<sub>i</sub> + &gamma;<sub>t</sub> + &tau; D<sub>it</sub> + &sum;<sub>k</sub> &delta;<sub>k</sub> R<sup>k</sup><sub>it</sub> + &theta; (W D)<sub>it</sub> + x<sub>it</sub>&beta; + &epsilon;<sub>it</sub>。当个体 i 在时期 t 未被处理，且 t 期离它最近的处理个体位于第 k 个环内时，R<sup>k</sup><sub>it</sub> = 1。系数在双向组内变换之后用最小二乘估计。</p>"
+
+#: guide
+msgid "<p><b>Interpretation.</b> &tau; is the effect on treated units relative to units beyond the last ring; &delta;<sub>k</sub> is the spillover on untreated units in ring k relative to the same control group. If the true spillovers reach beyond the last ring, the control group is still contaminated and &tau; is biased; try larger rings.</p>"
+msgstr "<p><b>解释。</b>&tau; 是处理个体相对于最后一个环之外个体的效应；&delta;<sub>k</sub> 是第 k 个环内未处理个体相对于同一控制组的溢出效应。如果真实的溢出效应超出了最后一个环，控制组仍然受到污染，&tau; 就有偏；请尝试更大的距离环。</p>"
+
+#: guide
+msgid "<p><b>Standard errors.</b> Clustered: sandwich with the small-sample factor G/(G-1) (N-1)/(N-K) as in fixest and Stata. Conley: sum over periods s, t within the serial lag of &Psi;<sub>t</sub>' K &Psi;<sub>s</sub> with Bartlett weights in distance and time. The coefficients and clustered standard errors agree with fixest::feols; the Conley matrix agrees with its definition computed by explicit loops.</p>"
+msgstr "<p><b>标准误。</b>聚类：带小样本因子 G/(G−1) (N−1)/(N−K) 的三明治估计量，与 fixest 和 Stata 相同。Conley：在序列滞后范围内的时期 s、t 上，对 &Psi;<sub>t</sub>' K &Psi;<sub>s</sub> 求和，并在距离和时间上采用 Bartlett 权重。系数和聚类标准误与 fixest::feols 一致；Conley 矩阵与用显式循环按定义计算的结果一致。</p>"
+
+#: guide
+msgid "<p><b>Caution.</b> With staggered adoption or heterogeneous effects the two-way estimator mixes already-treated units into the comparison (Goodman-Bacon, 2021). Use it for a single adoption date or check the result with the robust estimators in the DiD module.</p>"
+msgstr "<p><b>注意。</b>在采纳时点交叠或效应存在异质性时，双向估计量会把已被处理的个体混入比较对象（Goodman-Bacon, 2021）。请只在单一采纳日期的情形下使用，或用 DiD 模块中的稳健估计量核对结果。</p>"
+
+#: guide
+msgid "Dataset"
+msgstr "数据集"
+
+#: guide
+msgid "Method"
+msgstr "方法"
+
+#: guide
+msgid "Dependent"
+msgstr "因变量"
+
+#: guide
+msgid "Employment"
+msgstr "就业人数"
+
+#: guide
+msgid "Establishments"
+msgstr "企业数"
+
+#: guide
+msgid "Treatment"
+msgstr "处理"
+
+#: guide
+msgid "X / Y"
+msgstr "X / Y"
+
+#: guide
+msgid "Field"
+msgstr "字段"
+
+#: guide
+msgid "Set to"
+msgstr "设置为"
+

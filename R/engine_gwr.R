@@ -1,3 +1,4 @@
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module
 # Geographically weighted regression (Brunsdon, Fotheringham and Charlton, 1996; Fotheringham et al., 2002). Base R only.
 # Conventions follow the GWmodel package: adaptive bandwidth = number of nearest neighbours (the unit itself counts as the first),
 # AICc = 2 n ln(sqrt(RSS / n)) + n ln(2 pi) + n (n + tr(S)) / (n - 2 - tr(S)),
@@ -6,7 +7,7 @@
 
 sp_dist_matrix <- function(xy, lonlat) {
     n <- nrow(xy)
-    if (n > 4000) stop("Geographically weighted regression is limited to 4000 units (it needs the full distance matrix).", call. = FALSE)
+    if (n > 4000) stop(xl("Geographically weighted regression is limited to 4000 units (it needs the full distance matrix)."), call. = FALSE)
     if (!lonlat) return(as.matrix(stats::dist(xy)))
     D <- matrix(0, n, n)
     for (i in seq_len(n)) D[i, ] <- sp_dist_from(xy, i, TRUE)
@@ -20,7 +21,7 @@ sp_gwr_weights <- function(d, b, kernel) {
            bisquare = ifelse(d < b, (1 - (d / b)^2)^2, 0),
            tricube = ifelse(d < b, (1 - (d / b)^3)^3, 0),
            boxcar = ifelse(d <= b, 1, 0),
-           stop("Unknown kernel.", call. = FALSE))
+           stop(xl("Unknown kernel."), call. = FALSE))
 }
 
 # Bandwidth of unit i: adaptive = distance to the N-th nearest unit (itself first), fixed = bw.
@@ -104,7 +105,7 @@ sp_gwr <- function(y, X, xy, lonlat = FALSE, kernel = "bisquare", adaptive = TRU
         bw <- sel$bw
     } else sel <- NULL
     r <- sp_gwr_pass(y, X, D, bw, adaptive, kernel, full = TRUE)
-    if (is.null(r)) stop("The bandwidth is too small: a local regression has too few observations with positive weight. Increase the bandwidth.", call. = FALSE)
+    if (is.null(r)) stop(xl("The bandwidth is too small: a local regression has too few observations with positive weight. Increase the bandwidth."), call. = FALSE)
     trS <- sum(r$sii); trStS <- sum(r$stS)
     rss <- sum((y - r$yhat)^2)
     sigma2 <- rss / (n - 2 * trS + trStS)

@@ -6,17 +6,18 @@ lisaClass <- R6::R6Class(
     private = list(
 
         .run = function() {
+            sp_tr_set(self)
             o <- self$options; res <- self$results
             sp_show_text(res, o, "lisa")
             if (is.null(o$var) || !sp_ready(o)) {
-                res$notes$setContent(sp_ready_msg(o, if (is.null(o$var)) "Select a variable and set up the spatial weights. " else ""))
+                res$notes$setContent(sp_ready_msg(o, if (is.null(o$var)) xl("Select a variable and set up the spatial weights. ") else ""))
                 return()
             }
             sp <- sp_guard(sp_sample(self$data, o$var, o))
             wt <- sp_guard(sp_weights(sp$df, o))
             df <- sp$df; n <- nrow(df)
             x <- sp_num(df[[o$var]])
-            if (stats::sd(x) == 0) jmvcore::reject("The variable has no variation.", code = "")
+            if (stats::sd(x) == 0) jmvcore::reject(xl("The variable has no variation."), code = "")
             set.seed(o$seed)
             isG <- o$stat %in% c("gistar", "gi")
             if (!isG) {
@@ -35,26 +36,26 @@ lisaClass <- R6::R6Class(
             cls <- factor(cls, levels = levs)
 
             note <- sp_weights_note(wt, sp$n_drop)
-            note <- paste0(note, sprintf("<p>%s, %d permutations (conditional on each unit's own value), significance level %s%s.</p>",
-                switch(o$stat, localmoran = "Local Moran's I", gistar = "Getis-Ord Gi*", gi = "Getis-Ord Gi"), o$nperm, o$alpha,
-                switch(o$adjust, none = ", no multiple-testing adjustment", fdr = ", Benjamini-Hochberg false discovery rate", bonferroni = ", Bonferroni adjustment")))
+            note <- paste0(note, sprintf(xl("<p>%s, %d permutations (conditional on each unit's own value), significance level %s%s.</p>"),
+                switch(o$stat, localmoran = xl("Local Moran's I"), gistar = xl("Getis-Ord Gi*"), gi = xl("Getis-Ord Gi")), o$nperm, o$alpha,
+                switch(o$adjust, none = xl(", no multiple-testing adjustment"), fdr = xl(", Benjamini-Hochberg false discovery rate"), bonferroni = xl(", Bonferroni adjustment"))))
 
             ct <- res$counts; ct$deleteRows()
             tab <- table(cls)
-            for (l in levs) ct$addRow(rowKey = l, values = list(cls = l, n = as.integer(tab[[l]]), pct = 100 * as.numeric(tab[[l]]) / n))
+            for (l in levs) ct$addRow(rowKey = l, values = list(cls = xl(l), n = as.integer(tab[[l]]), pct = 100 * as.numeric(tab[[l]]) / n))
 
             if (isTRUE(o$showUnits)) {
                 ut <- res$units; ut$deleteRows()
                 ids <- if (!is.null(o$idVar)) as.character(df[[o$idVar]]) else rownames(df)
                 lagx <- as.numeric(wt$W %*% x)
                 for (i in seq_len(n))
-                    ut$addRow(rowKey = i, values = list(id = ids[i], x = x[i], lag = lagx[i], stat = stat[i], z = zst[i], p = p[i], padj = padj[i], cls = as.character(cls[i])))
+                    ut$addRow(rowKey = i, values = list(id = ids[i], x = x[i], lag = lagx[i], stat = stat[i], z = zst[i], p = p[i], padj = padj[i], cls = xl(as.character(cls[i]))))
             }
 
             pal <- list(levs = levs, cols = unname(sp_cols_lisa[levs]))     # unnamed vectors: jamovi's state storage may drop names
             if (isTRUE(o$map)) {
                 if (!is.null(wt$w$xy)) res$clusterMap$setState(list(st = sp_map_state(wt$w, value = as.character(cls)), pal = pal, label = if (isG) "Gi*" else "LISA"))
-                else note <- paste0(note, "<p>A map needs coordinates or a boundary file.</p>")
+                else note <- paste0(note, xl("<p>A map needs coordinates or a boundary file.</p>"))
             }
             if (isTRUE(o$scatter)) {
                 zs <- zc / sqrt(sum(zc^2) / n)
@@ -76,17 +77,22 @@ lisaClass <- R6::R6Class(
         },
 
         .plotMap = function(image, ggtheme, theme, ...) {
+            sp_tr_set(self)
             s <- image$state
             if (is.null(s)) return(FALSE)
-            print(sp_map_plot(s$st, ggtheme, discrete = TRUE, palette = stats::setNames(s$pal$cols, s$pal$levs), fill_label = s$label))
+            st <- s$st
+            if (!is.null(st$poly$value)) st$poly$value <- xlv(st$poly$value)
+            if (!is.null(st$value)) st$value <- xlv(st$value)
+            print(sp_map_plot(st, ggtheme, discrete = TRUE, palette = stats::setNames(s$pal$cols, xlv(s$pal$levs)), fill_label = s$label))
             TRUE
         },
 
         .plotScatter = function(image, ggtheme, theme, ...) {
+            sp_tr_set(self)
             s <- image$state
             if (is.null(s)) return(FALSE)
-            p <- sp_scatter_plot(s$z, s$Wz, ggtheme, s$name, cls = s$cls)
-            print(p + ggplot2::scale_colour_manual(values = stats::setNames(s$pal$cols, s$pal$levs), name = NULL, drop = TRUE))
+            p <- sp_scatter_plot(s$z, s$Wz, ggtheme, s$name, cls = xlv(s$cls))
+            print(p + ggplot2::scale_colour_manual(values = stats::setNames(s$pal$cols, xlv(s$pal$levs)), name = NULL, drop = TRUE))
             TRUE
         }
     )

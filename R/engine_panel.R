@@ -1,3 +1,4 @@
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module
 # Spatial panel regression by maximum likelihood (Elhorst, 2003, 2014): fixed effects by the within transformation,
 # the spatial lag of y and of the covariates computed before the transformation, log-determinant T * ln|I - rho W|.
 # Balanced panel stacked time by time (units in the order of the rows and columns of W).
@@ -21,7 +22,7 @@ sp_panel_fit <- function(y, X, W, N, T, model = "sar", effects = "individual", l
     hasWX <- model %in% c("slx", "sdm", "sdem")
     Xa <- X
     if (hasWX) {
-        if (length(lagcols) == 0) stop("Select at least one numeric covariate to lag (a spatially lagged covariate WX).", call. = FALSE)
+        if (length(lagcols) == 0) stop(xl("Select at least one numeric covariate to lag (a spatially lagged covariate WX)."), call. = FALSE)
         WX <- vapply(lagcols, function(j) sp_panel_lag(X[, j], W, N, T), numeric(N * T))
         WX <- matrix(WX, N * T); colnames(WX) <- paste0("W:", colnames(X)[lagcols])
         Xa <- cbind(X, WX)
@@ -33,9 +34,9 @@ sp_panel_fit <- function(y, X, W, N, T, model = "sar", effects = "individual", l
     keep <- apply(Xs, 2, function(v) any(abs(v) > 1e-10))
     if (!all(keep)) {
         bad <- colnames(Xs)[!keep]
-        stop(sprintf("Covariate(s) without variation after removing the fixed effects: %s. Remove them (a time-invariant covariate cannot be estimated with unit fixed effects).", paste(bad, collapse = ", ")), call. = FALSE)
+        stop(sprintf(xl("Covariate(s) without variation after removing the fixed effects: %s. Remove them (a time-invariant covariate cannot be estimated with unit fixed effects)."), paste(bad, collapse = ", ")), call. = FALSE)
     }
-    if (qr(Xs)$rank < ncol(Xs)) stop("The regressors are collinear after removing the fixed effects.", call. = FALSE)
+    if (qr(Xs)$rank < ncol(Xs)) stop(xl("The regressors are collinear after removing the fixed effects."), call. = FALSE)
     out <- list(N = N, T = T, effects = effects, model = model, pnames = colnames(Xs))
     SST <- sum((ys - mean(ys))^2)
     if (model %in% c("ols", "slx")) {

@@ -1,3 +1,4 @@
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module
 # Industrial agglomeration and regional specialisation indices; PPML gravity estimation. Base R only.
 #
 # Input for the indices: a long table region x industry with an employment (or output) value and optionally the number of
@@ -89,7 +90,7 @@ sp_absorb <- function(M, w, fe, tol = 1e-10, maxit = 1000) {
 # X: n x p covariates (no constant when fe is used; a constant is added otherwise). cluster: list of integer vectors (multiway) or NULL.
 sp_ppml <- function(y, X, fe = list(), cluster = NULL, tol = 1e-9, maxit = 100) {
     n <- length(y)
-    if (any(y < 0)) stop("The dependent variable (flow) must not be negative.", call. = FALSE)
+    if (any(y < 0)) stop(xl("The dependent variable (flow) must not be negative."), call. = FALSE)
     keep <- rep(TRUE, n); dropped <- 0
     repeat {                                         # drop observations whose fixed-effect group has only zero flows (separation)
         ch <- FALSE
@@ -101,7 +102,7 @@ sp_ppml <- function(y, X, fe = list(), cluster = NULL, tol = 1e-9, maxit = 100) 
         if (!ch) break
     }
     dropped <- sum(!keep)
-    if (sum(keep) < ncol(X) + 5) stop("Too few observations are left after removing groups with only zero flows.", call. = FALSE)
+    if (sum(keep) < ncol(X) + 5) stop(xl("Too few observations are left after removing groups with only zero flows."), call. = FALSE)
     y <- y[keep]; X <- X[keep, , drop = FALSE]; fe <- lapply(fe, function(g) match(g[keep], unique(g[keep])))
     if (!is.null(cluster)) cluster <- lapply(cluster, function(g) g[keep])
     n <- length(y)
@@ -114,10 +115,10 @@ sp_ppml <- function(y, X, fe = list(), cluster = NULL, tol = 1e-9, maxit = 100) 
         Zd <- sp_absorb(cbind(z, X), w, fe)
         zd <- Zd[, 1]; Xd <- Zd[, -1, drop = FALSE]
         zero <- colnames(X)[apply(Xd, 2, function(v) max(abs(v)) < 1e-8 * (1 + max(abs(X))))]
-        if (length(zero)) stop(sprintf("Covariate(s) absorbed by the fixed effects (they do not vary within the fixed-effect groups): %s.", paste(zero, collapse = ", ")), call. = FALSE)
+        if (length(zero)) stop(sprintf(xl("Covariate(s) absorbed by the fixed effects (they do not vary within the fixed-effect groups): %s."), paste(zero, collapse = ", ")), call. = FALSE)
         XtWX <- crossprod(Xd, Xd * w)
         beta <- tryCatch(solve(XtWX, crossprod(Xd, w * zd)), error = function(e) NULL)
-        if (is.null(beta)) stop("The covariates are collinear (or absorbed by the fixed effects).", call. = FALSE)
+        if (is.null(beta)) stop(xl("The covariates are collinear (or absorbed by the fixed effects)."), call. = FALSE)
         e <- zd - Xd %*% beta
         eta <- as.numeric(z - e); eta <- pmin(eta, 700); mu <- exp(eta)
         d <- dev(mu)

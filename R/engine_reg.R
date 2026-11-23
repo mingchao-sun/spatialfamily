@@ -1,3 +1,4 @@
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module
 # Spatial regression by maximum likelihood (Ord, 1975; Anselin, 1988). Base R and Matrix only.
 #
 # General form:  y = rho W y + X b + u,  u = lambda W u + e,  e ~ N(0, s2 I)
@@ -23,7 +24,7 @@ sp_logdet_engine <- function(W, rowstd, eigen_max = 1500) {
              dld = function(r) sum(Re(-ev / (1 - r * ev))),
              lo = lo + eps * abs(lo), hi = hi - eps * abs(hi), method = "eigenvalues", ev = ev, rs = rowstd)
     } else {
-        if (!rowstd) stop("With more than 1500 units the spatial regression needs row-standardised weights (style W).", call. = FALSE)
+        if (!rowstd) stop(xl("With more than 1500 units the spatial regression needs row-standardised weights (style W)."), call. = FALSE)
         lo <- -0.99; hi <- 0.99
         gr <- seq(lo, hi, length.out = 81)
         I <- Matrix::Diagonal(n)
@@ -52,7 +53,7 @@ sp_lm_tests <- function(y, X, W) {
     RLMerr <- (a - Tr / D * l)^2 / (Tr - Tr^2 / D)
     RLMlag <- (l - a)^2 / (D - Tr)
     SARMA <- LMerr + RLMlag
-    data.frame(test = c("LM error", "LM lag", "Robust LM error", "Robust LM lag", "SARMA (LM)"),
+    data.frame(test = c(xl("LM error"), xl("LM lag"), xl("Robust LM error"), xl("Robust LM lag"), "SARMA (LM)"),
                stat = c(LMerr, LMlag, RLMerr, RLMlag, SARMA), df = c(1, 1, 1, 1, 2),
                p = stats::pchisq(c(LMerr, LMlag, RLMerr, RLMlag, SARMA), c(1, 1, 1, 1, 2), lower.tail = FALSE),
                stringsAsFactors = FALSE)
@@ -67,11 +68,11 @@ sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen
     diag_plain <- if (diag) sp_lm_tests(y, X, W) else NULL          # the LM tests always refer to the plain OLS regression
     hasW <- model %in% c("slx", "sdm", "sdem")
     if (hasW) {
-        if (length(lagcols) == 0) stop("Select at least one numeric covariate to lag (a spatially lagged covariate WX).", call. = FALSE)
+        if (length(lagcols) == 0) stop(xl("Select at least one numeric covariate to lag (a spatially lagged covariate WX)."), call. = FALSE)
         WX <- as.matrix(W %*% X[, lagcols, drop = FALSE]); colnames(WX) <- paste0("W:", pnames[lagcols])
         X <- cbind(X, WX); pnames <- colnames(X)
     }
-    if (qr(X)$rank < ncol(X)) stop("The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged.", call. = FALSE)
+    if (qr(X)$rank < ncol(X)) stop(xl("The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged."), call. = FALSE)
     p <- ncol(X)
     ols <- stats::lm.fit(X, y)
     s2_ols <- sum(ols$residuals^2) / n
@@ -124,7 +125,7 @@ sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen
                                        control = list(factr = 1e3, pgtol = 0)), error = function(e) NULL)
             if (!is.null(r) && (is.null(best) || r$value < best$value)) best <- r
         }
-        if (is.null(best)) stop("The spatial lag + error model did not converge.", call. = FALSE)
+        if (is.null(best)) stop(xl("The spatial lag + error model did not converge."), call. = FALSE)
         rho <- best$par[1]; lam <- best$par[2]
     }
     cc <- conc(rho, lam)

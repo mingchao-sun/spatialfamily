@@ -1,3 +1,4 @@
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module
 # Spatial autocorrelation statistics (global and local). Base R and Matrix only.
 # W is a sparse n x n weights matrix (already styled); x a numeric vector.
 
@@ -26,7 +27,7 @@ sp_perm_p <- function(obs, sims, alt) {
 sp_moran <- function(x, W, inference = "randomisation", alt = "two.sided", nperm = 999, S = sp_S(W)) {
     n <- length(x); S0 <- S$S0; S1 <- S$S1; S2 <- S$S2
     z <- x - mean(x); m2 <- sum(z^2)
-    if (m2 == 0) stop("The variable has no variation.", call. = FALSE)
+    if (m2 == 0) stop(xl("The variable has no variation."), call. = FALSE)
     Wz <- as.numeric(W %*% z)
     I <- (n / S0) * sum(z * Wz) / m2
     EI <- -1 / (n - 1)
@@ -55,7 +56,7 @@ sp_moran <- function(x, W, inference = "randomisation", alt = "two.sided", nperm
 sp_geary <- function(x, W, inference = "randomisation", alt = "two.sided", nperm = 999, S = sp_S(W)) {
     n <- length(x); S0 <- S$S0; S1 <- S$S1; S2 <- S$S2
     z <- x - mean(x); m2 <- sum(z^2)
-    if (m2 == 0) stop("The variable has no variation.", call. = FALSE)
+    if (m2 == 0) stop(xl("The variable has no variation."), call. = FALSE)
     cfun <- function(v) {
         zz <- v - mean(v); Wz <- as.numeric(W %*% v)
         # sum_ij w_ij (v_i - v_j)^2 = sum_i v_i^2 r_i + sum_j v_j^2 c_j - 2 sum_ij w_ij v_i v_j
@@ -86,7 +87,7 @@ sp_geary <- function(x, W, inference = "randomisation", alt = "two.sided", nperm
 
 sp_globalG <- function(x, W, inference = "normality", alt = "two.sided", nperm = 999, S = sp_S(W)) {
     n <- length(x); S0 <- S$S0; S1 <- S$S1; S2 <- S$S2
-    if (any(x < 0)) stop("Getis-Ord G needs a variable without negative values.", call. = FALSE)
+    if (any(x < 0)) stop(xl("Getis-Ord G needs a variable without negative values."), call. = FALSE)
     Gf <- function(v) { den <- sum(v)^2 - sum(v^2); if (den <= 0) NA_real_ else sum(v * as.numeric(W %*% v)) / den - 0 }
     # numerator sum_{i != j} w_ij x_i x_j; the diagonal of W is zero, so the quadratic form is exactly that
     G <- Gf(x); EG <- S0 / (n * (n - 1))
@@ -116,7 +117,7 @@ sp_globalG <- function(x, W, inference = "normality", alt = "two.sided", nperm =
 sp_local_moran <- function(x, W, nperm = 999, alt = "two.sided") {
     n <- length(x)
     z <- x - mean(x); m2 <- sum(z^2) / n
-    if (m2 == 0) stop("The variable has no variation.", call. = FALSE)
+    if (m2 == 0) stop(xl("The variable has no variation."), call. = FALSE)
     Wz <- as.numeric(W %*% z)
     Ii <- z * Wz / m2
     wi <- Matrix::rowSums(W); wi2 <- Matrix::rowSums(W^2)
@@ -147,7 +148,7 @@ sp_local_g <- function(x, B, style = "W", star = TRUE, nperm = 999, alt = "two.s
     Bs <- if (star) B + Matrix::Diagonal(n, ifelse(Matrix::diag(B) == 0, if (style == "B") 1 else 1, 0)) else B
     Ws <- sp_style(Bs, style)
     xbar <- mean(x); s <- sqrt(sum(x^2) / n - xbar^2)
-    if (s == 0) stop("The variable has no variation.", call. = FALSE)
+    if (s == 0) stop(xl("The variable has no variation."), call. = FALSE)
     lag <- as.numeric(Ws %*% x)
     wi <- Matrix::rowSums(Ws); si <- Matrix::rowSums(Ws^2)
     if (star) {

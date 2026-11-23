@@ -1,3 +1,4 @@
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module
 # Difference-in-differences with spatial spillovers: two-way fixed effects, distance rings around treated units, spatially lagged
 # treatment, and standard errors clustered by unit, robust, or Conley spatial HAC (Conley, 1999; Hsiang, 2010). Base R and Matrix.
 
@@ -50,10 +51,10 @@ sp_did_fit <- function(y, X, unit, time, se = "cluster", D = NULL, bw = NULL, la
     Z <- sp_absorb(cbind(y, X), w, fe)
     yd <- Z[, 1]; Xd <- Z[, -1, drop = FALSE]
     zero <- colnames(X)[apply(Xd, 2, function(v) max(abs(v)) < 1e-9 * (1 + max(abs(X))))]
-    if (length(zero)) stop(sprintf("Regressor(s) without variation after removing the fixed effects: %s.", paste(zero, collapse = ", ")), call. = FALSE)
+    if (length(zero)) stop(sprintf(xl("Regressor(s) without variation after removing the fixed effects: %s."), paste(zero, collapse = ", ")), call. = FALSE)
     XtX <- crossprod(Xd)
     beta <- tryCatch(solve(XtX, crossprod(Xd, yd)), error = function(e) NULL)
-    if (is.null(beta)) stop("The regressors are collinear after removing the fixed effects.", call. = FALSE)
+    if (is.null(beta)) stop(xl("The regressors are collinear after removing the fixed effects."), call. = FALSE)
     e <- as.numeric(yd - Xd %*% beta)
     bread <- solve(XtX)
     nunit <- length(unique(unit)); ntime <- length(unique(time))
@@ -71,7 +72,7 @@ sp_did_fit <- function(y, X, unit, time, se = "cluster", D = NULL, bw = NULL, la
         V <- bread %*% (crossprod(score) * adj) %*% bread
         dfres <- n - p - Kfe
     } else {
-        if (is.null(D) || is.null(bw)) stop("Conley standard errors need coordinates and a distance bandwidth.", call. = FALSE)
+        if (is.null(D) || is.null(bw)) stop(xl("Conley standard errors need coordinates and a distance bandwidth."), call. = FALSE)
         tl <- sort(unique(time))
         psi <- lapply(tl, function(t) score[time == t, , drop = FALSE]); uu <- lapply(tl, function(t) unit[time == t])
         meat <- sp_conley_meat(psi, uu, D, bw, lag)
