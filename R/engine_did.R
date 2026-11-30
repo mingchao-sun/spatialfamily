@@ -28,11 +28,12 @@ sp_did_rings <- function(dmin, treat, cuts) {
 
 # Conley spatial HAC meat: sum over periods t, s with |t - s| <= L of Psi_t' K Psi_s, Bartlett kernels in distance and time.
 # psi: list over periods of (N_t x p) score matrices; unit: list of unit indices (rows of D) for each period.
-sp_conley_meat <- function(psi, unit, D, bw, lag) {
+sp_conley_meat <- function(psi, unit, D, bw, lag, tick = NULL) {
     T <- length(psi); p <- ncol(psi[[1]])
     meat <- matrix(0, p, p)
     K <- 1 - D / bw; K[K < 0] <- 0
     for (t in seq_len(T)) {
+        if (!is.null(tick)) tick()
         for (s in max(1, t - lag):min(T, t + lag)) {
             wt <- 1 - abs(t - s) / (lag + 1)
             Kts <- K[unit[[t]], unit[[s]], drop = FALSE]
@@ -44,7 +45,7 @@ sp_conley_meat <- function(psi, unit, D, bw, lag) {
 
 # Two-way fixed effects regression. y: n; X: n x p (no constant); unit, time: integer ids; `D` N x N distances (only for Conley).
 # se: "cluster" (by unit), "robust", "conley" (bandwidth `bw`, serial lag `lag`).
-sp_did_fit <- function(y, X, unit, time, se = "cluster", D = NULL, bw = NULL, lag = 0, effects = "twoway") {
+sp_did_fit <- function(y, X, unit, time, se = "cluster", D = NULL, bw = NULL, lag = 0, effects = "twoway", tick = NULL) {
     n <- length(y); p <- ncol(X)
     fe <- switch(effects, twoway = list(unit, time), unit = list(unit), time = list(time))
     w <- rep(1, n)
@@ -75,7 +76,7 @@ sp_did_fit <- function(y, X, unit, time, se = "cluster", D = NULL, bw = NULL, la
         if (is.null(D) || is.null(bw)) stop(xl("Conley standard errors need coordinates and a distance bandwidth."), call. = FALSE)
         tl <- sort(unique(time))
         psi <- lapply(tl, function(t) score[time == t, , drop = FALSE]); uu <- lapply(tl, function(t) unit[time == t])
-        meat <- sp_conley_meat(psi, uu, D, bw, lag)
+        meat <- sp_conley_meat(psi, uu, D, bw, lag, tick)
         V <- bread %*% meat %*% bread
         dfres <- nunit - 1
     }

@@ -6,6 +6,7 @@ refs:
         year: 1950
         title: 'Notes on continuous stochastic phenomena'
         publisher: 'Biometrika, 37(1/2), 17-23'
+        url: https://doi.org/10.1093/biomet/37.1-2.17
 
     cliff1981:
         type: 'book'
@@ -13,6 +14,7 @@ refs:
         year: 1981
         title: 'Spatial Processes: Models and Applications'
         publisher: 'Pion, London'
+        url: https://openlibrary.org/search?q=spatial+processes+models+and+applications+cliff+ord
 
     anselin1995:
         type: 'article'
@@ -20,6 +22,7 @@ refs:
         year: 1995
         title: 'Local indicators of spatial association: LISA'
         publisher: 'Geographical Analysis, 27(2), 93-115'
+        url: https://doi.org/10.1111/j.1538-4632.1995.tb00338.x
 
     ord1995:
         type: 'article'
@@ -27,6 +30,7 @@ refs:
         year: 1995
         title: 'Local spatial autocorrelation statistics: distributional issues and an application'
         publisher: 'Geographical Analysis, 27(4), 286-306'
+        url: https://doi.org/10.1111/j.1538-4632.1995.tb00912.x
 
     ord1975:
         type: 'article'
@@ -34,6 +38,7 @@ refs:
         year: 1975
         title: 'Estimation methods for models of spatial interaction'
         publisher: 'Journal of the American Statistical Association, 70(349), 120-126'
+        url: https://doi.org/10.1080/01621459.1975.10480272
 
     anselin1988:
         type: 'book'
@@ -41,6 +46,7 @@ refs:
         year: 1988
         title: 'Spatial Econometrics: Methods and Models'
         publisher: 'Kluwer, Dordrecht'
+        url: https://doi.org/10.1007/978-94-015-7799-1
 
     anselin1996:
         type: 'article'
@@ -48,6 +54,7 @@ refs:
         year: 1996
         title: 'Simple diagnostic tests for spatial dependence'
         publisher: 'Regional Science and Urban Economics, 26(1), 77-104'
+        url: https://doi.org/10.1016/0166-0462(95)02111-6
 
     lesage2009:
         type: 'book'
@@ -55,6 +62,7 @@ refs:
         year: 2009
         title: 'Introduction to Spatial Econometrics'
         publisher: 'CRC Press, Boca Raton'
+        url: https://doi.org/10.1201/9781420064254
 
     elhorst2014:
         type: 'book'
@@ -62,6 +70,7 @@ refs:
         year: 2014
         title: 'Spatial Econometrics: From Cross-Sectional Data to Spatial Panels'
         publisher: 'Springer, Heidelberg'
+        url: https://doi.org/10.1007/978-3-642-40340-8
 
     brunsdon1996:
         type: 'article'
@@ -69,13 +78,7 @@ refs:
         year: 1996
         title: 'Geographically weighted regression: a method for exploring spatial nonstationarity'
         publisher: 'Geographical Analysis, 28(4), 281-298'
-
-    gwmodel:
-        type: 'software'
-        author: Gollini, I., Lu, B., Charlton, M., Brunsdon, C., & Harris, P.
-        year: 2015
-        title: 'GWmodel: an R package for exploring spatial heterogeneity using geographically weighted models'
-        publisher: 'Journal of Statistical Software, 63(17), 1-50'
+        url: https://doi.org/10.1111/j.1538-4632.1996.tb00936.x
 
     ellison1997:
         type: 'article'
@@ -83,6 +86,7 @@ refs:
         year: 1997
         title: 'Geographic concentration in U.S. manufacturing industries: a dartboard approach'
         publisher: 'Journal of Political Economy, 105(5), 889-927'
+        url: https://doi.org/10.1086/262098
 
     krugman1991:
         type: 'book'
@@ -90,6 +94,7 @@ refs:
         year: 1991
         title: 'Geography and Trade'
         publisher: 'MIT Press, Cambridge, MA'
+        url: https://mitpress.mit.edu/9780262610865/geography-and-trade/
 
     santossilva2006:
         type: 'article'
@@ -97,6 +102,7 @@ refs:
         year: 2006
         title: 'The log of gravity'
         publisher: 'Review of Economics and Statistics, 88(4), 641-658'
+        url: https://doi.org/10.1162/rest.88.4.641
 
     correia2020:
         type: 'article'
@@ -104,6 +110,7 @@ refs:
         year: 2020
         title: 'Fast Poisson estimation with high-dimensional fixed effects'
         publisher: 'Stata Journal, 20(1), 95-115'
+        url: https://doi.org/10.1177/1536867X20909691
 
     conley1999:
         type: 'article'
@@ -111,6 +118,7 @@ refs:
         year: 1999
         title: 'GMM estimation with cross sectional dependence'
         publisher: 'Journal of Econometrics, 92(1), 1-45'
+        url: https://doi.org/10.1016/S0304-4076(98)00084-0
 
     butts2021:
         type: 'article'
@@ -118,19 +126,6 @@ refs:
         year: 2021
         title: 'Difference-in-differences estimation with spatial spillovers'
         publisher: 'Working paper, arXiv:2105.03737'
-
-    spdep:
-        type: 'software'
-        author: Bivand, R., Pebesma, E., & Gomez-Rubio, V.
-        year: 2013
-        title: 'Applied Spatial Data Analysis with R (R package spdep)'
-        publisher: 'Springer, New York'
-
-    spatialreg:
-        type: 'software'
-        author: Bivand, R., & Piras, G.
-        year: 2015
-        title: 'Comparing implementations of estimation methods for spatial econometrics'
-        publisher: 'Journal of Statistical Software, 63(18), 1-36 (R package spatialreg)'
+        url: https://arxiv.org/abs/2105.03737
 
 ...

@@ -24,25 +24,27 @@ datasets:
       49 neighbourhoods (Anselin, 1988; spdep package). CRIME burglaries and
       vehicle thefts per 1000 households, INC income, HOVAL house value, DISCBD
       distance to the centre, X and Y coordinates. Spatial weights: use the
-      coordinates X, Y, or type sample:columbus.geojson (Boundary file, id field
-      id, queen contiguity) or sample:columbus_edges.csv (Neighbour list file,
-      the textbook weights) in File path, with id as the unit id.
+      coordinates X, Y, or choose columbus.geojson (Boundary file, id field id,
+      queen contiguity) or columbus_edges.csv (Neighbour list file, the textbook
+      weights) from the module's data folder or the GitHub repository, with id
+      as the unit ID.
   - name: 'North Carolina: SIDS by county'
     path: nc_sids.csv
     description: >-
       100 counties (Cressie, 1993; sf package). fips id, lon / lat of the
       centroids, births, sudden infant deaths 1974 and 1979 and non-white
       births. Spatial weights: use the coordinates lon, lat (tick longitude /
-      latitude), or type sample:nc.shp or sample:nc.geojson (Boundary file, id
-      field fips, queen contiguity) in File path, with fips as the unit id.
+      latitude), or choose nc.shp together with nc.dbf, or nc.geojson (Boundary
+      file, id field fips, queen contiguity), with fips as the unit ID.
   - name: 'Spatial panel: simulated, Columbus layout'
     path: columbus_panel.csv
     description: >-
       49 units x 6 periods (long format, unit id id, period time), simulated
       with unit and time effects and a spatial lag (rho = 0.4) on the Columbus
       neighbourhoods; y depends on x1 (1.5) and x2 (-0.8). Use Spatial Panel
-      Regression with the neighbour list sample:columbus_edges.csv, the unit id
-      id and the period time.
+      Regression with the neighbour list file columbus_edges.csv (from the
+      module's data folder or the GitHub repository), the unit ID id and the
+      period time.
   - name: 'Industrial agglomeration: simulated regions and industries'
     path: region_industry.csv
     description: >-
@@ -141,6 +143,6 @@ analyses:
     ns: spatialfamily
     category: analyses
 usesNative: true
-minApp: 1.0.8
+minApp: 28.4.0
 
 ...

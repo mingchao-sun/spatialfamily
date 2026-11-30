@@ -36,6 +36,8 @@ sp_logdet_engine <- function(W, rowstd, eigen_max = 1500) {
 
 # ------------------------------------------------------------- OLS diagnostics --
 
+sp_lm_labels <- function() c(xl("LM error"), xl("LM lag"), xl("Robust LM error"), xl("Robust LM lag"), "SARMA (LM)")
+
 sp_lm_tests <- function(y, X, W) {
     n <- length(y)
     fit <- stats::lm.fit(X, y)
@@ -53,7 +55,7 @@ sp_lm_tests <- function(y, X, W) {
     RLMerr <- (a - Tr / D * l)^2 / (Tr - Tr^2 / D)
     RLMlag <- (l - a)^2 / (D - Tr)
     SARMA <- LMerr + RLMlag
-    data.frame(test = c(xl("LM error"), xl("LM lag"), xl("Robust LM error"), xl("Robust LM lag"), "SARMA (LM)"),
+    data.frame(test = sp_lm_labels(),
                stat = c(LMerr, LMlag, RLMerr, RLMlag, SARMA), df = c(1, 1, 1, 1, 2),
                p = stats::pchisq(c(LMerr, LMlag, RLMerr, RLMlag, SARMA), c(1, 1, 1, 1, 2), lower.tail = FALSE),
                stringsAsFactors = FALSE)
@@ -61,43 +63,27 @@ sp_lm_tests <- function(y, X, W) {
 
 # ------------------------------------------------------------------- the fit ----
 
-sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen_max = 1500, ldeng = NULL, Wy = NULL, diag = TRUE) {
-    n <- length(y)
-    if (is.null(colnames(X))) colnames(X) <- paste0("x", seq_len(ncol(X)))
-    pnames <- colnames(X)
-    diag_plain <- if (diag) sp_lm_tests(y, X, W) else NULL          # the LM tests always refer to the plain OLS regression
-    hasW <- model %in% c("slx", "sdm", "sdem")
-    if (hasW) {
-        if (length(lagcols) == 0) stop(xl("Select at least one numeric covariate to lag (a spatially lagged covariate WX)."), call. = FALSE)
-        WX <- as.matrix(W %*% X[, lagcols, drop = FALSE]); colnames(WX) <- paste0("W:", pnames[lagcols])
-        X <- cbind(X, WX); pnames <- colnames(X)
-    }
-    if (qr(X)$rank < ncol(X)) stop(xl("The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged."), call. = FALSE)
-    p <- ncol(X)
-    ols <- stats::lm.fit(X, y)
+# OLS / SLX: the usual least squares fit with the degrees-of-freedom corrected covariance.
+sp_sreg_ols <- function(y, X, pnames, ols, ll_ols, out) {
+    n <- length(y); p <- ncol(X)
     s2_ols <- sum(ols$residuals^2) / n
-    ll_ols <- -n / 2 * (log(2 * pi * s2_ols) + 1)
-    k_ols <- p + 1
-    out <- list(n = n, pnames = pnames, model = model, X = X, ols = ols, y = y)
-    out$diag <- diag_plain
-    if (model %in% c("ols", "slx")) {
-        XtXi <- solve(crossprod(X)); beta <- as.numeric(ols$coefficients)
-        V <- XtXi * s2_ols * n / (n - p)        # usual OLS covariance (df-corrected)
-        out$coef <- data.frame(term = pnames, est = beta, se = sqrt(diag(V)), stringsAsFactors = FALSE)
-        out$vcov <- V; out$beta <- beta; out$rho <- NA_real_; out$lambda <- NA_real_
-        out$fitted <- as.numeric(X %*% beta); out$resid <- y - out$fitted
-        out$ll <- ll_ols; out$k <- k_ols; out$s2 <- s2_ols; out$dfres <- n - p; out$ldm <- NULL
-        out$sigma <- sqrt(sum(ols$residuals^2) / (n - p))
-        out$coef$z <- out$coef$est / out$coef$se
-        out$coef$p <- 2 * stats::pt(-abs(out$coef$z), n - p)
-        out$stat_name <- "t"
-        out$ll_ols <- ll_ols
-        return(out)
-    }
-    # --- maximum likelihood
-    le <- if (is.null(ldeng)) sp_logdet_engine(W, rowstd, eigen_max) else ldeng
-    out$bounds <- c(le$lo, le$hi); out$ldmethod <- le$method; out$ldeng <- le
-    if (is.null(Wy)) Wy <- as.numeric(W %*% y)          # panel models pass the transformed spatial lag of y
+    XtXi <- solve(crossprod(X)); beta <- as.numeric(ols$coefficients)
+    V <- XtXi * s2_ols * n / (n - p)        # usual OLS covariance (df-corrected)
+    out$coef <- data.frame(term = pnames, est = beta, se = sqrt(diag(V)), stringsAsFactors = FALSE)
+    out$vcov <- V; out$beta <- beta; out$rho <- NA_real_; out$lambda <- NA_real_
+    out$fitted <- as.numeric(X %*% beta); out$resid <- y - out$fitted
+    out$ll <- ll_ols; out$k <- p + 1; out$s2 <- s2_ols; out$dfres <- n - p; out$ldm <- NULL
+    out$sigma <- sqrt(sum(ols$residuals^2) / (n - p))
+    out$coef$z <- out$coef$est / out$coef$se
+    out$coef$p <- 2 * stats::pt(-abs(out$coef$z), n - p)
+    out$stat_name <- "t"
+    out$ll_ols <- ll_ols
+    out
+}
+
+# Concentrated log-likelihood over (rho, lambda) and its maximiser. Returns list(rho, lambda, conc), conc(rho, lam) -> list(ll, beta, s2, e).
+sp_sreg_optim <- function(y, X, W, model, le, Wy) {
+    n <- length(y)
     WX <- as.matrix(W %*% X); WWy <- as.numeric(W %*% Wy)
     useRho <- model %in% c("sar", "sdm", "sac"); useLam <- model %in% c("sem", "sdem", "sac")
     conc <- function(rho, lam) {
@@ -128,15 +114,13 @@ sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen
         if (is.null(best)) stop(xl("The spatial lag + error model did not converge."), call. = FALSE)
         rho <- best$par[1]; lam <- best$par[2]
     }
-    cc <- conc(rho, lam)
-    beta <- cc$beta; s2 <- cc$s2
-    out$rho <- if (useRho) rho else NA_real_; out$lambda <- if (useLam) lam else NA_real_
-    out$ll <- cc$ll; out$s2 <- s2; out$beta <- beta
-    out$hit_bound <- (useRho && (rho - lo < 1e-3 * abs(lo) + 1e-6 || hi - rho < 1e-3 * abs(hi) + 1e-6)) ||
-                     (useLam && (lam - lo < 1e-3 * abs(lo) + 1e-6 || hi - lam < 1e-3 * abs(hi) + 1e-6))
-    # --- covariance from the Hessian of the full log-likelihood
+    list(rho = rho, lambda = lam, conc = conc, WX = WX, useRho = useRho, useLam = useLam)
+}
+
+# Covariance of (rho, lambda, beta, sigma2) from the numerical Hessian of the full log-likelihood (analytic gradient).
+sp_sreg_vcov <- function(y, X, W, Wy, WX, le, pnames, rho, lam, beta, s2, useRho, useLam) {
+    n <- length(y); p <- ncol(X)
     nm <- c(if (useRho) "rho", if (useLam) "lambda", pnames, "sigma2")
-    ir <- if (useRho) 1 else NULL; il <- if (useLam) 1 + useRho else NULL
     nr <- useRho + useLam
     unpack <- function(ph) list(rho = if (useRho) ph[1] else 0, lam = if (useLam) ph[1 + useRho] else 0, b = ph[nr + seq_len(p)], s2 = ph[nr + p + 1])
     fullpieces <- function(ph) {
@@ -165,25 +149,56 @@ sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen
     ph0 <- c(if (useRho) rho, if (useLam) lam, beta, s2)
     H <- tryCatch(stats::optimHess(ph0, negll, neggr), error = function(e) NULL)
     V <- if (!is.null(H)) tryCatch(solve(H), error = function(e) NULL) else NULL
-    if (is.null(V) || any(!is.finite(diag(V))) || any(diag(V) <= 0)) {
-        V <- matrix(NA_real_, length(ph0), length(ph0)); out$vcov_ok <- FALSE
-    } else out$vcov_ok <- TRUE
+    ok <- !(is.null(V) || any(!is.finite(diag(V))) || any(diag(V) <= 0))
+    if (!ok) V <- matrix(NA_real_, length(ph0), length(ph0))
     dimnames(V) <- list(nm, nm)
-    se <- sqrt(diag(V))
-    tab <- data.frame(term = nm, est = ph0, se = se, stringsAsFactors = FALSE)
-    out$vcov <- V
+    list(V = V, ok = ok, est = ph0, nm = nm, nr = nr)
+}
+
+sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen_max = 1500, ldeng = NULL, Wy = NULL, diag = TRUE) {
+    n <- length(y)
+    if (is.null(colnames(X))) colnames(X) <- paste0("x", seq_len(ncol(X)))
+    pnames <- colnames(X)
+    diag_plain <- if (diag) sp_lm_tests(y, X, W) else NULL          # the LM tests always refer to the plain OLS regression
+    if (model %in% c("slx", "sdm", "sdem")) {
+        if (length(lagcols) == 0) stop(xl("Select at least one numeric covariate to lag (a spatially lagged covariate WX)."), call. = FALSE)
+        WXl <- as.matrix(W %*% X[, lagcols, drop = FALSE]); colnames(WXl) <- paste0("W:", pnames[lagcols])
+        X <- cbind(X, WXl); pnames <- colnames(X)
+    }
+    if (qr(X)$rank < ncol(X)) stop(xl("The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged."), call. = FALSE)
+    p <- ncol(X)
+    ols <- stats::lm.fit(X, y)
+    ll_ols <- -n / 2 * (log(2 * pi * (sum(ols$residuals^2) / n)) + 1)
+    out <- list(n = n, pnames = pnames, model = model, X = X, ols = ols, y = y, diag = diag_plain)
+    if (model %in% c("ols", "slx")) return(sp_sreg_ols(y, X, pnames, ols, ll_ols, out))
+    # --- maximum likelihood
+    le <- if (is.null(ldeng)) sp_logdet_engine(W, rowstd, eigen_max) else ldeng
+    out$bounds <- c(le$lo, le$hi); out$ldmethod <- le$method; out$ldeng <- le
+    if (is.null(Wy)) Wy <- as.numeric(W %*% y)          # panel models pass the transformed spatial lag of y
+    op <- sp_sreg_optim(y, X, W, model, le, Wy)
+    rho <- op$rho; lam <- op$lambda; useRho <- op$useRho; useLam <- op$useLam
+    cc <- op$conc(rho, lam)
+    beta <- cc$beta; s2 <- cc$s2
+    lo <- le$lo; hi <- le$hi
+    out$rho <- if (useRho) rho else NA_real_; out$lambda <- if (useLam) lam else NA_real_
+    out$ll <- cc$ll; out$s2 <- s2; out$beta <- beta
+    out$hit_bound <- (useRho && (rho - lo < 1e-3 * abs(lo) + 1e-6 || hi - rho < 1e-3 * abs(hi) + 1e-6)) ||
+                     (useLam && (lam - lo < 1e-3 * abs(lo) + 1e-6 || hi - lam < 1e-3 * abs(hi) + 1e-6))
+    cv <- sp_sreg_vcov(y, X, W, Wy, op$WX, le, pnames, rho, lam, beta, s2, useRho, useLam)
+    out$vcov_ok <- cv$ok; out$vcov <- cv$V
+    tab <- data.frame(term = cv$nm, est = cv$est, se = sqrt(diag(cv$V)), stringsAsFactors = FALSE)
     out$coef <- tab[tab$term != "sigma2", , drop = FALSE]
     out$coef$z <- out$coef$est / out$coef$se
     out$coef$p <- 2 * stats::pnorm(-abs(out$coef$z))
     out$stat_name <- "z"
     out$sigma <- sqrt(s2)
-    out$k <- nr + p + 1
+    out$k <- cv$nr + p + 1
     out$fitted <- as.numeric(X %*% beta) + (if (useRho) rho * Wy else 0)
     out$resid <- y - out$fitted
     out$ll_ols <- ll_ols; out$dfres <- n - p
     # likelihood ratio test of the spatial parameter(s) against OLS
-    out$lr <- 2 * (out$ll - ll_ols); out$lr_df <- nr
-    out$lr_p <- stats::pchisq(out$lr, nr, lower.tail = FALSE)
+    out$lr <- 2 * (out$ll - ll_ols); out$lr_df <- cv$nr
+    out$lr_p <- stats::pchisq(out$lr, cv$nr, lower.tail = FALSE)
     out
 }
 

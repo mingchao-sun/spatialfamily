@@ -167,7 +167,7 @@ sp_read_dbf <- function(path) {
 }
 
 # Polygon shapefile: a list of units, each a list of rings (numeric matrices with columns x, y).
-sp_read_shp <- function(path) {
+sp_read_shp <- function(path, dbf = NULL) {
     con <- file(path, "rb"); on.exit(close(con))
     raw <- readBin(con, "raw", file.info(path)$size)
     if (length(raw) < 100 || readBin(raw[1:4], "integer", size = 4, endian = "big") != 9994L)
@@ -191,9 +191,7 @@ sp_read_shp <- function(path) {
         ends <- c(parts[-1], npt)
         out[[length(out) + 1]] <- lapply(seq_len(np), function(p) pm[(parts[p] + 1):ends[p], , drop = FALSE])
     }
-    dbf <- sub("\\.shp$", ".dbf", path, ignore.case = TRUE)
-    if (!file.exists(dbf)) dbf <- sub("\\.shp$", ".DBF", path)
-    attrs <- if (file.exists(dbf)) sp_read_dbf(dbf) else NULL
+    attrs <- if (!is.null(dbf) && file.exists(dbf)) sp_read_dbf(dbf) else NULL
     if (!is.null(attrs) && nrow(attrs) != length(out)) attrs <- NULL
     list(units = out, attrs = attrs)
 }
@@ -222,19 +220,48 @@ sp_read_geojson <- function(path) {
     list(units = units, attrs = attrs)
 }
 
-sp_read_boundary <- function(path) {
-    if (!file.exists(path)) stop(sprintf(xl("The file was not found: %s"), path), call. = FALSE)
-    ext <- tolower(tools::file_ext(path))
-    b <- if (ext == "shp") sp_read_shp(path) else if (ext %in% c("geojson", "json")) sp_read_geojson(path)
-         else stop(xl("The boundary file must be a shapefile (.shp, with its .dbf next to it) or a GeoJSON file (.geojson / .json)."), call. = FALSE)
+# The files chosen with jamovi's File option: a list of list(path, filename) (a character vector of paths is accepted in scripts).
+sp_norm_files <- function(f) {
+    if (is.null(f) || length(f) == 0) return(list())
+    if (is.character(f)) return(lapply(f, function(p) list(path = p, filename = basename(p))))
+    if (!is.null(names(f))) return(list(f))
+    f
+}
+
+# Picks the main file and, for a shapefile, the .dbf that comes with it. kind: "boundary" or "adjacency".
+sp_pick_files <- function(files, kind) {
+    files <- sp_norm_files(files)
+    ext <- vapply(files, function(f) tolower(tools::file_ext(f$filename)), "")
+    main_ext <- if (kind == "boundary") c("shp", "geojson", "json") else c("csv", "txt", "gal", "gwt")
+    i <- which(ext %in% main_ext)
+    if (length(i) == 0)
+        stop(if (kind == "boundary") xl("Choose a shapefile (.shp together with its .dbf file) or a GeoJSON file (.geojson / .json).")
+             else xl("Choose a neighbour list file (.csv, .txt, .gal or .gwt)."), call. = FALSE)
+    if (length(i) > 1) stop(xl("Choose one boundary or neighbour list file (a shapefile may come with its .dbf file)."), call. = FALSE)
+    main <- files[[i]]
+    dbf <- NULL
+    if (ext[i] == "shp") {
+        j <- which(ext == "dbf")
+        if (length(j) >= 1) {
+            base <- tolower(tools::file_path_sans_ext(main$filename))
+            same <- j[tolower(tools::file_path_sans_ext(vapply(files[j], function(f) f$filename, ""))) == base]
+            dbf <- files[[if (length(same)) same[1] else j[1]]]$path
+        }
+    }
+    list(path = main$path, filename = main$filename, ext = ext[i], dbf = dbf)
+}
+
+sp_read_boundary <- function(fp) {
+    if (is.null(fp$path) || !file.exists(fp$path)) stop(sprintf(xl("The file '%s' needs to be selected again."), fp$filename), call. = FALSE)
+    b <- if (fp$ext == "shp") sp_read_shp(fp$path, fp$dbf) else sp_read_geojson(fp$path)
     if (any(lengths(b$units) == 0)) stop(xl("The boundary file has units without geometry."), call. = FALSE)
     b
 }
 
 # Edge list (csv / txt: from, to [, weight]), GAL or GWT file. Returns a data frame from, to, w (ids as character).
-sp_read_edges <- function(path) {
-    if (!file.exists(path)) stop(sprintf(xl("The file was not found: %s"), path), call. = FALSE)
-    ext <- tolower(tools::file_ext(path))
+sp_read_edges <- function(fp) {
+    path <- fp$path; ext <- fp$ext
+    if (is.null(path) || !file.exists(path)) stop(sprintf(xl("The file '%s' needs to be selected again."), fp$filename), call. = FALSE)
     lines <- readLines(path, warn = FALSE, encoding = "UTF-8")
     lines <- gsub("[\"']", "", lines[nzchar(trimws(lines))])
     if (ext == "gal") {
@@ -314,19 +341,6 @@ sp_contig <- function(units, type = "queen") {
 
 # ---------------------------------------------------------- building weights --
 
-# File paths: surrounding quotes are removed, %VARIABLE% is expanded, and "sample:name" points to the example files installed with the module.
-sp_resolve_path <- function(p) {
-    p <- trimws(gsub('^"|"$', "", trimws(p)))
-    if (grepl("^sample:", p, ignore.case = TRUE)) {
-        f <- sub("^sample:[[:space:]]*", "", p, ignore.case = TRUE)
-        q <- system.file("data", f, package = "spatialfamily")
-        return(if (nzchar(q)) q else file.path("data", f))
-    }
-    m <- regmatches(p, gregexpr("%[A-Za-z_]+%", p))[[1]]
-    for (v in unique(m)) p <- gsub(v, Sys.getenv(substr(v, 2, nchar(v) - 1)), p, fixed = TRUE)
-    p
-}
-
 # Reads the weights options, builds the weights for the rows of `df` (the estimation sample).
 # `s` is a plain list: source, file, idfield, method, k, dband, power, cutoff, order, cumul, symm, lonlat, xvar, yvar, idvar.
 sp_build_weights <- function(df, s) {
@@ -343,13 +357,13 @@ sp_build_weights <- function(df, s) {
         L <- sp_links_coords(xy, s$method, s$k, s$dband, s$power, s$cutoff, lonlat)
         B <- L$B; desc <- paste0(xl("coordinates: "), L$desc)
     } else {
-        if (is.null(s$file) || !nzchar(trimws(s$file))) stop(xl("Enter the path of the file."), call. = FALSE)
-        path <- sp_resolve_path(s$file)
+        if (length(sp_norm_files(s$file)) == 0) stop(xl("Choose the file with the spatial weights."), call. = FALSE)
+        fp <- sp_pick_files(s$file, if (src == "boundary") "boundary" else "adjacency")
         if (is.null(s$idvar)) stop(xl("Select the unit id variable that links the data to the file."), call. = FALSE)
         ids <- as.character(df[[s$idvar]])
         if (anyDuplicated(ids)) stop(sprintf(xl("The id variable has repeated values (e.g. '%s'); the weights need one row per unit."), ids[anyDuplicated(ids)]), call. = FALSE)
         if (src == "boundary") {
-            b <- sp_read_boundary(path)
+            b <- sp_read_boundary(fp)
             fid <- if (nzchar(trimws(s$idfield))) {
                 if (is.null(b$attrs)) stop(xl("The file has no attribute table to read the id field from."), call. = FALSE)
                 if (!trimws(s$idfield) %in% names(b$attrs)) stop(sprintf(xl("The id field '%s' is not in the file. Fields: %s."), trimws(s$idfield), paste(names(b$attrs), collapse = ", ")), call. = FALSE)
@@ -371,7 +385,7 @@ sp_build_weights <- function(df, s) {
             }
             xy <- cent; geom <- units
         } else if (src == "adjacency") {
-            e <- sp_read_edges(path)
+            e <- sp_read_edges(fp)
             fi <- match(e$from, ids); ti <- match(e$to, ids)
             if (all(is.na(fi) | is.na(ti))) stop(xl("None of the ids in the file match the id variable in the data. Check that they use the same codes."), call. = FALSE)
             ok <- !is.na(fi) & !is.na(ti)

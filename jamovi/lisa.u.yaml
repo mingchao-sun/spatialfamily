@@ -16,7 +16,7 @@ children:
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Unit id (needed for files, optional for coordinates)
+            label: Unit ID
             children:
                 - type: VariablesListBox
                   name: idVar
@@ -41,22 +41,13 @@ children:
                   maxItemCount: 1
 
     - type: CollapseBox
-      label: Spatial weights
+      label: Spatial Weights
       collapsed: false
       children:
           - type: ComboBox
             name: wSource
-          - type: TextBox
+          - type: File
             name: wFile
-            label: File path
-            format: string
-            stretchFactor: 1
-            enable: (wSource:boundary || wSource:adjacency)
-          - type: Label
-            label: 'Tip: Shift + right-click the file in File Explorer,'
-            enable: (wSource:boundary || wSource:adjacency)
-          - type: Label
-            label: 'choose Copy as path, then paste it here (or sample:nc.shp).'
             enable: (wSource:boundary || wSource:adjacency)
           - type: TextBox
             name: wIdField
@@ -66,28 +57,35 @@ children:
             enable: (wSource:boundary)
           - type: ComboBox
             name: wMethod
+            enable: (wSource:coords || wSource:boundary)
           - type: TextBox
             name: wK
             label: Number of neighbours (k)
             format: number
+            enable: (wMethod:knn || (wMethod:auto && wSource:coords))
           - type: TextBox
             name: wDist
             label: Distance threshold (0 = automatic)
             format: number
+            enable: (wMethod:dist)
           - type: TextBox
             name: wPower
             label: Distance decay exponent
             format: number
+            enable: (wMethod:idw)
           - type: TextBox
             name: wCutoff
             label: Distance cutoff (0 = none)
             format: number
+            enable: (wMethod:idw)
           - type: TextBox
             name: wOrder
             label: Order of neighbours
             format: number
+            enable: (wSource:adjacency || wMethod:auto || wMethod:knn || wMethod:dist || wMethod:queen || wMethod:rook)
           - type: CheckBox
             name: wCumul
+            enable: (wSource:adjacency || wMethod:auto || wMethod:knn || wMethod:dist || wMethod:queen || wMethod:rook)
           - type: CheckBox
             name: wSymm
           - type: CheckBox
@@ -95,7 +93,7 @@ children:
           - type: ComboBox
             name: wStyle
     - type: CollapseBox
-      label: Statistic and inference
+      label: Statistic and Inference
       collapsed: false
       children:
           - type: ComboBox
@@ -125,7 +123,7 @@ children:
           - type: CheckBox
             name: showUnits
     - type: CollapseBox
-      label: Save to the dataset
+      label: Save to Dataset
       collapsed: true
       children:
           - type: Output
@@ -134,12 +132,6 @@ children:
             name: saveStat
           - type: Output
             name: saveP
-
-    - type: CollapseBox
-      label: Output
-      collapsed: true
-      children:
-          - type: CheckBox
-            name: showGuide
-          - type: CheckBox
-            name: showHelp
+          - type: Output
+            name: savePadj
+            enable: (adjust:fdr || adjust:bonferroni)

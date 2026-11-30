@@ -5,12 +5,19 @@ lisaClass <- R6::R6Class(
     inherit = lisaBase,
     private = list(
 
+        .init = function() {
+            sp_tr_set(self)
+            isG <- self$options$stat %in% c("gistar", "gi")
+            levs <- if (isG) c("Hot spot", "Cold spot", "Not significant") else c("High-High", "Low-Low", "High-Low", "Low-High", "Not significant")
+            ct <- self$results$counts
+            for (l in levs) ct$addRow(rowKey = l, values = list(cls = xl(l)))
+        },
+
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "lisa")
             if (is.null(o$var) || !sp_ready(o)) {
-                res$notes$setContent(sp_ready_msg(o, if (is.null(o$var)) xl("Select a variable and set up the spatial weights. ") else ""))
+                sp_empty(res, sp_ready_msg(o, if (is.null(o$var)) xl("Select a variable and set up the spatial weights. ") else ""))
                 return()
             }
             sp <- sp_guard(sp_sample(self$data, o$var, o))
@@ -19,13 +26,14 @@ lisaClass <- R6::R6Class(
             x <- sp_num(df[[o$var]])
             if (stats::sd(x) == 0) jmvcore::reject(xl("The variable has no variation."), code = "")
             set.seed(o$seed)
+            tick <- function() private$.checkpoint(FALSE)
             isG <- o$stat %in% c("gistar", "gi")
             if (!isG) {
-                li <- sp_guard(sp_local_moran(x, wt$W, o$nperm, "two.sided"))
+                li <- sp_guard(sp_local_moran(x, wt$W, o$nperm, "two.sided", tick))
                 stat <- li$Ii; zst <- li$z; p <- li$p
                 Wz <- li$Wz; zc <- li$zs
             } else {
-                lg <- sp_guard(sp_local_g(x, wt$w$B, o$wStyle, star = identical(o$stat, "gistar"), nperm = o$nperm, alt = "two.sided"))
+                lg <- sp_guard(sp_local_g(x, wt$w$B, o$wStyle, star = identical(o$stat, "gistar"), nperm = o$nperm, alt = "two.sided", tick = tick))
                 stat <- lg$G; zst <- lg$G; p <- lg$p
                 zc <- x - mean(x); Wz <- as.numeric(wt$W %*% zc)
             }
@@ -35,14 +43,14 @@ lisaClass <- R6::R6Class(
             levs <- if (isG) c("Hot spot", "Cold spot", "Not significant") else c("High-High", "Low-Low", "High-Low", "Low-High", "Not significant")
             cls <- factor(cls, levels = levs)
 
-            note <- sp_weights_note(wt, sp$n_drop)
-            note <- paste0(note, sprintf(xl("<p>%s, %d permutations (conditional on each unit's own value), significance level %s%s.</p>"),
-                switch(o$stat, localmoran = xl("Local Moran's I"), gistar = xl("Getis-Ord Gi*"), gi = xl("Getis-Ord Gi")), o$nperm, o$alpha,
+            sp_weights_notices(self, wt, sp$n_drop)
+            statname <- switch(o$stat, localmoran = xl("Local Moran's I"), gistar = xl("Getis-Ord Gi*"), gi = xl("Getis-Ord Gi"))
+            sp_notice(self, ".method", sprintf(xl("%s, %d permutations (conditional on each unit's own value), significance level %s%s."), statname, o$nperm, o$alpha,
                 switch(o$adjust, none = xl(", no multiple-testing adjustment"), fdr = xl(", Benjamini-Hochberg false discovery rate"), bonferroni = xl(", Bonferroni adjustment"))))
 
-            ct <- res$counts; ct$deleteRows()
+            ct <- res$counts
             tab <- table(cls)
-            for (l in levs) ct$addRow(rowKey = l, values = list(cls = xl(l), n = as.integer(tab[[l]]), pct = 100 * as.numeric(tab[[l]]) / n))
+            for (l in levs) ct$setRow(rowKey = l, values = list(n = as.integer(tab[[l]]), pct = 100 * as.numeric(tab[[l]]) / n))
 
             if (isTRUE(o$showUnits)) {
                 ut <- res$units; ut$deleteRows()
@@ -54,14 +62,13 @@ lisaClass <- R6::R6Class(
 
             pal <- list(levs = levs, cols = unname(sp_cols_lisa[levs]))     # unnamed vectors: jamovi's state storage may drop names
             if (isTRUE(o$map)) {
-                if (!is.null(wt$w$xy)) res$clusterMap$setState(list(st = sp_map_state(wt$w, value = as.character(cls)), pal = pal, label = if (isG) "Gi*" else "LISA"))
-                else note <- paste0(note, xl("<p>A map needs coordinates or a boundary file.</p>"))
+                if (!is.null(wt$w$xy)) res$clusterMap$setState(list(st = sp_map_state(wt$w, value = as.character(cls)), pal = pal, label = switch(o$stat, localmoran = "LISA", gistar = "Gi*", gi = "Gi")))
+                else sp_notice(self, ".nomap", xl("A map needs coordinates or a boundary file."))
             }
             if (isTRUE(o$scatter)) {
                 zs <- zc / sqrt(sum(zc^2) / n)
                 res$scatterPlot$setState(list(z = zs, Wz = as.numeric(wt$W %*% zs), cls = as.character(cls), name = o$var, pal = pal))
             }
-            res$notes$setContent(note)
 
             code <- c("Not significant" = 0, "High-High" = 1, "Hot spot" = 1, "Low-Low" = 2, "Cold spot" = 2, "Low-High" = 3, "High-Low" = 4)
             rn <- rownames(df)
@@ -69,10 +76,13 @@ lisaClass <- R6::R6Class(
                 res$saveCluster$setRowNums(rn); res$saveCluster$setValues(as.integer(code[as.character(cls)]))
             }
             if (isTRUE(o$saveStat) && res$saveStat$isNotFilled()) {
-                res$saveStat$setRowNums(rn); res$saveStat$setValues(as.numeric(zst))
+                res$saveStat$setRowNums(rn); res$saveStat$setValues(as.numeric(stat))          # I_i for local Moran, the z-score for Gi and Gi*
             }
             if (isTRUE(o$saveP) && res$saveP$isNotFilled()) {
-                res$saveP$setRowNums(rn); res$saveP$setValues(as.numeric(padj))
+                res$saveP$setRowNums(rn); res$saveP$setValues(as.numeric(p))                   # permutation p-value, not adjusted
+            }
+            if (isTRUE(o$savePadj) && res$savePadj$isNotFilled()) {
+                res$savePadj$setRowNums(rn); res$savePadj$setValues(as.numeric(padj))
             }
         },
 
@@ -97,3 +107,4 @@ lisaClass <- R6::R6Class(
         }
     )
 )
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module

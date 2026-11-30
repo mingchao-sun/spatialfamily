@@ -32,12 +32,13 @@ sp_gwr_bw_i <- function(d, bw, adaptive) {
 }
 
 # One pass: coefficients, hat diagonal, fitted values. `full` also returns standard-error ingredients, tr(S'S) and local R2.
-sp_gwr_pass <- function(y, X, D, bw, adaptive, kernel, full = FALSE) {
+sp_gwr_pass <- function(y, X, D, bw, adaptive, kernel, full = FALSE, tick = NULL) {
     n <- length(y); p <- ncol(X)
     beta <- matrix(NA_real_, n, p); sii <- numeric(n); yhat <- numeric(n)
     cc <- if (full) matrix(NA_real_, n, p) else NULL
     stS <- numeric(n); r2 <- numeric(n)
     for (i in seq_len(n)) {
+        if (!is.null(tick) && i %% 20 == 0) tick()
         di <- D[i, ]
         b <- sp_gwr_bw_i(di, bw, adaptive)
         w <- sp_gwr_weights(di, b, kernel)
@@ -65,9 +66,10 @@ sp_gwr_aicc <- function(y, yhat, trS) {
     2 * n * log(sqrt(rss / n)) + n * log(2 * pi) + n * (n + trS) / (n - 2 - trS)
 }
 
-sp_gwr_cv <- function(y, X, D, bw, adaptive, kernel) {
+sp_gwr_cv <- function(y, X, D, bw, adaptive, kernel, tick = NULL) {
     n <- length(y); p <- ncol(X); cv <- 0
     for (i in seq_len(n)) {
+        if (!is.null(tick) && i %% 20 == 0) tick()
         di <- D[i, ]; w <- sp_gwr_weights(di, sp_gwr_bw_i(di, bw, adaptive), kernel); w[i] <- 0
         if (sum(w > 0) <= p) return(Inf)
         XtW <- t(X * w); bi <- tryCatch(solve(XtW %*% X, XtW %*% y), error = function(e) NULL)
@@ -78,11 +80,12 @@ sp_gwr_cv <- function(y, X, D, bw, adaptive, kernel) {
 }
 
 # Bandwidth selection by golden-section search on the AICc (or the cross-validation score).
-sp_gwr_select <- function(y, X, D, adaptive, kernel, criterion = "aicc") {
+sp_gwr_select <- function(y, X, D, adaptive, kernel, criterion = "aicc", tick = NULL) {
     n <- length(y); p <- ncol(X)
     score <- function(bw) {
-        if (criterion == "cv") return(sp_gwr_cv(y, X, D, bw, adaptive, kernel))
-        r <- sp_gwr_pass(y, X, D, bw, adaptive, kernel)
+        if (!is.null(tick)) tick()
+        if (criterion == "cv") return(sp_gwr_cv(y, X, D, bw, adaptive, kernel, tick))
+        r <- sp_gwr_pass(y, X, D, bw, adaptive, kernel, tick = tick)
         if (is.null(r)) Inf else sp_gwr_aicc(y, r$yhat, sum(r$sii))
     }
     if (adaptive) { lo <- max(p + 2, 5); hi <- n } else {
@@ -97,14 +100,14 @@ sp_gwr_select <- function(y, X, D, adaptive, kernel, criterion = "aicc") {
     list(bw = bw, score = score(bw))
 }
 
-sp_gwr <- function(y, X, xy, lonlat = FALSE, kernel = "bisquare", adaptive = TRUE, bw = NULL, criterion = "aicc") {
+sp_gwr <- function(y, X, xy, lonlat = FALSE, kernel = "bisquare", adaptive = TRUE, bw = NULL, criterion = "aicc", tick = NULL) {
     n <- length(y); p <- ncol(X)
     D <- sp_dist_matrix(xy, lonlat)
     if (is.null(bw)) {
-        sel <- sp_gwr_select(y, X, D, adaptive, kernel, criterion)
+        sel <- sp_gwr_select(y, X, D, adaptive, kernel, criterion, tick)
         bw <- sel$bw
     } else sel <- NULL
-    r <- sp_gwr_pass(y, X, D, bw, adaptive, kernel, full = TRUE)
+    r <- sp_gwr_pass(y, X, D, bw, adaptive, kernel, full = TRUE, tick = tick)
     if (is.null(r)) stop(xl("The bandwidth is too small: a local regression has too few observations with positive weight. Increase the bandwidth."), call. = FALSE)
     trS <- sum(r$sii); trStS <- sum(r$stS)
     rss <- sum((y - r$yhat)^2)

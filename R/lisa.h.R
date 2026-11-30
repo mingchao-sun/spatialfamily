@@ -11,7 +11,7 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             xVar = NULL,
             yVar = NULL,
             wSource = "coords",
-            wFile = "",
+            wFile = NULL,
             wIdField = "",
             wMethod = "auto",
             wK = 5,
@@ -23,8 +23,6 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
-            showGuide = FALSE,
-            showHelp = FALSE,
             stat = "localmoran",
             nperm = 999,
             seed = 1,
@@ -76,10 +74,19 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "boundary",
                     "adjacency"),
                 default="coords")
-            private$..wFile <- jmvcore::OptionString$new(
+            private$..wFile <- jmvcore::OptionFile$new(
                 "wFile",
                 wFile,
-                default="")
+                multiple=TRUE,
+                extensions=list(
+                    "shp",
+                    "dbf",
+                    "geojson",
+                    "json",
+                    "csv",
+                    "txt",
+                    "gal",
+                    "gwt"))
             private$..wIdField <- jmvcore::OptionString$new(
                 "wIdField",
                 wIdField,
@@ -110,7 +117,7 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "wPower",
                 wPower,
                 default=1,
-                min=0)
+                min=0.01)
             private$..wCutoff <- jmvcore::OptionNumber$new(
                 "wCutoff",
                 wCutoff,
@@ -142,14 +149,6 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
-            private$..showGuide <- jmvcore::OptionBool$new(
-                "showGuide",
-                showGuide,
-                default=FALSE)
-            private$..showHelp <- jmvcore::OptionBool$new(
-                "showHelp",
-                showHelp,
-                default=FALSE)
             private$..stat <- jmvcore::OptionList$new(
                 "stat",
                 stat,
@@ -201,6 +200,8 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "saveStat")
             private$..saveP <- jmvcore::OptionOutput$new(
                 "saveP")
+            private$..savePadj <- jmvcore::OptionOutput$new(
+                "savePadj")
 
             self$.addOption(private$..var)
             self$.addOption(private$..idVar)
@@ -219,8 +220,6 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
-            self$.addOption(private$..showGuide)
-            self$.addOption(private$..showHelp)
             self$.addOption(private$..stat)
             self$.addOption(private$..nperm)
             self$.addOption(private$..seed)
@@ -232,6 +231,7 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..saveCluster)
             self$.addOption(private$..saveStat)
             self$.addOption(private$..saveP)
+            self$.addOption(private$..savePadj)
         }),
     active = list(
         var = function() private$..var$value,
@@ -251,8 +251,6 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
-        showGuide = function() private$..showGuide$value,
-        showHelp = function() private$..showHelp$value,
         stat = function() private$..stat$value,
         nperm = function() private$..nperm$value,
         seed = function() private$..seed$value,
@@ -263,7 +261,8 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         scatter = function() private$..scatter$value,
         saveCluster = function() private$..saveCluster$value,
         saveStat = function() private$..saveStat$value,
-        saveP = function() private$..saveP$value),
+        saveP = function() private$..saveP$value,
+        savePadj = function() private$..savePadj$value),
     private = list(
         ..var = NA,
         ..idVar = NA,
@@ -282,8 +281,6 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
-        ..showGuide = NA,
-        ..showHelp = NA,
         ..stat = NA,
         ..nperm = NA,
         ..seed = NA,
@@ -294,15 +291,14 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..scatter = NA,
         ..saveCluster = NA,
         ..saveStat = NA,
-        ..saveP = NA)
+        ..saveP = NA,
+        ..savePadj = NA)
 )
 
 lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "lisaResults",
     inherit = jmvcore::Group,
     active = list(
-        guide = function() private$.items[["guide"]],
-        helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         counts = function() private$.items[["counts"]],
         units = function() private$.items[["units"]],
@@ -310,7 +306,8 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         scatterPlot = function() private$.items[["scatterPlot"]],
         saveCluster = function() private$.items[["saveCluster"]],
         saveStat = function() private$.items[["saveStat"]],
-        saveP = function() private$.items[["saveP"]]),
+        saveP = function() private$.items[["saveP"]],
+        savePadj = function() private$.items[["savePadj"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -320,19 +317,9 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Local Spatial Autocorrelation")
             self$add(jmvcore::Html$new(
                 options=options,
-                name="guide",
-                title="Data and setup guide",
-                visible="(showGuide)"))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="helpText",
-                title="Method notes",
-                visible="(showHelp)"))
-            self$add(jmvcore::Html$new(
-                options=options,
                 name="notes",
                 title="Notes",
-                visible=TRUE))
+                visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="counts",
@@ -539,7 +526,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="saveStat",
                 title="Local statistic",
                 varTitle="Local statistic",
-                varDescription="Local Moran's I or Getis-Ord z-score",
+                varDescription="Local Moran's I (the Getis-Ord z-score for Gi and Gi*)",
                 measureType="continuous",
                 clearWith=list(
                     "idVar",
@@ -569,7 +556,37 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="saveP",
                 title="Pseudo p-value",
                 varTitle="Local p-value",
-                varDescription="Permutation pseudo p-value of the local statistic",
+                varDescription="Permutation pseudo p-value of the local statistic (not adjusted for multiple testing)",
+                measureType="continuous",
+                clearWith=list(
+                    "idVar",
+                    "xVar",
+                    "yVar",
+                    "wSource",
+                    "wFile",
+                    "wIdField",
+                    "wMethod",
+                    "wK",
+                    "wDist",
+                    "wPower",
+                    "wCutoff",
+                    "wOrder",
+                    "wCumul",
+                    "wSymm",
+                    "wLonLat",
+                    "wStyle",
+                    "var",
+                    "stat",
+                    "nperm",
+                    "seed",
+                    "alpha",
+                    "adjust")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="savePadj",
+                title="Adjusted p-value",
+                varTitle="Local p-value (adjusted)",
+                varDescription="Permutation pseudo p-value adjusted for multiple testing (false discovery rate or Bonferroni, as chosen)",
                 measureType="continuous",
                 clearWith=list(
                     "idVar",
@@ -637,8 +654,6 @@ lisaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
-#' @param showGuide .
-#' @param showHelp .
 #' @param stat .
 #' @param nperm .
 #' @param seed .
@@ -649,8 +664,6 @@ lisaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param scatter .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$guide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$counts} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$units} \tab \tab \tab \tab \tab a table \cr
@@ -659,6 +672,7 @@ lisaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$saveCluster} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$saveStat} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$saveP} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$savePadj} \tab \tab \tab \tab \tab an output \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
@@ -675,7 +689,7 @@ lisa <- function(
     xVar,
     yVar,
     wSource = "coords",
-    wFile = "",
+    wFile = NULL,
     wIdField = "",
     wMethod = "auto",
     wK = 5,
@@ -687,8 +701,6 @@ lisa <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
-    showGuide = FALSE,
-    showHelp = FALSE,
     stat = "localmoran",
     nperm = 999,
     seed = 1,
@@ -732,8 +744,6 @@ lisa <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
-        showGuide = showGuide,
-        showHelp = showHelp,
         stat = stat,
         nperm = nperm,
         seed = seed,

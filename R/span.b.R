@@ -24,12 +24,21 @@ spanClass <- R6::R6Class(
     inherit = spanBase,
     private = list(
 
+        .init = function() {
+            sp_tr_set(self)
+            o <- self$options; res <- self$results
+            sp_ci_title(res$coef, o$level)
+            rows <- c(N = xl("Units"), T = xl("Periods"), n = xl("Observations"), ll = xl("Log-likelihood (within-transformed data)"), aic = "AIC", bic = "BIC",
+                      sigma = xl("Residual standard deviation"), r2 = xl("R-squared of the transformed model"))
+            if (o$model %in% c("sar", "sem", "sdm", "sdem")) rows <- c(rows, lr = sprintf(xl("Likelihood ratio test against the non-spatial model (%d df)"), 1))
+            for (k in names(rows)) res$fit$addRow(rowKey = k, values = list(item = rows[[k]]))
+        },
+
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "span")
             if (is.null(o$dep) || length(c(o$covs, o$noLag)) == 0 || is.null(o$timeVar) || is.null(o$idVar) || !sp_ready(o)) {
-                res$notes$setContent(sp_ready_msg(o, xl("Select a dependent variable, covariates, the unit id and the time period, and set up the spatial weights. ")))
+                sp_empty(res, sp_ready_msg(o, xl("Select a dependent variable, covariates, the unit ID and the time period, and set up the spatial weights. ")))
                 return()
             }
             model <- o$model; eff <- o$panelEffects
@@ -42,22 +51,20 @@ spanClass <- R6::R6Class(
             first <- df[match(pd$units, as.character(df[[o$idVar]])), , drop = FALSE]
             wt <- sp_guard(sp_weights(first, o))
             W <- wt$W
-            sm <- sp_summary(wt$w$B)
             dz <- sp_guard(sp_design(df, o$covs, o$noLag))
             X <- dz$X[, -1, drop = FALSE]; lagcols <- dz$lagcols - 1
             y <- sp_num(df[[o$dep]])
             if (!identical(o$wStyle, "W") && N > 1500) jmvcore::reject(xl("With more than 1500 units the spatial regression needs row-standardised weights."), code = "")
 
-            note <- sp_weights_note(wt, 0)
-            note <- paste0(note, sprintf(xl("<p>Balanced panel: %d units x %d periods = %d observations.%s</p>"), N, T, N * T,
-                if (pd$n_unit_drop > 0 || sp$n_drop > 0) sprintf(xl(" %d unit(s) not observed in every period and %d row(s) with missing values were dropped."), pd$n_unit_drop, sp$n_drop) else ""))
-            if (sm$islands > 0) note <- paste0(note, xl("<p><b>Warning:</b> units without neighbours are in the sample.</p>"))
+            sm <- sp_weights_notices(self, wt, 0)
+            sp_notice(self, ".panel", sprintf(xl("Balanced panel: %d units x %d periods = %d observations."), N, T, N * T))
+            if (pd$n_unit_drop > 0 || sp$n_drop > 0)
+                sp_notice(self, ".paneldrop", sprintf(xl("%d unit(s) not observed in every period and %d row(s) with missing values were dropped."), pd$n_unit_drop, sp$n_drop))
             fit <- sp_guard(sp_panel_fit(y, X, W, N, T, model, eff, lagcols, wt$rowstd))
-            if (isFALSE(fit$vcov_ok)) note <- paste0(note, xl("<p><b>Warning:</b> the covariance matrix could not be computed; standard errors are missing.</p>"))
-            if (isTRUE(fit$hit_bound)) note <- paste0(note, xl("<p><b>Warning:</b> a spatial parameter is at the edge of its admissible range; check the weights.</p>"))
-            note <- paste0(note, sprintf(xl("<p>%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.</p>"),
+            if (isFALSE(fit$vcov_ok)) sp_notice(self, ".vcov", xl("The covariance matrix could not be computed; standard errors are missing."), "warning")
+            if (isTRUE(fit$hit_bound)) sp_notice(self, ".bound", xl("A spatial parameter is at the edge of its admissible range; check the weights."), "warning")
+            sp_notice(self, ".ml", sprintf(xl("%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation."),
                 switch(eff, individual = xl("Unit fixed effects"), time = xl("Time fixed effects"), twoway = xl("Unit and time fixed effects"), none = xl("Pooled model with a constant"))))
-            res$notes$setContent(note)
 
             cf <- fit$coef
             q <- if (identical(fit$stat_name, "t")) stats::qt(1 - (1 - o$level / 100) / 2, fit$dfres) else stats::qnorm(1 - (1 - o$level / 100) / 2)
@@ -72,12 +79,11 @@ spanClass <- R6::R6Class(
             tb$setNote("n", sprintf(xl("Dependent variable: %s. The statistic is %s."), o$dep, if (identical(fit$stat_name, "t")) xl("t (degrees of freedom net of the fixed effects)") else xl("z (asymptotic)")))
 
             nobs <- N * T; ll <- fit$ll; k <- fit$k
-            ft <- res$fit; ft$deleteRows()
-            addf <- function(key, label, v, p = NULL) ft$addRow(rowKey = key, values = list(item = label, value = v, p = if (is.null(p)) NA else p))
-            addf("N", xl("Units"), N); addf("T", xl("Periods"), T); addf("n", xl("Observations"), nobs)
-            addf("ll", xl("Log-likelihood (within-transformed data)"), ll); addf("aic", "AIC", -2 * ll + 2 * k); addf("bic", "BIC", -2 * ll + k * log(nobs))
-            addf("sigma", xl("Residual standard deviation"), fit$sigma); addf("r2", xl("R-squared of the transformed model"), fit$r2w)
-            if (!is.null(fit$lr)) addf("lr", sprintf(xl("Likelihood ratio test against the non-spatial model (%d df)"), fit$lr_df), fit$lr, fit$lr_p)
+            ft <- res$fit
+            setf <- function(key, v, p = NULL) ft$setRow(rowKey = key, values = list(value = v, p = if (is.null(p)) NA else p))
+            setf("N", N); setf("T", T); setf("n", nobs); setf("ll", ll); setf("aic", -2 * ll + 2 * k); setf("bic", -2 * ll + k * log(nobs))
+            setf("sigma", fit$sigma); setf("r2", fit$r2w)
+            if (!is.null(fit$lr)) setf("lr", fit$lr, fit$lr_p)
 
             if (isTRUE(o$showEffects)) {
                 et <- res$effectsTable; et$deleteRows()
@@ -121,3 +127,4 @@ spanClass <- R6::R6Class(
         }
     )
 )
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module

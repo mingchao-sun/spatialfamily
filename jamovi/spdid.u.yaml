@@ -16,7 +16,7 @@ children:
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Treatment (1 when the unit is treated in the period)
+            label: Treatment (1 When the Unit Is Treated)
             children:
                 - type: VariablesListBox
                   name: treat
@@ -24,14 +24,14 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Covariates (optional)
+            label: Covariates (Optional)
             children:
                 - type: VariablesListBox
                   name: covs
                   isTarget: true
                   height: small
           - type: TargetLayoutBox
-            label: Time period
+            label: Time Period
             children:
                 - type: VariablesListBox
                   name: timeVar
@@ -39,7 +39,7 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Unit id
+            label: Unit ID
             children:
                 - type: VariablesListBox
                   name: idVar
@@ -64,22 +64,13 @@ children:
                   maxItemCount: 1
 
     - type: CollapseBox
-      label: Spatial weights
+      label: Spatial Weights
       collapsed: false
       children:
           - type: ComboBox
             name: wSource
-          - type: TextBox
+          - type: File
             name: wFile
-            label: File path
-            format: string
-            stretchFactor: 1
-            enable: (wSource:boundary || wSource:adjacency)
-          - type: Label
-            label: 'Tip: Shift + right-click the file in File Explorer,'
-            enable: (wSource:boundary || wSource:adjacency)
-          - type: Label
-            label: 'choose Copy as path, then paste it here (or sample:nc.shp).'
             enable: (wSource:boundary || wSource:adjacency)
           - type: TextBox
             name: wIdField
@@ -89,28 +80,35 @@ children:
             enable: (wSource:boundary)
           - type: ComboBox
             name: wMethod
+            enable: (wSource:coords || wSource:boundary)
           - type: TextBox
             name: wK
             label: Number of neighbours (k)
             format: number
+            enable: (wMethod:knn || (wMethod:auto && wSource:coords))
           - type: TextBox
             name: wDist
             label: Distance threshold (0 = automatic)
             format: number
+            enable: (wMethod:dist)
           - type: TextBox
             name: wPower
             label: Distance decay exponent
             format: number
+            enable: (wMethod:idw)
           - type: TextBox
             name: wCutoff
             label: Distance cutoff (0 = none)
             format: number
+            enable: (wMethod:idw)
           - type: TextBox
             name: wOrder
             label: Order of neighbours
             format: number
+            enable: (wSource:adjacency || wMethod:auto || wMethod:knn || wMethod:dist || wMethod:queen || wMethod:rook)
           - type: CheckBox
             name: wCumul
+            enable: (wSource:adjacency || wMethod:auto || wMethod:knn || wMethod:dist || wMethod:queen || wMethod:rook)
           - type: CheckBox
             name: wSymm
           - type: CheckBox
@@ -150,12 +148,3 @@ children:
             name: level
             label: Confidence level (%)
             format: number
-
-    - type: CollapseBox
-      label: Output
-      collapsed: true
-      children:
-          - type: CheckBox
-            name: showGuide
-          - type: CheckBox
-            name: showHelp

@@ -16,16 +16,16 @@
 | **空間 DID（波及）** | 双方向固定効果 DID、処置単位の周りの距離リング、空間ラグ処置、共変量；単位でクラスター、頑健、または Conley 空間 HAC 標準誤差。 |
 | **空間回帰** | OLS、SLX、SAR（ラグ）、SEM（誤差）、SDM（ダービン）、SDEM、SAC を最尤法で推定；OLS 残差の LM 検定（誤差、ラグ、頑健、SARMA）；平均の直接・間接・総効果（シミュレーション標準誤差）；残差の Moran の I；7 モデルを対数尤度・AIC・BIC で比較；予測値と残差の保存。 |
 
-各分析の出力には「方法の説明」と「データと設定ガイド」があります。
+各分析の「データと設定ガイド」と「手法の説明」はドキュメントにあります：[English](docs/en/README.md)、[日本語](docs/ja/README.md)、[中文](docs/zh/README.md)。
 
 ## ウェイトの入力元
 - **座標**：数値列 2 つ。経緯度の場合は「経度／緯度」にチェック（大圏距離、km）。
-- **境界ファイル**：ポリゴンの shapefile（`.shp` と同じフォルダの `.dbf`）または GeoJSON。パスを入力し、データの id 列と、ファイル内の id フィールド名を指定します。
-- **隣接リストファイル**：1 行 1 リンク（`from,to` または `from,to,weight`）、または GAL／GWT ファイル。id はデータの id 列と一致させてください。
-- モジュール付属のサンプルは `sample:columbus.geojson`、`sample:columbus_edges.csv`、`sample:nc.shp`、`sample:nc.geojson` で指定できます。
+- **境界ファイル**：ポリゴンの shapefile または GeoJSON を、ファイル選択ボタンで選びます（shapefile は `.shp` と `.dbf` を一緒に選択）。データの id 列と、ファイル内の id フィールド名を指定します。
+- **隣接リストファイル**：1 行 1 リンク（`from,to` または `from,to,weight`）、または GAL／GWT ファイルを、ファイル選択ボタンで選びます。id はデータの id 列と一致させてください。
+- 選んだファイルは jamovi のセッションにコピーされるので、jamovi Cloud でも使え、`.omv` ファイルの中に保存されます。サンプルファイル（`columbus.geojson`、`columbus_edges.csv`、`nc.dbf` を伴う `nc.shp`、`nc.geojson`）はこのリポジトリの [`data`](data) フォルダにあります。ダウンロードしてお試しください。
 
 ## 検証
-エンジンは base R と Matrix のみで書かれ、R パッケージ `spdep`、`spatialreg` と照合済みです（`tests/reference.R`）：Moran の I、Geary の C、大域 G の分散と p 値、局所 Moran（Ii、E、Var、z）、Gi と Gi\*、LM 検定、SAR/SEM/SDM/SDEM/SAC/SLX の最尤推定（対数尤度、係数、rho、lambda、観測情報標準誤差）と直接・間接効果が表示精度で一致します。`tests/weights_ref.R` は shapefile／GeoJSON の読み込み、クイーン／ルーク隣接、高次隣接、k 近傍、距離帯、GAL の読み込みを `spdep` と `sf` に照合します。さらに `splm`、`GWmodel`、`fixest` および Stata 19（`spregress`、`spxtregress`、`ppmlhdfe`、`reghdfe`）と一致することを確認済みです。サンプルデータ：Columbus 市の近隣犯罪（49 単位）、ノースカロライナ州の郡別 SIDS（100 郡）、およびシミュレーションの空間パネル、地域別産業雇用、二国間貿易、波及 DID。
+エンジンは base R と Matrix のみで書かれ、R パッケージ `spdep`、`spatialreg` と照合済みです（`tests/testthat/`）：Moran の I、Geary の C、大域 G の分散と p 値、局所 Moran（Ii、E、Var、z）、Gi と Gi\*、LM 検定、SAR/SEM/SDM/SDEM/SAC/SLX の最尤推定（対数尤度、係数、rho、lambda、観測情報標準誤差）と直接・間接効果が表示精度で一致します。`tests/testthat/` は shapefile／GeoJSON の読み込み、クイーン／ルーク隣接、高次隣接、k 近傍、距離帯、GAL の読み込みを `spdep` と `sf` に照合します。さらに `splm`、`GWmodel`、`fixest` および Stata 19（`spregress`、`spxtregress`、`ppmlhdfe`、`reghdfe`）と一致することを確認済みです。サンプルデータ：Columbus 市の近隣犯罪（49 単位）、ノースカロライナ州の郡別 SIDS（100 郡）、およびシミュレーションの空間パネル、地域別産業雇用、二国間貿易、波及 DID。
 
 ## 制限
 空間パネルは均衡パネルと固定効果のみ（変量効果・動学パネルなし）。GWR は 4000 単位まで、非定常性のモンテカルロ検定はありません。空間 RD は `rdfamily` の地理 RD を使ってください。Duranton-Overman の距離ベース集積指標（事業所座標が必要）は含まれません。1500 単位を超える空間回帰は行基準化ウェイトが必要です。jamovi にはインタラクティブな地図がないため地図は静止画です。ポリゴンの shapefile と GeoJSON のみ読み込めます。

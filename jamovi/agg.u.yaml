@@ -25,7 +25,7 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Employment (or output)
+            label: Employment (or Output)
             children:
                 - type: VariablesListBox
                   name: value
@@ -33,7 +33,7 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Number of establishments (optional)
+            label: Number of Establishments (Optional)
             children:
                 - type: VariablesListBox
                   name: firms
@@ -49,17 +49,8 @@ children:
           - type: ComboBox
             name: sortBy
     - type: CollapseBox
-      label: Save to the dataset
+      label: Save to Dataset
       collapsed: true
       children:
           - type: Output
             name: saveLQ
-
-    - type: CollapseBox
-      label: Output
-      collapsed: true
-      children:
-          - type: CheckBox
-            name: showGuide
-          - type: CheckBox
-            name: showHelp

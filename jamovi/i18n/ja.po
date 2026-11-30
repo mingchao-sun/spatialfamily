@@ -1,17 +1,11 @@
 msgid ""
 msgstr ""
-"MIME-Version: 1.0
-"
-"Content-Type: text/plain; charset=utf-8
-"
-"Content-Transfer-Encoding: 8bit
-"
-"POT-Creation-Date: 2026-11-23 00:00:00+0900
-"
-"Plural-Forms: nplurals=2; plural=(n!=1);
-"
-"Language: ja
-"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30 00:00:00+0900\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"Language: ja\n"
 
 #: gravity/results/coef.columns.title
 msgid "% change in flow"
@@ -22,8 +16,8 @@ msgid "% units |t| > 1.96"
 msgstr "|t| > 1.96 の個体の割合（%）"
 
 #: package/datasets/NorthCarolina:SIDSbycounty.description
-msgid "100 counties (Cressie, 1993; sf package). fips id, lon / lat of the centroids, births, sudden infant deaths 1974 and 1979 and non-white births. Spatial weights: use the coordinates lon, lat (tick longitude / latitude), or type sample:nc.shp or sample:nc.geojson (Boundary file, id field fips, queen contiguity) in File path, with fips as the unit id."
-msgstr "100郡（Cressie, 1993；sfパッケージ）。fipsは識別子、lon / latは重心の経度・緯度、births は出生数、sudden infant deaths は1974年と1979年の乳幼児突然死、non-white births は非白人の出生数です。空間重み：座標lon、latを使う（経度/緯度にチェック）か、ファイルのパスに sample:nc.shp または sample:nc.geojson（境界ファイル、識別子の列はfips、クイーン隣接）と入力し、個体の識別子にfipsを指定します。"
+msgid "100 counties (Cressie, 1993; sf package). fips id, lon / lat of the centroids, births, sudden infant deaths 1974 and 1979 and non-white births. Spatial weights: use the coordinates lon, lat (tick longitude / latitude), or choose nc.shp together with nc.dbf, or nc.geojson (Boundary file, id field fips, queen contiguity), with fips as the unit ID."
+msgstr "100郡（Cressie, 1993；sfパッケージ）。fipsは識別子、lon / latは重心の経度・緯度、births は出生数、sudden infant deaths は1974年と1979年の乳幼児突然死、non-white births は非白人の出生数です。空間重み：座標lon、latを使う（経度/緯度にチェック）か、nc.shp と nc.dbf を一緒に、または nc.geojson（境界ファイル、識別子の列はfips、クイーン隣接）を選び、個体の識別子にfipsを指定します。"
 
 #: package/datasets/SpatialDID:simulatedpolicywithspillovers.description
 msgid "100 units on a 100 x 100 km square (cx, cy in km) over 2001-2010; the 20 units nearest to a point are treated from 2006 (treat). Simulated effect 2 on the treated, spillovers 1.0 within 10 km and 0.4 within 10-20 km. Use Spatial DID with outcome, treatment treat, covariate x1, period year, unit id unit, coordinates cx and cy, and rings 10, 20."
@@ -46,20 +40,25 @@ msgid "3rd quartile"
 msgstr "第3四分位数"
 
 #: package/datasets/Columbus,Ohio:neighbourhoodcrime.description
-msgid "49 neighbourhoods (Anselin, 1988; spdep package). CRIME burglaries and vehicle thefts per 1000 households, INC income, HOVAL house value, DISCBD distance to the centre, X and Y coordinates. Spatial weights: use the coordinates X, Y, or type sample:columbus.geojson (Boundary file, id field id, queen contiguity) or sample:columbus_edges.csv (Neighbour list file, the textbook weights) in File path, with id as the unit id."
-msgstr "49の近隣地区（Anselin, 1988；spdepパッケージ）。CRIMEは世帯1000あたりの侵入窃盗と自動車盗の件数、INCは所得、HOVALは住宅価格、DISCBDは中心部までの距離、XとYは座標です。空間重み：座標X、Yを使うか、ファイルのパスに sample:columbus.geojson（境界ファイル、識別子の列はid、クイーン隣接）または sample:columbus_edges.csv（隣接リストファイル、教科書の重み）と入力し、個体の識別子にidを指定します。"
+msgid "49 neighbourhoods (Anselin, 1988; spdep package). CRIME burglaries and vehicle thefts per 1000 households, INC income, HOVAL house value, DISCBD distance to the centre, X and Y coordinates. Spatial weights: use the coordinates X, Y, or choose columbus.geojson (Boundary file, id field id, queen contiguity) or columbus_edges.csv (Neighbour list file, the textbook weights) from the module's data folder or the GitHub repository, with id as the unit ID."
+msgstr "49の近隣地区（Anselin, 1988；spdepパッケージ）。CRIMEは世帯1000あたりの侵入窃盗と自動車盗の件数、INCは所得、HOVALは住宅価格、DISCBDは中心部までの距離、XとYは座標です。空間重み：座標X、Yを使うか、モジュールのdataフォルダまたはGitHubリポジトリにある columbus.geojson（境界ファイル、識別子の列はid、クイーン隣接）または columbus_edges.csv（隣接リストファイル、教科書の重み）を選び、個体の識別子にidを指定します。"
 
 #: package/datasets/Spatialpanel:simulated,Columbuslayout.description
-msgid "49 units x 6 periods (long format, unit id id, period time), simulated with unit and time effects and a spatial lag (rho = 0.4) on the Columbus neighbourhoods; y depends on x1 (1.5) and x2 (-0.8). Use Spatial Panel Regression with the neighbour list sample:columbus_edges.csv, the unit id id and the period time."
-msgstr "49個体 × 6期間（long形式、個体の識別子はid、時点はtime）。コロンバスの近隣地区に、個体効果と時間効果、空間ラグ（rho = 0.4）を入れてシミュレーションしています。yはx1（1.5）とx2（−0.8）に依存します。空間パネル回帰で、隣接リスト sample:columbus_edges.csv、個体の識別子id、時点timeを指定して使います。"
+msgid "49 units x 6 periods (long format, unit id id, period time), simulated with unit and time effects and a spatial lag (rho = 0.4) on the Columbus neighbourhoods; y depends on x1 (1.5) and x2 (-0.8). Use Spatial Panel Regression with the neighbour list file columbus_edges.csv (from the module's data folder or the GitHub repository), the unit ID id and the period time."
+msgstr "49個体 × 6期間（long形式、個体の識別子はid、時点はtime）。コロンバスの近隣地区に、個体効果と時間効果、空間ラグ（rho = 0.4）を入れてシミュレーションしています。yはx1（1.5）とx2（−0.8）に依存します。空間パネル回帰で、隣接リストファイル columbus_edges.csv（モジュールのdataフォルダまたはGitHubリポジトリにあります）、個体の識別子id、時点timeを指定して使います。"
 
 #: gwr/options/bwType/adaptive.title
 msgid "Adaptive (number of nearest neighbours)"
 msgstr "適応型（近傍の数）"
 
 #: spdid/options/lagTreat.title
-msgid "Add the spatially lagged treatment (W x treatment)"
+msgid "Add the spatially lagged treatment (W × treatment)"
 msgstr "空間ラグをとった処置（W × 処置）を加える"
+
+#: lisa/options/savePadj.title
+#: lisa/results/savePadj.title
+msgid "Adjusted p-value"
+msgstr "調整後のp値"
 
 #: package/analyses/agg.menuSubgroup
 #: agg/options.menuSubgroup
@@ -92,6 +91,7 @@ msgid "Average effects of the covariates"
 msgstr "共変量の平均的な効果"
 
 #: gwr/options/bwMethod.title
+#: R/gwr.b.R
 msgid "Bandwidth"
 msgstr "バンド幅"
 
@@ -100,6 +100,7 @@ msgid "Bandwidth type"
 msgstr "バンド幅の種類"
 
 #: gwr/options/kernel/bisquare.title
+#: R/gwr.b.R
 msgid "Bi-square"
 msgstr "バイスクエア"
 
@@ -117,6 +118,7 @@ msgid "Boundary file (shapefile or GeoJSON)"
 msgstr "境界ファイル（シェープファイルまたはGeoJSON）"
 
 #: gwr/options/kernel/boxcar.title
+#: R/gwr.b.R
 msgid "Box-car"
 msgstr "ボックスカー"
 
@@ -124,15 +126,6 @@ msgstr "ボックスカー"
 #: spdid/options.menuSubgroup
 msgid "Causal"
 msgstr "因果"
-
-#: lisa/ui[1][3].label
-#: moran/ui[1][3].label
-#: span/ui[1][3].label
-#: spdid/ui[1][3].label
-#: sreg/ui[1][3].label
-#: swm/ui[1][3].label
-msgid "choose Copy as path, then paste it here (or sample:nc.shp)."
-msgstr "「パスのコピー」を選んで、ここに貼り付けます（または sample:nc.shp）。"
 
 #: lisa/results/counts.columns.title
 #: lisa/results/units.columns.title
@@ -253,49 +246,40 @@ msgid "Covariates"
 msgstr "共変量"
 
 #: gravity/options/covs.title
-#: gravity/ui[0][1].label
 msgid "Covariates (e.g. log distance, contiguity)"
 msgstr "共変量（例：距離の対数、隣接）"
 
+#: gravity/ui[0][1].label
+msgid "Covariates (e.g. Log Distance, Contiguity)"
+msgstr "共変量（例：距離の対数、隣接）"
+
 #: span/options/covs.title
-#: span/ui[0][1].label
 #: sreg/options/covs.title
-#: sreg/ui[0][1].label
 msgid "Covariates (lagged in SLX / SDM / SDEM)"
 msgstr "共変量（SLX / SDM / SDEMでラグをとる）"
 
+#: span/ui[0][1].label
+#: sreg/ui[0][1].label
+msgid "Covariates (Lagged in SLX / SDM / SDEM)"
+msgstr "共変量（SLX / SDM / SDEMでラグをとる）"
+
 #: spdid/options/covs.title
-#: spdid/ui[0][2].label
 msgid "Covariates (optional)"
 msgstr "共変量（任意）"
 
+#: spdid/ui[0][2].label
+msgid "Covariates (Optional)"
+msgstr "共変量（任意）"
+
 #: span/options/noLag.title
-#: span/ui[0][2].label
 #: sreg/options/noLag.title
-#: sreg/ui[0][2].label
 msgid "Covariates not to be lagged"
 msgstr "ラグをとらない共変量"
 
-#: agg/options/showGuide.title
-#: agg/results/guide.title
-#: gravity/options/showGuide.title
-#: gravity/results/guide.title
-#: gwr/options/showGuide.title
-#: gwr/results/guide.title
-#: lisa/options/showGuide.title
-#: lisa/results/guide.title
-#: moran/options/showGuide.title
-#: moran/results/guide.title
-#: span/options/showGuide.title
-#: span/results/guide.title
-#: spdid/options/showGuide.title
-#: spdid/results/guide.title
-#: sreg/options/showGuide.title
-#: sreg/results/guide.title
-#: swm/options/showGuide.title
-#: swm/results/guide.title
-msgid "Data and setup guide"
-msgstr "データと設定のガイド"
+#: span/ui[0][2].label
+#: sreg/ui[0][2].label
+msgid "Covariates Not to Be Lagged"
+msgstr "ラグをとらない共変量"
 
 #: lisa/options/wMethod/auto.title
 #: moran/options/wMethod/auto.title
@@ -307,12 +291,15 @@ msgid "Default for the source (k nearest / queen)"
 msgstr "データの種類に応じた既定（k近傍/クイーン隣接）"
 
 #: gwr/options/dep.title
-#: gwr/ui[0][0].label
 #: span/options/dep.title
-#: span/ui[0][0].label
 #: sreg/options/dep.title
-#: sreg/ui[0][0].label
 msgid "Dependent variable"
+msgstr "従属変数"
+
+#: gwr/ui[0][0].label
+#: span/ui[0][0].label
+#: sreg/ui[0][0].label
+msgid "Dependent Variable"
 msgstr "従属変数"
 
 #: gravity/options/dest.title
@@ -320,13 +307,13 @@ msgstr "従属変数"
 msgid "Destination"
 msgstr "目的地"
 
+#: gravity/options/feDestTime.title
+msgid "Destination × period fixed effects"
+msgstr "目的地 × 時点の固定効果"
+
 #: gravity/options/feDest.title
 msgid "Destination fixed effects"
 msgstr "目的地の固定効果"
-
-#: gravity/options/feDestTime.title
-msgid "Destination x period fixed effects"
-msgstr "目的地 × 時点の固定効果"
 
 #: gwr/results/diag.title
 msgid "Diagnostics"
@@ -430,8 +417,11 @@ msgid "Ellison-Glaeser gamma"
 msgstr "エリソン・グレイザーのガンマ"
 
 #: agg/options/value.title
-#: agg/ui[0][2].label
 msgid "Employment (or output)"
+msgstr "従業者数（または生産額）"
+
+#: agg/ui[0][2].label
+msgid "Employment (or Output)"
 msgstr "従業者数（または生産額）"
 
 #: agg/results/regionTable.columns.title
@@ -458,27 +448,13 @@ msgid "Expected"
 msgstr "期待値"
 
 #: gwr/options/kernel/exponential.title
+#: R/gwr.b.R
 msgid "Exponential"
 msgstr "指数"
 
 #: lisa/options/adjust/fdr.title
 msgid "False discovery rate (Benjamini-Hochberg)"
 msgstr "偽発見率（Benjamini-Hochberg）"
-
-#: lisa/options/wFile.title
-#: lisa/ui[1]/wFile.label
-#: moran/options/wFile.title
-#: moran/ui[1]/wFile.label
-#: span/options/wFile.title
-#: span/ui[1]/wFile.label
-#: spdid/options/wFile.title
-#: spdid/ui[1]/wFile.label
-#: sreg/options/wFile.title
-#: sreg/ui[1]/wFile.label
-#: swm/options/wFile.title
-#: swm/ui[1]/wFile.label
-msgid "File path"
-msgstr "ファイルのパス"
 
 #: gwr/results/local.columns.title
 msgid "Fitted"
@@ -494,6 +470,9 @@ msgid "Fixed (distance)"
 msgstr "固定（距離）"
 
 #: gravity/ui[1].label
+msgid "Fixed Effects"
+msgstr "固定効果"
+
 #: span/options/panelEffects.title
 #: spdid/options/effects.title
 msgid "Fixed effects"
@@ -510,10 +489,12 @@ msgid "Flow"
 msgstr "フロー"
 
 #: gwr/options/kernel/gaussian.title
+#: R/gwr.b.R
 msgid "Gaussian"
 msgstr "ガウス"
 
 #: moran/options/geary.title
+#: R/moran.b.R
 msgid "Geary's C"
 msgstr "ギアリーのC"
 
@@ -640,6 +621,7 @@ msgid "Inference"
 msgstr "推測"
 
 #: gwr/results/mapInt.title
+#: R/gwr.b.R
 msgid "Intercept"
 msgstr "切片"
 
@@ -670,8 +652,8 @@ msgstr "k近傍"
 msgid "Kernel"
 msgstr "カーネル"
 
-#: gwr/ui[2].label
-msgid "Kernel and bandwidth"
+#: gwr/ui[1].label
+msgid "Kernel and Bandwidth"
 msgstr "カーネルとバンド幅"
 
 #: agg/results/regionTable.columns.title
@@ -741,6 +723,7 @@ msgid "Locational Gini"
 msgstr "立地ジニ係数（Locational Gini）"
 
 #: sreg/results/compareTable.columns.title
+#: R/sreg.b.R
 msgid "Log-likelihood"
 msgstr "対数尤度"
 
@@ -764,7 +747,7 @@ msgstr "リンクを対称にする"
 msgid "Manual bandwidth"
 msgstr "バンド幅を手動で設定"
 
-#: gwr/ui[2]/bw.label
+#: gwr/ui[1]/bw.label
 msgid "Manual bandwidth (neighbours, or distance)"
 msgstr "バンド幅を手動で設定（近傍の数、または距離）"
 
@@ -787,27 +770,6 @@ msgstr "最大値"
 #: gwr/results/summary.columns.title
 msgid "Median"
 msgstr "中央値"
-
-#: agg/options/showHelp.title
-#: agg/results/helpText.title
-#: gravity/options/showHelp.title
-#: gravity/results/helpText.title
-#: gwr/options/showHelp.title
-#: gwr/results/helpText.title
-#: lisa/options/showHelp.title
-#: lisa/results/helpText.title
-#: moran/options/showHelp.title
-#: moran/results/helpText.title
-#: span/options/showHelp.title
-#: span/results/helpText.title
-#: spdid/options/showHelp.title
-#: spdid/results/helpText.title
-#: sreg/options/showHelp.title
-#: sreg/results/helpText.title
-#: swm/options/showHelp.title
-#: swm/results/helpText.title
-msgid "Method notes"
-msgstr "手法の注記"
 
 #: gwr/results/summary.columns.title
 msgid "Minimum"
@@ -911,11 +873,15 @@ msgid "Notes"
 msgstr "注記"
 
 #: agg/options/firms.title
-#: agg/ui[0][3].label
 msgid "Number of establishments (optional)"
 msgstr "事業所数（任意）"
 
+#: agg/ui[0][3].label
+msgid "Number of Establishments (Optional)"
+msgstr "事業所数（任意）"
+
 #: swm/results/nbHist.title
+#: R/common.R
 msgid "Number of neighbours"
 msgstr "隣接数"
 
@@ -969,13 +935,13 @@ msgstr "隣接の次数"
 msgid "Origin"
 msgstr "出発地"
 
+#: gravity/options/feOrigTime.title
+msgid "Origin × period fixed effects"
+msgstr "出発地 × 時点の固定効果"
+
 #: gravity/options/feOrigin.title
 msgid "Origin fixed effects"
 msgstr "出発地の固定効果"
-
-#: gravity/options/feOrigTime.title
-msgid "Origin x period fixed effects"
-msgstr "出発地 × 時点の固定効果"
 
 #: gravity/options/fePair.title
 msgid "Origin-destination pair fixed effects"
@@ -985,18 +951,6 @@ msgstr "出発地と目的地のペアの固定効果"
 #: spdid/ui[0][0].label
 msgid "Outcome"
 msgstr "結果変数"
-
-#: agg/ui[3].label
-#: gravity/ui[3].label
-#: gwr/ui[5].label
-#: lisa/ui[5].label
-#: moran/ui[4].label
-#: span/ui[4].label
-#: spdid/ui[4].label
-#: sreg/ui[5].label
-#: swm/ui[4].label
-msgid "Output"
-msgstr "出力"
 
 #: lisa/results/units.columns.title
 msgid "p (adjusted)"
@@ -1011,8 +965,11 @@ msgid "Parameters"
 msgstr "パラメータ"
 
 #: gravity/options/timeVar.title
-#: gravity/ui[0][4].label
 msgid "Period (optional)"
+msgstr "時点（任意）"
+
+#: gravity/ui[0][4].label
+msgid "Period (Optional)"
 msgstr "時点（任意）"
 
 #: gravity/options/feTime.title
@@ -1026,6 +983,10 @@ msgstr "順列"
 #: agg/results/industryTable.columns.title
 msgid "Plant Herfindahl H"
 msgstr "事業所のハーフィンダール指数H"
+
+#: swm/ui[2].label
+msgid "Plots"
+msgstr "プロット"
 
 #: package/analyses/gravity.menuSubtitle
 #: gravity/options.menuSubtitle
@@ -1104,7 +1065,7 @@ msgid "Residuals"
 msgstr "残差"
 
 #: agg/ui[1].label
-#: gwr/ui[3].label
+#: gwr/ui[2].label
 #: lisa/ui[3].label
 msgid "Results"
 msgstr "結果"
@@ -1137,11 +1098,15 @@ msgid "SAR, SEM, SDM, SDEM, SAC, SLX (maximum likelihood)"
 msgstr "SAR、SEM、SDM、SDEM、SAC、SLX（最尤法）"
 
 #: agg/ui[2].label
-#: gwr/ui[4].label
+#: gwr/ui[3].label
 #: lisa/ui[4].label
 #: sreg/ui[4].label
-msgid "Save to the dataset"
+msgid "Save to Dataset"
 msgstr "データセットに保存"
+
+#: moran/results/global.columns.title
+msgid "SD"
+msgstr "標準偏差"
 
 #: gwr/options/bwMethod/aicc.title
 msgid "Select by AICc"
@@ -1265,19 +1230,19 @@ msgstr "空間統計ファミリー"
 
 #: package/analyses/swm.title
 #: package/analyses/swm.menuTitle
-#: swm/options.title
-#: swm/options.menuTitle
-#: swm/ui.title
-#: swm/results.title
-msgid "Spatial Weights"
-msgstr "空間重み"
-
 #: lisa/ui[1].label
 #: moran/ui[1].label
 #: span/ui[1].label
 #: spdid/ui[1].label
 #: sreg/ui[1].label
+#: swm/options.title
+#: swm/options.menuTitle
+#: swm/ui.title
 #: swm/ui[1].label
+#: swm/results.title
+msgid "Spatial Weights"
+msgstr "空間重み"
+
 #: swm/results/summary.title
 msgid "Spatial weights"
 msgstr "空間重み"
@@ -1318,16 +1283,12 @@ msgid "Statistic"
 msgstr "統計量"
 
 #: lisa/ui[2].label
-msgid "Statistic and inference"
+msgid "Statistic and Inference"
 msgstr "統計量と推測"
 
 #: moran/ui[2].label
 msgid "Statistics"
 msgstr "統計量"
-
-#: moran/results/global.columns.title
-msgid "Std. deviate"
-msgstr "標準偏差の倍数"
 
 #: gravity/results/coef.columns.title
 #: span/results/coef.columns.title
@@ -1351,6 +1312,7 @@ msgid "Test"
 msgstr "検定"
 
 #: span/options/panelEffects/time.title
+#: R/span.b.R
 msgid "Time fixed effects"
 msgstr "時間の固定効果"
 
@@ -1359,36 +1321,36 @@ msgid "Time only"
 msgstr "時間のみ"
 
 #: span/options/timeVar.title
-#: span/ui[0][3].label
 #: spdid/options/timeVar.title
-#: spdid/ui[0][3].label
 msgid "Time period"
 msgstr "時点"
 
-#: lisa/ui[1][2].label
-#: moran/ui[1][2].label
-#: span/ui[1][2].label
-#: spdid/ui[1][2].label
-#: sreg/ui[1][2].label
-#: swm/ui[1][2].label
-msgid "Tip: Shift + right-click the file in File Explorer,"
-msgstr "ヒント：エクスプローラーでファイルを Shift + 右クリックし、"
+#: span/ui[0][3].label
+#: spdid/ui[0][3].label
+msgid "Time Period"
+msgstr "時点"
 
 #: agg/results/industryTable.columns.title
 #: agg/results/regionTable.columns.title
+#: R/span.b.R
+#: R/sreg.b.R
 msgid "Total"
 msgstr "合計"
 
 #: spdid/options/treat.title
-#: spdid/ui[0][1].label
 msgid "Treatment (1 when the unit is treated in the period)"
 msgstr "処置（その時点で個体が処置を受けていれば1）"
+
+#: spdid/ui[0][1].label
+msgid "Treatment (1 When the Unit Is Treated)"
+msgstr "処置（個体が処置を受けている期に1）"
 
 #: spdid/results/coef.title
 msgid "Treatment and spillover effects"
 msgstr "処置効果とスピルオーバー効果"
 
 #: gwr/options/kernel/tricube.title
+#: R/gwr.b.R
 msgid "Tricube"
 msgstr "トライキューブ"
 
@@ -1407,46 +1369,44 @@ msgstr "2方向クラスタリング（出発地と目的地）"
 
 #: gwr/results/local.columns.title
 #: lisa/results/units.columns.title
+#: R/spdid.b.R
 msgid "Unit"
 msgstr "個体"
 
 #: spdid/options/effects/twoway.title
+#: R/spdid.b.R
 msgid "Unit and time"
 msgstr "個体と時間"
 
 #: span/options/panelEffects/twoway.title
+#: R/span.b.R
 msgid "Unit and time fixed effects"
 msgstr "個体と時間の固定効果"
 
 #: span/options/panelEffects/individual.title
+#: R/span.b.R
 msgid "Unit fixed effects"
 msgstr "個体固定効果"
 
 #: lisa/options/idVar.title
+#: lisa/ui[0][1].label
 #: moran/options/idVar.title
+#: moran/ui[0][1].label
 #: span/options/idVar.title
+#: span/ui[0][4].label
 #: spdid/options/idVar.title
 #: spdid/ui[0][4].label
 #: sreg/options/idVar.title
-#: swm/options/idVar.title
-msgid "Unit id"
-msgstr "個体の識別子"
-
-#: lisa/ui[0][1].label
-#: moran/ui[0][1].label
 #: sreg/ui[0][3].label
+#: swm/options/idVar.title
 #: swm/ui[0][0].label
-msgid "Unit id (needed for files, optional for coordinates)"
-msgstr "個体の識別子（ファイルでは必須、座標では任意）"
-
-#: span/ui[0][4].label
-msgid "Unit id (one value per unit)"
-msgstr "個体の識別子（個体ごとに1つの値）"
+msgid "Unit ID"
+msgstr "個体の識別子"
 
 #: gwr/options/idVar.title
 #: gwr/ui[0][4].label
-msgid "Unit id (optional, labels the local table)"
-msgstr "個体の識別子（任意。局所推定値の表のラベルになります）"
+msgid "Unit ID (Optional)"
+msgstr "個体の識別子（任意）"
 
 #: spdid/options/effects/unit.title
 msgid "Unit only"
@@ -1455,6 +1415,10 @@ msgstr "個体のみ"
 #: lisa/results/counts.columns.title
 #: lisa/results/units.title
 #: swm/results/nbTable.columns.title
+#: R/common.R
+#: R/span.b.R
+#: R/spdid.b.R
+#: R/swm.b.R
 msgid "Units"
 msgstr "個体数"
 
@@ -1484,6 +1448,15 @@ msgstr "変数"
 #: swm/options.menuSubgroup
 msgid "Weights"
 msgstr "重み"
+
+#: lisa/options/wFile.title
+#: moran/options/wFile.title
+#: span/options/wFile.title
+#: spdid/options/wFile.title
+#: sreg/options/wFile.title
+#: swm/options/wFile.title
+msgid "Weights file"
+msgstr "重みのファイル"
 
 #: lisa/options/wStyle.title
 #: moran/options/wStyle.title
@@ -1539,1535 +1512,1014 @@ msgstr "Y / 緯度"
 msgid "Y / latitude (coordinates)"
 msgstr "Y / 緯度（座標）"
 
-#: R code
+#: R/agg.b.R
 msgid "<p>Select the region, the industry and the employment (or output) variable to begin.</p>"
 msgstr "<p>地域、産業、従業者数（または生産額）の変数を選ぶと始まります。</p>"
 
-#: R code
+#: R/agg.b.R
 msgid "The employment (or output) variable must not be negative."
 msgstr "従業者数（または生産額）の変数は負の値であってはなりません。"
 
-#: R code
+#: R/agg.b.R
 msgid "The number of establishments must not be negative."
 msgstr "事業所数は負の値であってはなりません。"
 
-#: R code
+#: R/agg.b.R
 msgid "At least three regions are needed."
 msgstr "地域が3つ以上必要です。"
 
-#: R code
+#: R/agg.b.R
 msgid "At least two industries are needed."
 msgstr "産業が2つ以上必要です。"
 
-#: R code
+#: R/agg.b.R
 msgid "The total employment is zero."
 msgstr "従業者数の合計がゼロです。"
 
-#: R code
-msgid " %d repeated region-industry rows were summed."
-msgstr " 地域と産業の組が重複する行が%d行あり、合計しました。"
+#: R/agg.b.R
+msgid "%d regions, %d industries, total %s."
+msgstr "%d 地域、%d 産業、合計 %s。"
 
-#: R code
-msgid " %d row(s) with missing values were dropped."
-msgstr " 欠測のある%d行を除きました。"
+#: R/agg.b.R
+msgid "%d repeated region-industry rows were summed."
+msgstr "地域・産業の重複行 %d 行を合計しました。"
 
-#: R code
-msgid "<p>No establishment counts were given, so the plant Herfindahl H is taken as 0 and gamma = G / (1 - &sum;x<sup>2</sup>); this overstates concentration in industries with few large plants.</p>"
-msgstr "<p>事業所数が与えられていないため、事業所のハーフィンダール指数Hは0とし、gamma = G / (1 − &sum;x<sup>2</sup>) としています。大規模な事業所が少ない産業では、集積を過大に評価します。</p>"
+#: R/agg.b.R
+msgid "No establishment counts were given, so the plant Herfindahl H is taken as 0 and gamma = G / (1 - ∑x²); this overstates concentration in industries with few large plants."
+msgstr "事業所数が与えられていないため、事業所のハーフィンダール指数Hは0とし、gamma = G / (1 − ∑x²) としています。大規模な事業所が少ない産業では、集積を過大に評価します。"
 
-#: R code
-msgid "<p>H is approximated from the establishment counts, assuming equal-sized plants within a region-industry cell.</p>"
-msgstr "<p>Hは事業所数から近似しています。地域と産業の組の中では、事業所の規模が等しいと仮定します。</p>"
+#: R/agg.b.R
+msgid "H is approximated from the establishment counts, assuming equal-sized plants within a region-industry cell."
+msgstr "Hは事業所数から近似しています。地域と産業の組の中では、事業所の規模が等しいと仮定します。"
 
-#: R code
+#: R/agg.b.R
 msgid "G = sum of squared differences between the industry's regional shares and the regions' shares of total employment; gamma = Ellison-Glaeser index (about 0 = as concentrated as a random allocation, above 0.05 clearly concentrated, above 0.02 moderately); Gini = locational Gini of Krugman (0 = the industry is spread like total employment, 1 = all in one region)."
 msgstr "G = 産業の地域別の構成比と、各地域が全体の従業者数に占める比率との差の2乗和。gamma = エリソン・グレイザー指数（約0 = ランダムな配置と同程度の集中、0.05超 = 明確に集中、0.02超 = 中程度に集中）。Gini = クルーグマンの立地ジニ係数（0 = 全体の雇用と同じように分散、1 = 1つの地域に集中）。"
 
-#: R code
+#: R/agg.b.R
 msgid "Krugman index = sum over industries of |industry share in the region - industry share in the rest of the economy| (0 = same structure as the rest, 2 = completely different)."
 msgstr "クルーグマン指数 = 産業ごとの「その地域での産業の構成比 − 残りの経済での産業の構成比」の絶対値の合計（0 = 残りと同じ構造、2 = まったく異なる）。"
 
-#: R code
+#: R/common.R
+msgid "{}% Confidence Interval"
+msgstr "{}% 信頼区間"
+
+#: R/common.R
+#: R/engine_w.R
 msgid "Select the two coordinate variables (x / longitude and y / latitude)."
 msgstr "2つの座標変数（x / 経度とy / 緯度）を選んでください。"
 
-#: R code
+#: R/common.R
 msgid "Fewer than 10 complete observations."
 msgstr "欠測のない観測が10未満です。"
 
-#: R code
+#: R/common.R
 msgid "Weights: %s; style %s; %d units, mean %.1f neighbours."
 msgstr "重み：%s；形式 %s；%d個体、平均隣接数 %.1f。"
 
-#: R code
+#: R/common.R
+msgid "row-standardised"
+msgstr "行基準化"
+
+#: R/common.R
 msgid "as built (binary or distance-based)"
 msgstr "作成したまま（0/1または距離ベース）"
 
-#: R code
+#: R/common.R
 msgid "globally standardised"
 msgstr "全体で基準化"
 
-#: R code
-msgid " %d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."
-msgstr " 隣接個体のない個体が%d個あります。それらの局所統計量は定義されず、大域統計量にも寄与しません。"
+#: R/common.R
+msgid "%d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."
+msgstr "隣接個体のない個体が%d個あります。それらの局所統計量は定義されず、大域統計量にも寄与しません。"
 
-#: R code
-msgid " %d observation(s) with missing values were dropped."
-msgstr " 欠測のある%d個の観測を除きました。"
+#: R/common.R
+msgid "%d observation(s) with missing values were dropped."
+msgstr "欠測のある%d個の観測を除きました。"
 
-#: R code
+#: R/common.R
+msgid " (standardised)"
+msgstr "（標準化）"
+
+#: R/common.R
 msgid "Spatial lag of the standardised value"
 msgstr "基準化した値の空間ラグ"
 
-#: R code
+#: R/common.R
+msgid "the two coordinate variables (X / longitude and Y / latitude)"
+msgstr "2つの座標変数（X / 経度とY / 緯度）"
+
+#: R/common.R
+msgid "the unit ID variable and the weights file"
+msgstr "個体の識別子の変数と重みのファイル"
+
+#: R/common.R
+msgid "<p>%sSelect %s under <i>Spatial Weights</i> to begin.</p>"
+msgstr "<p>%s<i>空間重み</i>で%sを選んでください。</p>"
+
+#: R/engine_agg.R
 msgid "The dependent variable (flow) must not be negative."
 msgstr "従属変数（フロー）は負の値であってはなりません。"
 
-#: R code
+#: R/engine_agg.R
 msgid "Too few observations are left after removing groups with only zero flows."
 msgstr "フローがすべてゼロのグループを除いたところ、観測が少なすぎます。"
 
-#: R code
+#: R/engine_agg.R
 msgid "Covariate(s) absorbed by the fixed effects (they do not vary within the fixed-effect groups): %s."
 msgstr "固定効果に吸収された共変量（固定効果のグループ内で変化しません）：%s。"
 
-#: R code
+#: R/engine_agg.R
 msgid "The covariates are collinear (or absorbed by the fixed effects)."
 msgstr "共変量が共線になっています（または固定効果に吸収されています）。"
 
-#: R code
+#: R/engine_did.R
 msgid "Regressor(s) without variation after removing the fixed effects: %s."
 msgstr "固定効果を除いたあとに変動のない説明変数：%s。"
 
-#: R code
+#: R/engine_did.R
+#: R/engine_panel.R
 msgid "The regressors are collinear after removing the fixed effects."
 msgstr "固定効果を除いたあとに、説明変数が共線になります。"
 
-#: R code
+#: R/engine_did.R
 msgid "Conley standard errors need coordinates and a distance bandwidth."
 msgstr "Conley標準誤差には、座標と距離のバンド幅が必要です。"
 
-#: R code
+#: R/engine_gwr.R
 msgid "Geographically weighted regression is limited to 4000 units (it needs the full distance matrix)."
 msgstr "地理的加重回帰は4000個体までです（距離行列の全体が必要なため）。"
 
-#: R code
+#: R/engine_gwr.R
 msgid "Unknown kernel."
 msgstr "未知のカーネルです。"
 
-#: R code
+#: R/engine_gwr.R
 msgid "The bandwidth is too small: a local regression has too few observations with positive weight. Increase the bandwidth."
 msgstr "バンド幅が小さすぎます。局所回帰で、正の重みを持つ観測が少なすぎます。バンド幅を大きくしてください。"
 
-#: R code
+#: R/engine_panel.R
+#: R/engine_reg.R
 msgid "Select at least one numeric covariate to lag (a spatially lagged covariate WX)."
 msgstr "ラグをとる数値の共変量（空間ラグをとった共変量WX）を1つ以上選んでください。"
 
-#: R code
+#: R/engine_panel.R
 msgid "Covariate(s) without variation after removing the fixed effects: %s. Remove them (a time-invariant covariate cannot be estimated with unit fixed effects)."
 msgstr "固定効果を除いたあとに変動のない共変量：%s。取り除いてください（時間で変わらない共変量は、個体固定効果のもとでは推定できません）。"
 
-#: R code
+#: R/engine_reg.R
 msgid "With more than 1500 units the spatial regression needs row-standardised weights (style W)."
 msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です（形式W）。"
 
-#: R code
+#: R/engine_reg.R
+msgid "LM error"
+msgstr "LM検定（誤差）"
+
+#: R/engine_reg.R
+msgid "LM lag"
+msgstr "LM検定（ラグ）"
+
+#: R/engine_reg.R
 msgid "Robust LM error"
 msgstr "頑健なLM検定（誤差）"
 
-#: R code
+#: R/engine_reg.R
 msgid "Robust LM lag"
 msgstr "頑健なLM検定（ラグ）"
 
-#: R code
-msgid "The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged."
-msgstr "説明変数（空間ラグを含む）が共線になっています。共変量を1つ除くか、ラグをとる共変量を変えてください。"
-
-#: R code
+#: R/engine_reg.R
 msgid "The spatial lag + error model did not converge."
 msgstr "空間ラグ＋誤差モデルが収束しませんでした。"
 
-#: R code
+#: R/engine_reg.R
+msgid "The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged."
+msgstr "説明変数（空間ラグを含む）が共線になっています。共変量を1つ除くか、ラグをとる共変量を変えてください。"
+
+#: R/engine_stats.R
+#: R/lisa.b.R
 msgid "The variable has no variation."
 msgstr "変数に変動がありません。"
 
-#: R code
+#: R/engine_stats.R
 msgid "Getis-Ord G needs a variable without negative values."
 msgstr "Getis-OrdのGには、負の値を含まない変数が必要です。"
 
-#: R code
+#: R/engine_w.R
 msgid "At least 3 units are needed to build spatial weights."
 msgstr "空間重みを作るには、個体が3つ以上必要です。"
 
-#: R code
+#: R/engine_w.R
 msgid "The number of nearest neighbours must be between 1 and %d."
 msgstr "k近傍の数は1以上%d以下でなければなりません。"
 
-#: R code
+#: R/engine_w.R
+#: R/gwr.b.R
 msgid "%d nearest neighbours"
 msgstr "%d近傍"
 
-#: R code
+#: R/engine_w.R
 msgid "distance band, automatic threshold %s (smallest value that leaves no unit without a neighbour)"
 msgstr "距離帯、しきい値は自動で%s（どの個体にも隣接個体が残る最小の値）"
 
-#: R code
+#: R/engine_w.R
 msgid "distance band, threshold %s"
 msgstr "距離帯、しきい値%s"
 
-#: R code
+#: R/engine_w.R
 msgid "Inverse distance weights without a distance cutoff make a dense matrix; set a cutoff for more than 3000 units."
 msgstr "距離の打ち切りがない逆距離の重みは、密な行列になります。3000個体を超える場合は打ち切りを設定してください。"
 
-#: R code
+#: R/engine_w.R
 msgid "The distance decay exponent must be positive."
 msgstr "距離減衰の指数は正でなければなりません。"
 
-#: R code
+#: R/engine_w.R
 msgid "Two units have the same location, so inverse distance is undefined; remove duplicates or use nearest neighbours."
 msgstr "2つの個体が同じ位置にあるため、逆距離が定義できません。重複を除くか、k近傍を使ってください。"
 
-#: R code
+#: R/engine_w.R
 msgid "inverse distance, exponent %s%s"
 msgstr "逆距離、指数%s%s"
 
-#: R code
+#: R/engine_w.R
 msgid ", cutoff %s"
 msgstr "、打ち切り%s"
 
-#: R code
+#: R/engine_w.R
 msgid ", no cutoff"
 msgstr "、打ち切りなし"
 
-#: R code
+#: R/engine_w.R
 msgid "Unknown weights method for coordinates."
 msgstr "座標に対する未知の重みの作成方法です。"
 
-#: R code
+#: R/engine_w.R
 msgid "This does not look like a shapefile (.shp)."
 msgstr "シェープファイル（.shp）ではないようです。"
 
-#: R code
+#: R/engine_w.R
 msgid "The shapefile has geometry type %d; only polygon files are supported."
 msgstr "このシェープファイルのジオメトリの種類は%dです。ポリゴンのファイルだけを使えます。"
 
-#: R code
+#: R/engine_w.R
 msgid "Reading GeoJSON needs the jsonlite package."
 msgstr "GeoJSONを読み込むには、jsonliteパッケージが必要です。"
 
-#: R code
+#: R/engine_w.R
 msgid "The file is not a GeoJSON FeatureCollection."
 msgstr "このファイルはGeoJSONのFeatureCollectionではありません。"
 
-#: R code
+#: R/engine_w.R
 msgid "GeoJSON geometry '%s' is not supported; use Polygon or MultiPolygon features."
 msgstr "GeoJSONのジオメトリ「%s」には対応していません。PolygonまたはMultiPolygonの地物を使ってください。"
 
-#: R code
-msgid "The file was not found: %s"
-msgstr "ファイルが見つかりません：%s"
+#: R/engine_w.R
+msgid "Choose a shapefile (.shp together with its .dbf file) or a GeoJSON file (.geojson / .json)."
+msgstr "shapefile（.shp とその .dbf ファイル）または GeoJSON ファイル（.geojson / .json）を選んでください。"
 
-#: R code
-msgid "The boundary file must be a shapefile (.shp, with its .dbf next to it) or a GeoJSON file (.geojson / .json)."
-msgstr "境界ファイルは、シェープファイル（.shp。隣に.dbfが必要）またはGeoJSONファイル（.geojson / .json）でなければなりません。"
+#: R/engine_w.R
+msgid "Choose a neighbour list file (.csv, .txt, .gal or .gwt)."
+msgstr "隣接リストファイル（.csv、.txt、.gal、.gwt）を選んでください。"
 
-#: R code
+#: R/engine_w.R
+msgid "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file)."
+msgstr "境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。"
+
+#: R/engine_w.R
+msgid "The file '%s' needs to be selected again."
+msgstr "ファイル「%s」を選び直す必要があります。"
+
+#: R/engine_w.R
 msgid "The boundary file has units without geometry."
 msgstr "境界ファイルに、ジオメトリのない個体があります。"
 
-#: R code
+#: R/engine_w.R
 msgid "The GAL file is not in the expected format."
 msgstr "GALファイルが想定された形式ではありません。"
 
-#: R code
+#: R/engine_w.R
 msgid "Each line of the edge list needs at least two ids (from, to)."
 msgstr "エッジリストの各行には、2つ以上の識別子（from、to）が必要です。"
 
-#: R code
+#: R/engine_w.R
 msgid "A weight in the edge list is not a number."
 msgstr "エッジリストの重みが数値ではありません。"
 
-#: R code
+#: R/engine_w.R
 msgid "With coordinates choose nearest neighbours, distance band or inverse distance."
 msgstr "座標を使う場合は、k近傍、距離帯、逆距離のいずれかを選んでください。"
 
-#: R code
+#: R/engine_w.R
+#: R/gwr.b.R
 msgid "The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates."
 msgstr "座標が有効な経度/緯度（度）ではありません。投影座標の場合は、経度/緯度のオプションのチェックを外してください。"
 
-#: R code
-msgid "Enter the path of the file."
-msgstr "ファイルのパスを入力してください。"
+#: R/engine_w.R
+msgid "coordinates: "
+msgstr "座標："
 
-#: R code
+#: R/engine_w.R
+msgid "Choose the file with the spatial weights."
+msgstr "空間重みのファイルを選んでください。"
+
+#: R/engine_w.R
 msgid "Select the unit id variable that links the data to the file."
 msgstr "データとファイルを結びつける個体の識別子の変数を選んでください。"
 
-#: R code
+#: R/engine_w.R
 msgid "The id variable has repeated values (e.g. '%s'); the weights need one row per unit."
 msgstr "識別子の変数に重複した値があります（例：「%s」）。重みには、個体ごとに1行が必要です。"
 
-#: R code
+#: R/engine_w.R
 msgid "The file has no attribute table to read the id field from."
 msgstr "ファイルに、識別子の列を読み取るための属性テーブルがありません。"
 
-#: R code
+#: R/engine_w.R
 msgid "The id field '%s' is not in the file. Fields: %s."
 msgstr "識別子の列「%s」がファイルにありません。ファイルの列：%s。"
 
-#: R code
+#: R/engine_w.R
 msgid "Without an id field the file's %d units must match the %d data rows in the same order; enter the id field name instead."
 msgstr "識別子の列がない場合、ファイルの%d個体は、データの%d行と同じ順序で対応している必要があります。代わりに識別子の列の名前を入力してください。"
 
-#: R code
+#: R/engine_w.R
 msgid "The id field in the file has repeated values."
 msgstr "ファイルの識別子の列に、重複した値があります。"
 
-#: R code
+#: R/engine_w.R
 msgid "%d unit(s) in the data have no match in the file (e.g. '%s'). Check the id variable and the id field (text and numbers must look the same)."
 msgstr "データの%d個体がファイルと対応しません（例：「%s」）。識別子の変数と識別子の列を確認してください（文字と数字が同じ見た目である必要があります）。"
 
-#: R code
+#: R/engine_w.R
 msgid "%s contiguity from the boundary file"
 msgstr "境界ファイルから作成した%s隣接"
 
-#: R code
+#: R/engine_w.R
 msgid "polygon centroids: "
 msgstr "ポリゴンの重心："
 
-#: R code
+#: R/engine_w.R
 msgid "None of the ids in the file match the id variable in the data. Check that they use the same codes."
 msgstr "ファイルの識別子のどれも、データの識別子の変数と一致しません。同じコードを使っているか確認してください。"
 
-#: R code
+#: R/engine_w.R
 msgid "neighbour list from file (%d links read, %d with both units in the data)"
 msgstr "ファイルの隣接リスト（%d本のリンクを読み込み、両方の個体がデータにあるものは%d本）"
 
-#: R code
+#: R/engine_w.R
 msgid "Unknown weights source."
 msgstr "未知の重みの作成元です。"
 
-#: R code
+#: R/engine_w.R
+msgid "%s; order %d%s"
+msgstr "%s；次数%d%s"
+
+#: R/engine_w.R
+msgid " (cumulative)"
+msgstr "（累積）"
+
+#: R/engine_w.R
 msgid "The weights have no links at all; check the settings (for example a larger distance band)."
 msgstr "重みにリンクがまったくありません。設定を確認してください（例：距離帯を大きくする）。"
 
-#: R code
-msgid "<p>Select the flow, at least one covariate, the origin and the destination to begin.</p>"
-msgstr "<p>フロー、共変量を1つ以上、出発地、目的地を選ぶと始まります。</p>"
-
-#: R code
-msgid "Select the period variable for fixed effects that involve time."
-msgstr "時間に関わる固定効果を使うには、時点の変数を選んでください。"
-
-#: R code
-msgid "Fewer than 20 complete observations."
-msgstr "欠測のない観測が20未満です。"
-
-#: R code
-msgid "The flow must not be negative (zero flows are fine)."
-msgstr "フローは負の値であってはなりません（ゼロは構いません）。"
-
-#: R code
-msgid "All flows are zero."
-msgstr "フローがすべてゼロです。"
-
-#: R code
+#: R/gravity.b.R
 msgid "origin-destination pair"
 msgstr "出発地と目的地のペア"
 
-#: R code
-msgid "origin x period"
+#: R/gravity.b.R
+msgid "origin × period"
 msgstr "出発地 × 時点"
 
-#: R code
-msgid "destination x period"
+#: R/gravity.b.R
+msgid "destination × period"
 msgstr "目的地 × 時点"
 
-#: R code
-msgid "<p>%d observations%s; %d used%s. Fixed effects: %s. Standard errors: %s.</p>"
-msgstr "<p>観測%d個%s、使用%d個%s。固定効果：%s。標準誤差：%s。</p>"
-
-#: R code
-msgid " (%d with missing values dropped)"
-msgstr "（欠測のある%d個を除く）"
-
-#: R code
-msgid " (%d dropped because their fixed-effect group has only zero flows)"
-msgstr "（固定効果のグループのフローがすべてゼロのため%d個を除く）"
-
-#: R code
-msgid "none (a constant is included)"
-msgstr "なし（定数項を含む）"
-
-#: R code
-msgid "clustered by origin"
-msgstr "出発地でクラスタリング"
-
-#: R code
-msgid "clustered by destination"
-msgstr "目的地でクラスタリング"
-
-#: R code
-msgid "clustered by origin-destination pair"
-msgstr "出発地と目的地のペアでクラスタリング"
-
-#: R code
-msgid "two-way clustered by origin and destination"
-msgstr "出発地と目的地で2方向にクラスタリング"
-
-#: R code
-msgid "<p>Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for.</p>"
-msgstr "<p>出発地と目的地の同じペアが複数の行（複数の時点）に現れています。ペアでのクラスタリングは、そのためのものです。</p>"
-
-#: R code
-msgid "<p><b>Warning:</b> the estimation did not converge in 100 iterations; check for separation or extreme values.</p>"
-msgstr "<p><b>警告：</b>推定が100回の反復で収束しませんでした。分離や極端な値がないか確認してください。</p>"
-
-#: R code
-msgid "<p><b>Warning:</b> fewer than 10 clusters; the clustered standard errors are unreliable.</p>"
-msgstr "<p><b>警告：</b>クラスターが10未満です。クラスター頑健標準誤差は信頼できません。</p>"
-
-#: R code
-msgid "Poisson pseudo maximum likelihood on the flow in levels (zeros are kept). For a covariate in logs the coefficient is an elasticity; for a dummy or a level covariate exp(b) - 1 is the proportional change in the expected flow (last column)."
-msgstr "水準のフローに対するポアソン擬似最尤法（ゼロは残します）。対数をとった共変量の係数は弾力性です。ダミー変数や水準の共変量では、exp(b) − 1 が、期待されるフローの変化率になります（最後の列）。"
-
-#: R code
+#: R/gravity.b.R
 msgid "Observations used"
 msgstr "使用した観測数"
 
-#: R code
+#: R/gravity.b.R
 msgid "Pseudo log-likelihood"
 msgstr "擬似対数尤度"
 
-#: R code
+#: R/gravity.b.R
 msgid "Deviance"
 msgstr "逸脱度"
 
-#: R code
+#: R/gravity.b.R
 msgid "Squared correlation of flow and fitted flow"
 msgstr "フローと当てはめフローの相関の2乗"
 
-#: R code
+#: R/gravity.b.R
 msgid "Fixed effects: %s (groups)"
 msgstr "固定効果：%s（グループ数）"
 
-#: R code
+#: R/gravity.b.R
 msgid "Clusters (smallest)"
 msgstr "クラスター数（最小）"
 
-#: R code
+#: R/gravity.b.R
 msgid "Iterations"
 msgstr "反復回数"
 
-#: R code
-msgid "<p>Select a dependent variable, at least one covariate and the two coordinate variables to begin.</p>"
-msgstr "<p>従属変数、共変量を1つ以上、2つの座標変数を選ぶと始まります。</p>"
+#: R/gravity.b.R
+msgid "<p>Select the flow, at least one covariate, the origin and the destination to begin.</p>"
+msgstr "<p>フロー、共変量を1つ以上、出発地、目的地を選ぶと始まります。</p>"
 
-#: R code
-msgid "A covariate has no variation."
-msgstr "変動のない共変量があります。"
+#: R/gravity.b.R
+msgid "Select the period variable for fixed effects that involve time."
+msgstr "時間に関わる固定効果を使うには、時点の変数を選んでください。"
 
-#: R code
-msgid "Many units share the same location; geographically weighted regression needs distinct locations."
-msgstr "同じ位置にある個体が多数あります。地理的加重回帰には、位置が異なる必要があります。"
+#: R/gravity.b.R
+#: R/gwr.b.R
+msgid "Fewer than 20 complete observations."
+msgstr "欠測のない観測が20未満です。"
 
-#: R code
-msgid "Enter a positive bandwidth."
-msgstr "バンド幅には正の値を入力してください。"
+#: R/gravity.b.R
+msgid "The flow must not be negative (zero flows are fine)."
+msgstr "フローは負の値であってはなりません（ゼロは構いません）。"
 
-#: R code
-msgid " (coordinate units)"
-msgstr "（座標の単位）"
+#: R/gravity.b.R
+msgid "All flows are zero."
+msgstr "フローがすべてゼロです。"
 
-#: R code
-msgid ", selected by %s"
-msgstr "、選択方法：%s"
+#: R/gravity.b.R
+msgid "%d observations; %d used. Fixed effects: %s. Standard errors: %s."
+msgstr "%d 件の観測値のうち %d 件を使用。固定効果：%s。標準誤差：%s。"
 
-#: R code
-msgid " (set manually)"
-msgstr "（手動で設定）"
+#: R/gravity.b.R
+msgid "none (a constant is included)"
+msgstr "なし（定数項を含む）"
 
-#: R code
-msgid "<p><b>Warning:</b> the bandwidth is small relative to the number of coefficients; local estimates may be unstable.</p>"
-msgstr "<p><b>警告：</b>係数の数に比べてバンド幅が小さいため、局所推定値が不安定になることがあります。</p>"
+#: R/gravity.b.R
+#: R/spdid.b.R
+msgid "heteroskedasticity-robust"
+msgstr "不均一分散に頑健"
 
-#: R code
-msgid "Quartiles of the local coefficients over the units; the last column is the share of units where the local coefficient is significant at about 5% (|t| > 1.96; not adjusted for multiple testing)."
-msgstr "個体にわたる局所係数の四分位数。最後の列は、局所係数が約5%水準で有意な個体の割合です（|t| > 1.96。多重検定の調整なし）。"
+#: R/gravity.b.R
+msgid "clustered by origin"
+msgstr "出発地でクラスタリング"
 
-#: R code
+#: R/gravity.b.R
+msgid "clustered by destination"
+msgstr "目的地でクラスタリング"
+
+#: R/gravity.b.R
+msgid "clustered by origin-destination pair"
+msgstr "出発地と目的地のペアでクラスタリング"
+
+#: R/gravity.b.R
+msgid "two-way clustered by origin and destination"
+msgstr "出発地と目的地で2方向にクラスタリング"
+
+#: R/gravity.b.R
+msgid "%d observations were dropped because their fixed-effect group has only zero flows."
+msgstr "固定効果のグループのフローがすべてゼロのため、%d 件の観測値を除きました。"
+
+#: R/gravity.b.R
+msgid "Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for."
+msgstr "出発地と目的地の同じペアが複数の行（複数の時点）に現れています。ペアでのクラスタリングは、そのためのものです。"
+
+#: R/gravity.b.R
+msgid "The estimation did not converge in 100 iterations; check for separation or extreme values."
+msgstr "推定が100回の反復で収束しませんでした。分離や極端な値がないか確認してください。"
+
+#: R/gravity.b.R
+msgid "Fewer than 10 clusters; the clustered standard errors are unreliable."
+msgstr "クラスターが10未満です。クラスター頑健標準誤差は信頼できません。"
+
+#: R/gravity.b.R
+msgid "Poisson pseudo maximum likelihood on the flow in levels (zeros are kept). For a covariate in logs the coefficient is an elasticity; for a dummy or a level covariate exp(b) - 1 is the proportional change in the expected flow (last column)."
+msgstr "水準のフローに対するポアソン擬似最尤法（ゼロは残します）。対数をとった共変量の係数は弾力性です。ダミー変数や水準の共変量では、exp(b) − 1 が、期待されるフローの変化率になります（最後の列）。"
+
+#: R/gwr.b.R
+#: R/span.b.R
+#: R/spdid.b.R
+#: R/sreg.b.R
 msgid "Observations"
 msgstr "観測数"
 
-#: R code
+#: R/gwr.b.R
 msgid "Effective number of parameters"
 msgstr "有効パラメータ数"
 
-#: R code
+#: R/gwr.b.R
 msgid "Residual sum of squares"
 msgstr "残差平方和"
 
-#: R code
+#: R/gwr.b.R
+msgid "R-squared"
+msgstr "R2"
+
+#: R/gwr.b.R
+msgid "<p>Select a dependent variable, at least one covariate and the two coordinate variables to begin.</p>"
+msgstr "<p>従属変数、共変量を1つ以上、2つの座標変数を選ぶと始まります。</p>"
+
+#: R/gwr.b.R
+msgid "A covariate has no variation."
+msgstr "変動のない共変量があります。"
+
+#: R/gwr.b.R
+msgid "Many units share the same location; geographically weighted regression needs distinct locations."
+msgstr "同じ位置にある個体が多数あります。地理的加重回帰には、位置が異なる必要があります。"
+
+#: R/gwr.b.R
+msgid "Enter a positive bandwidth."
+msgstr "バンド幅には正の値を入力してください。"
+
+#: R/gwr.b.R
+msgid "%d observations. %s kernel, %s bandwidth %s%s."
+msgstr "観測値 %d 件。%s カーネル、%s バンド幅 %s%s。"
+
+#: R/gwr.b.R
+msgid "adaptive"
+msgstr "適応型"
+
+#: R/gwr.b.R
+msgid "fixed"
+msgstr "固定"
+
+#: R/gwr.b.R
+msgid " (coordinate units)"
+msgstr "（座標の単位）"
+
+#: R/gwr.b.R
+msgid ", selected by %s"
+msgstr "、選択方法：%s"
+
+#: R/gwr.b.R
+msgid "cross-validation"
+msgstr "交差検証"
+
+#: R/gwr.b.R
+msgid " (set manually)"
+msgstr "（手動で設定）"
+
+#: R/gwr.b.R
+msgid "The bandwidth is small relative to the number of coefficients; local estimates may be unstable."
+msgstr "係数の数に比べてバンド幅が小さいため、局所推定値が不安定になることがあります。"
+
+#: R/gwr.b.R
+msgid "Quartiles of the local coefficients over the units; the last column is the share of units where the local coefficient is significant at about 5% (|t| > 1.96; not adjusted for multiple testing)."
+msgstr "個体にわたる局所係数の四分位数。最後の列は、局所係数が約5%水準で有意な個体の割合です（|t| > 1.96。多重検定の調整なし）。"
+
+#: R/gwr.b.R
 msgid "A lower AICc than OLS means the spatially varying model fits better after the extra flexibility is penalised. The effective number of parameters is 2 tr(S) - tr(S'S)."
 msgstr "OLSよりAICcが低ければ、柔軟性が増した分のペナルティを考慮しても、空間で変わるモデルの当てはまりが良いことを意味します。有効パラメータ数は 2 tr(S) − tr(S'S) です。"
 
-#: R code
+#: R/gwr.b.R
+msgid "t value"
+msgstr "t値"
+
+#: R/gwr.b.R
+msgid "coefficient"
+msgstr "係数"
+
+#: R/lisa.b.R
 msgid "Select a variable and set up the spatial weights. "
 msgstr "変数を選び、空間重みを設定してください。"
 
-#: R code
-msgid "<p>%s, %d permutations (conditional on each unit's own value), significance level %s%s.</p>"
-msgstr "<p>%s、順列%d回（各個体自身の値を条件とする）、有意水準%s%s。</p>"
-
-#: R code
+#: R/lisa.b.R
 msgid "Local Moran's I"
 msgstr "局所モラン統計量"
 
-#: R code
+#: R/lisa.b.R
 msgid "Getis-Ord Gi*"
 msgstr "ゲティス・オードのGi*"
 
-#: R code
+#: R/lisa.b.R
 msgid "Getis-Ord Gi"
 msgstr "ゲティス・オードのGi"
 
-#: R code
+#: R/lisa.b.R
+msgid "%s, %d permutations (conditional on each unit's own value), significance level %s%s."
+msgstr "%s、順列%d回（各個体自身の値を条件とする）、有意水準%s%s。"
+
+#: R/lisa.b.R
 msgid ", no multiple-testing adjustment"
 msgstr "、多重検定の調整なし"
 
-#: R code
+#: R/lisa.b.R
 msgid ", Benjamini-Hochberg false discovery rate"
 msgstr "、Benjamini-Hochbergの偽発見率"
 
-#: R code
+#: R/lisa.b.R
 msgid ", Bonferroni adjustment"
 msgstr "、Bonferroniの調整"
 
-#: R code
-msgid "<p>A map needs coordinates or a boundary file.</p>"
-msgstr "<p>マップには座標または境界ファイルが必要です。</p>"
+#: R/lisa.b.R
+#: R/swm.b.R
+msgid "A map needs coordinates or a boundary file."
+msgstr "マップには座標または境界ファイルが必要です。"
 
-#: R code
-msgid "Select one or more variables and set up the spatial weights. "
-msgstr "変数を1つ以上選び、空間重みを設定してください。"
-
-#: R code
-msgid "The variable '%s' has no variation."
-msgstr "変数「%s」に変動がありません。"
-
-#: R code
+#: R/moran.b.R
 msgid "Moran's I"
 msgstr "モランのI"
 
-#: R code
-msgid "Getis-Ord G for '%s': %s"
-msgstr "「%s」のゲティス・オードのG：%s"
-
-#: R code
+#: R/moran.b.R
 msgid "Getis-Ord G"
 msgstr "ゲティス・オードのG"
 
-#: R code
+#: R/moran.b.R
+msgid "Select one or more variables and set up the spatial weights. "
+msgstr "変数を1つ以上選び、空間重みを設定してください。"
+
+#: R/moran.b.R
+msgid "The variable '%s' has no variation."
+msgstr "変数「%s」に変動がありません。"
+
+#: R/moran.b.R
+msgid "Getis-Ord G for '%s': %s"
+msgstr "「%s」のゲティス・オードのG：%s"
+
+#: R/moran.b.R
 msgid "Inference: analytical, under randomisation."
 msgstr "推測：解析的、ランダム化のもとで。"
 
-#: R code
+#: R/moran.b.R
 msgid "Inference: analytical, under normality."
 msgstr "推測：解析的、正規性のもとで。"
 
-#: R code
+#: R/moran.b.R
 msgid "Inference: %d random permutations (pseudo p-values)."
 msgstr "推測：ランダムな順列%d回（擬似p値）。"
 
-#: R code
+#: R/span.b.R
 msgid "A unit appears more than once in the same period; the data need one row per unit and period."
 msgstr "同じ時点に同じ個体が複数回現れています。データは、個体と時点ごとに1行である必要があります。"
 
-#: R code
+#: R/span.b.R
 msgid "The panel needs at least two time periods."
 msgstr "パネルには、2つ以上の時点が必要です。"
 
-#: R code
+#: R/span.b.R
 msgid "Fewer than 10 units are observed in every period."
 msgstr "すべての時点で観測されている個体が10未満です。"
 
-#: R code
-msgid "Select a dependent variable, covariates, the unit id and the time period, and set up the spatial weights. "
-msgstr "従属変数、共変量、個体の識別子、時点を選び、空間重みを設定してください。"
-
-#: R code
-msgid "Put at least one numeric covariate in the first covariate box to lag it."
-msgstr "ラグをとるには、最初の共変量のボックスに数値の共変量を1つ以上入れてください。"
-
-#: R code
-msgid "With more than 1500 units the spatial regression needs row-standardised weights."
-msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です。"
-
-#: R code
-msgid "<p>Balanced panel: %d units x %d periods = %d observations.%s</p>"
-msgstr "<p>均衡パネル：%d個体 × %d期間 = 観測%d個。%s</p>"
-
-#: R code
-msgid " %d unit(s) not observed in every period and %d row(s) with missing values were dropped."
-msgstr " すべての時点で観測されていない個体が%d個、欠測のある行が%d行あり、除きました。"
-
-#: R code
-msgid "<p><b>Warning:</b> units without neighbours are in the sample.</p>"
-msgstr "<p><b>警告：</b>隣接個体のない個体が標本に含まれています。</p>"
-
-#: R code
-msgid "<p><b>Warning:</b> the covariance matrix could not be computed; standard errors are missing.</p>"
-msgstr "<p><b>警告：</b>共分散行列を計算できなかったため、標準誤差がありません。</p>"
-
-#: R code
-msgid "<p><b>Warning:</b> a spatial parameter is at the edge of its admissible range; check the weights.</p>"
-msgstr "<p><b>警告：</b>空間パラメータが許容範囲の端にあります。重みを確認してください。</p>"
-
-#: R code
-msgid "<p>%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.</p>"
-msgstr "<p>%s。最尤法（Elhorst, 2014）。空間ラグは、個体内変換の前に計算します。</p>"
-
-#: R code
-msgid "Pooled model with a constant"
-msgstr "プーリングモデル（定数項つき）"
-
-#: R code
-msgid "rho (spatial lag of y)"
-msgstr "rho（yの空間ラグ）"
-
-#: R code
-msgid "lambda (spatial error)"
-msgstr "lambda（空間誤差）"
-
-#: R code
-msgid "Dependent variable: %s. The statistic is %s."
-msgstr "従属変数：%s。統計量は%sです。"
-
-#: R code
-msgid "t (degrees of freedom net of the fixed effects)"
-msgstr "t（自由度は固定効果の分を除いたもの）"
-
-#: R code
+#: R/span.b.R
+#: R/spdid.b.R
 msgid "Periods"
 msgstr "期間数"
 
-#: R code
+#: R/span.b.R
 msgid "Log-likelihood (within-transformed data)"
 msgstr "対数尤度（個体内変換後のデータ）"
 
-#: R code
+#: R/span.b.R
+#: R/sreg.b.R
 msgid "Residual standard deviation"
 msgstr "残差の標準偏差"
 
-#: R code
+#: R/span.b.R
+#: R/spdid.b.R
 msgid "R-squared of the transformed model"
 msgstr "変換後のモデルのR2"
 
-#: R code
+#: R/span.b.R
 msgid "Likelihood ratio test against the non-spatial model (%d df)"
 msgstr "空間項のないモデルに対する尤度比検定（%d df）"
 
-#: R code
+#: R/span.b.R
+msgid "Select a dependent variable, covariates, the unit ID and the time period, and set up the spatial weights. "
+msgstr "従属変数、共変量、個体の識別子、時点を選び、空間重みを設定してください。"
+
+#: R/span.b.R
+msgid "Put at least one numeric covariate in the first covariate box to lag it."
+msgstr "ラグをとるには、最初の共変量のボックスに数値の共変量を1つ以上入れてください。"
+
+#: R/span.b.R
+msgid "With more than 1500 units the spatial regression needs row-standardised weights."
+msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です。"
+
+#: R/span.b.R
+msgid "Balanced panel: %d units x %d periods = %d observations."
+msgstr "均衡パネル：%d 個体 × %d 期 = %d 観測値。"
+
+#: R/span.b.R
+msgid "%d unit(s) not observed in every period and %d row(s) with missing values were dropped."
+msgstr "すべての時点で観測されていない個体が%d個、欠測のある行が%d行あり、除きました。"
+
+#: R/span.b.R
+msgid "The covariance matrix could not be computed; standard errors are missing."
+msgstr "共分散行列を計算できなかったため、標準誤差がありません。"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid "A spatial parameter is at the edge of its admissible range; check the weights."
+msgstr "空間パラメータが許容範囲の端にあります。重みを確認してください。"
+
+#: R/span.b.R
+msgid "%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation."
+msgstr "%s。最尤法（Elhorst, 2014）。空間ラグは、個体内変換の前に計算します。"
+
+#: R/span.b.R
+msgid "Pooled model with a constant"
+msgstr "プーリングモデル（定数項つき）"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid "rho (spatial lag of y)"
+msgstr "rho（yの空間ラグ）"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid "lambda (spatial error)"
+msgstr "lambda（空間誤差）"
+
+#: R/span.b.R
+msgid "Dependent variable: %s. The statistic is %s."
+msgstr "従属変数：%s。統計量は%sです。"
+
+#: R/span.b.R
+msgid "t (degrees of freedom net of the fixed effects)"
+msgstr "t（自由度は固定効果の分を除いたもの）"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid "z (asymptotic)"
+msgstr "z（漸近）"
+
+#: R/span.b.R
 msgid "Effects are defined for models with a spatial lag of y (SAR, SDM) or spatially lagged covariates (SLX, SDEM)."
 msgstr "効果が定義されるのは、yの空間ラグを持つモデル（SAR、SDM）か、共変量の空間ラグを持つモデル（SLX、SDEM）です。"
 
-#: R code
+#: R/span.b.R
+#: R/sreg.b.R
 msgid "Direct"
 msgstr "直接効果"
 
-#: R code
+#: R/span.b.R
+#: R/sreg.b.R
 msgid "Indirect"
 msgstr "間接効果"
 
-#: R code
+#: R/span.b.R
+#: R/sreg.b.R
 msgid "Point estimates only (no simulations)."
 msgstr "点推定値のみ（シミュレーションなし）。"
 
-#: R code
+#: R/span.b.R
+#: R/sreg.b.R
 msgid "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."
 msgstr "平均的な効果（LeSage and Pace, 2009）。標準誤差は、rhoと係数の%d回のシミュレーションによります。"
 
-#: R code
+#: R/span.b.R
+#: R/sreg.b.R
 msgid "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum."
 msgstr "直接効果 = 自身の係数、間接効果 = 共変量の空間ラグの係数、総合効果 = その和。"
 
-#: R code
-msgid "<p>Select the outcome, the treatment indicator, the time period and the unit id to begin.</p>"
-msgstr "<p>結果変数、処置の指標、時点、個体の識別子を選ぶと始まります。</p>"
-
-#: R code
-msgid "Enter the upper limits of the distance rings as increasing positive numbers separated by commas, for example 5, 10, 20."
-msgstr "距離リングの上限を、5, 10, 20のように、増加する正の数をカンマで区切って入力してください。"
-
-#: R code
-msgid "Distance rings and Conley standard errors need coordinates or a boundary file (polygon centroids), not a neighbour list."
-msgstr "距離リングとConley標準誤差には、座標か境界ファイル（ポリゴンの重心）が必要です。隣接リストでは使えません。"
-
-#: R code
-msgid "Enter distance rings and/or tick the spatially lagged treatment; otherwise this is an ordinary two-way fixed effects DID."
-msgstr "距離リングを入力するか、空間ラグをとった処置にチェックを入れてください。そうしないと、通常の2元配置固定効果の差の差になります。"
-
-#: R code
-msgid "Enter a positive distance bandwidth for the Conley standard errors."
-msgstr "Conley標準誤差には、正の距離のバンド幅を入力してください。"
-
-#: R code
-msgid "The treatment must be a 0/1 indicator (or a variable with two levels; the second is treated)."
-msgstr "処置は0/1の指標でなければなりません（または2水準の変数。2番目の水準が処置を受けた側になります）。"
-
-#: R code
-msgid "The treatment must be 0 or 1: 1 when the unit is treated in that period."
-msgstr "処置は0または1でなければなりません。その時点で個体が処置を受けていれば1です。"
-
-#: R code
-msgid "The treatment has no variation."
-msgstr "処置に変動がありません。"
-
-#: R code
-msgid "A unit appears more than once in the same period."
-msgstr "同じ時点に同じ個体が複数回現れています。"
-
-#: R code
-msgid "At least two periods are needed."
-msgstr "時点が2つ以上必要です。"
-
-#: R code
-msgid "Coordinates or a boundary file are needed for distance rings and Conley standard errors."
-msgstr "距離リングとConley標準誤差には、座標か境界ファイルが必要です。"
-
-#: R code
+#: R/spdid.b.R
 msgid "Ring %s-%s%s"
 msgstr "リング%s〜%s%s"
 
-#: R code
-msgid "No untreated unit-period falls in %s; change the ring limits."
-msgstr "%sに入る、処置を受けていない個体と時点の組がありません。リングの上限を変えてください。"
-
-#: R code
-msgid "<p>%d observations, %d units, %d periods%s. %s fixed effects; standard errors %s.</p>"
-msgstr "<p>観測%d個、個体%d、期間%d%s。固定効果：%s。標準誤差：%s。</p>"
-
-#: R code
-msgid " (%d row(s) with missing values dropped)"
-msgstr "（欠測のある%d行を除く）"
-
-#: R code
-msgid "Time"
-msgstr "時間"
-
-#: R code
-msgid "clustered by unit (%d clusters)"
-msgstr "個体でクラスタリング（クラスター数%d）"
-
-#: R code
-msgid "Conley spatial HAC (distance bandwidth %s%s, serial lag %d)"
-msgstr "Conleyの空間HAC（距離のバンド幅%s%s、系列相関のラグ%d）"
-
-#: R code
-msgid "<p>Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring.</p>"
-msgstr "<p>リングの効果は、その時点で、最も近い処置個体がリングの内側にある未処置個体を、処置個体から%s%sより遠い未処置個体と比べたものです。処置個体にはリングがありません。</p>"
-
-#: R code
-msgid "<p>W x Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen).</p>"
-msgstr "<p>W × 処置は、個体の隣接個体のうち処置を受けているものの重みづけした割合です（重みの形式は選択したとおり）。</p>"
-
-#: R code
-msgid "<p>With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small.</p>"
-msgstr "<p>導入時点が異なる場合や、効果が時間とともに変わる場合は、2元配置固定効果にバイアスが生じることがあります（Goodman-Bacon, 2021）。頑健な推定量はDiDモジュールを参照してください。リングが小さすぎると、スピルオーバーが対照群にも及びます。</p>"
-
-#: R code
-msgid "Dependent variable: %s. t statistics with %d degrees of freedom (number of clusters or units minus one)."
-msgstr "従属変数：%s。t統計量の自由度は%dです（クラスター数または個体数から1を引いたもの）。"
-
-#: R code
+#: R/spdid.b.R
 msgid "Treated unit-periods"
 msgstr "処置を受けた個体と時点の組の数"
 
-#: R code
+#: R/spdid.b.R
 msgid "Units ever treated"
 msgstr "一度でも処置を受けた個体数"
 
-#: R code
+#: R/spdid.b.R
 msgid "Unit-periods in %s"
 msgstr "%sに入る個体と時点の組の数"
 
-#: R code
+#: R/spdid.b.R
+msgid "<p>Select the outcome, the treatment indicator, the time period and the unit ID to begin.</p>"
+msgstr "<p>結果変数、処置の指標、時点、個体の識別子を選ぶと始まります。</p>"
+
+#: R/spdid.b.R
+msgid "Enter the upper limits of the distance rings as increasing positive numbers separated by commas, for example 5, 10, 20."
+msgstr "距離リングの上限を、5, 10, 20のように、増加する正の数をカンマで区切って入力してください。"
+
+#: R/spdid.b.R
+msgid "Distance rings and Conley standard errors need coordinates or a boundary file (polygon centroids), not a neighbour list."
+msgstr "距離リングとConley標準誤差には、座標か境界ファイル（ポリゴンの重心）が必要です。隣接リストでは使えません。"
+
+#: R/spdid.b.R
+msgid "Enter distance rings and/or tick the spatially lagged treatment; otherwise this is an ordinary two-way fixed effects DID."
+msgstr "距離リングを入力するか、空間ラグをとった処置にチェックを入れてください。そうしないと、通常の2元配置固定効果の差の差になります。"
+
+#: R/spdid.b.R
+msgid "Enter a positive distance bandwidth for the Conley standard errors."
+msgstr "Conley標準誤差には、正の距離のバンド幅を入力してください。"
+
+#: R/spdid.b.R
+msgid "The treatment must be a 0/1 indicator (or a variable with two levels; the second is treated)."
+msgstr "処置は0/1の指標でなければなりません（または2水準の変数。2番目の水準が処置を受けた側になります）。"
+
+#: R/spdid.b.R
+msgid "The treatment must be 0 or 1: 1 when the unit is treated in that period."
+msgstr "処置は0または1でなければなりません。その時点で個体が処置を受けていれば1です。"
+
+#: R/spdid.b.R
+msgid "The treatment has no variation."
+msgstr "処置に変動がありません。"
+
+#: R/spdid.b.R
+msgid "A unit appears more than once in the same period."
+msgstr "同じ時点に同じ個体が複数回現れています。"
+
+#: R/spdid.b.R
+msgid "At least two periods are needed."
+msgstr "時点が2つ以上必要です。"
+
+#: R/spdid.b.R
+msgid "Coordinates or a boundary file are needed for distance rings and Conley standard errors."
+msgstr "距離リングとConley標準誤差には、座標か境界ファイルが必要です。"
+
+#: R/spdid.b.R
+msgid "No untreated unit-period falls in %s; change the ring limits."
+msgstr "%sに入る、処置を受けていない個体と時点の組がありません。リングの上限を変えてください。"
+
+#: R/spdid.b.R
+msgid "%d observations, %d units, %d periods. %s fixed effects; standard errors %s."
+msgstr "観測値 %d 件、%d 個体、%d 期。固定効果：%s。標準誤差：%s。"
+
+#: R/spdid.b.R
+msgid "Time"
+msgstr "時間"
+
+#: R/spdid.b.R
+msgid "clustered by unit (%d clusters)"
+msgstr "個体でクラスタリング（クラスター数%d）"
+
+#: R/spdid.b.R
+msgid "Conley spatial HAC (distance bandwidth %s%s, serial lag %d)"
+msgstr "Conleyの空間HAC（距離のバンド幅%s%s、系列相関のラグ%d）"
+
+#: R/spdid.b.R
+msgid "Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring."
+msgstr "リングの効果は、その時点で、最も近い処置個体がリングの内側にある未処置個体を、処置個体から%s%sより遠い未処置個体と比べたものです。処置個体にはリングがありません。"
+
+#: R/spdid.b.R
+msgid "W × Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen)."
+msgstr "W × 処置は、個体の隣接個体のうち処置を受けているものの重みづけした割合です（重みの形式は選択したとおり）。"
+
+#: R/spdid.b.R
+msgid "Dependent variable: %s. t statistics with %d degrees of freedom (number of clusters or units minus one)."
+msgstr "従属変数：%s。t統計量の自由度は%dです（クラスター数または個体数から1を引いたもの）。"
+
+#: R/spdid.b.R
+msgid "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small."
+msgstr "導入時点が異なる場合や、効果が時間とともに変わる場合は、2元配置固定効果にバイアスが生じることがあります（Goodman-Bacon, 2021）。頑健な推定量はDiDモジュールを参照してください。リングが小さすぎると、スピルオーバーが対照群にも及びます。"
+
+#: R/sreg.b.R
 msgid "Select at least one covariate."
 msgstr "共変量を1つ以上選んでください。"
 
-#: R code
+#: R/sreg.b.R
 msgid "A variable cannot be in both covariate boxes."
 msgstr "1つの変数を、2つの共変量のボックスの両方に入れることはできません。"
 
-#: R code
+#: R/sreg.b.R
 msgid "The covariate '%s' has fewer than two levels."
 msgstr "共変量「%s」の水準が2つ未満です。"
 
-#: R code
+#: R/sreg.b.R
 msgid "The covariate '%s' has no variation."
 msgstr "共変量「%s」に変動がありません。"
 
-#: R code
-msgid "Select a dependent variable, at least one covariate, and set up the spatial weights. "
-msgstr "従属変数と共変量を1つ以上選び、空間重みを設定してください。"
-
-#: R code
-msgid "The dependent variable has no variation."
-msgstr "従属変数に変動がありません。"
-
-#: R code
-msgid "The covariates are collinear; remove a redundant variable."
-msgstr "共変量が共線になっています。冗長な変数を取り除いてください。"
-
-#: R code
-msgid "<p><b>Warning:</b> units without neighbours are in the sample; the spatial terms are not identified for them.</p>"
-msgstr "<p><b>警告：</b>隣接個体のない個体が標本に含まれています。それらについては、空間の項が識別されません。</p>"
-
-#: R code
-msgid "With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised)."
-msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です（形式を「行基準化」にしてください）。"
-
-#: R code
-msgid "<p><b>Warning:</b> the covariance matrix could not be computed (singular Hessian); standard errors are missing.</p>"
-msgstr "<p><b>警告：</b>共分散行列を計算できなかった（ヘッセ行列が特異）ため、標準誤差がありません。</p>"
-
-#: R code
-msgid "<p>Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood.</p>"
-msgstr "<p>最尤法。行列式の対数の計算方法：%s。標準誤差は、完全な対数尤度のヘッセ行列から求めています。</p>"
-
-#: R code
-msgid "Dependent variable: %s; %d observations. The statistic is %s."
-msgstr "従属変数：%s；観測%d個。統計量は%sです。"
-
-#: R code
-msgid "t (ordinary least squares standard errors)"
-msgstr "t（通常の最小二乗法の標準誤差）"
-
-#: R code
+#: R/sreg.b.R
 msgid "Pseudo R-squared (squared correlation of y and fitted)"
 msgstr "擬似R2（yと当てはめ値の相関の2乗）"
 
-#: R code
+#: R/sreg.b.R
 msgid "Likelihood ratio test against OLS (chi-squared, %d df)"
 msgstr "OLSに対する尤度比検定（カイ2乗、%d df）"
 
-#: R code
+#: R/sreg.b.R
+msgid "Select a dependent variable, at least one covariate, and set up the spatial weights. "
+msgstr "従属変数と共変量を1つ以上選び、空間重みを設定してください。"
+
+#: R/sreg.b.R
+msgid "The dependent variable has no variation."
+msgstr "従属変数に変動がありません。"
+
+#: R/sreg.b.R
+msgid "The covariates are collinear; remove a redundant variable."
+msgstr "共変量が共線になっています。冗長な変数を取り除いてください。"
+
+#: R/sreg.b.R
+msgid "Units without neighbours are in the sample; the spatial terms are not identified for them."
+msgstr "隣接個体のない個体が標本に含まれています。それらについては、空間の項が識別されません。"
+
+#: R/sreg.b.R
+msgid "With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised)."
+msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です（形式を「行基準化」にしてください）。"
+
+#: R/sreg.b.R
+msgid "The covariance matrix could not be computed (singular Hessian); standard errors are missing."
+msgstr "共分散行列を計算できなかった（ヘッセ行列が特異）ため、標準誤差がありません。"
+
+#: R/sreg.b.R
+msgid "Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood."
+msgstr "最尤法。行列式の対数の計算方法：%s。標準誤差は、完全な対数尤度のヘッセ行列から求めています。"
+
+#: R/sreg.b.R
+msgid "Dependent variable: %s; %d observations. The statistic is %s."
+msgstr "従属変数：%s；観測%d個。統計量は%sです。"
+
+#: R/sreg.b.R
+msgid "t (ordinary least squares standard errors)"
+msgstr "t（通常の最小二乗法の標準誤差）"
+
+#: R/sreg.b.R
 msgid "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags)."
 msgstr "従属変数を共変量に回帰したOLS（空間ラグなし）の残差に対する検定。"
 
-#: R code
+#: R/sreg.b.R
 msgid "Direct, indirect and total effects are defined for models with a spatial lag (SAR, SDM, SAC) or spatially lagged covariates (SLX, SDEM)."
 msgstr "直接効果、間接効果、総合効果が定義されるのは、空間ラグを持つモデル（SAR、SDM、SAC）か、共変量の空間ラグを持つモデル（SLX、SDEM）です。"
 
-#: R code
+#: R/sreg.b.R
 msgid "Residuals y - fitted (for models with a spatial lag the fitted values include the spatial lag of y). The test treats the residuals as an observed variable."
 msgstr "残差 y − 当てはめ値（空間ラグを持つモデルでは、当てはめ値にyの空間ラグが含まれます）。この検定は、残差を観測された変数として扱います。"
 
-#: R code
+#: R/sreg.b.R
 msgid "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better."
 msgstr "すべてのモデルで、同じ重みと共変量を使います。SLX、SDM、SDEMでは、最初のボックスの共変量にラグをとります。AICやBICが低いほど良いモデルです。"
 
-#: R code
+#: R/sreg.b.R
 msgid " With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%)."
 msgstr " 1500個体を超える場合、直接効果には確率的なトレース近似を使います（誤差は1%未満）。"
 
-#: R code
+#: R/swm.b.R
 msgid "Links (non-zero weights)"
 msgstr "リンク数（0でない重み）"
 
-#: R code
+#: R/swm.b.R
 msgid "Share of non-zero weights (%)"
 msgstr "0でない重みの割合（%）"
 
-#: R code
+#: R/swm.b.R
 msgid "Neighbours per unit: mean"
 msgstr "個体あたりの隣接数：平均"
 
-#: R code
+#: R/swm.b.R
 msgid "Neighbours per unit: minimum"
 msgstr "個体あたりの隣接数：最小"
 
-#: R code
+#: R/swm.b.R
 msgid "Neighbours per unit: maximum"
 msgstr "個体あたりの隣接数：最大"
 
-#: R code
+#: R/swm.b.R
 msgid "Units without neighbours"
 msgstr "隣接個体のない個体数"
 
-#: R code
+#: R/swm.b.R
 msgid "Connected components"
 msgstr "連結成分の数"
 
-#: R code
-msgid "%d (largest has %d units)"
-msgstr "%d（最大のものは%d個体）"
+#: R/swm.b.R
+msgid "Largest component (units)"
+msgstr "最大の連結成分（個体数）"
 
-#: R code
-msgid "Links are symmetric"
-msgstr "リンクは対称"
-
-#: R code
+#: R/swm.b.R
 msgid "Sum of the weights (S0)"
 msgstr "重みの合計（S0）"
 
-#: R code (class)
-msgid "High-High"
-msgstr "高-高（HH）"
+#: R/swm.b.R
+msgid "Links are symmetric"
+msgstr "リンクは対称"
 
-#: R code (class)
-msgid "Low-Low"
-msgstr "低-低（LL）"
+#: R/swm.b.R
+msgid "yes"
+msgstr "はい"
 
-#: R code (class)
-msgid "High-Low"
-msgstr "高-低（HL）"
-
-#: R code (class)
-msgid "Low-High"
-msgstr "低-高（LH）"
-
-#: R code (class)
-msgid "Hot spot"
-msgstr "ホットスポット"
+#: R/swm.b.R
+msgid "no"
+msgstr "いいえ"
 
 #: R code (class)
 msgid "Cold spot"
 msgstr "コールドスポット"
 
 #: R code (class)
+msgid "High-High"
+msgstr "高-高（HH）"
+
+#: R code (class)
+msgid "High-Low"
+msgstr "高-低（HL）"
+
+#: R code (class)
+msgid "Hot spot"
+msgstr "ホットスポット"
+
+#: R code (class)
+msgid "Low-High"
+msgstr "低-高（LH）"
+
+#: R code (class)
+msgid "Low-Low"
+msgstr "低-低（LL）"
+
+#: R code (class)
 msgid "Not significant"
 msgstr "有意でない"
-
-#: R code
-msgid "row-standardised"
-msgstr "行基準化"
-
-#: R code
-msgid "LM error"
-msgstr "LM検定（誤差）"
-
-#: R code
-msgid "LM lag"
-msgstr "LM検定（ラグ）"
-
-#: R code
-msgid "coordinates: "
-msgstr "座標："
-
-#: R code
-msgid "%s; order %d%s"
-msgstr "%s；次数%d%s"
-
-#: R code
-msgid " (cumulative)"
-msgstr "（累積）"
-
-#: R code
-msgid "yes"
-msgstr "はい"
-
-#: R code
-msgid "no"
-msgstr "いいえ"
-
-#: R code
-msgid "heteroskedasticity-robust"
-msgstr "不均一分散に頑健"
-
-#: R code
-msgid "<p>%d observations%s. %s kernel, %s bandwidth %s%s.</p>"
-msgstr "<p>観測%d個%s。カーネルは%s、バンド幅は%s：%s%s。</p>"
-
-#: R code
-msgid "adaptive"
-msgstr "適応型"
-
-#: R code
-msgid "fixed"
-msgstr "固定"
-
-#: R code
-msgid "cross-validation"
-msgstr "交差検証"
-
-#: R code
-msgid "R-squared"
-msgstr "R2"
-
-#: R code
-msgid "t value"
-msgstr "t値"
-
-#: R code
-msgid "coefficient"
-msgstr "係数"
-
-#: R code
-msgid "z (asymptotic)"
-msgstr "z（漸近）"
-
-#: R code
-msgid "<p>%d regions, %d industries, total %s.%s%s</p>"
-msgstr "<p>%d地域、%d産業、合計%s。%s%s</p>"
-
-#: R code
-msgid "<p>%sSelect %s under <i>Spatial weights</i> to begin.</p>"
-msgstr "<p>%s<i>空間重み</i>で%sを選んでください。</p>"
-
-#: R code
-msgid "the two coordinate variables (X / longitude and Y / latitude)"
-msgstr "2つの座標変数（X / 経度とY / 緯度）"
-
-#: R code
-msgid "the unit id variable and the path of the file"
-msgstr "個体の識別子の変数とファイルのパス"
-
-#: R code
-msgid " (standardised)"
-msgstr "（標準化）"
-
-#: guide
-msgid "<h4>Where the neighbours come from</h4><ul>"
-msgstr "<h4>隣接関係の作り方</h4><ul>"
-
-#: guide
-msgid "<li><b>Coordinates</b>: two numeric columns (x / longitude and y / latitude). Choose nearest neighbours (k), a distance band, or inverse distance. "
-msgstr "<li><b>座標</b>：2つの数値列（x / 経度とy / 緯度）。k近傍、距離帯、逆距離のいずれかを選びます。"
-
-#: guide
-msgid "Tick <i>Coordinates are longitude / latitude</i> for degrees (distances are then great-circle kilometres); leave it unticked for projected coordinates.</li>"
-msgstr "度で表した座標なら<i>座標は経度/緯度</i>にチェックを入れます（距離は大圏距離のkmになります）。投影座標の場合は、チェックを外したままにします。</li>"
-
-#: guide
-msgid "<li><b>Boundary file</b>: a polygon shapefile (<code>.shp</code>, with its <code>.dbf</code> in the same folder) or a GeoJSON file. Enter the full path, choose the data column that holds the unit id, and type the name of the field in the file that holds the same id (for example <code>fips</code>). "
-msgstr "<li><b>境界ファイル</b>：ポリゴンのシェープファイル（<code>.shp</code>。同じフォルダに<code>.dbf</code>が必要）またはGeoJSONファイル。フルパスを入力し、個体の識別子を持つデータの列を選び、ファイルの中で同じ識別子を持つ列の名前（例：<code>fips</code>）を入力します。"
-
-#: guide
-msgid "Queen contiguity (shared border or corner) and rook contiguity (shared border) are built from the polygons; k nearest neighbours, a distance band or inverse distance use the polygon centroids.</li>"
-msgstr "ポリゴンからは、クイーン隣接（境界または頂点を共有）とルーク隣接（境界を共有）が作れます。k近傍、距離帯、逆距離にはポリゴンの重心を使います。</li>"
-
-#: guide
-msgid "<li><b>Neighbour list file</b>: a text file with one link per line, <code>from,to</code> or <code>from,to,weight</code> (a header line is allowed), or a GeoDa/spdep <code>.gal</code> or <code>.gwt</code> file. "
-msgstr "<li><b>隣接リストファイル</b>：1行に1つのリンクを書いたテキストファイル（<code>from,to</code>または<code>from,to,weight</code>。ヘッダー行も可）、またはGeoDa/spdepの<code>.gal</code>、<code>.gwt</code>ファイル。"
-
-#: guide
-msgid "The ids in the file must be the same codes as the id column in the data.</li></ul>"
-msgstr "ファイルの識別子は、データの識別子の列と同じコードでなければなりません。</li></ul>"
-
-#: guide
-msgid "<p>Type or paste the full path of the file on your computer. The easiest way: in File Explorer hold Shift, right-click the file, choose <i>Copy as path</i>, and paste it into the File path box (quotation marks are removed; <code>%APPDATA%</code> style variables work). The example files that come with the module can be addressed as <code>sample:columbus.geojson</code>, <code>sample:columbus_edges.csv</code>, <code>sample:nc.shp</code> or <code>sample:nc.geojson</code>. The data must have one row per unit. Rows with missing values in the analysis variables are dropped before the weights are built (for file-based weights the unit is removed from the neighbour structure).</p>"
-msgstr "<p>ファイルのフルパスを入力するか、貼り付けます。最も簡単なのは、エクスプローラーでファイルを Shift + 右クリックし、<i>パスのコピー</i>を選んで、ファイルのパスの欄に貼り付ける方法です（引用符は取り除かれ、<code>%APPDATA%</code>のような環境変数も使えます）。モジュールに付属のサンプルファイルは、<code>sample:columbus.geojson</code>、<code>sample:columbus_edges.csv</code>、<code>sample:nc.shp</code>、<code>sample:nc.geojson</code>と指定できます。データは、個体ごとに1行である必要があります。分析に使う変数に欠測のある行は、重みを作る前に除かれます（ファイルにもとづく重みでは、その個体が隣接関係から除かれます）。</p>"
-
-#: guide
-msgid "<h4>Style</h4><p><i>Row-standardised</i> (W) makes every row sum to 1, so the spatial lag is a weighted mean of the neighbours. <i>As built</i> (B) keeps binary links or distance weights. "
-msgstr "<h4>形式</h4><p><i>行基準化</i>（W）は各行の合計を1にするため、空間ラグは隣接個体の加重平均になります。<i>作成したまま</i>（B）は、0/1のリンクまたは距離の重みをそのまま使います。"
-
-#: guide
-msgid "<i>Globally standardised</i> (C) rescales the weights so they sum to the number of units. <i>Order</i> above 1 links units that are that many steps apart (tick <i>cumulative</i> to include the closer neighbours).</p>"
-msgstr "<i>全体で基準化</i>（C）は、重みの合計が個体数に等しくなるように縮尺を合わせます。<i>隣接の次数</i>が1を超えると、その段数だけ離れた個体どうしを結びます（<i>低い次数も含める</i>にチェックを入れると、より近い隣接も含めます）。</p>"
-
-#: guide
-msgid "<h3>Spatial Weights: data and setup</h3>"
-msgstr "<h3>空間重み：データと設定</h3>"
-
-#: guide
-msgid "<p>Builds the spatial weights matrix and describes it: how many neighbours each unit has, whether any unit is isolated, and whether the links form one connected map. Use it to check the weights before any spatial statistic or model.</p>"
-msgstr "<p>空間重み行列を作り、その特徴を示します。各個体の隣接数、孤立した個体の有無、リンクが1つの連結した地図を作っているかどうかなどです。空間統計量やモデルを使う前に、重みを確認するために使います。</p>"
-
-#: guide
-msgid "<h4>Sample data</h4>"
-msgstr "<h4>サンプルデータ</h4>"
-
-#: guide
-msgid "Coordinates"
-msgstr "座標"
-
-#: guide
-msgid "lon / lat (tick longitude / latitude)"
-msgstr "lon / lat（経度/緯度にチェック）"
-
-#: guide
-msgid "5 nearest neighbours"
-msgstr "5近傍"
-
-#: guide
-msgid "<p>Or use the county polygons: weights from <b>Boundary file</b>, file <code>sample:nc.shp</code>, id field <code>fips</code>, Queen contiguity. Expected: 100 units, 490 links (average 4.9 neighbours, 2 to 9), one connected component.</p>"
-msgstr "<p>郡のポリゴンを使うこともできます。重みの作成元は<b>境界ファイル</b>、ファイルは<code>sample:nc.shp</code>、識別子の列は<code>fips</code>、クイーン隣接です。期待される結果：100個体、490本のリンク（平均4.9、2〜9個の隣接）、連結成分は1つ。</p>"
-
-#: guide
-msgid "<h3>Global Spatial Autocorrelation: data and setup</h3>"
-msgstr "<h3>大域的な空間的自己相関：データと設定</h3>"
-
-#: guide
-msgid "<p>Tests whether a variable is spatially clustered (positive autocorrelation) or dispersed (negative): Moran's I, Geary's C and the Getis-Ord general G.</p>"
-msgstr "<p>変数が空間的に集積している（正の自己相関）か、散らばっている（負の自己相関）かを検定します。モランのI、ギアリーのC、ゲティス・オードの全体Gを使います。</p>"
-
-#: guide
-msgid "Neighbour list file <code>sample:columbus_edges.csv</code> (or Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, queen contiguity; or coordinates X, Y)"
-msgstr "隣接リストファイル <code>sample:columbus_edges.csv</code>（または境界ファイル <code>sample:columbus.geojson</code>、識別子の列 <code>id</code>、クイーン隣接。あるいは座標X、Y）"
-
-#: guide
-msgid "<p>Expected with the neighbour list <code>columbus_edges.csv</code> (the textbook weights, 230 links) and row-standardised weights: Moran's I = 0.4858 (expected -0.0208), z = 5.34, p &lt; 0.001 (randomisation). With the polygons in <code>columbus.geojson</code> (queen contiguity, 236 links) I = 0.5002, z = 5.59.</p>"
-msgstr "<p>隣接リスト<code>columbus_edges.csv</code>（教科書の重み、230本のリンク）と行基準化した重みでの期待値：モランのI = 0.4858（期待値 −0.0208）、z = 5.34、p &lt; 0.001（ランダム化）。<code>columbus.geojson</code>のポリゴン（クイーン隣接、236本のリンク）では、I = 0.5002、z = 5.59です。</p>"
-
-#: guide
-msgid "<h4>Options</h4><ul><li><b>Inference</b>: randomisation (the default in most software), normality, or a permutation test (the variable is shuffled over the units; set the number of permutations and a seed).</li>"
-msgstr "<h4>オプション</h4><ul><li><b>推測</b>：ランダム化（多くのソフトウェアの既定）、正規性、または順列検定（変数を個体間でシャッフルします。順列の数とシードを設定）。</li>"
-
-#: guide
-msgid "<li><b>Alternative</b>: two-sided, or one-sided in the direction of clustering (greater) or dispersion (less).</li>"
-msgstr "<li><b>対立仮説</b>：両側、または集積の方向（greater）あるいは散らばりの方向（less）の片側。</li>"
-
-#: guide
-msgid "<li><b>Getis-Ord G</b> needs a non-negative variable and tests whether high values or low values cluster; use it with binary or distance weights.</li>"
-msgstr "<li><b>ゲティス・オードのG</b>には負でない変数が必要で、高い値が集積しているか、低い値が集積しているかを検定します。0/1または距離の重みと組み合わせて使います。</li>"
-
-#: guide
-msgid "<li><b>Moran scatterplot</b>: each unit's standardised value against the average of its neighbours; the line's slope is Moran's I for row-standardised weights.</li></ul>"
-msgstr "<li><b>モランの散布図</b>：各個体の標準化した値を、その隣接個体の平均に対してプロットします。行基準化した重みでは、直線の傾きがモランのIです。</li></ul>"
-
-#: guide
-msgid "<h3>Local Spatial Autocorrelation: data and setup</h3>"
-msgstr "<h3>局所的な空間的自己相関：データと設定</h3>"
-
-#: guide
-msgid "<p>Finds where the clusters are: local Moran's I (LISA) classifies each unit as High-High, Low-Low, High-Low or Low-High and Getis-Ord Gi* marks hot and cold spots. Significance comes from conditional permutation.</p>"
-msgstr "<p>クラスターがどこにあるかを見つけます。局所モラン統計量（LISA）は各個体を高-高、低-低、高-低、低-高に分類し、ゲティス・オードのGi*はホットスポットとコールドスポットを示します。有意性は条件付き順列で求めます。</p>"
-
-#: guide
-msgid "Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, Queen contiguity"
-msgstr "境界ファイル <code>sample:columbus.geojson</code>、識別子の列 <code>id</code>、クイーン隣接"
-
-#: guide
-msgid "<p>The map needs polygons (boundary file) or coordinates; with a neighbour list file only the table and the Moran scatterplot are available. Tick the Output options to add the cluster class (0 not significant, 1 High-High, 2 Low-Low, 3 Low-High, 4 High-Low), the statistic and the p-value to the dataset.</p>"
-msgstr "<p>マップにはポリゴン（境界ファイル）または座標が必要です。隣接リストファイルでは、表とモランの散布図だけが使えます。出力のオプションにチェックを入れると、クラスターの区分（0 = 有意でない、1 = 高-高、2 = 低-低、3 = 低-高、4 = 高-低）、統計量、p値をデータセットに追加できます。</p>"
-
-#: guide
-msgid "<p>With many units some will be significant by chance; use the false discovery rate or Bonferroni adjustment for the cluster classes.</p>"
-msgstr "<p>個体が多いと、偶然で有意になるものが出てきます。クラスターの区分には、偽発見率かBonferroniの調整を使ってください。</p>"
-
-#: guide
-msgid "<h3>Spatial Regression: data and setup</h3>"
-msgstr "<h3>空間回帰：データと設定</h3>"
-
-#: guide
-msgid "<p>Linear regression with spatial dependence, estimated by maximum likelihood: spatial lag (SAR), spatial error (SEM), spatial Durbin (SDM), spatial Durbin error (SDEM), spatial lag with spatial error (SAC) and spatially lagged covariates (SLX), with ordinary least squares as the benchmark.</p>"
-msgstr "<p>空間的な依存を持つ線形回帰を、最尤法で推定します。空間ラグ（SAR）、空間誤差（SEM）、空間ダービン（SDM）、空間ダービン誤差（SDEM）、空間ラグ＋空間誤差（SAC）、共変量の空間ラグ（SLX）を使え、比較の基準として通常の最小二乗法（OLS）も出力します。</p>"
-
-#: guide
-msgid "Neighbour list file <code>sample:columbus_edges.csv</code> (or Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, queen)"
-msgstr "隣接リストファイル <code>sample:columbus_edges.csv</code>（または境界ファイル <code>sample:columbus.geojson</code>、識別子の列 <code>id</code>、クイーン隣接）"
-
-#: guide
-msgid "<p>Expected for SAR with the neighbour list <code>columbus_edges.csv</code> and row-standardised weights: rho = 0.4039, INC = -1.0735, HOVAL = -0.2700, log-likelihood -183.168 (identical to R's spatialreg::lagsarlm). With the polygons (queen contiguity) rho = 0.4233, INC = -1.0487, HOVAL = -0.2663, log-likelihood -182.674.</p>"
-msgstr "<p>隣接リスト<code>columbus_edges.csv</code>と行基準化した重みでのSARの期待値：rho = 0.4039、INC = −1.0735、HOVAL = −0.2700、対数尤度 −183.168（Rのspatialreg::lagsarlmと同一）。ポリゴン（クイーン隣接）では、rho = 0.4233、INC = −1.0487、HOVAL = −0.2663、対数尤度 −182.674です。</p>"
-
-#: guide
-msgid "<h4>Reading the output</h4><ul>"
-msgstr "<h4>出力の読み方</h4><ul>"
-
-#: guide
-msgid "<li><b>Diagnostics for OLS</b>: Lagrange multiplier tests of spatial error and spatial lag dependence in the OLS residuals, and their robust versions. If only one robust test is significant, choose that model; if both are, a Durbin model is the usual next step.</li>"
-msgstr "<li><b>OLSの診断</b>：OLS残差に空間誤差の依存や空間ラグの依存があるかを調べるラグランジュ乗数検定と、その頑健版です。頑健な検定の一方だけが有意なら、そちらのモデルを選びます。両方が有意なら、次はダービンモデルが通常の選択です。</li>"
-
-#: guide
-msgid "<li><b>Effects</b>: with a spatial lag, a change in a covariate in unit i spills over to the others, so the coefficient is not the marginal effect. The table gives the average direct, indirect (spillover) and total effects with simulated standard errors. Spatial lagged covariates (SLX, SDEM) have direct = own coefficient and indirect = the coefficient of the lagged variable.</li>"
-msgstr "<li><b>効果</b>：空間ラグがあるモデルでは、個体iの共変量の変化が他の個体に波及するため、係数は限界効果ではありません。表には、直接効果、間接効果（スピルオーバー）、総合効果の平均を、シミュレーションによる標準誤差つきで示します。共変量の空間ラグを持つモデル（SLX、SDEM）では、直接効果 = 自身の係数、間接効果 = ラグをとった変数の係数です。</li>"
-
-#: guide
-msgid "<li><b>Compare models</b>: log-likelihood, AIC and BIC of all models on the same weights.</li></ul>"
-msgstr "<li><b>モデルの比較</b>：同じ重みのもとでの、すべてのモデルの対数尤度、AIC、BIC。</li></ul>"
-
-#: guide
-msgid "<p>Regressors listed in <i>Covariates</i> are lagged (WX) in the SLX, SDM and SDEM models when they are numeric; regressors in <i>Covariates not to be lagged</i> enter only as themselves. A constant is always included.</p>"
-msgstr "<p><i>共変量</i>に入れた説明変数は、数値であれば、SLX、SDM、SDEMでラグ（WX）がとられます。<i>ラグをとらない共変量</i>に入れた説明変数は、そのまま入るだけです。定数項は常に含まれます。</p>"
-
-#: guide
-msgid "<h3>Spatial Panel Regression: data and setup</h3>"
-msgstr "<h3>空間パネル回帰：データと設定</h3>"
-
-#: guide
-msgid "<p>Panel regression with spatial dependence between units: unit and/or time fixed effects with a spatial lag (SAR), spatial error (SEM), spatial Durbin (SDM), spatial Durbin error (SDEM) or lagged covariates (SLX), estimated by maximum likelihood.</p>"
-msgstr "<p>個体間に空間的な依存があるパネル回帰です。個体固定効果や時間固定効果（またはその両方）に、空間ラグ（SAR）、空間誤差（SEM）、空間ダービン（SDM）、空間ダービン誤差（SDEM）、共変量の空間ラグ（SLX）を組み合わせ、最尤法で推定します。</p>"
-
-#: guide
-msgid "Neighbour list file <code>sample:columbus_edges.csv</code>"
-msgstr "隣接リストファイル <code>sample:columbus_edges.csv</code>"
-
-#: guide
-msgid "<p>The data were simulated with rho = 0.4, coefficients 1.5 and -0.8, unit and time effects. Expected: rho and the coefficients close to those values (the estimates agree with R's splm::spml and Stata's spxtregress).</p>"
-msgstr "<p>データは、rho = 0.4、係数1.5と−0.8、個体効果と時間効果を入れてシミュレーションしたものです。期待される結果：rhoと係数がこれらの値に近いこと（推定値は、Rのsplm::spmlやStataのspxtregressと一致します）。</p>"
-
-#: guide
-msgid "<h4>Data layout</h4><p>Long format: one row per unit and period, a unit id and a period variable. The spatial weights describe the N units (not the NT rows) and are matched through the unit id; with coordinates the first row of each unit gives its location, so coordinates must not change over time. The panel must be balanced: units that are not observed in every period (after dropping missing values) are removed and counted.</p>"
-msgstr "<h4>データの構造</h4><p>long形式で、個体と時点ごとに1行、個体の識別子と時点の変数が必要です。空間重みはN個の個体（NT行ではありません）を表し、個体の識別子で対応づけます。座標を使う場合は、各個体の最初の行がその位置を与えるため、座標が時間で変わってはいけません。パネルは均衡している必要があります。すべての時点で観測されていない個体（欠測を除いたあと）は取り除かれ、その数が表示されます。</p>"
-
-#: guide
-msgid "<h4>Options</h4><ul><li><b>Fixed effects</b>: unit effects (the usual choice), time effects, both, or none (pooled with a constant). A covariate that does not vary within units cannot be estimated with unit effects.</li>"
-msgstr "<h4>オプション</h4><ul><li><b>固定効果</b>：個体効果（通常の選択）、時間効果、その両方、またはなし（定数項つきのプーリング）。個体内で変化しない共変量は、個体効果のもとでは推定できません。</li>"
-
-#: guide
-msgid "<li><b>Lagged covariates</b>: numeric covariates in the first box are lagged in SLX, SDM and SDEM; those in the second box are not.</li>"
-msgstr "<li><b>ラグをとる共変量</b>：最初のボックスの数値の共変量は、SLX、SDM、SDEMでラグがとられます。2番目のボックスのものはとられません。</li>"
-
-#: guide
-msgid "<li><b>Effects</b>: average direct, indirect and total effects as in the cross-section (SAR, SDM, SLX, SDEM).</li></ul>"
-msgstr "<li><b>効果</b>：横断面と同じ、直接効果、間接効果、総合効果の平均（SAR、SDM、SLX、SDEM）。</li></ul>"
-
-#: guide
-msgid "<h3>Geographically Weighted Regression: data and setup</h3>"
-msgstr "<h3>地理的加重回帰：データと設定</h3>"
-
-#: guide
-msgid "<p>Estimates a separate regression around every unit, giving more weight to nearby units, so the coefficients can vary over space. Use it to see where a relationship is stronger or weaker or changes sign.</p>"
-msgstr "<p>各個体のまわりで別々の回帰を推定し、近くの個体により大きな重みを与えます。そのため、係数が空間で変わりえます。関係がどこで強いか弱いか、あるいは符号が変わるかを見るために使います。</p>"
-
-#: guide
-msgid "Bi-square, adaptive, bandwidth set manually to 25"
-msgstr "バイスクエア、適応型、バンド幅は手動で25"
-
-#: guide
-msgid "<p>Expected with a manual adaptive bandwidth of 25 (identical to GWmodel::gwr.basic): AICc 380.22 (OLS 383.66), 16.46 effective parameters, R-squared 0.785 (OLS 0.552); the local coefficient of INC runs from -2.71 to +1.49. With the bandwidth selected by AICc, 24 nearest neighbours are chosen.</p>"
-msgstr "<p>手動で適応型バンド幅を25にしたときの期待値（GWmodel::gwr.basicと同一）：AICc 380.22（OLSは383.66）、有効パラメータ数16.46、R2 0.785（OLSは0.552）。INCの局所係数は−2.71から+1.49まで動きます。バンド幅をAICcで選ぶと、24近傍が選ばれます。</p>"
-
-#: guide
-msgid "<h4>Data layout</h4><p>One row per location with numeric coordinates (x, y or longitude, latitude; tick the longitude/latitude option for degrees, distances are then great-circle kilometres). Rows with missing values are dropped. At most 4000 units.</p>"
-msgstr "<h4>データの構造</h4><p>位置ごとに1行で、数値の座標（x、y、または経度、緯度。度なら経度/緯度のオプションにチェックを入れます。距離は大圏距離のkmになります）が必要です。欠測のある行は除かれます。最大4000個体です。</p>"
-
-#: guide
-msgid "<h4>Options</h4><ul><li><b>Kernel</b>: how weight declines with distance. Bi-square, tricube and box-car give zero weight beyond the bandwidth, Gaussian and exponential never reach zero.</li>"
-msgstr "<h4>オプション</h4><ul><li><b>カーネル</b>：距離とともに重みがどう下がるか。バイスクエア、トライキューブ、ボックスカーは、バンド幅を超えると重みがゼロになります。ガウスと指数は、ゼロにはなりません。</li>"
-
-#: guide
-msgid "<li><b>Bandwidth</b>: adaptive = the number of nearest neighbours that enter each local regression (the same number everywhere, so it adapts to sparse and dense areas), fixed = a distance. Select by AICc (the usual choice) or cross-validation, or set it by hand.</li>"
-msgstr "<li><b>バンド幅</b>：適応型 = 各局所回帰に入る近傍の数（どこでも同じ数なので、疎な地域にも密な地域にも合わせて変わります）、固定 = 距離。AICc（通常の選択）か交差検証で選ぶか、手動で設定します。</li>"
-
-#: guide
-msgid "<li><b>Maps</b>: the local coefficient (or its t value) at each unit.</li></ul>"
-msgstr "<li><b>マップ</b>：各個体での局所係数（またはそのt値）。</li></ul>"
-
-#: guide
-msgid "<h3>Industrial Agglomeration: data and setup</h3>"
-msgstr "<h3>産業集積：データと設定</h3>"
-
-#: guide
-msgid "<p>Measures how strongly each industry is concentrated in space (Ellison-Glaeser gamma, locational Gini, Herfindahl) and how specialised each region is (Krugman index, Herfindahl, entropy), from a table of employment by region and industry.</p>"
-msgstr "<p>地域と産業ごとの従業者数の表から、各産業が空間的にどれだけ集中しているか（エリソン・グレイザーのガンマ、立地ジニ係数、ハーフィンダール指数）と、各地域がどれだけ特化しているか（クルーグマン指数、ハーフィンダール指数、エントロピー）を測ります。</p>"
-
-#: guide
-msgid "<p>Expected: the Ellison-Glaeser gamma is highest for Autos (0.0866), then Textiles (0.0766) and Software (0.0727); Mining is 0.0102 because its few large plants explain much of its concentration (H = 0.050); Food (0.0048) and Retail (0.0041) follow total employment.</p>"
-msgstr "<p>期待される結果：エリソン・グレイザーのガンマは、自動車（0.0866）が最も高く、繊維（0.0766）、ソフトウェア（0.0727）が続きます。鉱業は0.0102です。少数の大規模な事業所が集中の多くを説明するためです（H = 0.050）。食品（0.0048）と小売（0.0041）は全体の雇用に比例します。</p>"
-
-#: guide
-msgid "<h4>Data layout</h4><p>Long format: one row per region and industry with the employment (or output, or value added) and, optionally, the number of establishments. Region-industry combinations that are missing count as zero; repeated rows are summed. Rows with missing values are dropped.</p>"
-msgstr "<h4>データの構造</h4><p>long形式で、地域と産業ごとに1行、従業者数（または生産額、付加価値）と、任意で事業所数を入れます。欠けている地域と産業の組はゼロとして扱い、重複した行は合計します。欠測のある行は除かれます。</p>"
-
-#: guide
-msgid "<h4>Reading the indices</h4><ul><li><b>Raw concentration G</b>: sum over regions of (industry share - region share of total employment)<sup>2</sup>.</li>"
-msgstr "<h4>指標の読み方</h4><ul><li><b>集中度の生の値G</b>：地域ごとの（産業の構成比 − その地域が全体の従業者数に占める比率）<sup>2</sup>の合計。</li>"
-
-#: guide
-msgid "<li><b>EG gamma</b> corrects G for the size of plants (Herfindahl H of the plant sizes) so that it is comparable across industries; above 0.05 an industry is highly localised, below 0.02 not very localised. Without establishment counts H is taken as 0.</li>"
-msgstr "<li><b>EG指数（ガンマ）</b>は、事業所の規模（事業所の規模のハーフィンダール指数H）でGを補正し、産業間で比べられるようにしたものです。0.05を超えると産業は強く局在し、0.02を下回るとあまり局在していません。事業所数がない場合、Hは0として扱います。</li>"
-
-#: guide
-msgid "<li><b>Locational Gini</b>: 0 when the industry is spread like total employment, close to 1 when it sits in few regions.</li>"
-msgstr "<li><b>立地ジニ係数</b>：産業が全体の雇用と同じように分散していれば0、少数の地域に集まっていれば1に近くなります。</li>"
-
-#: guide
-msgid "<li><b>Krugman index</b> of a region: how different its industry structure is from the rest of the economy.</li>"
-msgstr "<li>地域の<b>クルーグマン指数</b>：その地域の産業構造が、残りの経済とどれだけ違うか。</li>"
-
-#: guide
-msgid "<li><b>Save</b>: the location quotient of each row (industry share in the region divided by the industry's national share) can be added to the dataset.</li></ul>"
-msgstr "<li><b>保存</b>：各行の立地係数（地域での産業の構成比を、その産業の全国での構成比で割ったもの）をデータセットに追加できます。</li></ul>"
-
-#: guide
-msgid "<h3>Gravity Model (PPML): data and setup</h3>"
-msgstr "<h3>重力モデル（PPML）：データと設定</h3>"
-
-#: guide
-msgid "<p>Estimates a gravity equation for bilateral flows (trade, migration, commuting, capital) by Poisson pseudo maximum likelihood, the estimator recommended by Santos Silva and Tenreyro (2006): it keeps zero flows and is consistent under heteroskedasticity. Fixed effects for origin and destination (or origin-by-period and destination-by-period) absorb multilateral resistance.</p>"
-msgstr "<p>二国間などのフロー（貿易、移住、通勤、資本）の重力方程式を、ポアソン擬似最尤法（PPML）で推定します。Santos Silva and Tenreyro (2006)が推奨する推定量で、ゼロのフローを残せ、不均一分散のもとでも一致性があります。出発地と目的地の固定効果（または出発地 × 時点と目的地 × 時点の固定効果）で、多国間の抵抗項を吸収します。</p>"
-
-#: guide
-msgid "Origin and destination"
-msgstr "出発地と目的地"
-
-#: guide
-msgid "<p>Expected (robust standard errors): ldist -0.9207, sameRegion 0.5602, language 0.4731, pseudo log-likelihood -472.34; the data were simulated with -0.9, 0.6 and 0.4. The results agree with fixest::fepois.</p>"
-msgstr "<p>期待される結果（頑健標準誤差）：ldist −0.9207、sameRegion 0.5602、language 0.4731、擬似対数尤度 −472.34。データは−0.9、0.6、0.4でシミュレーションしたものです。結果はfixest::fepoisと一致します。</p>"
-
-#: guide
-msgid "<h4>Data layout</h4><p>One row per origin-destination pair (and period). The flow is a non-negative number in levels (do not take logs); covariates such as log distance enter as ordinary variables. Variables that are constant within an origin or destination (such as GDP) cannot be estimated when origin and destination fixed effects are included; use them only without those fixed effects or interacted with the partner.</p>"
-msgstr "<h4>データの構造</h4><p>出発地と目的地のペア（と時点）ごとに1行です。フローは水準の非負の数値で（対数はとりません）、距離の対数のような共変量は通常の変数として入れます。出発地や目的地の中で一定の変数（GDPなど）は、出発地と目的地の固定効果を入れると推定できません。それらの固定効果を入れない場合や、相手側との交互作用にして使ってください。</p>"
-
-#: guide
-msgid "<h4>Options</h4><ul><li><b>Fixed effects</b>: origin, destination, pair (for panels), origin x period, destination x period, period. A covariate that is absorbed by the fixed effects is reported as an error.</li>"
-msgstr "<h4>オプション</h4><ul><li><b>固定効果</b>：出発地、目的地、ペア（パネル用）、出発地 × 時点、目的地 × 時点、時点。固定効果に吸収される共変量は、エラーとして報告されます。</li>"
-
-#: guide
-msgid "<li><b>Standard errors</b>: robust, clustered by origin, destination or pair, or two-way clustered (Cameron, Gelbach and Miller, 2011). Clusters with fewer than about 10 groups are unreliable.</li>"
-msgstr "<li><b>標準誤差</b>：頑健、出発地・目的地・ペアでのクラスタリング、または2方向のクラスタリング（Cameron, Gelbach and Miller, 2011）。グループが約10未満のクラスターは信頼できません。</li>"
-
-#: guide
-msgid "<li>Groups whose flows are all zero (their fixed effect would be minus infinity) are dropped and counted.</li></ul>"
-msgstr "<li>フローがすべてゼロのグループ（その固定効果はマイナス無限大になります）は除かれ、その数が表示されます。</li></ul>"
-
-#: guide
-msgid "<h3>Spatial DID (Spillovers): data and setup</h3>"
-msgstr "<h3>空間差の差法（スピルオーバー）：データと設定</h3>"
-
-#: guide
-msgid "<p>A two-way fixed effects difference-in-differences that also asks whether the policy affected <i>untreated</i> units near the treated ones. Distance rings around the treated units (and/or the spatially lagged treatment) measure the spillovers, so that the control group is not contaminated by them.</p>"
-msgstr "<p>2元配置固定効果の差の差法で、政策が処置個体の近くの<i>未処置</i>個体にも影響したかを調べます。処置個体のまわりの距離リング（または空間ラグをとった処置）でスピルオーバーを測り、対照群がスピルオーバーに汚染されないようにします。</p>"
-
-#: guide
-msgid "Coordinates: X cx, Y cy"
-msgstr "座標：X cx、Y cy"
-
-#: guide
-msgid "<p>Expected: treatment effect 2.125 (simulated 2), ring 0-10 effect 0.873 (simulated 1.0), ring 10-20 effect 0.137 (simulated 0.4, not significant with these 75 unit-periods), x1 0.444 (0.5); clustered by unit, 99 degrees of freedom.</p>"
-msgstr "<p>期待される結果：処置効果2.125（シミュレーションでは2）、リング0〜10の効果0.873（同1.0）、リング10〜20の効果0.137（同0.4。75の個体と時点の組では有意ではありません）、x1 0.444（0.5）。個体でクラスタリング、自由度99です。</p>"
-
-#: guide
-msgid "<h4>Data layout</h4><p>Long format with a unit id, a period variable, the outcome, and a treatment indicator that is 1 in every period in which the unit is treated (0 before adoption). Locations come from coordinate columns (constant within a unit) or from a boundary file (polygon centroids). Distances are great-circle kilometres when the longitude/latitude option is ticked, otherwise in the units of the coordinates.</p>"
-msgstr "<h4>データの構造</h4><p>long形式で、個体の識別子、時点の変数、結果変数、処置の指標（個体が処置を受けているすべての時点で1、導入前は0）が必要です。位置は、座標の列（個体内で一定）か、境界ファイル（ポリゴンの重心）から取ります。距離は、経度/緯度のオプションにチェックを入れていれば大圏距離のkm、そうでなければ座標の単位です。</p>"
-
-#: guide
-msgid "<h4>Options</h4><ul><li><b>Distance rings</b>: upper limits, e.g. <code>10, 20</code> gives the rings 0-10 and 10-20. In every period an untreated unit is placed in the ring of its nearest treated unit; units farther than the last limit form the control group.</li>"
-msgstr "<h4>オプション</h4><ul><li><b>距離リング</b>：上限を入れます。例：<code>10, 20</code>なら、リング0〜10と10〜20ができます。各時点で、未処置個体は最も近い処置個体のリングに入ります。最後の上限より遠い個体が対照群になります。</li>"
-
-#: guide
-msgid "<li><b>Spatially lagged treatment</b>: the weighted share of a unit's neighbours that are treated (any weights source, including a neighbour list).</li>"
-msgstr "<li><b>空間ラグをとった処置</b>：個体の隣接個体のうち、処置を受けているものの重みづけした割合です（隣接リストを含め、どの重みの作成元でも使えます）。</li>"
-
-#: guide
-msgid "<li><b>Standard errors</b>: clustered by unit (the default), robust, or Conley spatial HAC (distance bandwidth in the same units as the distances, Bartlett kernel, optional serial correlation lag; Conley, 1999; Hsiang, 2010).</li></ul>"
-msgstr "<li><b>標準誤差</b>：個体でクラスタリング（既定）、頑健、またはConleyの空間HAC（距離のバンド幅は距離と同じ単位、Bartlettカーネル、任意で系列相関のラグ。Conley, 1999; Hsiang, 2010）。</li></ul>"
-
-#: guide
-msgid "<h3>Spatial Weights: method notes</h3>"
-msgstr "<h3>空間重み：手法の注記</h3>"
-
-#: guide
-msgid "<p>The weights matrix W has a row and column for each unit; w<sub>ij</sub> &gt; 0 when j is a neighbour of i. The diagonal is zero. "
-msgstr "<p>重み行列Wには、個体ごとに行と列があり、jがiの隣接個体であれば w<sub>ij</sub> &gt; 0 です。対角成分は0です。"
-
-#: guide
-msgid "Nearest-neighbour weights are not symmetric (i can be among j's neighbours without the reverse); tick <i>Make links symmetric</i> to add the reverse links.</p>"
-msgstr "k近傍の重みは対称ではありません（iがjの隣接個体に入っていても、その逆とは限りません）。<i>リンクを対称にする</i>にチェックを入れると、逆向きのリンクが加わります。</p>"
-
-#: guide
-msgid "<p><b>Distance band.</b> With the threshold left at 0 the smallest distance is used that leaves no unit without a neighbour. A large threshold in a dense area gives some units very many neighbours.</p>"
-msgstr "<p><b>距離帯。</b>しきい値を0のままにすると、どの個体にも隣接個体が残る最小の距離が使われます。密な地域で大きなしきい値を使うと、隣接個体が非常に多い個体が出てきます。</p>"
-
-#: guide
-msgid "<p><b>Islands.</b> A unit without neighbours has no spatial lag; statistics ignore it. Spatial regression needs every unit to have at least one neighbour in practice, so add links or use nearest neighbours.</p>"
-msgstr "<p><b>孤立した個体。</b>隣接個体のない個体には空間ラグがなく、統計量はその個体を無視します。空間回帰では、実際にはすべての個体に隣接個体が1つ以上必要なので、リンクを加えるか、k近傍を使ってください。</p>"
-
-#: guide
-msgid "<p><b>Connected components.</b> If the links split the map into several components, spatial statistics describe each component separately; a single large component is usually what you want.</p>"
-msgstr "<p><b>連結成分。</b>リンクが地図をいくつかの成分に分けている場合、空間統計量は成分ごとに別々の状況を表します。通常は、1つの大きな成分になっているのが望ましい状態です。</p>"
-
-#: guide
-msgid "<h3>Global Spatial Autocorrelation: method notes</h3>"
-msgstr "<h3>大域的な空間的自己相関：手法の注記</h3>"
-
-#: guide
-msgid "<p><b>Moran's I</b> = (n / S0) &sum;&sum; w<sub>ij</sub> z<sub>i</sub> z<sub>j</sub> / &sum; z<sub>i</sub><sup>2</sup>, with z the deviation from the mean and S0 the sum of the weights. Under no spatial pattern E[I] = -1/(n-1). "
-msgstr "<p><b>モランのI</b> = (n / S0) &sum;&sum; w<sub>ij</sub> z<sub>i</sub> z<sub>j</sub> / &sum; z<sub>i</sub><sup>2</sup>。zは平均からの偏差、S0は重みの合計です。空間的なパターンがなければ E[I] = −1/(n−1) です。"
-
-#: guide
-msgid "Positive values mean that similar values are near each other.</p>"
-msgstr "正の値は、似た値が近くにあることを意味します。</p>"
-
-#: guide
-msgid "<p><b>Geary's C</b> compares squared differences between neighbours (E[C] = 1); values below 1 mean positive autocorrelation. The reported z is signed so that positive z means positive autocorrelation for both statistics.</p>"
-msgstr "<p><b>ギアリーのC</b>は、隣接個体間の差の2乗を比べる統計量です（E[C] = 1）。1より小さい値は正の自己相関を意味します。報告されるzは、どちらの統計量でも、zが正なら正の自己相関になるよう符号をそろえています。</p>"
-
-#: guide
-msgid "<p><b>Getis-Ord G</b> = &sum;&sum; w<sub>ij</sub> x<sub>i</sub> x<sub>j</sub> / &sum;&sum; x<sub>i</sub> x<sub>j</sub> (i &ne; j). A value above its expectation means that high values cluster.</p>"
-msgstr "<p><b>ゲティス・オードのG</b> = &sum;&sum; w<sub>ij</sub> x<sub>i</sub> x<sub>j</sub> / &sum;&sum; x<sub>i</sub> x<sub>j</sub>（i &ne; j）。期待値を上回れば、高い値が集積していることを意味します。</p>"
-
-#: guide
-msgid "<p><b>Inference.</b> Randomisation and normality use the analytical variances of Cliff and Ord (1981); the permutation test reshuffles the values over the units (pseudo p-value). "
-msgstr "<p><b>推測。</b>ランダム化と正規性では、Cliff and Ord (1981)の解析的な分散を使います。順列検定では、値を個体間でシャッフルします（擬似p値）。"
-
-#: guide
-msgid "Results agree with spdep's moran.test, geary.test and globalG.test.</p>"
-msgstr "結果は、spdepのmoran.test、geary.test、globalG.testと一致します。</p>"
-
-#: guide
-msgid "<h3>Local Spatial Autocorrelation: method notes</h3>"
-msgstr "<h3>局所的な空間的自己相関：手法の注記</h3>"
-
-#: guide
-msgid "<p><b>Local Moran's I</b> (Anselin, 1995): I<sub>i</sub> = z<sub>i</sub> &sum;<sub>j</sub> w<sub>ij</sub> z<sub>j</sub> / m<sub>2</sub>. A unit is High-High when its value and its neighbours' average are both above the mean, Low-Low when both are below, and High-Low / Low-High when they differ (spatial outliers). "
-msgstr "<p><b>局所モラン統計量</b>（Anselin, 1995）：I<sub>i</sub> = z<sub>i</sub> &sum;<sub>j</sub> w<sub>ij</sub> z<sub>j</sub> / m<sub>2</sub>。個体の値と、その隣接個体の平均がどちらも平均より高ければ高-高、どちらも低ければ低-低、食い違えば高-低/低-高（空間的外れ値）です。"
-
-#: guide
-msgid "Only units whose permutation p-value is below the chosen level (after adjustment) are classified.</p>"
-msgstr "（調整後の）順列p値が選んだ水準を下回る個体だけが分類されます。</p>"
-
-#: guide
-msgid "<p><b>Getis-Ord Gi*</b> (Ord and Getis, 1995) is the z-score of the sum of a unit's value and its neighbours' values (Gi leaves the unit's own value out). Large positive z marks hot spots, large negative z cold spots.</p>"
-msgstr "<p><b>ゲティス・オードのGi*</b>（Ord and Getis, 1995）は、個体の値とその隣接個体の値の合計のzスコアです（Giは個体自身の値を除きます）。大きな正のzはホットスポット、大きな負のzはコールドスポットを示します。</p>"
-
-#: guide
-msgid "<p><b>Permutation inference.</b> For each unit its own value is held fixed and the other values are randomly assigned to its neighbours (conditional permutation); the p-value is (rank + 1) / (permutations + 1). "
-msgstr "<p><b>順列による推測。</b>各個体について、その個体自身の値は固定したまま、ほかの値をその隣接個体にランダムに割り当てます（条件付き順列）。p値は (順位 + 1) / (順列の数 + 1) です。"
-
-#: guide
-msgid "The analytical z-scores agree with spdep's localmoran (unconditional) and localG.</p>"
-msgstr "解析的なzスコアは、spdepのlocalmoran（無条件）およびlocalGと一致します。</p>"
-
-#: guide
-msgid "<h3>Spatial Regression: method notes</h3>"
-msgstr "<h3>空間回帰：手法の注記</h3>"
-
-#: guide
-msgid "<p><b>Models.</b> y = &rho;Wy + X&beta; + WX&theta; + u, with u = &lambda;Wu + &epsilon;. SAR: only &rho;; SEM: only &lambda;; SDM: &rho; and &theta;; SDEM: &lambda; and &theta;; SAC: &rho; and &lambda;; SLX: only &theta; (estimated by OLS).</p>"
-msgstr "<p><b>モデル。</b>y = &rho;Wy + X&beta; + WX&theta; + u、u = &lambda;Wu + &epsilon;。SAR：&rho;のみ、SEM：&lambda;のみ、SDM：&rho;と&theta;、SDEM：&lambda;と&theta;、SAC：&rho;と&lambda;、SLX：&theta;のみ（OLSで推定）。</p>"
-
-#: guide
-msgid "<p><b>Estimation.</b> Maximum likelihood (Ord, 1975): the likelihood is concentrated over &rho; and &lambda; and the log-determinant ln|I - &rho;W| is computed from the eigenvalues of W (up to 1500 units) or from a sparse LU decomposition on a grid (larger samples, row-standardised weights only). "
-msgstr "<p><b>推定。</b>最尤法（Ord, 1975）。尤度は&rho;と&lambda;について集約し、行列式の対数 ln|I − &rho;W| は、Wの固有値から（1500個体まで）、または格子上の疎なLU分解から（それより大きな標本。行基準化した重みのみ）計算します。"
-
-#: guide
-msgid "&rho; and &lambda; are restricted to the range where I - &rho;W is invertible. Standard errors come from the numerical Hessian of the full log-likelihood (observed information); the estimates and log-likelihoods agree with spatialreg.</p>"
-msgstr "&rho;と&lambda;は、I − &rho;Wが可逆になる範囲に制限します。標準誤差は、完全な対数尤度の数値ヘッセ行列（観測情報量）から求めます。推定値と対数尤度は、spatialregと一致します。</p>"
-
-#: guide
-msgid "<p><b>Effects.</b> In a model with &rho; the derivative &part;y/&part;x<sub>k</sub> is the matrix (I - &rho;W)<sup>-1</sup>(&beta;<sub>k</sub>I + &theta;<sub>k</sub>W). The average direct effect is the mean of its diagonal, the total effect the mean row sum, the indirect effect their difference (LeSage and Pace, 2009). Standard errors come from simulating &rho; and the coefficients from their joint asymptotic normal distribution.</p>"
-msgstr "<p><b>効果。</b>&rho;を含むモデルでは、導関数 &part;y/&part;x<sub>k</sub> は行列 (I − &rho;W)<sup>-1</sup>(&beta;<sub>k</sub>I + &theta;<sub>k</sub>W) です。直接効果の平均はその対角成分の平均、総合効果は行和の平均、間接効果はその差です（LeSage and Pace, 2009）。標準誤差は、&rho;と係数を、それらの同時の漸近正規分布からシミュレーションして求めます。</p>"
-
-#: guide
-msgid "<p><b>Diagnostics.</b> LM tests of Anselin et al. (1996) use the OLS residuals; they test the null of no spatial dependence against error or lag alternatives.</p>"
-msgstr "<p><b>診断。</b>Anselin et al. (1996)のLM検定は、OLS残差を使い、空間的な依存がないという帰無仮説を、誤差型またはラグ型の対立仮説に対して検定します。</p>"
-
-#: guide
-msgid "<h3>Spatial Panel Regression: method notes</h3>"
-msgstr "<h3>空間パネル回帰：手法の注記</h3>"
-
-#: guide
-msgid "<p><b>Model.</b> y<sub>it</sub> = &rho; &sum;<sub>j</sub> w<sub>ij</sub> y<sub>jt</sub> + x<sub>it</sub>&beta; + &sum;<sub>j</sub> w<sub>ij</sub> x<sub>jt</sub>&theta; + &mu;<sub>i</sub> + &tau;<sub>t</sub> + &epsilon;<sub>it</sub> (SAR: &theta; = 0; SEM: spatially autocorrelated errors).</p>"
-msgstr "<p><b>モデル。</b>y<sub>it</sub> = &rho; &sum;<sub>j</sub> w<sub>ij</sub> y<sub>jt</sub> + x<sub>it</sub>&beta; + &sum;<sub>j</sub> w<sub>ij</sub> x<sub>jt</sub>&theta; + &mu;<sub>i</sub> + &tau;<sub>t</sub> + &epsilon;<sub>it</sub>（SAR：&theta; = 0、SEM：誤差が空間的に自己相関）。</p>"
-
-#: guide
-msgid "<p><b>Estimation.</b> Fixed effects are removed by the within transformation (unit means, time means or both) after the spatial lags are formed; the concentrated log-likelihood is -(NT/2) ln(&sigma;<sup>2</sup>) + T ln|I - &rho;W| (Elhorst, 2003, 2014), maximised over &rho; (or &lambda;). Standard errors come from the Hessian of the full log-likelihood, multiplied by NT / (NT - number of fixed effects) for the degrees of freedom used by the fixed effects (as Stata's spxtregress does). The bias corrections of Lee and Yu (2010) are not applied.</p>"
-msgstr "<p><b>推定。</b>空間ラグを作ったあとで、個体内変換（個体の平均、時間の平均、またはその両方を引く）により固定効果を除きます。集約した対数尤度は −(NT/2) ln(&sigma;<sup>2</sup>) + T ln|I − &rho;W| で（Elhorst, 2003, 2014）、&rho;（または&lambda;）について最大化します。標準誤差は完全な対数尤度のヘッセ行列から求め、固定効果が使った自由度の分として NT / (NT − 固定効果の数) を掛けます（Stataのspxtregressと同じ）。Lee and Yu (2010)のバイアス補正は行っていません。</p>"
-
-#: guide
-msgid "<p><b>Checks.</b> Results agree with spml in the R package splm for unit and two-way fixed effects (SAR, SEM, SDM) and with spatialreg for the pooled model.</p>"
-msgstr "<p><b>検証。</b>結果は、個体固定効果と2元配置固定効果（SAR、SEM、SDM）ではRのsplmパッケージのspmlと、プーリングモデルではspatialregと一致します。</p>"
-
-#: guide
-msgid "<h3>Geographically Weighted Regression: method notes</h3>"
-msgstr "<h3>地理的加重回帰：手法の注記</h3>"
-
-#: guide
-msgid "<p>At each location i the model is fitted by weighted least squares with weights w<sub>ij</sub> = K(d<sub>ij</sub> / b<sub>i</sub>), giving &beta;(i) = (X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>y. The hat matrix S has rows x<sub>i</sub>'(X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>.</p>"
-msgstr "<p>各位置iで、重み w<sub>ij</sub> = K(d<sub>ij</sub> / b<sub>i</sub>) の加重最小二乗法でモデルを当てはめ、&beta;(i) = (X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>y を得ます。ハット行列Sの行は x<sub>i</sub>'(X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub> です。</p>"
-
-#: guide
-msgid "<p><b>Diagnostics.</b> AICc = 2n ln(&sigma;) + n ln(2&pi;) + n (n + tr S) / (n - 2 - tr S) with &sigma;<sup>2</sup> = RSS / n; standard errors use &sigma;<sup>2</sup> = RSS / (n - 2 tr S + tr S'S); the effective number of parameters is 2 tr S - tr S'S (GWmodel conventions; the results agree with GWmodel::gwr.basic).</p>"
-msgstr "<p><b>診断。</b>AICc = 2n ln(&sigma;) + n ln(2&pi;) + n (n + tr S) / (n − 2 − tr S)、&sigma;<sup>2</sup> = RSS / n。標準誤差には &sigma;<sup>2</sup> = RSS / (n − 2 tr S + tr S'S) を使い、有効パラメータ数は 2 tr S − tr S'S です（GWmodelの慣例。結果はGWmodel::gwr.basicと一致します）。</p>"
-
-#: guide
-msgid "<p><b>Cautions.</b> Local estimates are correlated and the local t tests are many; read the maps as exploratory evidence of non-stationarity, not as separate hypothesis tests. Collinearity between covariates can produce local coefficients with opposite signs that cancel. The local R-squared is 1 - weighted RSS / weighted TSS around the weighted mean.</p>"
-msgstr "<p><b>注意点。</b>局所推定値は相関していて、局所のt検定の数も多くなります。マップは、非定常性を示す探索的な証拠として読み、個別の仮説検定として読まないでください。共変量どうしの共線性により、符号が逆の局所係数が打ち消し合うことがあります。局所R2は、1 − 重みづけ残差平方和 / 重みづけ平均まわりの重みづけ全平方和です。</p>"
-
-#: guide
-msgid "<h3>Industrial Agglomeration: method notes</h3>"
-msgstr "<h3>産業集積：手法の注記</h3>"
-
-#: guide
-msgid "<p><b>Ellison and Glaeser (1997).</b> With s<sub>r</sub> the region's share of the industry and x<sub>r</sub> its share of total employment, G = &sum;(s<sub>r</sub> - x<sub>r</sub>)<sup>2</sup> and &gamma; = (G - (1 - &sum;x<sub>r</sub><sup>2</sup>) H) / ((1 - &sum;x<sub>r</sub><sup>2</sup>)(1 - H)), where H is the Herfindahl index of plant sizes. With establishment counts H is computed as &sum;<sub>r</sub> E<sub>r</sub><sup>2</sup> / (n<sub>r</sub> E<sup>2</sup>), which treats plants within a region as equally large; plant-level data give the exact value.</p>"
-msgstr "<p><b>Ellison and Glaeser (1997)。</b>s<sub>r</sub>を地域の産業に占める比率、x<sub>r</sub>をその地域が全体の従業者数に占める比率とすると、G = &sum;(s<sub>r</sub> − x<sub>r</sub>)<sup>2</sup>、&gamma; = (G − (1 − &sum;x<sub>r</sub><sup>2</sup>) H) / ((1 − &sum;x<sub>r</sub><sup>2</sup>)(1 − H)) です。Hは事業所の規模のハーフィンダール指数です。事業所数がある場合、Hは &sum;<sub>r</sub> E<sub>r</sub><sup>2</sup> / (n<sub>r</sub> E<sup>2</sup>) で計算します。これは、地域の中の事業所がすべて同じ大きさだと仮定するもので、事業所単位のデータなら正確な値が得られます。</p>"
-
-#: guide
-msgid "<p><b>Locational Gini (Krugman, 1991).</b> Regions are ordered by location quotient; the Gini is twice the area between the Lorenz curve of the industry's cumulative share and the diagonal.</p>"
-msgstr "<p><b>立地ジニ係数（Krugman, 1991）。</b>地域を立地係数の順に並べ、産業の累積シェアのローレンツ曲線と対角線の間の面積の2倍がジニ係数です。</p>"
-
-#: guide
-msgid "<p><b>Krugman specialisation index.</b> &sum;<sub>i</sub> |s<sub>ir</sub> - s<sub>i,rest</sub>| compares the industry shares of region r with those of all other regions.</p>"
-msgstr "<p><b>クルーグマンの特化指数。</b>&sum;<sub>i</sub> |s<sub>ir</sub> − s<sub>i,rest</sub>| は、地域rの産業構成比を、ほかのすべての地域の産業構成比と比べたものです。</p>"
-
-#: guide
-msgid "<p>The indices do not account for the distances between regions or for the size of the regions' area; the Duranton-Overman distance-based measure needs plant coordinates and is not included.</p>"
-msgstr "<p>これらの指標は、地域間の距離や地域の面積の大きさを考慮しません。Duranton-Overmanの距離にもとづく指標には事業所の座標が必要で、含まれていません。</p>"
-
-#: guide
-msgid "<h3>Gravity Model (PPML): method notes</h3>"
-msgstr "<h3>重力モデル（PPML）：手法の注記</h3>"
-
-#: guide
-msgid "<p>The expected flow is modelled as E[y<sub>ij</sub>] = exp(x<sub>ij</sub>&beta; + &alpha;<sub>i</sub> + &delta;<sub>j</sub>). The pseudo-likelihood is the Poisson likelihood but only the conditional mean needs to be correct. It is maximised by iteratively reweighted least squares, absorbing the fixed effects by alternating projections (Correia, Guimaraes and Zylkin, 2020), so thousands of fixed effects are no problem.</p>"
-msgstr "<p>期待されるフローを E[y<sub>ij</sub>] = exp(x<sub>ij</sub>&beta; + &alpha;<sub>i</sub> + &delta;<sub>j</sub>) とモデル化します。擬似尤度はポアソン尤度ですが、条件付き平均さえ正しければ十分です。反復重みつき最小二乗法で最大化し、固定効果は交互射影で吸収します（Correia, Guimaraes and Zylkin, 2020）。そのため、数千の固定効果があっても問題ありません。</p>"
-
-#: guide
-msgid "<p><b>Standard errors.</b> Sandwich estimator with scores x&#771;<sub>ij</sub> (y<sub>ij</sub> - &mu;<sub>ij</sub>); clustering sums the scores within clusters (with a G/(G-1) correction) and two-way clustering adds the two one-way matrices and subtracts the intersection. A small-sample correction for the number of fixed effects is not applied.</p>"
-msgstr "<p><b>標準誤差。</b>スコア x&#771;<sub>ij</sub> (y<sub>ij</sub> − &mu;<sub>ij</sub>) を使うサンドイッチ推定量です。クラスタリングでは、クラスター内でスコアを合計し（G/(G−1)の補正つき）、2方向のクラスタリングでは、2つの1方向の行列を足して、その共通部分を引きます。固定効果の数に対する小標本補正は行っていません。</p>"
-
-#: guide
-msgid "<p><b>Checks.</b> Coefficients, the pseudo log-likelihood and clustered standard errors agree with fixest::fepois.</p>"
-msgstr "<p><b>検証。</b>係数、擬似対数尤度、クラスター頑健標準誤差は、fixest::fepoisと一致します。</p>"
-
-#: guide
-msgid "<h3>Spatial DID (Spillovers): method notes</h3>"
-msgstr "<h3>空間差の差法（スピルオーバー）：手法の注記</h3>"
-
-#: guide
-msgid "<p>y<sub>it</sub> = &alpha;<sub>i</sub> + &gamma;<sub>t</sub> + &tau; D<sub>it</sub> + &sum;<sub>k</sub> &delta;<sub>k</sub> R<sup>k</sup><sub>it</sub> + &theta; (W D)<sub>it</sub> + x<sub>it</sub>&beta; + &epsilon;<sub>it</sub>. R<sup>k</sup><sub>it</sub> = 1 when unit i is untreated in period t and its nearest treated unit in t is in ring k. The coefficients are estimated by least squares after the two-way within transformation.</p>"
-msgstr "<p>y<sub>it</sub> = &alpha;<sub>i</sub> + &gamma;<sub>t</sub> + &tau; D<sub>it</sub> + &sum;<sub>k</sub> &delta;<sub>k</sub> R<sup>k</sup><sub>it</sub> + &theta; (W D)<sub>it</sub> + x<sub>it</sub>&beta; + &epsilon;<sub>it</sub>。R<sup>k</sup><sub>it</sub> = 1 となるのは、個体iが期間tに未処置で、tでの最も近い処置個体がリングkにあるときです。係数は、2元配置の個体内変換のあとに最小二乗法で推定します。</p>"
-
-#: guide
-msgid "<p><b>Interpretation.</b> &tau; is the effect on treated units relative to units beyond the last ring; &delta;<sub>k</sub> is the spillover on untreated units in ring k relative to the same control group. If the true spillovers reach beyond the last ring, the control group is still contaminated and &tau; is biased; try larger rings.</p>"
-msgstr "<p><b>解釈。</b>&tau;は、最後のリングより外にある個体に対する、処置個体の効果です。&delta;<sub>k</sub>は、同じ対照群に対する、リングkにある未処置個体へのスピルオーバーです。本当のスピルオーバーが最後のリングを超えて及ぶと、対照群はまだ汚染されていて、&tau;にバイアスが生じます。リングを大きくして試してください。</p>"
-
-#: guide
-msgid "<p><b>Standard errors.</b> Clustered: sandwich with the small-sample factor G/(G-1) (N-1)/(N-K) as in fixest and Stata. Conley: sum over periods s, t within the serial lag of &Psi;<sub>t</sub>' K &Psi;<sub>s</sub> with Bartlett weights in distance and time. The coefficients and clustered standard errors agree with fixest::feols; the Conley matrix agrees with its definition computed by explicit loops.</p>"
-msgstr "<p><b>標準誤差。</b>クラスタリング：fixestやStataと同じ、小標本の係数 G/(G−1) (N−1)/(N−K) を使うサンドイッチ推定量です。Conley：ラグの範囲内の時点s、tについて、距離と時間にBartlettの重みをつけた &Psi;<sub>t</sub>' K &Psi;<sub>s</sub> を合計します。係数とクラスター頑健標準誤差はfixest::feolsと一致し、Conley行列は、明示的なループで計算した定義と一致します。</p>"
-
-#: guide
-msgid "<p><b>Caution.</b> With staggered adoption or heterogeneous effects the two-way estimator mixes already-treated units into the comparison (Goodman-Bacon, 2021). Use it for a single adoption date or check the result with the robust estimators in the DiD module.</p>"
-msgstr "<p><b>注意。</b>導入時点が異なる場合や効果が不均一な場合、2元配置の推定量は、すでに処置を受けた個体を比較に混ぜてしまいます（Goodman-Bacon, 2021）。導入時点が1つの場合に使うか、DiDモジュールの頑健な推定量で結果を確認してください。</p>"
-
-#: guide
-msgid "Dataset"
-msgstr "データセット"
-
-#: guide
-msgid "Method"
-msgstr "手法"
-
-#: guide
-msgid "Dependent"
-msgstr "従属変数"
-
-#: guide
-msgid "Employment"
-msgstr "従業者数"
-
-#: guide
-msgid "Establishments"
-msgstr "事業所数"
 
 #: guide
 msgid "Treatment"
 msgstr "処置"
-
-#: guide
-msgid "X / Y"
-msgstr "X / Y"
-
-#: guide
-msgid "Field"
-msgstr "項目"
-
-#: guide
-msgid "Set to"
-msgstr "設定値"
-

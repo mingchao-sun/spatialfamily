@@ -11,7 +11,7 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             xVar = NULL,
             yVar = NULL,
             wSource = "coords",
-            wFile = "",
+            wFile = NULL,
             wIdField = "",
             wMethod = "auto",
             wK = 5,
@@ -23,8 +23,6 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
-            showGuide = FALSE,
-            showHelp = FALSE,
             inference = "randomisation",
             alt = "two.sided",
             nperm = 999,
@@ -75,10 +73,19 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "boundary",
                     "adjacency"),
                 default="coords")
-            private$..wFile <- jmvcore::OptionString$new(
+            private$..wFile <- jmvcore::OptionFile$new(
                 "wFile",
                 wFile,
-                default="")
+                multiple=TRUE,
+                extensions=list(
+                    "shp",
+                    "dbf",
+                    "geojson",
+                    "json",
+                    "csv",
+                    "txt",
+                    "gal",
+                    "gwt"))
             private$..wIdField <- jmvcore::OptionString$new(
                 "wIdField",
                 wIdField,
@@ -109,7 +116,7 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "wPower",
                 wPower,
                 default=1,
-                min=0)
+                min=0.01)
             private$..wCutoff <- jmvcore::OptionNumber$new(
                 "wCutoff",
                 wCutoff,
@@ -141,14 +148,6 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
-            private$..showGuide <- jmvcore::OptionBool$new(
-                "showGuide",
-                showGuide,
-                default=FALSE)
-            private$..showHelp <- jmvcore::OptionBool$new(
-                "showHelp",
-                showHelp,
-                default=FALSE)
             private$..inference <- jmvcore::OptionList$new(
                 "inference",
                 inference,
@@ -206,8 +205,6 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
-            self$.addOption(private$..showGuide)
-            self$.addOption(private$..showHelp)
             self$.addOption(private$..inference)
             self$.addOption(private$..alt)
             self$.addOption(private$..nperm)
@@ -234,8 +231,6 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
-        showGuide = function() private$..showGuide$value,
-        showHelp = function() private$..showHelp$value,
         inference = function() private$..inference$value,
         alt = function() private$..alt$value,
         nperm = function() private$..nperm$value,
@@ -261,8 +256,6 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
-        ..showGuide = NA,
-        ..showHelp = NA,
         ..inference = NA,
         ..alt = NA,
         ..nperm = NA,
@@ -276,8 +269,6 @@ moranResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "moranResults",
     inherit = jmvcore::Group,
     active = list(
-        guide = function() private$.items[["guide"]],
-        helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         global = function() private$.items[["global"]],
         scatterPlots = function() private$.items[["scatterPlots"]]),
@@ -290,27 +281,16 @@ moranResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Global Spatial Autocorrelation")
             self$add(jmvcore::Html$new(
                 options=options,
-                name="guide",
-                title="Data and setup guide",
-                visible="(showGuide)"))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="helpText",
-                title="Method notes",
-                visible="(showHelp)"))
-            self$add(jmvcore::Html$new(
-                options=options,
                 name="notes",
                 title="Notes",
-                visible=TRUE))
+                visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="global",
                 title="Global spatial autocorrelation",
                 refs=list(
                     "cliff1981",
-                    "moran1950",
-                    "spdep"),
+                    "moran1950"),
                 clearWith=list(
                     "idVar",
                     "xVar",
@@ -354,7 +334,7 @@ moranResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="number"),
                     list(
                         `name`="sd", 
-                        `title`="Std. deviate", 
+                        `title`="SD", 
                         `type`="number"),
                     list(
                         `name`="z", 
@@ -439,8 +419,6 @@ moranBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
-#' @param showGuide .
-#' @param showHelp .
 #' @param inference .
 #' @param alt .
 #' @param nperm .
@@ -450,8 +428,6 @@ moranBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param scatter .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$guide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$global} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$scatterPlots} \tab \tab \tab \tab \tab an array of images \cr
@@ -471,7 +447,7 @@ moran <- function(
     xVar,
     yVar,
     wSource = "coords",
-    wFile = "",
+    wFile = NULL,
     wIdField = "",
     wMethod = "auto",
     wK = 5,
@@ -483,8 +459,6 @@ moran <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
-    showGuide = FALSE,
-    showHelp = FALSE,
     inference = "randomisation",
     alt = "two.sided",
     nperm = 999,
@@ -527,8 +501,6 @@ moran <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
-        showGuide = showGuide,
-        showHelp = showHelp,
         inference = inference,
         alt = alt,
         nperm = nperm,

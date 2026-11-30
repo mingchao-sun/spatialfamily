@@ -4,44 +4,17 @@ title: Geographically Weighted Regression
 jrs: '1.1'
 
 items:
-    - name: guide
-      title: Data and setup guide
-      type: Html
-      visible: (showGuide)
-
-    - name: helpText
-      title: Method notes
-      type: Html
-      visible: (showHelp)
-
     - name: notes
       title: Notes
       type: Html
-      visible: true
+      visible: false
 
     - name: summary
       title: 'Coefficients: global (OLS) and geographically weighted'
       type: Table
       refs:
           - brunsdon1996
-          - gwmodel
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - xVar
@@ -84,22 +57,6 @@ items:
       title: Diagnostics
       type: Table
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - xVar
@@ -125,22 +82,6 @@ items:
       type: Table
       visible: (showLocal)
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - xVar
@@ -181,22 +122,6 @@ items:
           height: 440
           renderFun: .plotMap
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - xVar
@@ -217,22 +142,6 @@ items:
       renderFun: .plotMapInt
       visible: (maps)
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - xVar
@@ -252,22 +161,6 @@ items:
       varDescription: Local R-squared of the geographically weighted regression
       measureType: continuous
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - xVar
@@ -285,22 +178,6 @@ items:
       varDescription: Residuals of the geographically weighted regression
       measureType: continuous
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - xVar

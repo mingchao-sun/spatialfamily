@@ -55,15 +55,7 @@ write(name, "a", a_head(name, title, "Agglomeration", "Industrial Agglomeration"
             title: Name
       default: gamma
 
-    - name: showGuide
-      title: Data and setup guide
-      type: Bool
-      default: false
 
-    - name: showHelp
-      title: Method notes
-      type: Bool
-      default: false
 
     - name: saveLQ
       title: Location quotient
@@ -76,7 +68,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       refs:
           - ellison1997
           - krugman1991
-""" + clear(AGG_CLEAR + ["sortBy"]) + """      columns:
+""" + clear(AGG_CLEAR + ["sortBy"], weights=False) + """      columns:
           - name: industry
             title: Industry
             type: text
@@ -111,7 +103,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       visible: (showRegion)
       refs:
           - krugman1991
-""" + clear(AGG_CLEAR + ["showRegion"]) + """      columns:
+""" + clear(AGG_CLEAR + ["showRegion"], weights=False) + """      columns:
           - name: region
             title: Region
             type: text
@@ -137,7 +129,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       varTitle: Location quotient
       varDescription: Location quotient of the region-industry cell
       measureType: continuous
-""" + clear(AGG_CLEAR))
+""" + clear(AGG_CLEAR, weights=False))
 write(name, "u", """name: agg
 title: Industrial Agglomeration
 jus: '3.0'
@@ -165,7 +157,7 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Employment (or output)
+            label: Employment (or Output)
             children:
                 - type: VariablesListBox
                   name: value
@@ -173,7 +165,7 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Number of establishments (optional)
+            label: Number of Establishments (Optional)
             children:
                 - type: VariablesListBox
                   name: firms
@@ -189,7 +181,7 @@ children:
           - type: ComboBox
             name: sortBy
     - type: CollapseBox
-      label: Save to the dataset
+      label: Save to Dataset
       collapsed: true
       children:
           - type: Output
@@ -258,12 +250,12 @@ write(name, "a", a_head(name, title, "Gravity", "Gravity Model (PPML)", "Poisson
       default: false
 
     - name: feOrigTime
-      title: Origin x period fixed effects
+      title: Origin × period fixed effects
       type: Bool
       default: false
 
     - name: feDestTime
-      title: Destination x period fixed effects
+      title: Destination × period fixed effects
       type: Bool
       default: false
 
@@ -295,15 +287,7 @@ write(name, "a", a_head(name, title, "Gravity", "Gravity Model (PPML)", "Poisson
       min: 50
       max: 99.9
 
-    - name: showGuide
-      title: Data and setup guide
-      type: Bool
-      default: false
 
-    - name: showHelp
-      title: Method notes
-      type: Bool
-      default: false
 """)
 write(name, "r", R_HEAD.format(name=name, title=title) + """
     - name: coef
@@ -312,7 +296,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       refs:
           - santossilva2006
           - correia2020
-""" + clear(GRAV_CLEAR + ["level"]) + """      columns:
+""" + clear(GRAV_CLEAR + ["level"], weights=False) + """      columns:
           - name: term
             title: ''
             type: text
@@ -342,7 +326,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
     - name: fit
       title: Model fit
       type: Table
-""" + clear(GRAV_CLEAR) + """      columns:
+""" + clear(GRAV_CLEAR, weights=False) + """      columns:
           - name: item
             title: ''
             type: text
@@ -368,7 +352,7 @@ children:
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Covariates (e.g. log distance, contiguity)
+            label: Covariates (e.g. Log Distance, Contiguity)
             children:
                 - type: VariablesListBox
                   name: covs
@@ -390,7 +374,7 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Period (optional)
+            label: Period (Optional)
             children:
                 - type: VariablesListBox
                   name: timeVar
@@ -398,7 +382,7 @@ children:
                   height: small
                   maxItemCount: 1
     - type: CollapseBox
-      label: Fixed effects
+      label: Fixed Effects
       collapsed: false
       children:
           - type: CheckBox

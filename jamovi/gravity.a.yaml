@@ -70,12 +70,12 @@ options:
       default: false
 
     - name: feOrigTime
-      title: Origin x period fixed effects
+      title: Origin × period fixed effects
       type: Bool
       default: false
 
     - name: feDestTime
-      title: Destination x period fixed effects
+      title: Destination × period fixed effects
       type: Bool
       default: false
 
@@ -107,12 +107,4 @@ options:
       min: 50
       max: 99.9
 
-    - name: showGuide
-      title: Data and setup guide
-      type: Bool
-      default: false
 
-    - name: showHelp
-      title: Method notes
-      type: Bool
-      default: false

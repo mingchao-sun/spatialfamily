@@ -9,27 +9,27 @@ children:
       stretchFactor: 1
       children:
           - type: TargetLayoutBox
-            label: Dependent variable
+            label: Dependent Variable
             children:
                 - type: VariablesListBox
                   name: dep
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Covariates (lagged in SLX / SDM / SDEM)
+            label: Covariates (Lagged in SLX / SDM / SDEM)
             children:
                 - type: VariablesListBox
                   name: covs
                   isTarget: true
           - type: TargetLayoutBox
-            label: Covariates not to be lagged
+            label: Covariates Not to Be Lagged
             children:
                 - type: VariablesListBox
                   name: noLag
                   isTarget: true
                   height: small
           - type: TargetLayoutBox
-            label: Unit id (needed for files, optional for coordinates)
+            label: Unit ID
             children:
                 - type: VariablesListBox
                   name: idVar
@@ -54,22 +54,13 @@ children:
                   maxItemCount: 1
 
     - type: CollapseBox
-      label: Spatial weights
+      label: Spatial Weights
       collapsed: false
       children:
           - type: ComboBox
             name: wSource
-          - type: TextBox
+          - type: File
             name: wFile
-            label: File path
-            format: string
-            stretchFactor: 1
-            enable: (wSource:boundary || wSource:adjacency)
-          - type: Label
-            label: 'Tip: Shift + right-click the file in File Explorer,'
-            enable: (wSource:boundary || wSource:adjacency)
-          - type: Label
-            label: 'choose Copy as path, then paste it here (or sample:nc.shp).'
             enable: (wSource:boundary || wSource:adjacency)
           - type: TextBox
             name: wIdField
@@ -79,28 +70,35 @@ children:
             enable: (wSource:boundary)
           - type: ComboBox
             name: wMethod
+            enable: (wSource:coords || wSource:boundary)
           - type: TextBox
             name: wK
             label: Number of neighbours (k)
             format: number
+            enable: (wMethod:knn || (wMethod:auto && wSource:coords))
           - type: TextBox
             name: wDist
             label: Distance threshold (0 = automatic)
             format: number
+            enable: (wMethod:dist)
           - type: TextBox
             name: wPower
             label: Distance decay exponent
             format: number
+            enable: (wMethod:idw)
           - type: TextBox
             name: wCutoff
             label: Distance cutoff (0 = none)
             format: number
+            enable: (wMethod:idw)
           - type: TextBox
             name: wOrder
             label: Order of neighbours
             format: number
+            enable: (wSource:adjacency || wMethod:auto || wMethod:knn || wMethod:dist || wMethod:queen || wMethod:rook)
           - type: CheckBox
             name: wCumul
+            enable: (wSource:adjacency || wMethod:auto || wMethod:knn || wMethod:dist || wMethod:queen || wMethod:rook)
           - type: CheckBox
             name: wSymm
           - type: CheckBox
@@ -133,24 +131,17 @@ children:
             name: nsim
             label: Simulations
             format: number
+            enable: (effects)
           - type: TextBox
             name: seed
             label: Random seed
             format: number
+            enable: (effects)
     - type: CollapseBox
-      label: Save to the dataset
+      label: Save to Dataset
       collapsed: true
       children:
           - type: Output
             name: saveFitted
           - type: Output
             name: saveResid
-
-    - type: CollapseBox
-      label: Output
-      collapsed: true
-      children:
-          - type: CheckBox
-            name: showGuide
-          - type: CheckBox
-            name: showHelp

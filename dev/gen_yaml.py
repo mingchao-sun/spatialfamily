@@ -8,7 +8,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jamovi")
 # ------------------------------------------------------------------ shared options
 LOC_A = """
     - name: idVar
-      title: Unit id
+      title: Unit ID
       type: Variable
       permitted:
           - numeric
@@ -46,9 +46,18 @@ W_A = """
       default: coords
 
     - name: wFile
-      title: File path
-      type: String
-      default: ''
+      title: Weights file
+      type: File
+      multiple: true
+      extensions:
+          - shp
+          - dbf
+          - geojson
+          - json
+          - csv
+          - txt
+          - gal
+          - gwt
 
     - name: wIdField
       title: Id field in the boundary file
@@ -90,7 +99,7 @@ W_A = """
       title: Distance decay exponent
       type: Number
       default: 1
-      min: 0
+      min: 0.01
 
     - name: wCutoff
       title: Distance cutoff for inverse distance (0 = none)
@@ -132,22 +141,14 @@ W_A = """
             title: Globally standardised
       default: W
 
-    - name: showGuide
-      title: Data and setup guide
-      type: Bool
-      default: false
 
-    - name: showHelp
-      title: Method notes
-      type: Bool
-      default: false
 """
 
 W_CLEAR = ["idVar", "xVar", "yVar", "wSource", "wFile", "wIdField", "wMethod", "wK", "wDist", "wPower", "wCutoff", "wOrder", "wCumul", "wSymm", "wLonLat", "wStyle"]
 
 LOC_U = """
           - type: TargetLayoutBox
-            label: Unit id (needed for files, optional for coordinates)
+            label: Unit ID
             children:
                 - type: VariablesListBox
                   name: idVar
@@ -174,22 +175,13 @@ LOC_U = """
 
 W_U = """
     - type: CollapseBox
-      label: Spatial weights
+      label: Spatial Weights
       collapsed: false
       children:
           - type: ComboBox
             name: wSource
-          - type: TextBox
+          - type: File
             name: wFile
-            label: File path
-            format: string
-            stretchFactor: 1
-            enable: (wSource:boundary || wSource:adjacency)
-          - type: Label
-            label: 'Tip: Shift + right-click the file in File Explorer,'
-            enable: (wSource:boundary || wSource:adjacency)
-          - type: Label
-            label: 'choose Copy as path, then paste it here (or sample:nc.shp).'
             enable: (wSource:boundary || wSource:adjacency)
           - type: TextBox
             name: wIdField
@@ -199,28 +191,35 @@ W_U = """
             enable: (wSource:boundary)
           - type: ComboBox
             name: wMethod
+            enable: (wSource:coords || wSource:boundary)
           - type: TextBox
             name: wK
             label: Number of neighbours (k)
             format: number
+            enable: (wMethod:knn || (wMethod:auto && wSource:coords))
           - type: TextBox
             name: wDist
             label: Distance threshold (0 = automatic)
             format: number
+            enable: (wMethod:dist)
           - type: TextBox
             name: wPower
             label: Distance decay exponent
             format: number
+            enable: (wMethod:idw)
           - type: TextBox
             name: wCutoff
             label: Distance cutoff (0 = none)
             format: number
+            enable: (wMethod:idw)
           - type: TextBox
             name: wOrder
             label: Order of neighbours
             format: number
+            enable: (wSource:adjacency || wMethod:auto || wMethod:knn || wMethod:dist || wMethod:queen || wMethod:rook)
           - type: CheckBox
             name: wCumul
+            enable: (wSource:adjacency || wMethod:auto || wMethod:knn || wMethod:dist || wMethod:queen || wMethod:rook)
           - type: CheckBox
             name: wSymm
           - type: CheckBox
@@ -229,16 +228,7 @@ W_U = """
             name: wStyle
 """
 
-OUTPUT_U = """
-    - type: CollapseBox
-      label: Output
-      collapsed: true
-      children:
-          - type: CheckBox
-            name: showGuide
-          - type: CheckBox
-            name: showHelp
-"""
+OUTPUT_U = ""
 
 R_HEAD = """---
 name: {name}
@@ -246,25 +236,15 @@ title: {title}
 jrs: '1.1'
 
 items:
-    - name: guide
-      title: Data and setup guide
-      type: Html
-      visible: (showGuide)
-
-    - name: helpText
-      title: Method notes
-      type: Html
-      visible: (showHelp)
-
     - name: notes
       title: Notes
       type: Html
-      visible: true
+      visible: false
 """
 
 
-def clear(extra):
-    items = W_CLEAR + extra
+def clear(extra, weights=True):
+    items = (W_CLEAR if weights else []) + extra
     return "      clearWith:\n" + "".join("          - %s\n" % i for i in items)
 
 
@@ -299,9 +279,12 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
           - name: item
             title: ''
             type: text
+          - name: count
+            title: ''
+            type: integer
           - name: value
             title: ''
-            type: text
+            type: number
 
     - name: nbTable
       title: Distribution of the number of neighbours
@@ -342,10 +325,14 @@ children:
     - type: VariableSupplier
       persistentItems: false
       stretchFactor: 1
-      children:""" + LOC_U + W_U + """    - type: CheckBox
-      name: linkPlot
-    - type: CheckBox
-      name: histPlot
+      children:""" + LOC_U + W_U + """    - type: CollapseBox
+      label: Plots
+      collapsed: false
+      children:
+          - type: CheckBox
+            name: linkPlot
+          - type: CheckBox
+            name: histPlot
 """ + OUTPUT_U)
 
 # ========================================================================== moran
@@ -418,7 +405,6 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       refs:
           - cliff1981
           - moran1950
-          - spdep
 """ + clear(["vars", "inference", "alt", "nperm", "seed", "geary", "getisG"]) + """      columns:
           - name: var
             title: Variable
@@ -433,7 +419,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
             title: Expected
             type: number
           - name: sd
-            title: Std. deviate
+            title: SD
             type: number
           - name: z
             title: z
@@ -492,10 +478,12 @@ children:
             name: nperm
             label: Number of permutations
             format: number
+            enable: (inference:permutation)
           - type: TextBox
             name: seed
             label: Random seed
             format: number
+            enable: (inference:permutation)
 """ + OUTPUT_U)
 
 # =========================================================================== lisa
@@ -579,6 +567,10 @@ write(name, "a", a_head(name, title, "Autocorrelation", "Local (LISA, Getis-Ord 
     - name: saveP
       title: Pseudo p-value
       type: Output
+
+    - name: savePadj
+      title: Adjusted p-value
+      type: Output
 """)
 LISA_CLEAR = ["var", "stat", "nperm", "seed", "alpha", "adjust"]
 write(name, "r", R_HEAD.format(name=name, title=title) + """
@@ -658,14 +650,21 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       title: Local statistic
       type: Output
       varTitle: Local statistic
-      varDescription: Local Moran's I or Getis-Ord z-score
+      varDescription: Local Moran's I (the Getis-Ord z-score for Gi and Gi*)
       measureType: continuous
 """ + clear(LISA_CLEAR) + """
     - name: saveP
       title: Pseudo p-value
       type: Output
       varTitle: Local p-value
-      varDescription: Permutation pseudo p-value of the local statistic
+      varDescription: Permutation pseudo p-value of the local statistic (not adjusted for multiple testing)
+      measureType: continuous
+""" + clear(LISA_CLEAR) + """
+    - name: savePadj
+      title: Adjusted p-value
+      type: Output
+      varTitle: Local p-value (adjusted)
+      varDescription: Permutation pseudo p-value adjusted for multiple testing (false discovery rate or Bonferroni, as chosen)
       measureType: continuous
 """ + clear(LISA_CLEAR))
 write(name, "u", """name: lisa
@@ -685,7 +684,7 @@ children:
                   name: var
                   isTarget: true
                   maxItemCount: 1""" + LOC_U + W_U + """    - type: CollapseBox
-      label: Statistic and inference
+      label: Statistic and Inference
       collapsed: false
       children:
           - type: ComboBox
@@ -715,7 +714,7 @@ children:
           - type: CheckBox
             name: showUnits
     - type: CollapseBox
-      label: Save to the dataset
+      label: Save to Dataset
       collapsed: true
       children:
           - type: Output
@@ -724,6 +723,9 @@ children:
             name: saveStat
           - type: Output
             name: saveP
+          - type: Output
+            name: savePadj
+            enable: (adjust:fdr || adjust:bonferroni)
 """ + OUTPUT_U)
 
 # =========================================================================== sreg
@@ -833,7 +835,6 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       refs:
           - anselin1988
           - ord1975
-          - spatialreg
 """ + clear(SREG_CLEAR + ["level"]) + """      columns:
           - name: term
             title: ''
@@ -993,20 +994,20 @@ children:
       stretchFactor: 1
       children:
           - type: TargetLayoutBox
-            label: Dependent variable
+            label: Dependent Variable
             children:
                 - type: VariablesListBox
                   name: dep
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Covariates (lagged in SLX / SDM / SDEM)
+            label: Covariates (Lagged in SLX / SDM / SDEM)
             children:
                 - type: VariablesListBox
                   name: covs
                   isTarget: true
           - type: TargetLayoutBox
-            label: Covariates not to be lagged
+            label: Covariates Not to Be Lagged
             children:
                 - type: VariablesListBox
                   name: noLag
@@ -1037,12 +1038,14 @@ children:
             name: nsim
             label: Simulations
             format: number
+            enable: (effects)
           - type: TextBox
             name: seed
             label: Random seed
             format: number
+            enable: (effects)
     - type: CollapseBox
-      label: Save to the dataset
+      label: Save to Dataset
       collapsed: true
       children:
           - type: Output
@@ -1226,27 +1229,27 @@ children:
       stretchFactor: 1
       children:
           - type: TargetLayoutBox
-            label: Dependent variable
+            label: Dependent Variable
             children:
                 - type: VariablesListBox
                   name: dep
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Covariates (lagged in SLX / SDM / SDEM)
+            label: Covariates (Lagged in SLX / SDM / SDEM)
             children:
                 - type: VariablesListBox
                   name: covs
                   isTarget: true
           - type: TargetLayoutBox
-            label: Covariates not to be lagged
+            label: Covariates Not to Be Lagged
             children:
                 - type: VariablesListBox
                   name: noLag
                   isTarget: true
                   height: small
           - type: TargetLayoutBox
-            label: Time period
+            label: Time Period
             children:
                 - type: VariablesListBox
                   name: timeVar
@@ -1274,10 +1277,12 @@ children:
             name: nsim
             label: Simulations
             format: number
+            enable: (showEffects)
           - type: TextBox
             name: seed
             label: Random seed
             format: number
+            enable: (showEffects)
 """ + OUTPUT_U)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_more.py"), encoding="utf-8").read())

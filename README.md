@@ -17,13 +17,13 @@ test and map spatial clustering, and estimate spatial regression models by maxim
 | **Gravity Model (PPML)** | Poisson pseudo-ML for bilateral flows with zeros, high-dimensional fixed effects (origin, destination, pair, origin x period, destination x period, period) absorbed by alternating projections, robust, clustered and two-way clustered standard errors. | Santos Silva and Tenreyro (2006); Correia et al. (2020) |
 | **Spatial DID (Spillovers)** | Two-way fixed effects DID with distance rings around the treated units, a spatially lagged treatment, covariates, and standard errors clustered by unit, robust or Conley spatial HAC. | Conley (1999); Butts (2021) |
 
-Every analysis has *Method notes* and a *Data and setup guide* in its Output section.
+The data and setup guide and the method notes of every analysis are in the documentation: [English](docs/en/README.md), [日本語](docs/ja/README.md), [中文](docs/zh/README.md).
 
 ## Where the weights come from
 - **Coordinates**: two numeric columns. Tick *longitude / latitude* for degrees (great-circle distance in km).
-- **Boundary file**: a polygon shapefile (`.shp` + `.dbf` in the same folder) or GeoJSON. Type the path, choose the id column in the data and type the name of the id field in the file.
-- **Neighbour list file**: one link per line (`from,to` or `from,to,weight`), or a GAL / GWT file. The ids must match the id column in the data.
-- Example files installed with the module are addressed as `sample:columbus.geojson`, `sample:columbus_edges.csv`, `sample:nc.shp`, `sample:nc.geojson`.
+- **Boundary file**: a polygon shapefile or GeoJSON file, chosen with the file selector (for a shapefile select the `.shp` and the `.dbf` together). Choose the id column in the data and type the name of the id field in the file.
+- **Neighbour list file**: one link per line (`from,to` or `from,to,weight`), or a GAL / GWT file, chosen with the file selector. The ids must match the id column in the data.
+- The files are copied into the jamovi session, so the analyses work in jamovi Cloud and the files are saved inside the `.omv` file. The example files (`columbus.geojson`, `columbus_edges.csv`, `nc.shp` with `nc.dbf`, `nc.geojson`) are in the [`data`](data) folder of this repository; download them to try the examples.
 
 ## Install
 - **jamovi library**: in jamovi open the modules button (top right), *jamovi library*, find *Spatial Statistics Family* and install (once the module is listed).
@@ -48,12 +48,12 @@ Shown in jamovi under **Open > Data Library > Spatial Statistics Family** (also 
 `nc.geojson` and the neighbour list `columbus_edges.csv` are installed next to them; each dataset entry says which variable goes where.
 
 ## Validation
-The engines use base R and Matrix only. `tests/reference.R` compares them with `spdep` and `spatialreg`: Moran's I, Geary's C and general G with their variances and p-values, local Moran
-(Ii, E, Var, z), Gi and Gi\*, the LM tests, and the maximum likelihood fits of SAR, SEM, SDM, SDEM, SAC and SLX (log-likelihood, coefficients, rho, lambda and observed-information standard errors)
-and direct / indirect effects agree to the printed precision. `tests/weights_ref.R` checks shapefile and GeoJSON readers, queen / rook contiguity, higher orders, k nearest neighbours, distance bands
-and the GAL reader against `spdep` and `sf`. `tests/panel_ref.R` (splm), `tests/gwr_ref.R` (GWmodel: five kernels, adaptive and fixed bandwidths; coefficients, standard errors, AICc), `tests/agg_gravity_ref.R` (hand-computed indices; PPML against fixest::fepois including two-way clustered standard errors) and `tests/did_ref.R` (fixest::feols; the Conley matrix against its definition by explicit loops) cover the other analyses.
+The engines use base R and Matrix only. The testthat suite in `tests/testthat/` compares them with `spdep`, `spatialreg`, `splm`, `GWmodel`, `sf` and `fixest` (reference comparisons are skipped when a package is not installed):
+Moran's I, Geary's C and general G with their variances and p-values, local Moran (Ii, E, Var, z), Gi and Gi\*, the LM tests, the maximum likelihood fits of SAR, SEM, SDM, SDEM, SAC and SLX (log-likelihood, coefficients, rho, lambda and observed-information standard errors),
+direct / indirect effects, spatial panels (unit and two-way fixed effects), GWR (five kernels, adaptive and fixed bandwidths; coefficients, standard errors, AICc), PPML gravity (including two-way clustered standard errors),
+spatial DID (fixest::feols; the Conley matrix against its definition by explicit loops), hand-computed agglomeration indices, and the shapefile / GeoJSON / GAL readers with queen and rook contiguity, higher orders, nearest neighbours and distance bands.
 `../stata_validation/07_spatial.do` and `compare_spatial.R` compare with Stata 19: `spregress` (SAR, SEM, SDM, SAC with standard errors and impacts), `estat moran` (the LM error test), `spxtregress, fe`, `ppmlhdfe` and `reghdfe`; all agree.
-`tests/smoke.R` runs all analyses headless, including bad input; `tests/perf.R` times larger samples (5,000 units: SAR in about 2 seconds).
+The test suite also runs every analysis headless, including bad input. `dev/perf.R` times larger samples (5,000 units: SAR in about 2 seconds).
 
 ## Known limitations
 - Spatial panel models need a balanced panel and fixed effects (no random effects, no dynamic panels, no Lee-Yu bias correction). Geographically weighted regression has no Monte Carlo test of non-stationarity and is limited to 4,000 units; GWR maps are point maps.
@@ -66,7 +66,8 @@ and the GAL reader against `spdep` and `sf`. `tests/panel_ref.R` (splm), `tests/
 
 ## Notes for developers
 - Layout: `R/engine_*.R` is plain R with no jamovi dependency; `R/*.b.R` and `jamovi/*.yaml` are the jamovi front end. The yaml files are generated by `dev/gen_yaml.py` and its parts `dev/gen_more*.py` (the weights options are shared); edit the scripts, not the yaml. `dev/make_data2.R` rebuilds the simulated example data.
-- Tests: `Rscript tests/smoke.R`, `tests/reference.R`, `tests/weights_ref.R` (the last two need `spdep`, `spatialreg`, `sf`); `tests/ui_checklist.md` lists what to check by hand in jamovi. `dev/make_data.R` rebuilds the example data.
+- Tests: `Rscript tests/testthat.R` (runs the testthat suite against the installed package; the reference comparisons need `spdep`, `spatialreg`, `splm`, `GWmodel`, `sf`, `fixest`); `tests/ui_checklist.md` lists what to check by hand in jamovi. `dev/make_data.R` rebuilds the example data.
+- Documentation: `docs/<language>/*.md` are generated from `dev/guide_source.R` and `dev/docs_tr.json` (`dev/make_docs.R` then `dev/html_to_md.py`); the translations of the interface are in `jamovi/i18n/*.po`.
 - Ribbon icon: `icon/analysis-spatial.svg` (74 x 44): a small map of regions (high values orange, low values blue) with neighbour links. jmvtools 28.17 cannot attach an icon to a module, so `dev/icon_preview.ps1` adds one CSS rule for the menu group to jamovi's client stylesheet (administrator PowerShell, restart jamovi afterwards).
 
 ## How to cite

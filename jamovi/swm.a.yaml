@@ -13,7 +13,7 @@ options:
       type: Data
 
     - name: idVar
-      title: Unit id
+      title: Unit ID
       type: Variable
       permitted:
           - numeric
@@ -49,9 +49,18 @@ options:
       default: coords
 
     - name: wFile
-      title: File path
-      type: String
-      default: ''
+      title: Weights file
+      type: File
+      multiple: true
+      extensions:
+          - shp
+          - dbf
+          - geojson
+          - json
+          - csv
+          - txt
+          - gal
+          - gwt
 
     - name: wIdField
       title: Id field in the boundary file
@@ -93,7 +102,7 @@ options:
       title: Distance decay exponent
       type: Number
       default: 1
-      min: 0
+      min: 0.01
 
     - name: wCutoff
       title: Distance cutoff for inverse distance (0 = none)
@@ -135,15 +144,7 @@ options:
             title: Globally standardised
       default: W
 
-    - name: showGuide
-      title: Data and setup guide
-      type: Bool
-      default: false
 
-    - name: showHelp
-      title: Method notes
-      type: Bool
-      default: false
 
     - name: linkPlot
       title: Connectivity map

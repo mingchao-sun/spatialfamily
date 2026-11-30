@@ -24,7 +24,7 @@ sp_perm_p <- function(obs, sims, alt) {
 
 # ------------------------------------------------------------------ Moran's I --
 
-sp_moran <- function(x, W, inference = "randomisation", alt = "two.sided", nperm = 999, S = sp_S(W)) {
+sp_moran <- function(x, W, inference = "randomisation", alt = "two.sided", nperm = 999, S = sp_S(W), tick = NULL) {
     n <- length(x); S0 <- S$S0; S1 <- S$S1; S2 <- S$S2
     z <- x - mean(x); m2 <- sum(z^2)
     if (m2 == 0) stop(xl("The variable has no variation."), call. = FALSE)
@@ -43,6 +43,7 @@ sp_moran <- function(x, W, inference = "randomisation", alt = "two.sided", nperm
         out$var <- V; out$z <- (I - EI) / sqrt(V); out$p <- sp_test_p(out$z, alt)
     } else {
         sims <- vapply(seq_len(nperm), function(b) {
+            if (!is.null(tick) && b %% 100 == 0) tick()
             zz <- z[sample.int(n)]
             (n / S0) * sum(zz * as.numeric(W %*% zz)) / m2
         }, 0)
@@ -53,7 +54,7 @@ sp_moran <- function(x, W, inference = "randomisation", alt = "two.sided", nperm
 
 # ------------------------------------------------------------------ Geary's C --
 
-sp_geary <- function(x, W, inference = "randomisation", alt = "two.sided", nperm = 999, S = sp_S(W)) {
+sp_geary <- function(x, W, inference = "randomisation", alt = "two.sided", nperm = 999, S = sp_S(W), tick = NULL) {
     n <- length(x); S0 <- S$S0; S1 <- S$S1; S2 <- S$S2
     z <- x - mean(x); m2 <- sum(z^2)
     if (m2 == 0) stop(xl("The variable has no variation."), call. = FALSE)
@@ -76,7 +77,7 @@ sp_geary <- function(x, W, inference = "randomisation", alt = "two.sided", nperm
         out$var <- V; out$z <- (1 - C) / sqrt(V)          # sign: positive z = positive autocorrelation, as for I
         out$p <- sp_test_p(out$z, if (alt == "greater") "greater" else if (alt == "less") "less" else "two.sided")
     } else {
-        sims <- vapply(seq_len(nperm), function(b) cfun(x[sample.int(n)]), 0)
+        sims <- vapply(seq_len(nperm), function(b) { if (!is.null(tick) && b %% 100 == 0) tick(); cfun(x[sample.int(n)]) }, 0)
         out$var <- stats::var(sims); out$z <- (mean(sims) - C) / stats::sd(sims)
         out$p <- sp_perm_p(C, sims, switch(alt, greater = "less", less = "greater", alt))
     }
@@ -85,7 +86,7 @@ sp_geary <- function(x, W, inference = "randomisation", alt = "two.sided", nperm
 
 # ---------------------------------------------------- Getis-Ord general G ------
 
-sp_globalG <- function(x, W, inference = "normality", alt = "two.sided", nperm = 999, S = sp_S(W)) {
+sp_globalG <- function(x, W, inference = "normality", alt = "two.sided", nperm = 999, S = sp_S(W), tick = NULL) {
     n <- length(x); S0 <- S$S0; S1 <- S$S1; S2 <- S$S2
     if (any(x < 0)) stop(xl("Getis-Ord G needs a variable without negative values."), call. = FALSE)
     Gf <- function(v) { den <- sum(v)^2 - sum(v^2); if (den <= 0) NA_real_ else sum(v * as.numeric(W %*% v)) / den - 0 }
@@ -104,7 +105,7 @@ sp_globalG <- function(x, W, inference = "normality", alt = "two.sided", nperm =
         V <- EG2 - EG^2
         out$var <- V; out$z <- (G - EG) / sqrt(V); out$p <- sp_test_p(out$z, alt)
     } else {
-        sims <- vapply(seq_len(nperm), function(b) Gf(x[sample.int(n)]), 0)
+        sims <- vapply(seq_len(nperm), function(b) { if (!is.null(tick) && b %% 100 == 0) tick(); Gf(x[sample.int(n)]) }, 0)
         out$var <- stats::var(sims); out$z <- (G - mean(sims)) / stats::sd(sims); out$p <- sp_perm_p(G, sims, alt)
     }
     out
@@ -114,7 +115,7 @@ sp_globalG <- function(x, W, inference = "normality", alt = "two.sided", nperm =
 
 # Local Moran's I_i = z_i * sum_j w_ij z_j / m2 with m2 = sum(z^2)/n, analytical moments (randomisation, Anselin 1995)
 # and conditional permutation p-values (z_i fixed, the other values shuffled).
-sp_local_moran <- function(x, W, nperm = 999, alt = "two.sided") {
+sp_local_moran <- function(x, W, nperm = 999, alt = "two.sided", tick = NULL) {
     n <- length(x)
     z <- x - mean(x); m2 <- sum(z^2) / n
     if (m2 == 0) stop(xl("The variable has no variation."), call. = FALSE)
@@ -131,6 +132,7 @@ sp_local_moran <- function(x, W, nperm = 999, alt = "two.sided") {
     wts <- lapply(seq_len(n), function(i) { j <- nb[[i]]; if (length(j)) as.numeric(Wc[i, j]) else numeric(0) })
     pp <- numeric(n); Wzs <- vector("list", n)
     for (i in seq_len(n)) {
+        if (!is.null(tick)) tick()
         j <- nb[[i]]; k <- length(j)
         if (k == 0) { pp[i] <- NA; next }
         pool <- z[-i]
@@ -143,7 +145,7 @@ sp_local_moran <- function(x, W, nperm = 999, alt = "two.sided") {
 }
 
 # Getis-Ord Gi / Gi*: z-score of the local sum, analytical; permutation p-values conditional on x_i.
-sp_local_g <- function(x, B, style = "W", star = TRUE, nperm = 999, alt = "two.sided") {
+sp_local_g <- function(x, B, style = "W", star = TRUE, nperm = 999, alt = "two.sided", tick = NULL) {
     n <- length(x)
     Bs <- if (star) B + Matrix::Diagonal(n, ifelse(Matrix::diag(B) == 0, if (style == "B") 1 else 1, 0)) else B
     Ws <- sp_style(Bs, style)
@@ -166,6 +168,7 @@ sp_local_g <- function(x, B, style = "W", star = TRUE, nperm = 999, alt = "two.s
     Wc <- as(Ws, "CsparseMatrix"); nb <- sp_neighbours(Wc)
     pp <- numeric(n)
     for (i in seq_len(n)) {
+        if (!is.null(tick)) tick()
         j <- nb[[i]]; k <- length(j)
         if (k == 0) { pp[i] <- NA; next }
         w <- as.numeric(Wc[i, j])

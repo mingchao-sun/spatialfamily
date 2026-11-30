@@ -5,12 +5,37 @@ gravityClass <- R6::R6Class(
     inherit = gravityBase,
     private = list(
 
+        # Labels of the chosen fixed effects (also used for the fit table rows).
+        .feLabels = function() {
+            o <- self$options
+            fl <- character(0)
+            if (isTRUE(o$feOrigin)) fl <- c(fl, "origin")
+            if (isTRUE(o$feDest)) fl <- c(fl, "destination")
+            if (isTRUE(o$fePair)) fl <- c(fl, xl("origin-destination pair"))
+            if (isTRUE(o$feOrigTime)) fl <- c(fl, xl("origin × period"))
+            if (isTRUE(o$feDestTime)) fl <- c(fl, xl("destination × period"))
+            if (isTRUE(o$feTime)) fl <- c(fl, "period")
+            fl
+        },
+
+        .init = function() {
+            sp_tr_set(self)
+            o <- self$options; res <- self$results
+            sp_ci_title(res$coef, o$level)
+            ft <- res$fit
+            add <- function(k, label) ft$addRow(rowKey = k, values = list(item = label))
+            add("n", xl("Observations used")); add("ll", xl("Pseudo log-likelihood")); add("dev", xl("Deviance")); add("r2", xl("Squared correlation of flow and fitted flow"))
+            fl <- private$.feLabels()
+            for (i in seq_along(fl)) add(paste0("fe", i), sprintf(xl("Fixed effects: %s (groups)"), fl[i]))
+            if (!identical(o$cluster, "robust")) add("cl", xl("Clusters (smallest)"))
+            add("it", xl("Iterations"))
+        },
+
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "gravity")
             if (is.null(o$dep) || length(o$covs) == 0 || is.null(o$origin) || is.null(o$dest)) {
-                res$notes$setContent(xl("<p>Select the flow, at least one covariate, the origin and the destination to begin.</p>"))
+                sp_empty(res, xl("<p>Select the flow, at least one covariate, the origin and the destination to begin.</p>"))
                 return()
             }
             if ((isTRUE(o$feOrigTime) || isTRUE(o$feDestTime) || isTRUE(o$feTime)) && is.null(o$timeVar))
@@ -28,27 +53,27 @@ gravityClass <- R6::R6Class(
             g_o <- as.integer(factor(as.character(df[[o$origin]]))); g_d <- as.integer(factor(as.character(df[[o$dest]])))
             g_t <- if (!is.null(o$timeVar)) as.integer(factor(as.character(df[[o$timeVar]]))) else NULL
             pair <- as.integer(factor(paste(g_o, g_d, sep = "|")))
-            if (anyDuplicated(if (is.null(g_t)) paste(g_o, g_d) else paste(g_o, g_d, g_t))) {
-                dup <- TRUE
-            } else dup <- FALSE
-            fe <- list(); fl <- character(0)
-            add <- function(g, label) { fe[[length(fe) + 1]] <<- g; fl <<- c(fl, label) }
-            if (isTRUE(o$feOrigin)) add(g_o, "origin"); if (isTRUE(o$feDest)) add(g_d, "destination"); if (isTRUE(o$fePair)) add(pair, xl("origin-destination pair"))
-            if (isTRUE(o$feOrigTime)) add(as.integer(factor(paste(g_o, g_t))), xl("origin x period"))
-            if (isTRUE(o$feDestTime)) add(as.integer(factor(paste(g_d, g_t))), xl("destination x period"))
-            if (isTRUE(o$feTime)) add(g_t, "period")
+            dup <- anyDuplicated(if (is.null(g_t)) paste(g_o, g_d) else paste(g_o, g_d, g_t)) > 0
+            fe <- list()
+            if (isTRUE(o$feOrigin)) fe[[length(fe) + 1]] <- g_o
+            if (isTRUE(o$feDest)) fe[[length(fe) + 1]] <- g_d
+            if (isTRUE(o$fePair)) fe[[length(fe) + 1]] <- pair
+            if (isTRUE(o$feOrigTime)) fe[[length(fe) + 1]] <- as.integer(factor(paste(g_o, g_t)))
+            if (isTRUE(o$feDestTime)) fe[[length(fe) + 1]] <- as.integer(factor(paste(g_d, g_t)))
+            if (isTRUE(o$feTime)) fe[[length(fe) + 1]] <- g_t
+            fl <- private$.feLabels()
             cl <- switch(o$cluster, robust = NULL, origin = list(g_o), dest = list(g_d), pair = list(pair), twoway = list(g_o, g_d))
-            fit <- sp_guard(sp_ppml(y, X, fe, cl))
+            tick <- function() private$.checkpoint(FALSE)
+            fit <- sp_guard(sp_ppml(y, X, fe, cl, tick = tick))
 
-            note <- sprintf(xl("<p>%d observations%s; %d used%s. Fixed effects: %s. Standard errors: %s.</p>"), n,
-                if (n_drop > 0) sprintf(xl(" (%d with missing values dropped)"), n_drop) else "", fit$n,
-                if (fit$dropped > 0) sprintf(xl(" (%d dropped because their fixed-effect group has only zero flows)"), fit$dropped) else "",
+            sp_notice_dropped(self, n_drop)
+            sp_notice(self, ".gravity", sprintf(xl("%d observations; %d used. Fixed effects: %s. Standard errors: %s."), n, fit$n,
                 if (length(fl)) paste(fl, collapse = ", ") else xl("none (a constant is included)"),
-                switch(o$cluster, robust = xl("heteroskedasticity-robust"), origin = xl("clustered by origin"), dest = xl("clustered by destination"), pair = xl("clustered by origin-destination pair"), twoway = xl("two-way clustered by origin and destination")))
-            if (dup && o$cluster == "pair") note <- paste0(note, xl("<p>Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for.</p>"))
-            if (!fit$converged) note <- paste0(note, xl("<p><b>Warning:</b> the estimation did not converge in 100 iterations; check for separation or extreme values.</p>"))
-            if (!is.null(fit$nclusters) && min(fit$nclusters) < 10) note <- paste0(note, xl("<p><b>Warning:</b> fewer than 10 clusters; the clustered standard errors are unreliable.</p>"))
-            res$notes$setContent(note)
+                switch(o$cluster, robust = xl("heteroskedasticity-robust"), origin = xl("clustered by origin"), dest = xl("clustered by destination"), pair = xl("clustered by origin-destination pair"), twoway = xl("two-way clustered by origin and destination"))))
+            if (fit$dropped > 0) sp_notice(self, ".separation", sprintf(xl("%d observations were dropped because their fixed-effect group has only zero flows."), fit$dropped))
+            if (dup && o$cluster == "pair") sp_notice(self, ".pairs", xl("Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for."))
+            if (!fit$converged) sp_notice(self, ".converge", xl("The estimation did not converge in 100 iterations; check for separation or extreme values."), "strong")
+            if (!is.null(fit$nclusters) && min(fit$nclusters) < 10) sp_notice(self, ".fewclusters", xl("Fewer than 10 clusters; the clustered standard errors are unreliable."), "warning")
 
             q <- stats::qnorm(1 - (1 - o$level / 100) / 2)
             tb <- res$coef; tb$deleteRows()
@@ -58,12 +83,13 @@ gravityClass <- R6::R6Class(
             }
             tb$setNote("n", xl("Poisson pseudo maximum likelihood on the flow in levels (zeros are kept). For a covariate in logs the coefficient is an elasticity; for a dummy or a level covariate exp(b) - 1 is the proportional change in the expected flow (last column)."))
 
-            ft <- res$fit; ft$deleteRows()
-            add2 <- function(k, v) ft$addRow(rowKey = k, values = list(item = k, value = v))
-            add2(xl("Observations used"), fit$n); add2(xl("Pseudo log-likelihood"), fit$ll); add2(xl("Deviance"), fit$deviance); add2(xl("Squared correlation of flow and fitted flow"), fit$pr2)
-            for (i in seq_along(fit$nfe)) add2(sprintf(xl("Fixed effects: %s (groups)"), fl[i]), fit$nfe[i])
-            if (!is.null(fit$nclusters)) add2(xl("Clusters (smallest)"), min(fit$nclusters))
-            add2(xl("Iterations"), fit$iterations)
+            ft <- res$fit
+            set <- function(k, v) ft$setRow(rowKey = k, values = list(value = v))
+            set("n", fit$n); set("ll", fit$ll); set("dev", fit$deviance); set("r2", fit$pr2)
+            for (i in seq_along(fit$nfe)) set(paste0("fe", i), fit$nfe[i])
+            if (!is.null(fit$nclusters)) set("cl", min(fit$nclusters))
+            set("it", fit$iterations)
         }
     )
 )
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module

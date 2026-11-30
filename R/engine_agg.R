@@ -88,7 +88,7 @@ sp_absorb <- function(M, w, fe, tol = 1e-10, maxit = 1000) {
 
 # Poisson pseudo maximum likelihood with high-dimensional fixed effects (Santos Silva and Tenreyro, 2006; Correia et al., 2020).
 # X: n x p covariates (no constant when fe is used; a constant is added otherwise). cluster: list of integer vectors (multiway) or NULL.
-sp_ppml <- function(y, X, fe = list(), cluster = NULL, tol = 1e-9, maxit = 100) {
+sp_ppml <- function(y, X, fe = list(), cluster = NULL, tol = 1e-9, maxit = 100, tick = NULL) {
     n <- length(y)
     if (any(y < 0)) stop(xl("The dependent variable (flow) must not be negative."), call. = FALSE)
     keep <- rep(TRUE, n); dropped <- 0
@@ -111,6 +111,7 @@ sp_ppml <- function(y, X, fe = list(), cluster = NULL, tol = 1e-9, maxit = 100) 
     mu <- (y + mean(y)) / 2; eta <- log(mu); dev_old <- Inf; conv <- FALSE
     dev <- function(mu) 2 * sum(ifelse(y > 0, y * log(y / mu), 0) - (y - mu))
     for (it in seq_len(maxit)) {
+        if (!is.null(tick)) tick()
         z <- eta + (y - mu) / mu; w <- mu
         Zd <- sp_absorb(cbind(z, X), w, fe)
         zd <- Zd[, 1]; Xd <- Zd[, -1, drop = FALSE]

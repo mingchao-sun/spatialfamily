@@ -40,7 +40,7 @@ write(name, "a", a_head(name, title, "Causal", "Spatial DID (Spillovers)", "TWFE
       default: ''
 
     - name: lagTreat
-      title: Add the spatially lagged treatment (W x treatment)
+      title: Add the spatially lagged treatment (W × treatment)
       type: Bool
       default: false
 
@@ -148,7 +148,7 @@ children:
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Treatment (1 when the unit is treated in the period)
+            label: Treatment (1 When the Unit Is Treated)
             children:
                 - type: VariablesListBox
                   name: treat
@@ -156,14 +156,14 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Covariates (optional)
+            label: Covariates (Optional)
             children:
                 - type: VariablesListBox
                   name: covs
                   isTarget: true
                   height: small
           - type: TargetLayoutBox
-            label: Time period
+            label: Time Period
             children:
                 - type: VariablesListBox
                   name: timeVar

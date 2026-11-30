@@ -16,7 +16,7 @@ children:
                   isTarget: true
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Covariates (e.g. log distance, contiguity)
+            label: Covariates (e.g. Log Distance, Contiguity)
             children:
                 - type: VariablesListBox
                   name: covs
@@ -38,7 +38,7 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Period (optional)
+            label: Period (Optional)
             children:
                 - type: VariablesListBox
                   name: timeVar
@@ -46,7 +46,7 @@ children:
                   height: small
                   maxItemCount: 1
     - type: CollapseBox
-      label: Fixed effects
+      label: Fixed Effects
       collapsed: false
       children:
           - type: CheckBox
@@ -71,12 +71,3 @@ children:
             name: level
             label: Confidence level (%)
             format: number
-
-    - type: CollapseBox
-      label: Output
-      collapsed: true
-      children:
-          - type: CheckBox
-            name: showGuide
-          - type: CheckBox
-            name: showHelp

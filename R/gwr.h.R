@@ -18,9 +18,7 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             bw = 30,
             showLocal = FALSE,
             maps = TRUE,
-            mapStat = "coef",
-            showGuide = FALSE,
-            showHelp = FALSE, ...) {
+            mapStat = "coef", ...) {
 
             super$initialize(
                 package="spatialfamily",
@@ -112,14 +110,6 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "coef",
                     "t"),
                 default="coef")
-            private$..showGuide <- jmvcore::OptionBool$new(
-                "showGuide",
-                showGuide,
-                default=FALSE)
-            private$..showHelp <- jmvcore::OptionBool$new(
-                "showHelp",
-                showHelp,
-                default=FALSE)
             private$..saveR2 <- jmvcore::OptionOutput$new(
                 "saveR2")
             private$..saveResid <- jmvcore::OptionOutput$new(
@@ -138,8 +128,6 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showLocal)
             self$.addOption(private$..maps)
             self$.addOption(private$..mapStat)
-            self$.addOption(private$..showGuide)
-            self$.addOption(private$..showHelp)
             self$.addOption(private$..saveR2)
             self$.addOption(private$..saveResid)
         }),
@@ -157,8 +145,6 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showLocal = function() private$..showLocal$value,
         maps = function() private$..maps$value,
         mapStat = function() private$..mapStat$value,
-        showGuide = function() private$..showGuide$value,
-        showHelp = function() private$..showHelp$value,
         saveR2 = function() private$..saveR2$value,
         saveResid = function() private$..saveResid$value),
     private = list(
@@ -175,8 +161,6 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showLocal = NA,
         ..maps = NA,
         ..mapStat = NA,
-        ..showGuide = NA,
-        ..showHelp = NA,
         ..saveR2 = NA,
         ..saveResid = NA)
 )
@@ -185,8 +169,6 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "gwrResults",
     inherit = jmvcore::Group,
     active = list(
-        guide = function() private$.items[["guide"]],
-        helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         summary = function() private$.items[["summary"]],
         diag = function() private$.items[["diag"]],
@@ -204,43 +186,16 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Geographically Weighted Regression")
             self$add(jmvcore::Html$new(
                 options=options,
-                name="guide",
-                title="Data and setup guide",
-                visible="(showGuide)"))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="helpText",
-                title="Method notes",
-                visible="(showHelp)"))
-            self$add(jmvcore::Html$new(
-                options=options,
                 name="notes",
                 title="Notes",
-                visible=TRUE))
+                visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="summary",
                 title="Coefficients: global (OLS) and geographically weighted",
                 refs=list(
-                    "brunsdon1996",
-                    "gwmodel"),
+                    "brunsdon1996"),
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "xVar",
@@ -292,22 +247,6 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="diag",
                 title="Diagnostics",
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "xVar",
@@ -336,22 +275,6 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Local estimates",
                 visible="(showLocal)",
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "xVar",
@@ -397,22 +320,6 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     height=440,
                     renderFun=".plotMap"),
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "xVar",
@@ -433,22 +340,6 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 renderFun=".plotMapInt",
                 visible="(maps)",
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "xVar",
@@ -468,22 +359,6 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 varDescription="Local R-squared of the geographically weighted regression",
                 measureType="continuous",
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "xVar",
@@ -501,22 +376,6 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 varDescription="Residuals of the geographically weighted regression",
                 measureType="continuous",
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "xVar",
@@ -565,12 +424,8 @@ gwrBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showLocal .
 #' @param maps .
 #' @param mapStat .
-#' @param showGuide .
-#' @param showHelp .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$guide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$summary} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$diag} \tab \tab \tab \tab \tab a table \cr
@@ -602,9 +457,7 @@ gwr <- function(
     bw = 30,
     showLocal = FALSE,
     maps = TRUE,
-    mapStat = "coef",
-    showGuide = FALSE,
-    showHelp = FALSE) {
+    mapStat = "coef") {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("gwr requires jmvcore to be installed (restart may be required)")
@@ -637,9 +490,7 @@ gwr <- function(
         bw = bw,
         showLocal = showLocal,
         maps = maps,
-        mapStat = mapStat,
-        showGuide = showGuide,
-        showHelp = showHelp)
+        mapStat = mapStat)
 
     analysis <- gwrClass$new(
         options = options,

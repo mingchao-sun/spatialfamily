@@ -5,35 +5,45 @@ moranClass <- R6::R6Class(
     inherit = moranBase,
     private = list(
 
+        .init = function() {
+            sp_tr_set(self)
+            o <- self$options; tb <- self$results$global
+            for (v in o$vars) {
+                tb$addRow(rowKey = paste(v, "I"), values = list(var = v, stat = xl("Moran's I")))
+                if (isTRUE(o$geary)) tb$addRow(rowKey = paste(v, "C"), values = list(var = v, stat = xl("Geary's C")))
+                if (isTRUE(o$getisG)) tb$addRow(rowKey = paste(v, "G"), values = list(var = v, stat = xl("Getis-Ord G")))
+            }
+        },
+
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "moran")
             if (length(o$vars) == 0 || !sp_ready(o)) {
-                res$notes$setContent(sp_ready_msg(o, if (length(o$vars) == 0) xl("Select one or more variables and set up the spatial weights. ") else ""))
+                sp_empty(res, sp_ready_msg(o, if (length(o$vars) == 0) xl("Select one or more variables and set up the spatial weights. ") else ""))
                 return()
             }
             sp <- sp_guard(sp_sample(self$data, o$vars, o))
             wt <- sp_guard(sp_weights(sp$df, o))
-            res$notes$setContent(sp_weights_note(wt, sp$n_drop))
+            sp_weights_notices(self, wt, sp$n_drop)
             S <- sp_S(wt$W)
             set.seed(o$seed)
-            tb <- res$global; tb$deleteRows()
+            tb <- res$global
             inf <- o$inference
+            tick <- function() private$.checkpoint(FALSE)
             for (v in o$vars) {
                 x <- sp_num(sp$df[[v]])
                 if (stats::sd(x) == 0) jmvcore::reject(sprintf(xl("The variable '%s' has no variation."), v), code = "")
-                m <- sp_guard(sp_moran(x, wt$W, inf, o$alt, o$nperm, S))
-                tb$addRow(rowKey = paste(v, "I"), values = list(var = v, stat = xl("Moran's I"), est = m$stat, exp = m$expect, sd = sqrt(m$var), z = m$z, p = m$p))
+                m <- sp_guard(sp_moran(x, wt$W, inf, o$alt, o$nperm, S, tick))
+                tb$setRow(rowKey = paste(v, "I"), values = list(est = m$stat, exp = m$expect, sd = sqrt(m$var), z = m$z, p = m$p))
                 if (isTRUE(o$geary)) {
-                    g <- sp_guard(sp_geary(x, wt$W, inf, o$alt, o$nperm, S))
-                    tb$addRow(rowKey = paste(v, "C"), values = list(var = v, stat = xl("Geary's C"), est = g$stat, exp = g$expect, sd = sqrt(g$var), z = g$z, p = g$p))
+                    g <- sp_guard(sp_geary(x, wt$W, inf, o$alt, o$nperm, S, tick))
+                    tb$setRow(rowKey = paste(v, "C"), values = list(est = g$stat, exp = g$expect, sd = sqrt(g$var), z = g$z, p = g$p))
                 }
                 if (isTRUE(o$getisG)) {
-                    gg <- tryCatch(sp_globalG(x, wt$W, if (inf == "permutation") "permutation" else "normality", o$alt, o$nperm, S),
+                    gg <- tryCatch(sp_globalG(x, wt$W, if (inf == "permutation") "permutation" else "normality", o$alt, o$nperm, S, tick),
                                    error = function(e) { tb$setNote(paste("G", v), sprintf(xl("Getis-Ord G for '%s': %s"), v, conditionMessage(e))); NULL })
                     if (!is.null(gg))
-                        tb$addRow(rowKey = paste(v, "G"), values = list(var = v, stat = xl("Getis-Ord G"), est = gg$stat, exp = gg$expect, sd = sqrt(gg$var), z = gg$z, p = gg$p))
+                        tb$setRow(rowKey = paste(v, "G"), values = list(est = gg$stat, exp = gg$expect, sd = sqrt(gg$var), z = gg$z, p = gg$p))
                 }
                 if (isTRUE(o$scatter)) {
                     z <- (x - mean(x)) / stats::sd(x)
@@ -55,3 +65,4 @@ moranClass <- R6::R6Class(
         }
     )
 )
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module

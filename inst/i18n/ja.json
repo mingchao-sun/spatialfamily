@@ -14,8 +14,8 @@
             "% units |t| > 1.96": [
                 "|t| > 1.96 の個体の割合（%）"
             ],
-            "100 counties (Cressie, 1993; sf package). fips id, lon / lat of the centroids, births, sudden infant deaths 1974 and 1979 and non-white births. Spatial weights: use the coordinates lon, lat (tick longitude / latitude), or type sample:nc.shp or sample:nc.geojson (Boundary file, id field fips, queen contiguity) in File path, with fips as the unit id.": [
-                "100郡（Cressie, 1993；sfパッケージ）。fipsは識別子、lon / latは重心の経度・緯度、births は出生数、sudden infant deaths は1974年と1979年の乳幼児突然死、non-white births は非白人の出生数です。空間重み：座標lon、latを使う（経度/緯度にチェック）か、ファイルのパスに sample:nc.shp または sample:nc.geojson（境界ファイル、識別子の列はfips、クイーン隣接）と入力し、個体の識別子にfipsを指定します。"
+            "100 counties (Cressie, 1993; sf package). fips id, lon / lat of the centroids, births, sudden infant deaths 1974 and 1979 and non-white births. Spatial weights: use the coordinates lon, lat (tick longitude / latitude), or choose nc.shp together with nc.dbf, or nc.geojson (Boundary file, id field fips, queen contiguity), with fips as the unit ID.": [
+                "100郡（Cressie, 1993；sfパッケージ）。fipsは識別子、lon / latは重心の経度・緯度、births は出生数、sudden infant deaths は1974年と1979年の乳幼児突然死、non-white births は非白人の出生数です。空間重み：座標lon、latを使う（経度/緯度にチェック）か、nc.shp と nc.dbf を一緒に、または nc.geojson（境界ファイル、識別子の列はfips、クイーン隣接）を選び、個体の識別子にfipsを指定します。"
             ],
             "100 units on a 100 x 100 km square (cx, cy in km) over 2001-2010; the 20 units nearest to a point are treated from 2006 (treat). Simulated effect 2 on the treated, spillovers 1.0 within 10 km and 0.4 within 10-20 km. Use Spatial DID with outcome, treatment treat, covariate x1, period year, unit id unit, coordinates cx and cy, and rings 10, 20.": [
                 "100 km × 100 km の正方形上の100個体（cx、cyの単位はkm）、2001〜2010年。ある点に最も近い20個体が2006年から処置を受けます（treat）。シミュレーションでの効果は、処置個体で2、10 km以内のスピルオーバーが1.0、10〜20 kmが0.4です。空間差の差法で、結果変数、処置にtreat、共変量にx1、時点にyear、個体の識別子にunit、座標にcxとcy、リングに10、20を指定して使います。"
@@ -32,17 +32,20 @@
             "3rd quartile": [
                 "第3四分位数"
             ],
-            "49 neighbourhoods (Anselin, 1988; spdep package). CRIME burglaries and vehicle thefts per 1000 households, INC income, HOVAL house value, DISCBD distance to the centre, X and Y coordinates. Spatial weights: use the coordinates X, Y, or type sample:columbus.geojson (Boundary file, id field id, queen contiguity) or sample:columbus_edges.csv (Neighbour list file, the textbook weights) in File path, with id as the unit id.": [
-                "49の近隣地区（Anselin, 1988；spdepパッケージ）。CRIMEは世帯1000あたりの侵入窃盗と自動車盗の件数、INCは所得、HOVALは住宅価格、DISCBDは中心部までの距離、XとYは座標です。空間重み：座標X、Yを使うか、ファイルのパスに sample:columbus.geojson（境界ファイル、識別子の列はid、クイーン隣接）または sample:columbus_edges.csv（隣接リストファイル、教科書の重み）と入力し、個体の識別子にidを指定します。"
+            "49 neighbourhoods (Anselin, 1988; spdep package). CRIME burglaries and vehicle thefts per 1000 households, INC income, HOVAL house value, DISCBD distance to the centre, X and Y coordinates. Spatial weights: use the coordinates X, Y, or choose columbus.geojson (Boundary file, id field id, queen contiguity) or columbus_edges.csv (Neighbour list file, the textbook weights) from the module's data folder or the GitHub repository, with id as the unit ID.": [
+                "49の近隣地区（Anselin, 1988；spdepパッケージ）。CRIMEは世帯1000あたりの侵入窃盗と自動車盗の件数、INCは所得、HOVALは住宅価格、DISCBDは中心部までの距離、XとYは座標です。空間重み：座標X、Yを使うか、モジュールのdataフォルダまたはGitHubリポジトリにある columbus.geojson（境界ファイル、識別子の列はid、クイーン隣接）または columbus_edges.csv（隣接リストファイル、教科書の重み）を選び、個体の識別子にidを指定します。"
             ],
-            "49 units x 6 periods (long format, unit id id, period time), simulated with unit and time effects and a spatial lag (rho = 0.4) on the Columbus neighbourhoods; y depends on x1 (1.5) and x2 (-0.8). Use Spatial Panel Regression with the neighbour list sample:columbus_edges.csv, the unit id id and the period time.": [
-                "49個体 × 6期間（long形式、個体の識別子はid、時点はtime）。コロンバスの近隣地区に、個体効果と時間効果、空間ラグ（rho = 0.4）を入れてシミュレーションしています。yはx1（1.5）とx2（−0.8）に依存します。空間パネル回帰で、隣接リスト sample:columbus_edges.csv、個体の識別子id、時点timeを指定して使います。"
+            "49 units x 6 periods (long format, unit id id, period time), simulated with unit and time effects and a spatial lag (rho = 0.4) on the Columbus neighbourhoods; y depends on x1 (1.5) and x2 (-0.8). Use Spatial Panel Regression with the neighbour list file columbus_edges.csv (from the module's data folder or the GitHub repository), the unit ID id and the period time.": [
+                "49個体 × 6期間（long形式、個体の識別子はid、時点はtime）。コロンバスの近隣地区に、個体効果と時間効果、空間ラグ（rho = 0.4）を入れてシミュレーションしています。yはx1（1.5）とx2（−0.8）に依存します。空間パネル回帰で、隣接リストファイル columbus_edges.csv（モジュールのdataフォルダまたはGitHubリポジトリにあります）、個体の識別子id、時点timeを指定して使います。"
             ],
             "Adaptive (number of nearest neighbours)": [
                 "適応型（近傍の数）"
             ],
-            "Add the spatially lagged treatment (W x treatment)": [
+            "Add the spatially lagged treatment (W × treatment)": [
                 "空間ラグをとった処置（W × 処置）を加える"
+            ],
+            "Adjusted p-value": [
+                "調整後のp値"
             ],
             "Agglomeration": [
                 "集積"
@@ -79,9 +82,6 @@
             ],
             "Causal": [
                 "因果"
-            ],
-            "choose Copy as path, then paste it here (or sample:nc.shp).": [
-                "「パスのコピー」を選んで、ここに貼り付けます（または sample:nc.shp）。"
             ],
             "Class": [
                 "区分"
@@ -155,17 +155,26 @@
             "Covariates (e.g. log distance, contiguity)": [
                 "共変量（例：距離の対数、隣接）"
             ],
+            "Covariates (e.g. Log Distance, Contiguity)": [
+                "共変量（例：距離の対数、隣接）"
+            ],
             "Covariates (lagged in SLX / SDM / SDEM)": [
+                "共変量（SLX / SDM / SDEMでラグをとる）"
+            ],
+            "Covariates (Lagged in SLX / SDM / SDEM)": [
                 "共変量（SLX / SDM / SDEMでラグをとる）"
             ],
             "Covariates (optional)": [
                 "共変量（任意）"
             ],
+            "Covariates (Optional)": [
+                "共変量（任意）"
+            ],
             "Covariates not to be lagged": [
                 "ラグをとらない共変量"
             ],
-            "Data and setup guide": [
-                "データと設定のガイド"
+            "Covariates Not to Be Lagged": [
+                "ラグをとらない共変量"
             ],
             "Default for the source (k nearest / queen)": [
                 "データの種類に応じた既定（k近傍/クイーン隣接）"
@@ -173,14 +182,17 @@
             "Dependent variable": [
                 "従属変数"
             ],
+            "Dependent Variable": [
+                "従属変数"
+            ],
             "Destination": [
                 "目的地"
             ],
+            "Destination × period fixed effects": [
+                "目的地 × 時点の固定効果"
+            ],
             "Destination fixed effects": [
                 "目的地の固定効果"
-            ],
-            "Destination x period fixed effects": [
-                "目的地 × 時点の固定効果"
             ],
             "Diagnostics": [
                 "診断"
@@ -230,6 +242,9 @@
             "Employment (or output)": [
                 "従業者数（または生産額）"
             ],
+            "Employment (or Output)": [
+                "従業者数（または生産額）"
+            ],
             "Entropy": [
                 "エントロピー"
             ],
@@ -248,9 +263,6 @@
             "False discovery rate (Benjamini-Hochberg)": [
                 "偽発見率（Benjamini-Hochberg）"
             ],
-            "File path": [
-                "ファイルのパス"
-            ],
             "Fitted": [
                 "当てはめ値"
             ],
@@ -259,6 +271,9 @@
             ],
             "Fixed (distance)": [
                 "固定（距離）"
+            ],
+            "Fixed Effects": [
+                "固定効果"
             ],
             "Fixed effects": [
                 "固定効果"
@@ -347,7 +362,7 @@
             "Kernel": [
                 "カーネル"
             ],
-            "Kernel and bandwidth": [
+            "Kernel and Bandwidth": [
                 "カーネルとバンド幅"
             ],
             "Krugman index": [
@@ -422,9 +437,6 @@
             "Median": [
                 "中央値"
             ],
-            "Method notes": [
-                "手法の注記"
-            ],
             "Minimum": [
                 "最小値"
             ],
@@ -482,6 +494,9 @@
             "Number of establishments (optional)": [
                 "事業所数（任意）"
             ],
+            "Number of Establishments (Optional)": [
+                "事業所数（任意）"
+            ],
             "Number of neighbours": [
                 "隣接数"
             ],
@@ -503,20 +518,17 @@
             "Origin": [
                 "出発地"
             ],
+            "Origin × period fixed effects": [
+                "出発地 × 時点の固定効果"
+            ],
             "Origin fixed effects": [
                 "出発地の固定効果"
-            ],
-            "Origin x period fixed effects": [
-                "出発地 × 時点の固定効果"
             ],
             "Origin-destination pair fixed effects": [
                 "出発地と目的地のペアの固定効果"
             ],
             "Outcome": [
                 "結果変数"
-            ],
-            "Output": [
-                "出力"
             ],
             "p (adjusted)": [
                 "p値（調整後）"
@@ -530,6 +542,9 @@
             "Period (optional)": [
                 "時点（任意）"
             ],
+            "Period (Optional)": [
+                "時点（任意）"
+            ],
             "Period fixed effects": [
                 "時点の固定効果"
             ],
@@ -538,6 +553,9 @@
             ],
             "Plant Herfindahl H": [
                 "事業所のハーフィンダール指数H"
+            ],
+            "Plots": [
+                "プロット"
             ],
             "Poisson pseudo-ML with high-dimensional fixed effects": [
                 "高次元の固定効果つきポアソン擬似最尤法"
@@ -593,8 +611,11 @@
             "SAR, SEM, SDM, SDEM, SAC, SLX (maximum likelihood)": [
                 "SAR、SEM、SDM、SDEM、SAC、SLX（最尤法）"
             ],
-            "Save to the dataset": [
+            "Save to Dataset": [
                 "データセットに保存"
+            ],
+            "SD": [
+                "標準偏差"
             ],
             "Select by AICc": [
                 "AICcで選ぶ"
@@ -680,14 +701,11 @@
             "Statistic": [
                 "統計量"
             ],
-            "Statistic and inference": [
+            "Statistic and Inference": [
                 "統計量と推測"
             ],
             "Statistics": [
                 "統計量"
-            ],
-            "Std. deviate": [
-                "標準偏差の倍数"
             ],
             "Std. error": [
                 "標準誤差"
@@ -710,14 +728,17 @@
             "Time period": [
                 "時点"
             ],
-            "Tip: Shift + right-click the file in File Explorer,": [
-                "ヒント：エクスプローラーでファイルを Shift + 右クリックし、"
+            "Time Period": [
+                "時点"
             ],
             "Total": [
                 "合計"
             ],
             "Treatment (1 when the unit is treated in the period)": [
                 "処置（その時点で個体が処置を受けていれば1）"
+            ],
+            "Treatment (1 When the Unit Is Treated)": [
+                "処置（個体が処置を受けている期に1）"
             ],
             "Treatment and spillover effects": [
                 "処置効果とスピルオーバー効果"
@@ -746,17 +767,11 @@
             "Unit fixed effects": [
                 "個体固定効果"
             ],
-            "Unit id": [
+            "Unit ID": [
                 "個体の識別子"
             ],
-            "Unit id (needed for files, optional for coordinates)": [
-                "個体の識別子（ファイルでは必須、座標では任意）"
-            ],
-            "Unit id (one value per unit)": [
-                "個体の識別子（個体ごとに1つの値）"
-            ],
-            "Unit id (optional, labels the local table)": [
-                "個体の識別子（任意。局所推定値の表のラベルになります）"
+            "Unit ID (Optional)": [
+                "個体の識別子（任意）"
             ],
             "Unit only": [
                 "個体のみ"
@@ -778,6 +793,9 @@
             ],
             "Weights": [
                 "重み"
+            ],
+            "Weights file": [
+                "重みのファイル"
             ],
             "Weights style": [
                 "重みの形式"
@@ -815,23 +833,26 @@
             "The total employment is zero.": [
                 "従業者数の合計がゼロです。"
             ],
-            " %d repeated region-industry rows were summed.": [
-                " 地域と産業の組が重複する行が%d行あり、合計しました。"
+            "%d regions, %d industries, total %s.": [
+                "%d 地域、%d 産業、合計 %s。"
             ],
-            " %d row(s) with missing values were dropped.": [
-                " 欠測のある%d行を除きました。"
+            "%d repeated region-industry rows were summed.": [
+                "地域・産業の重複行 %d 行を合計しました。"
             ],
-            "<p>No establishment counts were given, so the plant Herfindahl H is taken as 0 and gamma = G / (1 - &sum;x<sup>2</sup>); this overstates concentration in industries with few large plants.</p>": [
-                "<p>事業所数が与えられていないため、事業所のハーフィンダール指数Hは0とし、gamma = G / (1 − &sum;x<sup>2</sup>) としています。大規模な事業所が少ない産業では、集積を過大に評価します。</p>"
+            "No establishment counts were given, so the plant Herfindahl H is taken as 0 and gamma = G / (1 - ∑x²); this overstates concentration in industries with few large plants.": [
+                "事業所数が与えられていないため、事業所のハーフィンダール指数Hは0とし、gamma = G / (1 − ∑x²) としています。大規模な事業所が少ない産業では、集積を過大に評価します。"
             ],
-            "<p>H is approximated from the establishment counts, assuming equal-sized plants within a region-industry cell.</p>": [
-                "<p>Hは事業所数から近似しています。地域と産業の組の中では、事業所の規模が等しいと仮定します。</p>"
+            "H is approximated from the establishment counts, assuming equal-sized plants within a region-industry cell.": [
+                "Hは事業所数から近似しています。地域と産業の組の中では、事業所の規模が等しいと仮定します。"
             ],
             "G = sum of squared differences between the industry's regional shares and the regions' shares of total employment; gamma = Ellison-Glaeser index (about 0 = as concentrated as a random allocation, above 0.05 clearly concentrated, above 0.02 moderately); Gini = locational Gini of Krugman (0 = the industry is spread like total employment, 1 = all in one region).": [
                 "G = 産業の地域別の構成比と、各地域が全体の従業者数に占める比率との差の2乗和。gamma = エリソン・グレイザー指数（約0 = ランダムな配置と同程度の集中、0.05超 = 明確に集中、0.02超 = 中程度に集中）。Gini = クルーグマンの立地ジニ係数（0 = 全体の雇用と同じように分散、1 = 1つの地域に集中）。"
             ],
             "Krugman index = sum over industries of |industry share in the region - industry share in the rest of the economy| (0 = same structure as the rest, 2 = completely different).": [
                 "クルーグマン指数 = 産業ごとの「その地域での産業の構成比 − 残りの経済での産業の構成比」の絶対値の合計（0 = 残りと同じ構造、2 = まったく異なる）。"
+            ],
+            "{}% Confidence Interval": [
+                "{}% 信頼区間"
             ],
             "Select the two coordinate variables (x / longitude and y / latitude).": [
                 "2つの座標変数（x / 経度とy / 緯度）を選んでください。"
@@ -842,20 +863,35 @@
             "Weights: %s; style %s; %d units, mean %.1f neighbours.": [
                 "重み：%s；形式 %s；%d個体、平均隣接数 %.1f。"
             ],
+            "row-standardised": [
+                "行基準化"
+            ],
             "as built (binary or distance-based)": [
                 "作成したまま（0/1または距離ベース）"
             ],
             "globally standardised": [
                 "全体で基準化"
             ],
-            " %d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones.": [
-                " 隣接個体のない個体が%d個あります。それらの局所統計量は定義されず、大域統計量にも寄与しません。"
+            "%d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones.": [
+                "隣接個体のない個体が%d個あります。それらの局所統計量は定義されず、大域統計量にも寄与しません。"
             ],
-            " %d observation(s) with missing values were dropped.": [
-                " 欠測のある%d個の観測を除きました。"
+            "%d observation(s) with missing values were dropped.": [
+                "欠測のある%d個の観測を除きました。"
+            ],
+            " (standardised)": [
+                "（標準化）"
             ],
             "Spatial lag of the standardised value": [
                 "基準化した値の空間ラグ"
+            ],
+            "the two coordinate variables (X / longitude and Y / latitude)": [
+                "2つの座標変数（X / 経度とY / 緯度）"
+            ],
+            "the unit ID variable and the weights file": [
+                "個体の識別子の変数と重みのファイル"
+            ],
+            "<p>%sSelect %s under <i>Spatial Weights</i> to begin.</p>": [
+                "<p>%s<i>空間重み</i>で%sを選んでください。</p>"
             ],
             "The dependent variable (flow) must not be negative.": [
                 "従属変数（フロー）は負の値であってはなりません。"
@@ -896,17 +932,23 @@
             "With more than 1500 units the spatial regression needs row-standardised weights (style W).": [
                 "1500個体を超える場合、空間回帰には行基準化した重みが必要です（形式W）。"
             ],
+            "LM error": [
+                "LM検定（誤差）"
+            ],
+            "LM lag": [
+                "LM検定（ラグ）"
+            ],
             "Robust LM error": [
                 "頑健なLM検定（誤差）"
             ],
             "Robust LM lag": [
                 "頑健なLM検定（ラグ）"
             ],
-            "The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged.": [
-                "説明変数（空間ラグを含む）が共線になっています。共変量を1つ除くか、ラグをとる共変量を変えてください。"
-            ],
             "The spatial lag + error model did not converge.": [
                 "空間ラグ＋誤差モデルが収束しませんでした。"
+            ],
+            "The regressors are collinear (including the spatial lags); remove a covariate or change which covariates are lagged.": [
+                "説明変数（空間ラグを含む）が共線になっています。共変量を1つ除くか、ラグをとる共変量を変えてください。"
             ],
             "The variable has no variation.": [
                 "変数に変動がありません。"
@@ -965,11 +1007,17 @@
             "GeoJSON geometry '%s' is not supported; use Polygon or MultiPolygon features.": [
                 "GeoJSONのジオメトリ「%s」には対応していません。PolygonまたはMultiPolygonの地物を使ってください。"
             ],
-            "The file was not found: %s": [
-                "ファイルが見つかりません：%s"
+            "Choose a shapefile (.shp together with its .dbf file) or a GeoJSON file (.geojson / .json).": [
+                "shapefile（.shp とその .dbf ファイル）または GeoJSON ファイル（.geojson / .json）を選んでください。"
             ],
-            "The boundary file must be a shapefile (.shp, with its .dbf next to it) or a GeoJSON file (.geojson / .json).": [
-                "境界ファイルは、シェープファイル（.shp。隣に.dbfが必要）またはGeoJSONファイル（.geojson / .json）でなければなりません。"
+            "Choose a neighbour list file (.csv, .txt, .gal or .gwt).": [
+                "隣接リストファイル（.csv、.txt、.gal、.gwt）を選んでください。"
+            ],
+            "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file).": [
+                "境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。"
+            ],
+            "The file '%s' needs to be selected again.": [
+                "ファイル「%s」を選び直す必要があります。"
             ],
             "The boundary file has units without geometry.": [
                 "境界ファイルに、ジオメトリのない個体があります。"
@@ -989,8 +1037,11 @@
             "The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates.": [
                 "座標が有効な経度/緯度（度）ではありません。投影座標の場合は、経度/緯度のオプションのチェックを外してください。"
             ],
-            "Enter the path of the file.": [
-                "ファイルのパスを入力してください。"
+            "coordinates: ": [
+                "座標："
+            ],
+            "Choose the file with the spatial weights.": [
+                "空間重みのファイルを選んでください。"
             ],
             "Select the unit id variable that links the data to the file.": [
                 "データとファイルを結びつける個体の識別子の変数を選んでください。"
@@ -1028,68 +1079,23 @@
             "Unknown weights source.": [
                 "未知の重みの作成元です。"
             ],
+            "%s; order %d%s": [
+                "%s；次数%d%s"
+            ],
+            " (cumulative)": [
+                "（累積）"
+            ],
             "The weights have no links at all; check the settings (for example a larger distance band).": [
                 "重みにリンクがまったくありません。設定を確認してください（例：距離帯を大きくする）。"
-            ],
-            "<p>Select the flow, at least one covariate, the origin and the destination to begin.</p>": [
-                "<p>フロー、共変量を1つ以上、出発地、目的地を選ぶと始まります。</p>"
-            ],
-            "Select the period variable for fixed effects that involve time.": [
-                "時間に関わる固定効果を使うには、時点の変数を選んでください。"
-            ],
-            "Fewer than 20 complete observations.": [
-                "欠測のない観測が20未満です。"
-            ],
-            "The flow must not be negative (zero flows are fine).": [
-                "フローは負の値であってはなりません（ゼロは構いません）。"
-            ],
-            "All flows are zero.": [
-                "フローがすべてゼロです。"
             ],
             "origin-destination pair": [
                 "出発地と目的地のペア"
             ],
-            "origin x period": [
+            "origin × period": [
                 "出発地 × 時点"
             ],
-            "destination x period": [
+            "destination × period": [
                 "目的地 × 時点"
-            ],
-            "<p>%d observations%s; %d used%s. Fixed effects: %s. Standard errors: %s.</p>": [
-                "<p>観測%d個%s、使用%d個%s。固定効果：%s。標準誤差：%s。</p>"
-            ],
-            " (%d with missing values dropped)": [
-                "（欠測のある%d個を除く）"
-            ],
-            " (%d dropped because their fixed-effect group has only zero flows)": [
-                "（固定効果のグループのフローがすべてゼロのため%d個を除く）"
-            ],
-            "none (a constant is included)": [
-                "なし（定数項を含む）"
-            ],
-            "clustered by origin": [
-                "出発地でクラスタリング"
-            ],
-            "clustered by destination": [
-                "目的地でクラスタリング"
-            ],
-            "clustered by origin-destination pair": [
-                "出発地と目的地のペアでクラスタリング"
-            ],
-            "two-way clustered by origin and destination": [
-                "出発地と目的地で2方向にクラスタリング"
-            ],
-            "<p>Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for.</p>": [
-                "<p>出発地と目的地の同じペアが複数の行（複数の時点）に現れています。ペアでのクラスタリングは、そのためのものです。</p>"
-            ],
-            "<p><b>Warning:</b> the estimation did not converge in 100 iterations; check for separation or extreme values.</p>": [
-                "<p><b>警告：</b>推定が100回の反復で収束しませんでした。分離や極端な値がないか確認してください。</p>"
-            ],
-            "<p><b>Warning:</b> fewer than 10 clusters; the clustered standard errors are unreliable.</p>": [
-                "<p><b>警告：</b>クラスターが10未満です。クラスター頑健標準誤差は信頼できません。</p>"
-            ],
-            "Poisson pseudo maximum likelihood on the flow in levels (zeros are kept). For a covariate in logs the coefficient is an elasticity; for a dummy or a level covariate exp(b) - 1 is the proportional change in the expected flow (last column).": [
-                "水準のフローに対するポアソン擬似最尤法（ゼロは残します）。対数をとった共変量の係数は弾力性です。ダミー変数や水準の共変量では、exp(b) − 1 が、期待されるフローの変化率になります（最後の列）。"
             ],
             "Observations used": [
                 "使用した観測数"
@@ -1112,6 +1118,69 @@
             "Iterations": [
                 "反復回数"
             ],
+            "<p>Select the flow, at least one covariate, the origin and the destination to begin.</p>": [
+                "<p>フロー、共変量を1つ以上、出発地、目的地を選ぶと始まります。</p>"
+            ],
+            "Select the period variable for fixed effects that involve time.": [
+                "時間に関わる固定効果を使うには、時点の変数を選んでください。"
+            ],
+            "Fewer than 20 complete observations.": [
+                "欠測のない観測が20未満です。"
+            ],
+            "The flow must not be negative (zero flows are fine).": [
+                "フローは負の値であってはなりません（ゼロは構いません）。"
+            ],
+            "All flows are zero.": [
+                "フローがすべてゼロです。"
+            ],
+            "%d observations; %d used. Fixed effects: %s. Standard errors: %s.": [
+                "%d 件の観測値のうち %d 件を使用。固定効果：%s。標準誤差：%s。"
+            ],
+            "none (a constant is included)": [
+                "なし（定数項を含む）"
+            ],
+            "heteroskedasticity-robust": [
+                "不均一分散に頑健"
+            ],
+            "clustered by origin": [
+                "出発地でクラスタリング"
+            ],
+            "clustered by destination": [
+                "目的地でクラスタリング"
+            ],
+            "clustered by origin-destination pair": [
+                "出発地と目的地のペアでクラスタリング"
+            ],
+            "two-way clustered by origin and destination": [
+                "出発地と目的地で2方向にクラスタリング"
+            ],
+            "%d observations were dropped because their fixed-effect group has only zero flows.": [
+                "固定効果のグループのフローがすべてゼロのため、%d 件の観測値を除きました。"
+            ],
+            "Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for.": [
+                "出発地と目的地の同じペアが複数の行（複数の時点）に現れています。ペアでのクラスタリングは、そのためのものです。"
+            ],
+            "The estimation did not converge in 100 iterations; check for separation or extreme values.": [
+                "推定が100回の反復で収束しませんでした。分離や極端な値がないか確認してください。"
+            ],
+            "Fewer than 10 clusters; the clustered standard errors are unreliable.": [
+                "クラスターが10未満です。クラスター頑健標準誤差は信頼できません。"
+            ],
+            "Poisson pseudo maximum likelihood on the flow in levels (zeros are kept). For a covariate in logs the coefficient is an elasticity; for a dummy or a level covariate exp(b) - 1 is the proportional change in the expected flow (last column).": [
+                "水準のフローに対するポアソン擬似最尤法（ゼロは残します）。対数をとった共変量の係数は弾力性です。ダミー変数や水準の共変量では、exp(b) − 1 が、期待されるフローの変化率になります（最後の列）。"
+            ],
+            "Observations": [
+                "観測数"
+            ],
+            "Effective number of parameters": [
+                "有効パラメータ数"
+            ],
+            "Residual sum of squares": [
+                "残差平方和"
+            ],
+            "R-squared": [
+                "R2"
+            ],
             "<p>Select a dependent variable, at least one covariate and the two coordinate variables to begin.</p>": [
                 "<p>従属変数、共変量を1つ以上、2つの座標変数を選ぶと始まります。</p>"
             ],
@@ -1124,38 +1193,44 @@
             "Enter a positive bandwidth.": [
                 "バンド幅には正の値を入力してください。"
             ],
+            "%d observations. %s kernel, %s bandwidth %s%s.": [
+                "観測値 %d 件。%s カーネル、%s バンド幅 %s%s。"
+            ],
+            "adaptive": [
+                "適応型"
+            ],
+            "fixed": [
+                "固定"
+            ],
             " (coordinate units)": [
                 "（座標の単位）"
             ],
             ", selected by %s": [
                 "、選択方法：%s"
             ],
+            "cross-validation": [
+                "交差検証"
+            ],
             " (set manually)": [
                 "（手動で設定）"
             ],
-            "<p><b>Warning:</b> the bandwidth is small relative to the number of coefficients; local estimates may be unstable.</p>": [
-                "<p><b>警告：</b>係数の数に比べてバンド幅が小さいため、局所推定値が不安定になることがあります。</p>"
+            "The bandwidth is small relative to the number of coefficients; local estimates may be unstable.": [
+                "係数の数に比べてバンド幅が小さいため、局所推定値が不安定になることがあります。"
             ],
             "Quartiles of the local coefficients over the units; the last column is the share of units where the local coefficient is significant at about 5% (|t| > 1.96; not adjusted for multiple testing).": [
                 "個体にわたる局所係数の四分位数。最後の列は、局所係数が約5%水準で有意な個体の割合です（|t| > 1.96。多重検定の調整なし）。"
             ],
-            "Observations": [
-                "観測数"
-            ],
-            "Effective number of parameters": [
-                "有効パラメータ数"
-            ],
-            "Residual sum of squares": [
-                "残差平方和"
-            ],
             "A lower AICc than OLS means the spatially varying model fits better after the extra flexibility is penalised. The effective number of parameters is 2 tr(S) - tr(S'S).": [
                 "OLSよりAICcが低ければ、柔軟性が増した分のペナルティを考慮しても、空間で変わるモデルの当てはまりが良いことを意味します。有効パラメータ数は 2 tr(S) − tr(S'S) です。"
             ],
+            "t value": [
+                "t値"
+            ],
+            "coefficient": [
+                "係数"
+            ],
             "Select a variable and set up the spatial weights. ": [
                 "変数を選び、空間重みを設定してください。"
-            ],
-            "<p>%s, %d permutations (conditional on each unit's own value), significance level %s%s.</p>": [
-                "<p>%s、順列%d回（各個体自身の値を条件とする）、有意水準%s%s。</p>"
             ],
             "Local Moran's I": [
                 "局所モラン統計量"
@@ -1166,6 +1241,9 @@
             "Getis-Ord Gi": [
                 "ゲティス・オードのGi"
             ],
+            "%s, %d permutations (conditional on each unit's own value), significance level %s%s.": [
+                "%s、順列%d回（各個体自身の値を条件とする）、有意水準%s%s。"
+            ],
             ", no multiple-testing adjustment": [
                 "、多重検定の調整なし"
             ],
@@ -1175,8 +1253,14 @@
             ", Bonferroni adjustment": [
                 "、Bonferroniの調整"
             ],
-            "<p>A map needs coordinates or a boundary file.</p>": [
-                "<p>マップには座標または境界ファイルが必要です。</p>"
+            "A map needs coordinates or a boundary file.": [
+                "マップには座標または境界ファイルが必要です。"
+            ],
+            "Moran's I": [
+                "モランのI"
+            ],
+            "Getis-Ord G": [
+                "ゲティス・オードのG"
             ],
             "Select one or more variables and set up the spatial weights. ": [
                 "変数を1つ以上選び、空間重みを設定してください。"
@@ -1184,14 +1268,8 @@
             "The variable '%s' has no variation.": [
                 "変数「%s」に変動がありません。"
             ],
-            "Moran's I": [
-                "モランのI"
-            ],
             "Getis-Ord G for '%s': %s": [
                 "「%s」のゲティス・オードのG：%s"
-            ],
-            "Getis-Ord G": [
-                "ゲティス・オードのG"
             ],
             "Inference: analytical, under randomisation.": [
                 "推測：解析的、ランダム化のもとで。"
@@ -1211,7 +1289,22 @@
             "Fewer than 10 units are observed in every period.": [
                 "すべての時点で観測されている個体が10未満です。"
             ],
-            "Select a dependent variable, covariates, the unit id and the time period, and set up the spatial weights. ": [
+            "Periods": [
+                "期間数"
+            ],
+            "Log-likelihood (within-transformed data)": [
+                "対数尤度（個体内変換後のデータ）"
+            ],
+            "Residual standard deviation": [
+                "残差の標準偏差"
+            ],
+            "R-squared of the transformed model": [
+                "変換後のモデルのR2"
+            ],
+            "Likelihood ratio test against the non-spatial model (%d df)": [
+                "空間項のないモデルに対する尤度比検定（%d df）"
+            ],
+            "Select a dependent variable, covariates, the unit ID and the time period, and set up the spatial weights. ": [
                 "従属変数、共変量、個体の識別子、時点を選び、空間重みを設定してください。"
             ],
             "Put at least one numeric covariate in the first covariate box to lag it.": [
@@ -1220,23 +1313,20 @@
             "With more than 1500 units the spatial regression needs row-standardised weights.": [
                 "1500個体を超える場合、空間回帰には行基準化した重みが必要です。"
             ],
-            "<p>Balanced panel: %d units x %d periods = %d observations.%s</p>": [
-                "<p>均衡パネル：%d個体 × %d期間 = 観測%d個。%s</p>"
+            "Balanced panel: %d units x %d periods = %d observations.": [
+                "均衡パネル：%d 個体 × %d 期 = %d 観測値。"
             ],
-            " %d unit(s) not observed in every period and %d row(s) with missing values were dropped.": [
-                " すべての時点で観測されていない個体が%d個、欠測のある行が%d行あり、除きました。"
+            "%d unit(s) not observed in every period and %d row(s) with missing values were dropped.": [
+                "すべての時点で観測されていない個体が%d個、欠測のある行が%d行あり、除きました。"
             ],
-            "<p><b>Warning:</b> units without neighbours are in the sample.</p>": [
-                "<p><b>警告：</b>隣接個体のない個体が標本に含まれています。</p>"
+            "The covariance matrix could not be computed; standard errors are missing.": [
+                "共分散行列を計算できなかったため、標準誤差がありません。"
             ],
-            "<p><b>Warning:</b> the covariance matrix could not be computed; standard errors are missing.</p>": [
-                "<p><b>警告：</b>共分散行列を計算できなかったため、標準誤差がありません。</p>"
+            "A spatial parameter is at the edge of its admissible range; check the weights.": [
+                "空間パラメータが許容範囲の端にあります。重みを確認してください。"
             ],
-            "<p><b>Warning:</b> a spatial parameter is at the edge of its admissible range; check the weights.</p>": [
-                "<p><b>警告：</b>空間パラメータが許容範囲の端にあります。重みを確認してください。</p>"
-            ],
-            "<p>%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.</p>": [
-                "<p>%s。最尤法（Elhorst, 2014）。空間ラグは、個体内変換の前に計算します。</p>"
+            "%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.": [
+                "%s。最尤法（Elhorst, 2014）。空間ラグは、個体内変換の前に計算します。"
             ],
             "Pooled model with a constant": [
                 "プーリングモデル（定数項つき）"
@@ -1253,20 +1343,8 @@
             "t (degrees of freedom net of the fixed effects)": [
                 "t（自由度は固定効果の分を除いたもの）"
             ],
-            "Periods": [
-                "期間数"
-            ],
-            "Log-likelihood (within-transformed data)": [
-                "対数尤度（個体内変換後のデータ）"
-            ],
-            "Residual standard deviation": [
-                "残差の標準偏差"
-            ],
-            "R-squared of the transformed model": [
-                "変換後のモデルのR2"
-            ],
-            "Likelihood ratio test against the non-spatial model (%d df)": [
-                "空間項のないモデルに対する尤度比検定（%d df）"
+            "z (asymptotic)": [
+                "z（漸近）"
             ],
             "Effects are defined for models with a spatial lag of y (SAR, SDM) or spatially lagged covariates (SLX, SDEM).": [
                 "効果が定義されるのは、yの空間ラグを持つモデル（SAR、SDM）か、共変量の空間ラグを持つモデル（SLX、SDEM）です。"
@@ -1286,7 +1364,19 @@
             "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum.": [
                 "直接効果 = 自身の係数、間接効果 = 共変量の空間ラグの係数、総合効果 = その和。"
             ],
-            "<p>Select the outcome, the treatment indicator, the time period and the unit id to begin.</p>": [
+            "Ring %s-%s%s": [
+                "リング%s〜%s%s"
+            ],
+            "Treated unit-periods": [
+                "処置を受けた個体と時点の組の数"
+            ],
+            "Units ever treated": [
+                "一度でも処置を受けた個体数"
+            ],
+            "Unit-periods in %s": [
+                "%sに入る個体と時点の組の数"
+            ],
+            "<p>Select the outcome, the treatment indicator, the time period and the unit ID to begin.</p>": [
                 "<p>結果変数、処置の指標、時点、個体の識別子を選ぶと始まります。</p>"
             ],
             "Enter the upper limits of the distance rings as increasing positive numbers separated by commas, for example 5, 10, 20.": [
@@ -1319,17 +1409,11 @@
             "Coordinates or a boundary file are needed for distance rings and Conley standard errors.": [
                 "距離リングとConley標準誤差には、座標か境界ファイルが必要です。"
             ],
-            "Ring %s-%s%s": [
-                "リング%s〜%s%s"
-            ],
             "No untreated unit-period falls in %s; change the ring limits.": [
                 "%sに入る、処置を受けていない個体と時点の組がありません。リングの上限を変えてください。"
             ],
-            "<p>%d observations, %d units, %d periods%s. %s fixed effects; standard errors %s.</p>": [
-                "<p>観測%d個、個体%d、期間%d%s。固定効果：%s。標準誤差：%s。</p>"
-            ],
-            " (%d row(s) with missing values dropped)": [
-                "（欠測のある%d行を除く）"
+            "%d observations, %d units, %d periods. %s fixed effects; standard errors %s.": [
+                "観測値 %d 件、%d 個体、%d 期。固定効果：%s。標準誤差：%s。"
             ],
             "Time": [
                 "時間"
@@ -1340,26 +1424,17 @@
             "Conley spatial HAC (distance bandwidth %s%s, serial lag %d)": [
                 "Conleyの空間HAC（距離のバンド幅%s%s、系列相関のラグ%d）"
             ],
-            "<p>Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring.</p>": [
-                "<p>リングの効果は、その時点で、最も近い処置個体がリングの内側にある未処置個体を、処置個体から%s%sより遠い未処置個体と比べたものです。処置個体にはリングがありません。</p>"
+            "Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring.": [
+                "リングの効果は、その時点で、最も近い処置個体がリングの内側にある未処置個体を、処置個体から%s%sより遠い未処置個体と比べたものです。処置個体にはリングがありません。"
             ],
-            "<p>W x Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen).</p>": [
-                "<p>W × 処置は、個体の隣接個体のうち処置を受けているものの重みづけした割合です（重みの形式は選択したとおり）。</p>"
-            ],
-            "<p>With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small.</p>": [
-                "<p>導入時点が異なる場合や、効果が時間とともに変わる場合は、2元配置固定効果にバイアスが生じることがあります（Goodman-Bacon, 2021）。頑健な推定量はDiDモジュールを参照してください。リングが小さすぎると、スピルオーバーが対照群にも及びます。</p>"
+            "W × Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen).": [
+                "W × 処置は、個体の隣接個体のうち処置を受けているものの重みづけした割合です（重みの形式は選択したとおり）。"
             ],
             "Dependent variable: %s. t statistics with %d degrees of freedom (number of clusters or units minus one).": [
                 "従属変数：%s。t統計量の自由度は%dです（クラスター数または個体数から1を引いたもの）。"
             ],
-            "Treated unit-periods": [
-                "処置を受けた個体と時点の組の数"
-            ],
-            "Units ever treated": [
-                "一度でも処置を受けた個体数"
-            ],
-            "Unit-periods in %s": [
-                "%sに入る個体と時点の組の数"
+            "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small.": [
+                "導入時点が異なる場合や、効果が時間とともに変わる場合は、2元配置固定効果にバイアスが生じることがあります（Goodman-Bacon, 2021）。頑健な推定量はDiDモジュールを参照してください。リングが小さすぎると、スピルオーバーが対照群にも及びます。"
             ],
             "Select at least one covariate.": [
                 "共変量を1つ以上選んでください。"
@@ -1373,6 +1448,12 @@
             "The covariate '%s' has no variation.": [
                 "共変量「%s」に変動がありません。"
             ],
+            "Pseudo R-squared (squared correlation of y and fitted)": [
+                "擬似R2（yと当てはめ値の相関の2乗）"
+            ],
+            "Likelihood ratio test against OLS (chi-squared, %d df)": [
+                "OLSに対する尤度比検定（カイ2乗、%d df）"
+            ],
             "Select a dependent variable, at least one covariate, and set up the spatial weights. ": [
                 "従属変数と共変量を1つ以上選び、空間重みを設定してください。"
             ],
@@ -1382,29 +1463,23 @@
             "The covariates are collinear; remove a redundant variable.": [
                 "共変量が共線になっています。冗長な変数を取り除いてください。"
             ],
-            "<p><b>Warning:</b> units without neighbours are in the sample; the spatial terms are not identified for them.</p>": [
-                "<p><b>警告：</b>隣接個体のない個体が標本に含まれています。それらについては、空間の項が識別されません。</p>"
+            "Units without neighbours are in the sample; the spatial terms are not identified for them.": [
+                "隣接個体のない個体が標本に含まれています。それらについては、空間の項が識別されません。"
             ],
             "With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised).": [
                 "1500個体を超える場合、空間回帰には行基準化した重みが必要です（形式を「行基準化」にしてください）。"
             ],
-            "<p><b>Warning:</b> the covariance matrix could not be computed (singular Hessian); standard errors are missing.</p>": [
-                "<p><b>警告：</b>共分散行列を計算できなかった（ヘッセ行列が特異）ため、標準誤差がありません。</p>"
+            "The covariance matrix could not be computed (singular Hessian); standard errors are missing.": [
+                "共分散行列を計算できなかった（ヘッセ行列が特異）ため、標準誤差がありません。"
             ],
-            "<p>Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood.</p>": [
-                "<p>最尤法。行列式の対数の計算方法：%s。標準誤差は、完全な対数尤度のヘッセ行列から求めています。</p>"
+            "Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood.": [
+                "最尤法。行列式の対数の計算方法：%s。標準誤差は、完全な対数尤度のヘッセ行列から求めています。"
             ],
             "Dependent variable: %s; %d observations. The statistic is %s.": [
                 "従属変数：%s；観測%d個。統計量は%sです。"
             ],
             "t (ordinary least squares standard errors)": [
                 "t（通常の最小二乗法の標準誤差）"
-            ],
-            "Pseudo R-squared (squared correlation of y and fitted)": [
-                "擬似R2（yと当てはめ値の相関の2乗）"
-            ],
-            "Likelihood ratio test against OLS (chi-squared, %d df)": [
-                "OLSに対する尤度比検定（カイ2乗、%d df）"
             ],
             "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags).": [
                 "従属変数を共変量に回帰したOLS（空間ラグなし）の残差に対する検定。"
@@ -1442,53 +1517,14 @@
             "Connected components": [
                 "連結成分の数"
             ],
-            "%d (largest has %d units)": [
-                "%d（最大のものは%d個体）"
-            ],
-            "Links are symmetric": [
-                "リンクは対称"
+            "Largest component (units)": [
+                "最大の連結成分（個体数）"
             ],
             "Sum of the weights (S0)": [
                 "重みの合計（S0）"
             ],
-            "High-High": [
-                "高-高（HH）"
-            ],
-            "Low-Low": [
-                "低-低（LL）"
-            ],
-            "High-Low": [
-                "高-低（HL）"
-            ],
-            "Low-High": [
-                "低-高（LH）"
-            ],
-            "Hot spot": [
-                "ホットスポット"
-            ],
-            "Cold spot": [
-                "コールドスポット"
-            ],
-            "Not significant": [
-                "有意でない"
-            ],
-            "row-standardised": [
-                "行基準化"
-            ],
-            "LM error": [
-                "LM検定（誤差）"
-            ],
-            "LM lag": [
-                "LM検定（ラグ）"
-            ],
-            "coordinates: ": [
-                "座標："
-            ],
-            "%s; order %d%s": [
-                "%s；次数%d%s"
-            ],
-            " (cumulative)": [
-                "（累積）"
+            "Links are symmetric": [
+                "リンクは対称"
             ],
             "yes": [
                 "はい"
@@ -1496,455 +1532,29 @@
             "no": [
                 "いいえ"
             ],
-            "heteroskedasticity-robust": [
-                "不均一分散に頑健"
+            "Cold spot": [
+                "コールドスポット"
             ],
-            "<p>%d observations%s. %s kernel, %s bandwidth %s%s.</p>": [
-                "<p>観測%d個%s。カーネルは%s、バンド幅は%s：%s%s。</p>"
+            "High-High": [
+                "高-高（HH）"
             ],
-            "adaptive": [
-                "適応型"
+            "High-Low": [
+                "高-低（HL）"
             ],
-            "fixed": [
-                "固定"
+            "Hot spot": [
+                "ホットスポット"
             ],
-            "cross-validation": [
-                "交差検証"
+            "Low-High": [
+                "低-高（LH）"
             ],
-            "R-squared": [
-                "R2"
+            "Low-Low": [
+                "低-低（LL）"
             ],
-            "t value": [
-                "t値"
-            ],
-            "coefficient": [
-                "係数"
-            ],
-            "z (asymptotic)": [
-                "z（漸近）"
-            ],
-            "<p>%d regions, %d industries, total %s.%s%s</p>": [
-                "<p>%d地域、%d産業、合計%s。%s%s</p>"
-            ],
-            "<p>%sSelect %s under <i>Spatial weights</i> to begin.</p>": [
-                "<p>%s<i>空間重み</i>で%sを選んでください。</p>"
-            ],
-            "the two coordinate variables (X / longitude and Y / latitude)": [
-                "2つの座標変数（X / 経度とY / 緯度）"
-            ],
-            "the unit id variable and the path of the file": [
-                "個体の識別子の変数とファイルのパス"
-            ],
-            " (standardised)": [
-                "（標準化）"
-            ],
-            "<h4>Where the neighbours come from</h4><ul>": [
-                "<h4>隣接関係の作り方</h4><ul>"
-            ],
-            "<li><b>Coordinates</b>: two numeric columns (x / longitude and y / latitude). Choose nearest neighbours (k), a distance band, or inverse distance. ": [
-                "<li><b>座標</b>：2つの数値列（x / 経度とy / 緯度）。k近傍、距離帯、逆距離のいずれかを選びます。"
-            ],
-            "Tick <i>Coordinates are longitude / latitude</i> for degrees (distances are then great-circle kilometres); leave it unticked for projected coordinates.</li>": [
-                "度で表した座標なら<i>座標は経度/緯度</i>にチェックを入れます（距離は大圏距離のkmになります）。投影座標の場合は、チェックを外したままにします。</li>"
-            ],
-            "<li><b>Boundary file</b>: a polygon shapefile (<code>.shp</code>, with its <code>.dbf</code> in the same folder) or a GeoJSON file. Enter the full path, choose the data column that holds the unit id, and type the name of the field in the file that holds the same id (for example <code>fips</code>). ": [
-                "<li><b>境界ファイル</b>：ポリゴンのシェープファイル（<code>.shp</code>。同じフォルダに<code>.dbf</code>が必要）またはGeoJSONファイル。フルパスを入力し、個体の識別子を持つデータの列を選び、ファイルの中で同じ識別子を持つ列の名前（例：<code>fips</code>）を入力します。"
-            ],
-            "Queen contiguity (shared border or corner) and rook contiguity (shared border) are built from the polygons; k nearest neighbours, a distance band or inverse distance use the polygon centroids.</li>": [
-                "ポリゴンからは、クイーン隣接（境界または頂点を共有）とルーク隣接（境界を共有）が作れます。k近傍、距離帯、逆距離にはポリゴンの重心を使います。</li>"
-            ],
-            "<li><b>Neighbour list file</b>: a text file with one link per line, <code>from,to</code> or <code>from,to,weight</code> (a header line is allowed), or a GeoDa/spdep <code>.gal</code> or <code>.gwt</code> file. ": [
-                "<li><b>隣接リストファイル</b>：1行に1つのリンクを書いたテキストファイル（<code>from,to</code>または<code>from,to,weight</code>。ヘッダー行も可）、またはGeoDa/spdepの<code>.gal</code>、<code>.gwt</code>ファイル。"
-            ],
-            "The ids in the file must be the same codes as the id column in the data.</li></ul>": [
-                "ファイルの識別子は、データの識別子の列と同じコードでなければなりません。</li></ul>"
-            ],
-            "<p>Type or paste the full path of the file on your computer. The easiest way: in File Explorer hold Shift, right-click the file, choose <i>Copy as path</i>, and paste it into the File path box (quotation marks are removed; <code>%APPDATA%</code> style variables work). The example files that come with the module can be addressed as <code>sample:columbus.geojson</code>, <code>sample:columbus_edges.csv</code>, <code>sample:nc.shp</code> or <code>sample:nc.geojson</code>. The data must have one row per unit. Rows with missing values in the analysis variables are dropped before the weights are built (for file-based weights the unit is removed from the neighbour structure).</p>": [
-                "<p>ファイルのフルパスを入力するか、貼り付けます。最も簡単なのは、エクスプローラーでファイルを Shift + 右クリックし、<i>パスのコピー</i>を選んで、ファイルのパスの欄に貼り付ける方法です（引用符は取り除かれ、<code>%APPDATA%</code>のような環境変数も使えます）。モジュールに付属のサンプルファイルは、<code>sample:columbus.geojson</code>、<code>sample:columbus_edges.csv</code>、<code>sample:nc.shp</code>、<code>sample:nc.geojson</code>と指定できます。データは、個体ごとに1行である必要があります。分析に使う変数に欠測のある行は、重みを作る前に除かれます（ファイルにもとづく重みでは、その個体が隣接関係から除かれます）。</p>"
-            ],
-            "<h4>Style</h4><p><i>Row-standardised</i> (W) makes every row sum to 1, so the spatial lag is a weighted mean of the neighbours. <i>As built</i> (B) keeps binary links or distance weights. ": [
-                "<h4>形式</h4><p><i>行基準化</i>（W）は各行の合計を1にするため、空間ラグは隣接個体の加重平均になります。<i>作成したまま</i>（B）は、0/1のリンクまたは距離の重みをそのまま使います。"
-            ],
-            "<i>Globally standardised</i> (C) rescales the weights so they sum to the number of units. <i>Order</i> above 1 links units that are that many steps apart (tick <i>cumulative</i> to include the closer neighbours).</p>": [
-                "<i>全体で基準化</i>（C）は、重みの合計が個体数に等しくなるように縮尺を合わせます。<i>隣接の次数</i>が1を超えると、その段数だけ離れた個体どうしを結びます（<i>低い次数も含める</i>にチェックを入れると、より近い隣接も含めます）。</p>"
-            ],
-            "<h3>Spatial Weights: data and setup</h3>": [
-                "<h3>空間重み：データと設定</h3>"
-            ],
-            "<p>Builds the spatial weights matrix and describes it: how many neighbours each unit has, whether any unit is isolated, and whether the links form one connected map. Use it to check the weights before any spatial statistic or model.</p>": [
-                "<p>空間重み行列を作り、その特徴を示します。各個体の隣接数、孤立した個体の有無、リンクが1つの連結した地図を作っているかどうかなどです。空間統計量やモデルを使う前に、重みを確認するために使います。</p>"
-            ],
-            "<h4>Sample data</h4>": [
-                "<h4>サンプルデータ</h4>"
-            ],
-            "Coordinates": [
-                "座標"
-            ],
-            "lon / lat (tick longitude / latitude)": [
-                "lon / lat（経度/緯度にチェック）"
-            ],
-            "5 nearest neighbours": [
-                "5近傍"
-            ],
-            "<p>Or use the county polygons: weights from <b>Boundary file</b>, file <code>sample:nc.shp</code>, id field <code>fips</code>, Queen contiguity. Expected: 100 units, 490 links (average 4.9 neighbours, 2 to 9), one connected component.</p>": [
-                "<p>郡のポリゴンを使うこともできます。重みの作成元は<b>境界ファイル</b>、ファイルは<code>sample:nc.shp</code>、識別子の列は<code>fips</code>、クイーン隣接です。期待される結果：100個体、490本のリンク（平均4.9、2〜9個の隣接）、連結成分は1つ。</p>"
-            ],
-            "<h3>Global Spatial Autocorrelation: data and setup</h3>": [
-                "<h3>大域的な空間的自己相関：データと設定</h3>"
-            ],
-            "<p>Tests whether a variable is spatially clustered (positive autocorrelation) or dispersed (negative): Moran's I, Geary's C and the Getis-Ord general G.</p>": [
-                "<p>変数が空間的に集積している（正の自己相関）か、散らばっている（負の自己相関）かを検定します。モランのI、ギアリーのC、ゲティス・オードの全体Gを使います。</p>"
-            ],
-            "Neighbour list file <code>sample:columbus_edges.csv</code> (or Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, queen contiguity; or coordinates X, Y)": [
-                "隣接リストファイル <code>sample:columbus_edges.csv</code>（または境界ファイル <code>sample:columbus.geojson</code>、識別子の列 <code>id</code>、クイーン隣接。あるいは座標X、Y）"
-            ],
-            "<p>Expected with the neighbour list <code>columbus_edges.csv</code> (the textbook weights, 230 links) and row-standardised weights: Moran's I = 0.4858 (expected -0.0208), z = 5.34, p &lt; 0.001 (randomisation). With the polygons in <code>columbus.geojson</code> (queen contiguity, 236 links) I = 0.5002, z = 5.59.</p>": [
-                "<p>隣接リスト<code>columbus_edges.csv</code>（教科書の重み、230本のリンク）と行基準化した重みでの期待値：モランのI = 0.4858（期待値 −0.0208）、z = 5.34、p &lt; 0.001（ランダム化）。<code>columbus.geojson</code>のポリゴン（クイーン隣接、236本のリンク）では、I = 0.5002、z = 5.59です。</p>"
-            ],
-            "<h4>Options</h4><ul><li><b>Inference</b>: randomisation (the default in most software), normality, or a permutation test (the variable is shuffled over the units; set the number of permutations and a seed).</li>": [
-                "<h4>オプション</h4><ul><li><b>推測</b>：ランダム化（多くのソフトウェアの既定）、正規性、または順列検定（変数を個体間でシャッフルします。順列の数とシードを設定）。</li>"
-            ],
-            "<li><b>Alternative</b>: two-sided, or one-sided in the direction of clustering (greater) or dispersion (less).</li>": [
-                "<li><b>対立仮説</b>：両側、または集積の方向（greater）あるいは散らばりの方向（less）の片側。</li>"
-            ],
-            "<li><b>Getis-Ord G</b> needs a non-negative variable and tests whether high values or low values cluster; use it with binary or distance weights.</li>": [
-                "<li><b>ゲティス・オードのG</b>には負でない変数が必要で、高い値が集積しているか、低い値が集積しているかを検定します。0/1または距離の重みと組み合わせて使います。</li>"
-            ],
-            "<li><b>Moran scatterplot</b>: each unit's standardised value against the average of its neighbours; the line's slope is Moran's I for row-standardised weights.</li></ul>": [
-                "<li><b>モランの散布図</b>：各個体の標準化した値を、その隣接個体の平均に対してプロットします。行基準化した重みでは、直線の傾きがモランのIです。</li></ul>"
-            ],
-            "<h3>Local Spatial Autocorrelation: data and setup</h3>": [
-                "<h3>局所的な空間的自己相関：データと設定</h3>"
-            ],
-            "<p>Finds where the clusters are: local Moran's I (LISA) classifies each unit as High-High, Low-Low, High-Low or Low-High and Getis-Ord Gi* marks hot and cold spots. Significance comes from conditional permutation.</p>": [
-                "<p>クラスターがどこにあるかを見つけます。局所モラン統計量（LISA）は各個体を高-高、低-低、高-低、低-高に分類し、ゲティス・オードのGi*はホットスポットとコールドスポットを示します。有意性は条件付き順列で求めます。</p>"
-            ],
-            "Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, Queen contiguity": [
-                "境界ファイル <code>sample:columbus.geojson</code>、識別子の列 <code>id</code>、クイーン隣接"
-            ],
-            "<p>The map needs polygons (boundary file) or coordinates; with a neighbour list file only the table and the Moran scatterplot are available. Tick the Output options to add the cluster class (0 not significant, 1 High-High, 2 Low-Low, 3 Low-High, 4 High-Low), the statistic and the p-value to the dataset.</p>": [
-                "<p>マップにはポリゴン（境界ファイル）または座標が必要です。隣接リストファイルでは、表とモランの散布図だけが使えます。出力のオプションにチェックを入れると、クラスターの区分（0 = 有意でない、1 = 高-高、2 = 低-低、3 = 低-高、4 = 高-低）、統計量、p値をデータセットに追加できます。</p>"
-            ],
-            "<p>With many units some will be significant by chance; use the false discovery rate or Bonferroni adjustment for the cluster classes.</p>": [
-                "<p>個体が多いと、偶然で有意になるものが出てきます。クラスターの区分には、偽発見率かBonferroniの調整を使ってください。</p>"
-            ],
-            "<h3>Spatial Regression: data and setup</h3>": [
-                "<h3>空間回帰：データと設定</h3>"
-            ],
-            "<p>Linear regression with spatial dependence, estimated by maximum likelihood: spatial lag (SAR), spatial error (SEM), spatial Durbin (SDM), spatial Durbin error (SDEM), spatial lag with spatial error (SAC) and spatially lagged covariates (SLX), with ordinary least squares as the benchmark.</p>": [
-                "<p>空間的な依存を持つ線形回帰を、最尤法で推定します。空間ラグ（SAR）、空間誤差（SEM）、空間ダービン（SDM）、空間ダービン誤差（SDEM）、空間ラグ＋空間誤差（SAC）、共変量の空間ラグ（SLX）を使え、比較の基準として通常の最小二乗法（OLS）も出力します。</p>"
-            ],
-            "Neighbour list file <code>sample:columbus_edges.csv</code> (or Boundary file <code>sample:columbus.geojson</code>, id field <code>id</code>, queen)": [
-                "隣接リストファイル <code>sample:columbus_edges.csv</code>（または境界ファイル <code>sample:columbus.geojson</code>、識別子の列 <code>id</code>、クイーン隣接）"
-            ],
-            "<p>Expected for SAR with the neighbour list <code>columbus_edges.csv</code> and row-standardised weights: rho = 0.4039, INC = -1.0735, HOVAL = -0.2700, log-likelihood -183.168 (identical to R's spatialreg::lagsarlm). With the polygons (queen contiguity) rho = 0.4233, INC = -1.0487, HOVAL = -0.2663, log-likelihood -182.674.</p>": [
-                "<p>隣接リスト<code>columbus_edges.csv</code>と行基準化した重みでのSARの期待値：rho = 0.4039、INC = −1.0735、HOVAL = −0.2700、対数尤度 −183.168（Rのspatialreg::lagsarlmと同一）。ポリゴン（クイーン隣接）では、rho = 0.4233、INC = −1.0487、HOVAL = −0.2663、対数尤度 −182.674です。</p>"
-            ],
-            "<h4>Reading the output</h4><ul>": [
-                "<h4>出力の読み方</h4><ul>"
-            ],
-            "<li><b>Diagnostics for OLS</b>: Lagrange multiplier tests of spatial error and spatial lag dependence in the OLS residuals, and their robust versions. If only one robust test is significant, choose that model; if both are, a Durbin model is the usual next step.</li>": [
-                "<li><b>OLSの診断</b>：OLS残差に空間誤差の依存や空間ラグの依存があるかを調べるラグランジュ乗数検定と、その頑健版です。頑健な検定の一方だけが有意なら、そちらのモデルを選びます。両方が有意なら、次はダービンモデルが通常の選択です。</li>"
-            ],
-            "<li><b>Effects</b>: with a spatial lag, a change in a covariate in unit i spills over to the others, so the coefficient is not the marginal effect. The table gives the average direct, indirect (spillover) and total effects with simulated standard errors. Spatial lagged covariates (SLX, SDEM) have direct = own coefficient and indirect = the coefficient of the lagged variable.</li>": [
-                "<li><b>効果</b>：空間ラグがあるモデルでは、個体iの共変量の変化が他の個体に波及するため、係数は限界効果ではありません。表には、直接効果、間接効果（スピルオーバー）、総合効果の平均を、シミュレーションによる標準誤差つきで示します。共変量の空間ラグを持つモデル（SLX、SDEM）では、直接効果 = 自身の係数、間接効果 = ラグをとった変数の係数です。</li>"
-            ],
-            "<li><b>Compare models</b>: log-likelihood, AIC and BIC of all models on the same weights.</li></ul>": [
-                "<li><b>モデルの比較</b>：同じ重みのもとでの、すべてのモデルの対数尤度、AIC、BIC。</li></ul>"
-            ],
-            "<p>Regressors listed in <i>Covariates</i> are lagged (WX) in the SLX, SDM and SDEM models when they are numeric; regressors in <i>Covariates not to be lagged</i> enter only as themselves. A constant is always included.</p>": [
-                "<p><i>共変量</i>に入れた説明変数は、数値であれば、SLX、SDM、SDEMでラグ（WX）がとられます。<i>ラグをとらない共変量</i>に入れた説明変数は、そのまま入るだけです。定数項は常に含まれます。</p>"
-            ],
-            "<h3>Spatial Panel Regression: data and setup</h3>": [
-                "<h3>空間パネル回帰：データと設定</h3>"
-            ],
-            "<p>Panel regression with spatial dependence between units: unit and/or time fixed effects with a spatial lag (SAR), spatial error (SEM), spatial Durbin (SDM), spatial Durbin error (SDEM) or lagged covariates (SLX), estimated by maximum likelihood.</p>": [
-                "<p>個体間に空間的な依存があるパネル回帰です。個体固定効果や時間固定効果（またはその両方）に、空間ラグ（SAR）、空間誤差（SEM）、空間ダービン（SDM）、空間ダービン誤差（SDEM）、共変量の空間ラグ（SLX）を組み合わせ、最尤法で推定します。</p>"
-            ],
-            "Neighbour list file <code>sample:columbus_edges.csv</code>": [
-                "隣接リストファイル <code>sample:columbus_edges.csv</code>"
-            ],
-            "<p>The data were simulated with rho = 0.4, coefficients 1.5 and -0.8, unit and time effects. Expected: rho and the coefficients close to those values (the estimates agree with R's splm::spml and Stata's spxtregress).</p>": [
-                "<p>データは、rho = 0.4、係数1.5と−0.8、個体効果と時間効果を入れてシミュレーションしたものです。期待される結果：rhoと係数がこれらの値に近いこと（推定値は、Rのsplm::spmlやStataのspxtregressと一致します）。</p>"
-            ],
-            "<h4>Data layout</h4><p>Long format: one row per unit and period, a unit id and a period variable. The spatial weights describe the N units (not the NT rows) and are matched through the unit id; with coordinates the first row of each unit gives its location, so coordinates must not change over time. The panel must be balanced: units that are not observed in every period (after dropping missing values) are removed and counted.</p>": [
-                "<h4>データの構造</h4><p>long形式で、個体と時点ごとに1行、個体の識別子と時点の変数が必要です。空間重みはN個の個体（NT行ではありません）を表し、個体の識別子で対応づけます。座標を使う場合は、各個体の最初の行がその位置を与えるため、座標が時間で変わってはいけません。パネルは均衡している必要があります。すべての時点で観測されていない個体（欠測を除いたあと）は取り除かれ、その数が表示されます。</p>"
-            ],
-            "<h4>Options</h4><ul><li><b>Fixed effects</b>: unit effects (the usual choice), time effects, both, or none (pooled with a constant). A covariate that does not vary within units cannot be estimated with unit effects.</li>": [
-                "<h4>オプション</h4><ul><li><b>固定効果</b>：個体効果（通常の選択）、時間効果、その両方、またはなし（定数項つきのプーリング）。個体内で変化しない共変量は、個体効果のもとでは推定できません。</li>"
-            ],
-            "<li><b>Lagged covariates</b>: numeric covariates in the first box are lagged in SLX, SDM and SDEM; those in the second box are not.</li>": [
-                "<li><b>ラグをとる共変量</b>：最初のボックスの数値の共変量は、SLX、SDM、SDEMでラグがとられます。2番目のボックスのものはとられません。</li>"
-            ],
-            "<li><b>Effects</b>: average direct, indirect and total effects as in the cross-section (SAR, SDM, SLX, SDEM).</li></ul>": [
-                "<li><b>効果</b>：横断面と同じ、直接効果、間接効果、総合効果の平均（SAR、SDM、SLX、SDEM）。</li></ul>"
-            ],
-            "<h3>Geographically Weighted Regression: data and setup</h3>": [
-                "<h3>地理的加重回帰：データと設定</h3>"
-            ],
-            "<p>Estimates a separate regression around every unit, giving more weight to nearby units, so the coefficients can vary over space. Use it to see where a relationship is stronger or weaker or changes sign.</p>": [
-                "<p>各個体のまわりで別々の回帰を推定し、近くの個体により大きな重みを与えます。そのため、係数が空間で変わりえます。関係がどこで強いか弱いか、あるいは符号が変わるかを見るために使います。</p>"
-            ],
-            "Bi-square, adaptive, bandwidth set manually to 25": [
-                "バイスクエア、適応型、バンド幅は手動で25"
-            ],
-            "<p>Expected with a manual adaptive bandwidth of 25 (identical to GWmodel::gwr.basic): AICc 380.22 (OLS 383.66), 16.46 effective parameters, R-squared 0.785 (OLS 0.552); the local coefficient of INC runs from -2.71 to +1.49. With the bandwidth selected by AICc, 24 nearest neighbours are chosen.</p>": [
-                "<p>手動で適応型バンド幅を25にしたときの期待値（GWmodel::gwr.basicと同一）：AICc 380.22（OLSは383.66）、有効パラメータ数16.46、R2 0.785（OLSは0.552）。INCの局所係数は−2.71から+1.49まで動きます。バンド幅をAICcで選ぶと、24近傍が選ばれます。</p>"
-            ],
-            "<h4>Data layout</h4><p>One row per location with numeric coordinates (x, y or longitude, latitude; tick the longitude/latitude option for degrees, distances are then great-circle kilometres). Rows with missing values are dropped. At most 4000 units.</p>": [
-                "<h4>データの構造</h4><p>位置ごとに1行で、数値の座標（x、y、または経度、緯度。度なら経度/緯度のオプションにチェックを入れます。距離は大圏距離のkmになります）が必要です。欠測のある行は除かれます。最大4000個体です。</p>"
-            ],
-            "<h4>Options</h4><ul><li><b>Kernel</b>: how weight declines with distance. Bi-square, tricube and box-car give zero weight beyond the bandwidth, Gaussian and exponential never reach zero.</li>": [
-                "<h4>オプション</h4><ul><li><b>カーネル</b>：距離とともに重みがどう下がるか。バイスクエア、トライキューブ、ボックスカーは、バンド幅を超えると重みがゼロになります。ガウスと指数は、ゼロにはなりません。</li>"
-            ],
-            "<li><b>Bandwidth</b>: adaptive = the number of nearest neighbours that enter each local regression (the same number everywhere, so it adapts to sparse and dense areas), fixed = a distance. Select by AICc (the usual choice) or cross-validation, or set it by hand.</li>": [
-                "<li><b>バンド幅</b>：適応型 = 各局所回帰に入る近傍の数（どこでも同じ数なので、疎な地域にも密な地域にも合わせて変わります）、固定 = 距離。AICc（通常の選択）か交差検証で選ぶか、手動で設定します。</li>"
-            ],
-            "<li><b>Maps</b>: the local coefficient (or its t value) at each unit.</li></ul>": [
-                "<li><b>マップ</b>：各個体での局所係数（またはそのt値）。</li></ul>"
-            ],
-            "<h3>Industrial Agglomeration: data and setup</h3>": [
-                "<h3>産業集積：データと設定</h3>"
-            ],
-            "<p>Measures how strongly each industry is concentrated in space (Ellison-Glaeser gamma, locational Gini, Herfindahl) and how specialised each region is (Krugman index, Herfindahl, entropy), from a table of employment by region and industry.</p>": [
-                "<p>地域と産業ごとの従業者数の表から、各産業が空間的にどれだけ集中しているか（エリソン・グレイザーのガンマ、立地ジニ係数、ハーフィンダール指数）と、各地域がどれだけ特化しているか（クルーグマン指数、ハーフィンダール指数、エントロピー）を測ります。</p>"
-            ],
-            "<p>Expected: the Ellison-Glaeser gamma is highest for Autos (0.0866), then Textiles (0.0766) and Software (0.0727); Mining is 0.0102 because its few large plants explain much of its concentration (H = 0.050); Food (0.0048) and Retail (0.0041) follow total employment.</p>": [
-                "<p>期待される結果：エリソン・グレイザーのガンマは、自動車（0.0866）が最も高く、繊維（0.0766）、ソフトウェア（0.0727）が続きます。鉱業は0.0102です。少数の大規模な事業所が集中の多くを説明するためです（H = 0.050）。食品（0.0048）と小売（0.0041）は全体の雇用に比例します。</p>"
-            ],
-            "<h4>Data layout</h4><p>Long format: one row per region and industry with the employment (or output, or value added) and, optionally, the number of establishments. Region-industry combinations that are missing count as zero; repeated rows are summed. Rows with missing values are dropped.</p>": [
-                "<h4>データの構造</h4><p>long形式で、地域と産業ごとに1行、従業者数（または生産額、付加価値）と、任意で事業所数を入れます。欠けている地域と産業の組はゼロとして扱い、重複した行は合計します。欠測のある行は除かれます。</p>"
-            ],
-            "<h4>Reading the indices</h4><ul><li><b>Raw concentration G</b>: sum over regions of (industry share - region share of total employment)<sup>2</sup>.</li>": [
-                "<h4>指標の読み方</h4><ul><li><b>集中度の生の値G</b>：地域ごとの（産業の構成比 − その地域が全体の従業者数に占める比率）<sup>2</sup>の合計。</li>"
-            ],
-            "<li><b>EG gamma</b> corrects G for the size of plants (Herfindahl H of the plant sizes) so that it is comparable across industries; above 0.05 an industry is highly localised, below 0.02 not very localised. Without establishment counts H is taken as 0.</li>": [
-                "<li><b>EG指数（ガンマ）</b>は、事業所の規模（事業所の規模のハーフィンダール指数H）でGを補正し、産業間で比べられるようにしたものです。0.05を超えると産業は強く局在し、0.02を下回るとあまり局在していません。事業所数がない場合、Hは0として扱います。</li>"
-            ],
-            "<li><b>Locational Gini</b>: 0 when the industry is spread like total employment, close to 1 when it sits in few regions.</li>": [
-                "<li><b>立地ジニ係数</b>：産業が全体の雇用と同じように分散していれば0、少数の地域に集まっていれば1に近くなります。</li>"
-            ],
-            "<li><b>Krugman index</b> of a region: how different its industry structure is from the rest of the economy.</li>": [
-                "<li>地域の<b>クルーグマン指数</b>：その地域の産業構造が、残りの経済とどれだけ違うか。</li>"
-            ],
-            "<li><b>Save</b>: the location quotient of each row (industry share in the region divided by the industry's national share) can be added to the dataset.</li></ul>": [
-                "<li><b>保存</b>：各行の立地係数（地域での産業の構成比を、その産業の全国での構成比で割ったもの）をデータセットに追加できます。</li></ul>"
-            ],
-            "<h3>Gravity Model (PPML): data and setup</h3>": [
-                "<h3>重力モデル（PPML）：データと設定</h3>"
-            ],
-            "<p>Estimates a gravity equation for bilateral flows (trade, migration, commuting, capital) by Poisson pseudo maximum likelihood, the estimator recommended by Santos Silva and Tenreyro (2006): it keeps zero flows and is consistent under heteroskedasticity. Fixed effects for origin and destination (or origin-by-period and destination-by-period) absorb multilateral resistance.</p>": [
-                "<p>二国間などのフロー（貿易、移住、通勤、資本）の重力方程式を、ポアソン擬似最尤法（PPML）で推定します。Santos Silva and Tenreyro (2006)が推奨する推定量で、ゼロのフローを残せ、不均一分散のもとでも一致性があります。出発地と目的地の固定効果（または出発地 × 時点と目的地 × 時点の固定効果）で、多国間の抵抗項を吸収します。</p>"
-            ],
-            "Origin and destination": [
-                "出発地と目的地"
-            ],
-            "<p>Expected (robust standard errors): ldist -0.9207, sameRegion 0.5602, language 0.4731, pseudo log-likelihood -472.34; the data were simulated with -0.9, 0.6 and 0.4. The results agree with fixest::fepois.</p>": [
-                "<p>期待される結果（頑健標準誤差）：ldist −0.9207、sameRegion 0.5602、language 0.4731、擬似対数尤度 −472.34。データは−0.9、0.6、0.4でシミュレーションしたものです。結果はfixest::fepoisと一致します。</p>"
-            ],
-            "<h4>Data layout</h4><p>One row per origin-destination pair (and period). The flow is a non-negative number in levels (do not take logs); covariates such as log distance enter as ordinary variables. Variables that are constant within an origin or destination (such as GDP) cannot be estimated when origin and destination fixed effects are included; use them only without those fixed effects or interacted with the partner.</p>": [
-                "<h4>データの構造</h4><p>出発地と目的地のペア（と時点）ごとに1行です。フローは水準の非負の数値で（対数はとりません）、距離の対数のような共変量は通常の変数として入れます。出発地や目的地の中で一定の変数（GDPなど）は、出発地と目的地の固定効果を入れると推定できません。それらの固定効果を入れない場合や、相手側との交互作用にして使ってください。</p>"
-            ],
-            "<h4>Options</h4><ul><li><b>Fixed effects</b>: origin, destination, pair (for panels), origin x period, destination x period, period. A covariate that is absorbed by the fixed effects is reported as an error.</li>": [
-                "<h4>オプション</h4><ul><li><b>固定効果</b>：出発地、目的地、ペア（パネル用）、出発地 × 時点、目的地 × 時点、時点。固定効果に吸収される共変量は、エラーとして報告されます。</li>"
-            ],
-            "<li><b>Standard errors</b>: robust, clustered by origin, destination or pair, or two-way clustered (Cameron, Gelbach and Miller, 2011). Clusters with fewer than about 10 groups are unreliable.</li>": [
-                "<li><b>標準誤差</b>：頑健、出発地・目的地・ペアでのクラスタリング、または2方向のクラスタリング（Cameron, Gelbach and Miller, 2011）。グループが約10未満のクラスターは信頼できません。</li>"
-            ],
-            "<li>Groups whose flows are all zero (their fixed effect would be minus infinity) are dropped and counted.</li></ul>": [
-                "<li>フローがすべてゼロのグループ（その固定効果はマイナス無限大になります）は除かれ、その数が表示されます。</li></ul>"
-            ],
-            "<h3>Spatial DID (Spillovers): data and setup</h3>": [
-                "<h3>空間差の差法（スピルオーバー）：データと設定</h3>"
-            ],
-            "<p>A two-way fixed effects difference-in-differences that also asks whether the policy affected <i>untreated</i> units near the treated ones. Distance rings around the treated units (and/or the spatially lagged treatment) measure the spillovers, so that the control group is not contaminated by them.</p>": [
-                "<p>2元配置固定効果の差の差法で、政策が処置個体の近くの<i>未処置</i>個体にも影響したかを調べます。処置個体のまわりの距離リング（または空間ラグをとった処置）でスピルオーバーを測り、対照群がスピルオーバーに汚染されないようにします。</p>"
-            ],
-            "Coordinates: X cx, Y cy": [
-                "座標：X cx、Y cy"
-            ],
-            "<p>Expected: treatment effect 2.125 (simulated 2), ring 0-10 effect 0.873 (simulated 1.0), ring 10-20 effect 0.137 (simulated 0.4, not significant with these 75 unit-periods), x1 0.444 (0.5); clustered by unit, 99 degrees of freedom.</p>": [
-                "<p>期待される結果：処置効果2.125（シミュレーションでは2）、リング0〜10の効果0.873（同1.0）、リング10〜20の効果0.137（同0.4。75の個体と時点の組では有意ではありません）、x1 0.444（0.5）。個体でクラスタリング、自由度99です。</p>"
-            ],
-            "<h4>Data layout</h4><p>Long format with a unit id, a period variable, the outcome, and a treatment indicator that is 1 in every period in which the unit is treated (0 before adoption). Locations come from coordinate columns (constant within a unit) or from a boundary file (polygon centroids). Distances are great-circle kilometres when the longitude/latitude option is ticked, otherwise in the units of the coordinates.</p>": [
-                "<h4>データの構造</h4><p>long形式で、個体の識別子、時点の変数、結果変数、処置の指標（個体が処置を受けているすべての時点で1、導入前は0）が必要です。位置は、座標の列（個体内で一定）か、境界ファイル（ポリゴンの重心）から取ります。距離は、経度/緯度のオプションにチェックを入れていれば大圏距離のkm、そうでなければ座標の単位です。</p>"
-            ],
-            "<h4>Options</h4><ul><li><b>Distance rings</b>: upper limits, e.g. <code>10, 20</code> gives the rings 0-10 and 10-20. In every period an untreated unit is placed in the ring of its nearest treated unit; units farther than the last limit form the control group.</li>": [
-                "<h4>オプション</h4><ul><li><b>距離リング</b>：上限を入れます。例：<code>10, 20</code>なら、リング0〜10と10〜20ができます。各時点で、未処置個体は最も近い処置個体のリングに入ります。最後の上限より遠い個体が対照群になります。</li>"
-            ],
-            "<li><b>Spatially lagged treatment</b>: the weighted share of a unit's neighbours that are treated (any weights source, including a neighbour list).</li>": [
-                "<li><b>空間ラグをとった処置</b>：個体の隣接個体のうち、処置を受けているものの重みづけした割合です（隣接リストを含め、どの重みの作成元でも使えます）。</li>"
-            ],
-            "<li><b>Standard errors</b>: clustered by unit (the default), robust, or Conley spatial HAC (distance bandwidth in the same units as the distances, Bartlett kernel, optional serial correlation lag; Conley, 1999; Hsiang, 2010).</li></ul>": [
-                "<li><b>標準誤差</b>：個体でクラスタリング（既定）、頑健、またはConleyの空間HAC（距離のバンド幅は距離と同じ単位、Bartlettカーネル、任意で系列相関のラグ。Conley, 1999; Hsiang, 2010）。</li></ul>"
-            ],
-            "<h3>Spatial Weights: method notes</h3>": [
-                "<h3>空間重み：手法の注記</h3>"
-            ],
-            "<p>The weights matrix W has a row and column for each unit; w<sub>ij</sub> &gt; 0 when j is a neighbour of i. The diagonal is zero. ": [
-                "<p>重み行列Wには、個体ごとに行と列があり、jがiの隣接個体であれば w<sub>ij</sub> &gt; 0 です。対角成分は0です。"
-            ],
-            "Nearest-neighbour weights are not symmetric (i can be among j's neighbours without the reverse); tick <i>Make links symmetric</i> to add the reverse links.</p>": [
-                "k近傍の重みは対称ではありません（iがjの隣接個体に入っていても、その逆とは限りません）。<i>リンクを対称にする</i>にチェックを入れると、逆向きのリンクが加わります。</p>"
-            ],
-            "<p><b>Distance band.</b> With the threshold left at 0 the smallest distance is used that leaves no unit without a neighbour. A large threshold in a dense area gives some units very many neighbours.</p>": [
-                "<p><b>距離帯。</b>しきい値を0のままにすると、どの個体にも隣接個体が残る最小の距離が使われます。密な地域で大きなしきい値を使うと、隣接個体が非常に多い個体が出てきます。</p>"
-            ],
-            "<p><b>Islands.</b> A unit without neighbours has no spatial lag; statistics ignore it. Spatial regression needs every unit to have at least one neighbour in practice, so add links or use nearest neighbours.</p>": [
-                "<p><b>孤立した個体。</b>隣接個体のない個体には空間ラグがなく、統計量はその個体を無視します。空間回帰では、実際にはすべての個体に隣接個体が1つ以上必要なので、リンクを加えるか、k近傍を使ってください。</p>"
-            ],
-            "<p><b>Connected components.</b> If the links split the map into several components, spatial statistics describe each component separately; a single large component is usually what you want.</p>": [
-                "<p><b>連結成分。</b>リンクが地図をいくつかの成分に分けている場合、空間統計量は成分ごとに別々の状況を表します。通常は、1つの大きな成分になっているのが望ましい状態です。</p>"
-            ],
-            "<h3>Global Spatial Autocorrelation: method notes</h3>": [
-                "<h3>大域的な空間的自己相関：手法の注記</h3>"
-            ],
-            "<p><b>Moran's I</b> = (n / S0) &sum;&sum; w<sub>ij</sub> z<sub>i</sub> z<sub>j</sub> / &sum; z<sub>i</sub><sup>2</sup>, with z the deviation from the mean and S0 the sum of the weights. Under no spatial pattern E[I] = -1/(n-1). ": [
-                "<p><b>モランのI</b> = (n / S0) &sum;&sum; w<sub>ij</sub> z<sub>i</sub> z<sub>j</sub> / &sum; z<sub>i</sub><sup>2</sup>。zは平均からの偏差、S0は重みの合計です。空間的なパターンがなければ E[I] = −1/(n−1) です。"
-            ],
-            "Positive values mean that similar values are near each other.</p>": [
-                "正の値は、似た値が近くにあることを意味します。</p>"
-            ],
-            "<p><b>Geary's C</b> compares squared differences between neighbours (E[C] = 1); values below 1 mean positive autocorrelation. The reported z is signed so that positive z means positive autocorrelation for both statistics.</p>": [
-                "<p><b>ギアリーのC</b>は、隣接個体間の差の2乗を比べる統計量です（E[C] = 1）。1より小さい値は正の自己相関を意味します。報告されるzは、どちらの統計量でも、zが正なら正の自己相関になるよう符号をそろえています。</p>"
-            ],
-            "<p><b>Getis-Ord G</b> = &sum;&sum; w<sub>ij</sub> x<sub>i</sub> x<sub>j</sub> / &sum;&sum; x<sub>i</sub> x<sub>j</sub> (i &ne; j). A value above its expectation means that high values cluster.</p>": [
-                "<p><b>ゲティス・オードのG</b> = &sum;&sum; w<sub>ij</sub> x<sub>i</sub> x<sub>j</sub> / &sum;&sum; x<sub>i</sub> x<sub>j</sub>（i &ne; j）。期待値を上回れば、高い値が集積していることを意味します。</p>"
-            ],
-            "<p><b>Inference.</b> Randomisation and normality use the analytical variances of Cliff and Ord (1981); the permutation test reshuffles the values over the units (pseudo p-value). ": [
-                "<p><b>推測。</b>ランダム化と正規性では、Cliff and Ord (1981)の解析的な分散を使います。順列検定では、値を個体間でシャッフルします（擬似p値）。"
-            ],
-            "Results agree with spdep's moran.test, geary.test and globalG.test.</p>": [
-                "結果は、spdepのmoran.test、geary.test、globalG.testと一致します。</p>"
-            ],
-            "<h3>Local Spatial Autocorrelation: method notes</h3>": [
-                "<h3>局所的な空間的自己相関：手法の注記</h3>"
-            ],
-            "<p><b>Local Moran's I</b> (Anselin, 1995): I<sub>i</sub> = z<sub>i</sub> &sum;<sub>j</sub> w<sub>ij</sub> z<sub>j</sub> / m<sub>2</sub>. A unit is High-High when its value and its neighbours' average are both above the mean, Low-Low when both are below, and High-Low / Low-High when they differ (spatial outliers). ": [
-                "<p><b>局所モラン統計量</b>（Anselin, 1995）：I<sub>i</sub> = z<sub>i</sub> &sum;<sub>j</sub> w<sub>ij</sub> z<sub>j</sub> / m<sub>2</sub>。個体の値と、その隣接個体の平均がどちらも平均より高ければ高-高、どちらも低ければ低-低、食い違えば高-低/低-高（空間的外れ値）です。"
-            ],
-            "Only units whose permutation p-value is below the chosen level (after adjustment) are classified.</p>": [
-                "（調整後の）順列p値が選んだ水準を下回る個体だけが分類されます。</p>"
-            ],
-            "<p><b>Getis-Ord Gi*</b> (Ord and Getis, 1995) is the z-score of the sum of a unit's value and its neighbours' values (Gi leaves the unit's own value out). Large positive z marks hot spots, large negative z cold spots.</p>": [
-                "<p><b>ゲティス・オードのGi*</b>（Ord and Getis, 1995）は、個体の値とその隣接個体の値の合計のzスコアです（Giは個体自身の値を除きます）。大きな正のzはホットスポット、大きな負のzはコールドスポットを示します。</p>"
-            ],
-            "<p><b>Permutation inference.</b> For each unit its own value is held fixed and the other values are randomly assigned to its neighbours (conditional permutation); the p-value is (rank + 1) / (permutations + 1). ": [
-                "<p><b>順列による推測。</b>各個体について、その個体自身の値は固定したまま、ほかの値をその隣接個体にランダムに割り当てます（条件付き順列）。p値は (順位 + 1) / (順列の数 + 1) です。"
-            ],
-            "The analytical z-scores agree with spdep's localmoran (unconditional) and localG.</p>": [
-                "解析的なzスコアは、spdepのlocalmoran（無条件）およびlocalGと一致します。</p>"
-            ],
-            "<h3>Spatial Regression: method notes</h3>": [
-                "<h3>空間回帰：手法の注記</h3>"
-            ],
-            "<p><b>Models.</b> y = &rho;Wy + X&beta; + WX&theta; + u, with u = &lambda;Wu + &epsilon;. SAR: only &rho;; SEM: only &lambda;; SDM: &rho; and &theta;; SDEM: &lambda; and &theta;; SAC: &rho; and &lambda;; SLX: only &theta; (estimated by OLS).</p>": [
-                "<p><b>モデル。</b>y = &rho;Wy + X&beta; + WX&theta; + u、u = &lambda;Wu + &epsilon;。SAR：&rho;のみ、SEM：&lambda;のみ、SDM：&rho;と&theta;、SDEM：&lambda;と&theta;、SAC：&rho;と&lambda;、SLX：&theta;のみ（OLSで推定）。</p>"
-            ],
-            "<p><b>Estimation.</b> Maximum likelihood (Ord, 1975): the likelihood is concentrated over &rho; and &lambda; and the log-determinant ln|I - &rho;W| is computed from the eigenvalues of W (up to 1500 units) or from a sparse LU decomposition on a grid (larger samples, row-standardised weights only). ": [
-                "<p><b>推定。</b>最尤法（Ord, 1975）。尤度は&rho;と&lambda;について集約し、行列式の対数 ln|I − &rho;W| は、Wの固有値から（1500個体まで）、または格子上の疎なLU分解から（それより大きな標本。行基準化した重みのみ）計算します。"
-            ],
-            "&rho; and &lambda; are restricted to the range where I - &rho;W is invertible. Standard errors come from the numerical Hessian of the full log-likelihood (observed information); the estimates and log-likelihoods agree with spatialreg.</p>": [
-                "&rho;と&lambda;は、I − &rho;Wが可逆になる範囲に制限します。標準誤差は、完全な対数尤度の数値ヘッセ行列（観測情報量）から求めます。推定値と対数尤度は、spatialregと一致します。</p>"
-            ],
-            "<p><b>Effects.</b> In a model with &rho; the derivative &part;y/&part;x<sub>k</sub> is the matrix (I - &rho;W)<sup>-1</sup>(&beta;<sub>k</sub>I + &theta;<sub>k</sub>W). The average direct effect is the mean of its diagonal, the total effect the mean row sum, the indirect effect their difference (LeSage and Pace, 2009). Standard errors come from simulating &rho; and the coefficients from their joint asymptotic normal distribution.</p>": [
-                "<p><b>効果。</b>&rho;を含むモデルでは、導関数 &part;y/&part;x<sub>k</sub> は行列 (I − &rho;W)<sup>-1</sup>(&beta;<sub>k</sub>I + &theta;<sub>k</sub>W) です。直接効果の平均はその対角成分の平均、総合効果は行和の平均、間接効果はその差です（LeSage and Pace, 2009）。標準誤差は、&rho;と係数を、それらの同時の漸近正規分布からシミュレーションして求めます。</p>"
-            ],
-            "<p><b>Diagnostics.</b> LM tests of Anselin et al. (1996) use the OLS residuals; they test the null of no spatial dependence against error or lag alternatives.</p>": [
-                "<p><b>診断。</b>Anselin et al. (1996)のLM検定は、OLS残差を使い、空間的な依存がないという帰無仮説を、誤差型またはラグ型の対立仮説に対して検定します。</p>"
-            ],
-            "<h3>Spatial Panel Regression: method notes</h3>": [
-                "<h3>空間パネル回帰：手法の注記</h3>"
-            ],
-            "<p><b>Model.</b> y<sub>it</sub> = &rho; &sum;<sub>j</sub> w<sub>ij</sub> y<sub>jt</sub> + x<sub>it</sub>&beta; + &sum;<sub>j</sub> w<sub>ij</sub> x<sub>jt</sub>&theta; + &mu;<sub>i</sub> + &tau;<sub>t</sub> + &epsilon;<sub>it</sub> (SAR: &theta; = 0; SEM: spatially autocorrelated errors).</p>": [
-                "<p><b>モデル。</b>y<sub>it</sub> = &rho; &sum;<sub>j</sub> w<sub>ij</sub> y<sub>jt</sub> + x<sub>it</sub>&beta; + &sum;<sub>j</sub> w<sub>ij</sub> x<sub>jt</sub>&theta; + &mu;<sub>i</sub> + &tau;<sub>t</sub> + &epsilon;<sub>it</sub>（SAR：&theta; = 0、SEM：誤差が空間的に自己相関）。</p>"
-            ],
-            "<p><b>Estimation.</b> Fixed effects are removed by the within transformation (unit means, time means or both) after the spatial lags are formed; the concentrated log-likelihood is -(NT/2) ln(&sigma;<sup>2</sup>) + T ln|I - &rho;W| (Elhorst, 2003, 2014), maximised over &rho; (or &lambda;). Standard errors come from the Hessian of the full log-likelihood, multiplied by NT / (NT - number of fixed effects) for the degrees of freedom used by the fixed effects (as Stata's spxtregress does). The bias corrections of Lee and Yu (2010) are not applied.</p>": [
-                "<p><b>推定。</b>空間ラグを作ったあとで、個体内変換（個体の平均、時間の平均、またはその両方を引く）により固定効果を除きます。集約した対数尤度は −(NT/2) ln(&sigma;<sup>2</sup>) + T ln|I − &rho;W| で（Elhorst, 2003, 2014）、&rho;（または&lambda;）について最大化します。標準誤差は完全な対数尤度のヘッセ行列から求め、固定効果が使った自由度の分として NT / (NT − 固定効果の数) を掛けます（Stataのspxtregressと同じ）。Lee and Yu (2010)のバイアス補正は行っていません。</p>"
-            ],
-            "<p><b>Checks.</b> Results agree with spml in the R package splm for unit and two-way fixed effects (SAR, SEM, SDM) and with spatialreg for the pooled model.</p>": [
-                "<p><b>検証。</b>結果は、個体固定効果と2元配置固定効果（SAR、SEM、SDM）ではRのsplmパッケージのspmlと、プーリングモデルではspatialregと一致します。</p>"
-            ],
-            "<h3>Geographically Weighted Regression: method notes</h3>": [
-                "<h3>地理的加重回帰：手法の注記</h3>"
-            ],
-            "<p>At each location i the model is fitted by weighted least squares with weights w<sub>ij</sub> = K(d<sub>ij</sub> / b<sub>i</sub>), giving &beta;(i) = (X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>y. The hat matrix S has rows x<sub>i</sub>'(X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>.</p>": [
-                "<p>各位置iで、重み w<sub>ij</sub> = K(d<sub>ij</sub> / b<sub>i</sub>) の加重最小二乗法でモデルを当てはめ、&beta;(i) = (X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub>y を得ます。ハット行列Sの行は x<sub>i</sub>'(X'W<sub>i</sub>X)<sup>-1</sup>X'W<sub>i</sub> です。</p>"
-            ],
-            "<p><b>Diagnostics.</b> AICc = 2n ln(&sigma;) + n ln(2&pi;) + n (n + tr S) / (n - 2 - tr S) with &sigma;<sup>2</sup> = RSS / n; standard errors use &sigma;<sup>2</sup> = RSS / (n - 2 tr S + tr S'S); the effective number of parameters is 2 tr S - tr S'S (GWmodel conventions; the results agree with GWmodel::gwr.basic).</p>": [
-                "<p><b>診断。</b>AICc = 2n ln(&sigma;) + n ln(2&pi;) + n (n + tr S) / (n − 2 − tr S)、&sigma;<sup>2</sup> = RSS / n。標準誤差には &sigma;<sup>2</sup> = RSS / (n − 2 tr S + tr S'S) を使い、有効パラメータ数は 2 tr S − tr S'S です（GWmodelの慣例。結果はGWmodel::gwr.basicと一致します）。</p>"
-            ],
-            "<p><b>Cautions.</b> Local estimates are correlated and the local t tests are many; read the maps as exploratory evidence of non-stationarity, not as separate hypothesis tests. Collinearity between covariates can produce local coefficients with opposite signs that cancel. The local R-squared is 1 - weighted RSS / weighted TSS around the weighted mean.</p>": [
-                "<p><b>注意点。</b>局所推定値は相関していて、局所のt検定の数も多くなります。マップは、非定常性を示す探索的な証拠として読み、個別の仮説検定として読まないでください。共変量どうしの共線性により、符号が逆の局所係数が打ち消し合うことがあります。局所R2は、1 − 重みづけ残差平方和 / 重みづけ平均まわりの重みづけ全平方和です。</p>"
-            ],
-            "<h3>Industrial Agglomeration: method notes</h3>": [
-                "<h3>産業集積：手法の注記</h3>"
-            ],
-            "<p><b>Ellison and Glaeser (1997).</b> With s<sub>r</sub> the region's share of the industry and x<sub>r</sub> its share of total employment, G = &sum;(s<sub>r</sub> - x<sub>r</sub>)<sup>2</sup> and &gamma; = (G - (1 - &sum;x<sub>r</sub><sup>2</sup>) H) / ((1 - &sum;x<sub>r</sub><sup>2</sup>)(1 - H)), where H is the Herfindahl index of plant sizes. With establishment counts H is computed as &sum;<sub>r</sub> E<sub>r</sub><sup>2</sup> / (n<sub>r</sub> E<sup>2</sup>), which treats plants within a region as equally large; plant-level data give the exact value.</p>": [
-                "<p><b>Ellison and Glaeser (1997)。</b>s<sub>r</sub>を地域の産業に占める比率、x<sub>r</sub>をその地域が全体の従業者数に占める比率とすると、G = &sum;(s<sub>r</sub> − x<sub>r</sub>)<sup>2</sup>、&gamma; = (G − (1 − &sum;x<sub>r</sub><sup>2</sup>) H) / ((1 − &sum;x<sub>r</sub><sup>2</sup>)(1 − H)) です。Hは事業所の規模のハーフィンダール指数です。事業所数がある場合、Hは &sum;<sub>r</sub> E<sub>r</sub><sup>2</sup> / (n<sub>r</sub> E<sup>2</sup>) で計算します。これは、地域の中の事業所がすべて同じ大きさだと仮定するもので、事業所単位のデータなら正確な値が得られます。</p>"
-            ],
-            "<p><b>Locational Gini (Krugman, 1991).</b> Regions are ordered by location quotient; the Gini is twice the area between the Lorenz curve of the industry's cumulative share and the diagonal.</p>": [
-                "<p><b>立地ジニ係数（Krugman, 1991）。</b>地域を立地係数の順に並べ、産業の累積シェアのローレンツ曲線と対角線の間の面積の2倍がジニ係数です。</p>"
-            ],
-            "<p><b>Krugman specialisation index.</b> &sum;<sub>i</sub> |s<sub>ir</sub> - s<sub>i,rest</sub>| compares the industry shares of region r with those of all other regions.</p>": [
-                "<p><b>クルーグマンの特化指数。</b>&sum;<sub>i</sub> |s<sub>ir</sub> − s<sub>i,rest</sub>| は、地域rの産業構成比を、ほかのすべての地域の産業構成比と比べたものです。</p>"
-            ],
-            "<p>The indices do not account for the distances between regions or for the size of the regions' area; the Duranton-Overman distance-based measure needs plant coordinates and is not included.</p>": [
-                "<p>これらの指標は、地域間の距離や地域の面積の大きさを考慮しません。Duranton-Overmanの距離にもとづく指標には事業所の座標が必要で、含まれていません。</p>"
-            ],
-            "<h3>Gravity Model (PPML): method notes</h3>": [
-                "<h3>重力モデル（PPML）：手法の注記</h3>"
-            ],
-            "<p>The expected flow is modelled as E[y<sub>ij</sub>] = exp(x<sub>ij</sub>&beta; + &alpha;<sub>i</sub> + &delta;<sub>j</sub>). The pseudo-likelihood is the Poisson likelihood but only the conditional mean needs to be correct. It is maximised by iteratively reweighted least squares, absorbing the fixed effects by alternating projections (Correia, Guimaraes and Zylkin, 2020), so thousands of fixed effects are no problem.</p>": [
-                "<p>期待されるフローを E[y<sub>ij</sub>] = exp(x<sub>ij</sub>&beta; + &alpha;<sub>i</sub> + &delta;<sub>j</sub>) とモデル化します。擬似尤度はポアソン尤度ですが、条件付き平均さえ正しければ十分です。反復重みつき最小二乗法で最大化し、固定効果は交互射影で吸収します（Correia, Guimaraes and Zylkin, 2020）。そのため、数千の固定効果があっても問題ありません。</p>"
-            ],
-            "<p><b>Standard errors.</b> Sandwich estimator with scores x&#771;<sub>ij</sub> (y<sub>ij</sub> - &mu;<sub>ij</sub>); clustering sums the scores within clusters (with a G/(G-1) correction) and two-way clustering adds the two one-way matrices and subtracts the intersection. A small-sample correction for the number of fixed effects is not applied.</p>": [
-                "<p><b>標準誤差。</b>スコア x&#771;<sub>ij</sub> (y<sub>ij</sub> − &mu;<sub>ij</sub>) を使うサンドイッチ推定量です。クラスタリングでは、クラスター内でスコアを合計し（G/(G−1)の補正つき）、2方向のクラスタリングでは、2つの1方向の行列を足して、その共通部分を引きます。固定効果の数に対する小標本補正は行っていません。</p>"
-            ],
-            "<p><b>Checks.</b> Coefficients, the pseudo log-likelihood and clustered standard errors agree with fixest::fepois.</p>": [
-                "<p><b>検証。</b>係数、擬似対数尤度、クラスター頑健標準誤差は、fixest::fepoisと一致します。</p>"
-            ],
-            "<h3>Spatial DID (Spillovers): method notes</h3>": [
-                "<h3>空間差の差法（スピルオーバー）：手法の注記</h3>"
-            ],
-            "<p>y<sub>it</sub> = &alpha;<sub>i</sub> + &gamma;<sub>t</sub> + &tau; D<sub>it</sub> + &sum;<sub>k</sub> &delta;<sub>k</sub> R<sup>k</sup><sub>it</sub> + &theta; (W D)<sub>it</sub> + x<sub>it</sub>&beta; + &epsilon;<sub>it</sub>. R<sup>k</sup><sub>it</sub> = 1 when unit i is untreated in period t and its nearest treated unit in t is in ring k. The coefficients are estimated by least squares after the two-way within transformation.</p>": [
-                "<p>y<sub>it</sub> = &alpha;<sub>i</sub> + &gamma;<sub>t</sub> + &tau; D<sub>it</sub> + &sum;<sub>k</sub> &delta;<sub>k</sub> R<sup>k</sup><sub>it</sub> + &theta; (W D)<sub>it</sub> + x<sub>it</sub>&beta; + &epsilon;<sub>it</sub>。R<sup>k</sup><sub>it</sub> = 1 となるのは、個体iが期間tに未処置で、tでの最も近い処置個体がリングkにあるときです。係数は、2元配置の個体内変換のあとに最小二乗法で推定します。</p>"
-            ],
-            "<p><b>Interpretation.</b> &tau; is the effect on treated units relative to units beyond the last ring; &delta;<sub>k</sub> is the spillover on untreated units in ring k relative to the same control group. If the true spillovers reach beyond the last ring, the control group is still contaminated and &tau; is biased; try larger rings.</p>": [
-                "<p><b>解釈。</b>&tau;は、最後のリングより外にある個体に対する、処置個体の効果です。&delta;<sub>k</sub>は、同じ対照群に対する、リングkにある未処置個体へのスピルオーバーです。本当のスピルオーバーが最後のリングを超えて及ぶと、対照群はまだ汚染されていて、&tau;にバイアスが生じます。リングを大きくして試してください。</p>"
-            ],
-            "<p><b>Standard errors.</b> Clustered: sandwich with the small-sample factor G/(G-1) (N-1)/(N-K) as in fixest and Stata. Conley: sum over periods s, t within the serial lag of &Psi;<sub>t</sub>' K &Psi;<sub>s</sub> with Bartlett weights in distance and time. The coefficients and clustered standard errors agree with fixest::feols; the Conley matrix agrees with its definition computed by explicit loops.</p>": [
-                "<p><b>標準誤差。</b>クラスタリング：fixestやStataと同じ、小標本の係数 G/(G−1) (N−1)/(N−K) を使うサンドイッチ推定量です。Conley：ラグの範囲内の時点s、tについて、距離と時間にBartlettの重みをつけた &Psi;<sub>t</sub>' K &Psi;<sub>s</sub> を合計します。係数とクラスター頑健標準誤差はfixest::feolsと一致し、Conley行列は、明示的なループで計算した定義と一致します。</p>"
-            ],
-            "<p><b>Caution.</b> With staggered adoption or heterogeneous effects the two-way estimator mixes already-treated units into the comparison (Goodman-Bacon, 2021). Use it for a single adoption date or check the result with the robust estimators in the DiD module.</p>": [
-                "<p><b>注意。</b>導入時点が異なる場合や効果が不均一な場合、2元配置の推定量は、すでに処置を受けた個体を比較に混ぜてしまいます（Goodman-Bacon, 2021）。導入時点が1つの場合に使うか、DiDモジュールの頑健な推定量で結果を確認してください。</p>"
-            ],
-            "Dataset": [
-                "データセット"
-            ],
-            "Method": [
-                "手法"
-            ],
-            "Dependent": [
-                "従属変数"
-            ],
-            "Employment": [
-                "従業者数"
-            ],
-            "Establishments": [
-                "事業所数"
+            "Not significant": [
+                "有意でない"
             ],
             "Treatment": [
                 "処置"
-            ],
-            "X / Y": [
-                "X / Y"
-            ],
-            "Field": [
-                "項目"
-            ],
-            "Set to": [
-                "設定値"
             ]
         }
     }

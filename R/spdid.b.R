@@ -2,31 +2,54 @@
 
 cn <- function(v, nm) { m <- matrix(v, ncol = 1); colnames(m) <- nm; m }
 
+# The upper limits of the rings typed by the user; NULL when empty or invalid (the run reports the problem).
+sp_parse_rings <- function(s) {
+    if (is.null(s) || !nzchar(trimws(s))) return(numeric(0))
+    cuts <- suppressWarnings(as.numeric(trimws(strsplit(gsub(";", ",", s), ",")[[1]])))
+    if (anyNA(cuts) || any(cuts <= 0) || is.unsorted(cuts, strictly = TRUE)) return(NULL)
+    cuts
+}
+
+sp_ring_labels <- function(cuts, lonlat) {
+    vapply(seq_along(cuts), function(k) sprintf(xl("Ring %s-%s%s"), if (k == 1) "0" else formatC(cuts[k - 1], format = "g"), formatC(cuts[k], format = "g"), if (lonlat) xl(" km") else ""), "")
+}
+
 spdidClass <- R6::R6Class(
     "spdidClass",
     inherit = spdidBase,
     private = list(
 
+        .init = function() {
+            sp_tr_set(self)
+            o <- self$options; res <- self$results
+            sp_ci_title(res$coef, o$level)
+            cuts <- sp_parse_rings(o$rings)
+            if (is.null(cuts)) cuts <- numeric(0)
+            lab <- sp_ring_labels(cuts, isTRUE(o$wLonLat))
+            terms <- c("Treatment", lab, if (isTRUE(o$lagTreat)) "W × Treatment", o$covs)
+            for (i in seq_along(terms)) res$coef$addRow(rowKey = i, values = list(term = terms[i]))
+            ft <- res$fit
+            add <- function(k, label) ft$addRow(rowKey = k, values = list(item = label))
+            add("n", xl("Observations")); add("N", xl("Units")); add("T", xl("Periods")); add("tr", xl("Treated unit-periods")); add("ev", xl("Units ever treated"))
+            for (k in seq_along(lab)) add(paste0("ring", k), sprintf(xl("Unit-periods in %s"), lab[k]))
+            add("r2", xl("R-squared of the transformed model"))
+        },
+
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "spdid")
             if (is.null(o$dep) || is.null(o$treat) || is.null(o$timeVar) || is.null(o$idVar)) {
-                res$notes$setContent(xl("<p>Select the outcome, the treatment indicator, the time period and the unit id to begin.</p>"))
+                sp_empty(res, xl("<p>Select the outcome, the treatment indicator, the time period and the unit ID to begin.</p>"))
                 return()
             }
-            cuts <- numeric(0)
-            if (nzchar(trimws(o$rings))) {
-                cuts <- suppressWarnings(as.numeric(trimws(strsplit(gsub(";", ",", o$rings), ",")[[1]])))
-                if (anyNA(cuts) || any(cuts <= 0) || is.unsorted(cuts, strictly = TRUE))
-                    jmvcore::reject(xl("Enter the upper limits of the distance rings as increasing positive numbers separated by commas, for example 5, 10, 20."), code = "")
-            }
+            cuts <- sp_parse_rings(o$rings)
+            if (is.null(cuts)) jmvcore::reject(xl("Enter the upper limits of the distance rings as increasing positive numbers separated by commas, for example 5, 10, 20."), code = "")
             needXY <- length(cuts) > 0 || identical(o$se, "conley")
             if (needXY && identical(o$wSource, "adjacency"))
                 jmvcore::reject(xl("Distance rings and Conley standard errors need coordinates or a boundary file (polygon centroids), not a neighbour list."), code = "")
             if (!length(cuts) && !isTRUE(o$lagTreat))
                 jmvcore::reject(xl("Enter distance rings and/or tick the spatially lagged treatment; otherwise this is an ordinary two-way fixed effects DID."), code = "")
-            if (!sp_ready(o)) { res$notes$setContent(sp_ready_msg(o, "")); return() }
+            if (!sp_ready(o)) { sp_empty(res, sp_ready_msg(o, "")); return() }
             if (identical(o$se, "conley") && o$conleyBw <= 0) jmvcore::reject(xl("Enter a positive distance bandwidth for the Conley standard errors."), code = "")
 
             sp <- sp_guard(sp_sample(self$data, c(o$dep, o$treat, o$covs, o$timeVar), o))
@@ -60,11 +83,11 @@ spdidClass <- R6::R6Class(
             Dm <- NULL
             if (!is.null(xy) && needXY) Dm <- sp_guard(sp_dist_matrix(xy, wt$w$lonlat))
             ringCount <- NULL
+            lab <- sp_ring_labels(cuts, wt$w$lonlat)
             if (length(cuts)) {
                 dmin <- sp_did_nearest(Dm, TR)
                 ring <- sp_did_rings(dmin, TR, cuts)
                 rv <- ring[cbind(ui, ti)]
-                lab <- vapply(seq_along(cuts), function(k) sprintf(xl("Ring %s-%s%s"), if (k == 1) "0" else formatC(cuts[k - 1], format = "g"), formatC(cuts[k], format = "g"), if (wt$w$lonlat) xl(" km") else ""), "")
                 for (k in seq_along(cuts)) X <- cbind(X, cn(as.numeric(rv == k), lab[k]))
                 ringCount <- vapply(seq_along(cuts), function(k) sum(rv == k), 1L)
                 if (any(ringCount == 0)) jmvcore::reject(sprintf(xl("No untreated unit-period falls in %s; change the ring limits."), lab[which(ringCount == 0)[1]]), code = "")
@@ -72,35 +95,36 @@ spdidClass <- R6::R6Class(
             if (isTRUE(o$lagTreat)) {
                 T0 <- TR; T0[is.na(T0)] <- 0
                 WD <- as.matrix(wt$W %*% T0)
-                X <- cbind(X, `W x Treatment` = WD[cbind(ui, ti)])
+                X <- cbind(X, `W × Treatment` = WD[cbind(ui, ti)])
             }
             if (length(o$covs)) for (v in o$covs) X <- cbind(X, cn(sp_num(df[[v]]), v))
 
-            fit <- sp_guard(sp_did_fit(y, X, ui, ti, o$se, Dm, if (identical(o$se, "conley")) o$conleyBw else NULL, o$conleyLag, o$effects))
+            tick <- function() private$.checkpoint(FALSE)
+            fit <- sp_guard(sp_did_fit(y, X, ui, ti, o$se, Dm, if (identical(o$se, "conley")) o$conleyBw else NULL, o$conleyLag, o$effects, tick))
 
-            note <- sprintf(xl("<p>%d observations, %d units, %d periods%s. %s fixed effects; standard errors %s.</p>"), length(y), N, T,
-                if (sp$n_drop > 0) sprintf(xl(" (%d row(s) with missing values dropped)"), sp$n_drop) else "",
+            sp_notice_dropped(self, sp$n_drop)
+            sp_notice(self, ".did", sprintf(xl("%d observations, %d units, %d periods. %s fixed effects; standard errors %s."), length(y), N, T,
                 switch(o$effects, twoway = xl("Unit and time"), unit = xl("Unit"), time = xl("Time")),
                 switch(o$se, cluster = sprintf(xl("clustered by unit (%d clusters)"), N), robust = xl("heteroskedasticity-robust"),
-                       conley = sprintf(xl("Conley spatial HAC (distance bandwidth %s%s, serial lag %d)"), formatC(o$conleyBw, format = "g"), if (wt$w$lonlat) xl(" km") else "", o$conleyLag)))
-            if (length(cuts)) note <- paste0(note, sprintf(xl("<p>Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring.</p>"),
+                       conley = sprintf(xl("Conley spatial HAC (distance bandwidth %s%s, serial lag %d)"), formatC(o$conleyBw, format = "g"), if (wt$w$lonlat) xl(" km") else "", o$conleyLag))))
+            if (length(cuts)) sp_notice(self, ".rings", sprintf(xl("Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring."),
                 formatC(max(cuts), format = "g"), if (wt$w$lonlat) xl(" km") else ""))
-            if (isTRUE(o$lagTreat)) note <- paste0(note, xl("<p>W x Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen).</p>"))
-            note <- paste0(note, xl("<p>With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small.</p>"))
-            res$notes$setContent(note)
+            if (isTRUE(o$lagTreat)) sp_notice(self, ".lag", xl("W × Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen)."))
 
             q <- stats::qt(1 - (1 - o$level / 100) / 2, fit$dfres)
-            cf <- fit$coef; tb <- res$coef; tb$deleteRows()
+            cf <- fit$coef; tb <- res$coef
             for (i in seq_len(nrow(cf)))
-                tb$addRow(rowKey = i, values = list(term = cf$term[i], est = cf$est[i], se = cf$se[i], z = cf$est[i] / cf$se[i], p = 2 * stats::pt(-abs(cf$est[i] / cf$se[i]), fit$dfres),
+                tb$setRow(rowKey = i, values = list(est = cf$est[i], se = cf$se[i], z = cf$est[i] / cf$se[i], p = 2 * stats::pt(-abs(cf$est[i] / cf$se[i]), fit$dfres),
                                                     lo = cf$est[i] - q * cf$se[i], hi = cf$est[i] + q * cf$se[i]))
             tb$setNote("n", sprintf(xl("Dependent variable: %s. t statistics with %d degrees of freedom (number of clusters or units minus one)."), o$dep, fit$dfres))
+            tb$setNote("did", xl("With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small."))
 
-            ft <- res$fit; ft$deleteRows()
-            add <- function(k, v) ft$addRow(rowKey = k, values = list(item = k, value = v))
-            add(xl("Observations"), fit$n); add(xl("Units"), N); add(xl("Periods"), T); add(xl("Treated unit-periods"), sum(d == 1)); add(xl("Units ever treated"), length(unique(ui[d == 1])))
-            if (length(cuts)) for (k in seq_along(cuts)) add(sprintf(xl("Unit-periods in %s"), lab[k]), ringCount[k])
-            add(xl("R-squared of the transformed model"), fit$r2w)
+            ft <- res$fit
+            set <- function(k, v) ft$setRow(rowKey = k, values = list(value = v))
+            set("n", fit$n); set("N", N); set("T", T); set("tr", sum(d == 1)); set("ev", length(unique(ui[d == 1])))
+            if (length(cuts)) for (k in seq_along(cuts)) set(paste0("ring", k), ringCount[k])
+            set("r2", fit$r2w)
         }
     )
 )
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module

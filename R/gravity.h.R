@@ -18,9 +18,7 @@ gravityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             feDestTime = FALSE,
             feTime = FALSE,
             cluster = "robust",
-            level = 95,
-            showGuide = FALSE,
-            showHelp = FALSE, ...) {
+            level = 95, ...) {
 
             super$initialize(
                 package="spatialfamily",
@@ -105,14 +103,6 @@ gravityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 default=95,
                 min=50,
                 max=99.9)
-            private$..showGuide <- jmvcore::OptionBool$new(
-                "showGuide",
-                showGuide,
-                default=FALSE)
-            private$..showHelp <- jmvcore::OptionBool$new(
-                "showHelp",
-                showHelp,
-                default=FALSE)
 
             self$.addOption(private$..dep)
             self$.addOption(private$..covs)
@@ -127,8 +117,6 @@ gravityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..feTime)
             self$.addOption(private$..cluster)
             self$.addOption(private$..level)
-            self$.addOption(private$..showGuide)
-            self$.addOption(private$..showHelp)
         }),
     active = list(
         dep = function() private$..dep$value,
@@ -143,9 +131,7 @@ gravityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         feDestTime = function() private$..feDestTime$value,
         feTime = function() private$..feTime$value,
         cluster = function() private$..cluster$value,
-        level = function() private$..level$value,
-        showGuide = function() private$..showGuide$value,
-        showHelp = function() private$..showHelp$value),
+        level = function() private$..level$value),
     private = list(
         ..dep = NA,
         ..covs = NA,
@@ -159,17 +145,13 @@ gravityOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..feDestTime = NA,
         ..feTime = NA,
         ..cluster = NA,
-        ..level = NA,
-        ..showGuide = NA,
-        ..showHelp = NA)
+        ..level = NA)
 )
 
 gravityResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "gravityResults",
     inherit = jmvcore::Group,
     active = list(
-        guide = function() private$.items[["guide"]],
-        helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         coef = function() private$.items[["coef"]],
         fit = function() private$.items[["fit"]]),
@@ -182,19 +164,9 @@ gravityResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Gravity Model (PPML)")
             self$add(jmvcore::Html$new(
                 options=options,
-                name="guide",
-                title="Data and setup guide",
-                visible="(showGuide)"))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="helpText",
-                title="Method notes",
-                visible="(showHelp)"))
-            self$add(jmvcore::Html$new(
-                options=options,
                 name="notes",
                 title="Notes",
-                visible=TRUE))
+                visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="coef",
@@ -203,22 +175,6 @@ gravityResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "santossilva2006",
                     "correia2020"),
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "origin",
@@ -271,22 +227,6 @@ gravityResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="fit",
                 title="Model fit",
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "dep",
                     "covs",
                     "origin",
@@ -347,12 +287,8 @@ gravityBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param feTime .
 #' @param cluster .
 #' @param level .
-#' @param showGuide .
-#' @param showHelp .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$guide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$coef} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fit} \tab \tab \tab \tab \tab a table \cr
@@ -379,9 +315,7 @@ gravity <- function(
     feDestTime = FALSE,
     feTime = FALSE,
     cluster = "robust",
-    level = 95,
-    showGuide = FALSE,
-    showHelp = FALSE) {
+    level = 95) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("gravity requires jmvcore to be installed (restart may be required)")
@@ -414,9 +348,7 @@ gravity <- function(
         feDestTime = feDestTime,
         feTime = feTime,
         cluster = cluster,
-        level = level,
-        showGuide = showGuide,
-        showHelp = showHelp)
+        level = level)
 
     analysis <- gravityClass$new(
         options = options,

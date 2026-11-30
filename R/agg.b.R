@@ -8,9 +8,8 @@ aggClass <- R6::R6Class(
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "agg")
             if (is.null(o$region) || is.null(o$industry) || is.null(o$value)) {
-                res$notes$setContent(xl("<p>Select the region, the industry and the employment (or output) variable to begin.</p>"))
+                sp_empty(res, xl("<p>Select the region, the industry and the employment (or output) variable to begin.</p>"))
                 return()
             }
             vars <- unique(c(o$region, o$industry, o$value, o$firms))
@@ -26,12 +25,11 @@ aggClass <- R6::R6Class(
             if (ncol(E) < 2) jmvcore::reject(xl("At least two industries are needed."), code = "")
             if (sum(E) <= 0) jmvcore::reject(xl("The total employment is zero."), code = "")
             dup <- sum(duplicated(paste(df[[o$region]], df[[o$industry]])))
-            note <- sprintf(xl("<p>%d regions, %d industries, total %s.%s%s</p>"), nrow(E), ncol(E), format(sum(E), big.mark = ","),
-                if (dup > 0) sprintf(xl(" %d repeated region-industry rows were summed."), dup) else "",
-                if (n_drop > 0) sprintf(xl(" %d row(s) with missing values were dropped."), n_drop) else "")
-            if (is.null(M$N)) note <- paste0(note, xl("<p>No establishment counts were given, so the plant Herfindahl H is taken as 0 and gamma = G / (1 - &sum;x<sup>2</sup>); this overstates concentration in industries with few large plants.</p>"))
-            else note <- paste0(note, xl("<p>H is approximated from the establishment counts, assuming equal-sized plants within a region-industry cell.</p>"))
-            res$notes$setContent(note)
+            sp_notice(self, ".agg", sprintf(xl("%d regions, %d industries, total %s."), nrow(E), ncol(E), format(sum(E), big.mark = ",")))
+            if (dup > 0) sp_notice(self, ".dup", sprintf(xl("%d repeated region-industry rows were summed."), dup))
+            sp_notice_dropped(self, n_drop)
+            if (is.null(M$N)) sp_notice(self, ".plants", xl("No establishment counts were given, so the plant Herfindahl H is taken as 0 and gamma = G / (1 - ∑x²); this overstates concentration in industries with few large plants."))
+            else sp_notice(self, ".plants", xl("H is approximated from the establishment counts, assuming equal-sized plants within a region-industry cell."))
 
             ind <- sp_agg_industry(E, M$N)
             ind <- ind[order(switch(o$sortBy, gamma = -ind$gamma, gini = -ind$gini, total = -ind$total, name = ind$industry)), , drop = FALSE]
@@ -59,3 +57,4 @@ aggClass <- R6::R6Class(
         }
     )
 )
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module

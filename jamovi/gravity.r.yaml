@@ -4,20 +4,10 @@ title: Gravity Model (PPML)
 jrs: '1.1'
 
 items:
-    - name: guide
-      title: Data and setup guide
-      type: Html
-      visible: (showGuide)
-
-    - name: helpText
-      title: Method notes
-      type: Html
-      visible: (showHelp)
-
     - name: notes
       title: Notes
       type: Html
-      visible: true
+      visible: false
 
     - name: coef
       title: PPML coefficients
@@ -26,22 +16,6 @@ items:
           - santossilva2006
           - correia2020
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - origin
@@ -86,22 +60,6 @@ items:
       title: Model fit
       type: Table
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - dep
           - covs
           - origin

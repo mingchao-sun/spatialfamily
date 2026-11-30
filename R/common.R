@@ -5,9 +5,24 @@ sp_fmt <- function(x, d = 3) formatC(x, format = "f", digits = d, drop0trailing 
 # Turn engine errors into readable jamovi messages.
 sp_guard <- function(expr) tryCatch(expr, error = function(e) jmvcore::reject(conditionMessage(e), code = ""))
 
-sp_show_text <- function(results, opts, key) {
-    if (isTRUE(opts$showGuide)) results$guide$setContent(sp_guide_html(key))
-    if (isTRUE(opts$showHelp)) results$helpText$setContent(sp_notes_html(key))
+# Shows the "Select ... to begin" hint (the notes element is hidden otherwise).
+sp_empty <- function(res, html) {
+    res$notes$setContent(html)
+    res$notes$setVisible(TRUE)
+}
+
+# Notices (shown in the results tree with their severity). type: "info", "warning" or "strong".
+sp_notice <- function(self, name, content, type = "info") {
+    nt <- switch(type, strong = jmvcore::NoticeType$STRONG_WARNING, warning = jmvcore::NoticeType$WARNING, jmvcore::NoticeType$INFO)
+    notice <- jmvcore::Notice$new(self$options, name = name, type = nt, content = content)
+    tryCatch({ self$results$insert(.sp_i18n$n, notice); .sp_i18n$n <- .sp_i18n$n + 1 }, error = function(e) NULL)
+    invisible(NULL)
+}
+
+# Heading of the confidence interval columns, from the chosen level.
+sp_ci_title <- function(table, level) {
+    ttl <- jmvcore::format(xl("{}% Confidence Interval"), level)
+    for (cl in c("lo", "hi")) table$getColumn(cl)$setSuperTitle(ttl)
 }
 
 sp_bt <- function(v) paste0("`", v, "`")
@@ -45,15 +60,21 @@ sp_weights <- function(df, o) {
     list(w = w, W = W, rowstd = identical(o$wStyle, "W"), s = s)
 }
 
-sp_weights_note <- function(wt, n_drop) {
+# Notices about the weights (description, units without neighbours) and about the dropped rows.
+sp_weights_notices <- function(self, wt, n_drop = 0) {
     sm <- sp_summary(wt$w$B)
-    txt <- sprintf(xl("Weights: %s; style %s; %d units, mean %.1f neighbours."), wt$w$desc,
-                   switch(wt$s$style, W = xl("row-standardised"), B = xl("as built (binary or distance-based)"), C = xl("globally standardised"), wt$s$style), sm$n, sm$mean)
+    sp_notice(self, ".weights", sprintf(xl("Weights: %s; style %s; %d units, mean %.1f neighbours."), wt$w$desc,
+                   switch(wt$s$style, W = xl("row-standardised"), B = xl("as built (binary or distance-based)"), C = xl("globally standardised"), wt$s$style), sm$n, sm$mean))
     if (sm$islands > 0)
-        txt <- paste0(txt, sprintf(xl(" %d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."), sm$islands))
-    if (n_drop > 0) txt <- paste0(txt, sprintf(xl(" %d observation(s) with missing values were dropped."), n_drop))
-    paste0("<p>", txt, "</p>")
+        sp_notice(self, ".islands", sprintf(xl("%d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."), sm$islands), "warning")
+    sp_notice_dropped(self, n_drop)
+    invisible(sm)
 }
+
+sp_notice_dropped <- function(self, n_drop) {
+    if (n_drop > 0) sp_notice(self, ".dropped", sprintf(xl("%d observation(s) with missing values were dropped."), n_drop))
+}
+
 
 # ---------------------------------------------------------------- plots ----
 
@@ -141,13 +162,13 @@ sp_scatter_plot <- function(z, Wz, ggtheme, varname, slope = NULL, cls = NULL) {
 # Is the weights source set up well enough to run?
 sp_ready <- function(o) {
     if (identical(o$wSource, "coords")) return(!is.null(o$xVar) && !is.null(o$yVar))
-    !is.null(o$idVar) && !is.null(o$wFile) && nzchar(trimws(o$wFile))
+    !is.null(o$idVar) && length(sp_norm_files(o$wFile)) > 0
 }
 
 sp_ready_msg <- function(o, extra = "") {
     what <- if (identical(o$wSource, "coords")) xl("the two coordinate variables (X / longitude and Y / latitude)")
-            else xl("the unit id variable and the path of the file")
-    sprintf(xl("<p>%sSelect %s under <i>Spatial weights</i> to begin.</p>"), extra, what)
+            else xl("the unit ID variable and the weights file")
+    sprintf(xl("<p>%sSelect %s under <i>Spatial Weights</i> to begin.</p>"), extra, what)
 }
 
 sp_hist_plot <- function(nnb, ggtheme) {
@@ -180,6 +201,7 @@ sp_value_map <- function(s, ggtheme) {
 .sp_i18n <- new.env()
 sp_tr_set <- function(self) {
     .sp_i18n$f <- function(text) tryCatch(self$options$translate(text), error = function(e) text)
+    .sp_i18n$n <- 1
     invisible(NULL)
 }
 xl <- function(text) {

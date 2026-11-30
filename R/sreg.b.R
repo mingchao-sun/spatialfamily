@@ -29,12 +29,28 @@ sregClass <- R6::R6Class(
     inherit = sregBase,
     private = list(
 
+        .init = function() {
+            sp_tr_set(self)
+            o <- self$options; res <- self$results
+            sp_ci_title(res$coef, o$level)
+            ft <- res$fit
+            rows <- c(n = xl("Observations"), ll = xl("Log-likelihood"), aic = "AIC", bic = "BIC", sigma = xl("Residual standard deviation"),
+                      r2 = xl("Pseudo R-squared (squared correlation of y and fitted)"))
+            if (!o$model %in% c("ols", "slx")) rows <- c(rows, lr = sprintf(xl("Likelihood ratio test against OLS (chi-squared, %d df)"), if (o$model == "sac") 2 else 1))
+            for (k in names(rows)) ft$addRow(rowKey = k, values = list(item = rows[[k]]))
+            if (isTRUE(o$diag)) { lt <- res$lmTests; lab <- sp_lm_labels(); for (i in seq_along(lab)) lt$addRow(rowKey = i, values = list(test = lab[i])) }
+            if (isTRUE(o$compare)) {
+                cm <- res$compareTable
+                labs <- c(ols = "OLS", slx = "SLX", sar = "SAR", sem = "SEM", sdm = "SDM", sdem = "SDEM", sac = "SAC")
+                for (m in names(labs)) cm$addRow(rowKey = m, values = list(model = labs[[m]]))
+            }
+        },
+
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "sreg")
             if (is.null(o$dep) || length(c(o$covs, o$noLag)) == 0 || !sp_ready(o)) {
-                res$notes$setContent(sp_ready_msg(o, xl("Select a dependent variable, at least one covariate, and set up the spatial weights. ")))
+                sp_empty(res, sp_ready_msg(o, xl("Select a dependent variable, at least one covariate, and set up the spatial weights. ")))
                 return()
             }
             model <- o$model
@@ -47,20 +63,20 @@ sregClass <- R6::R6Class(
             X <- dz$X
             if (qr(X)$rank < ncol(X)) jmvcore::reject(xl("The covariates are collinear; remove a redundant variable."), code = "")
             W <- wt$W
-            sm <- sp_summary(wt$w$B)
-            note <- sp_weights_note(wt, sp$n_drop)
+            sm <- sp_weights_notices(self, wt, sp$n_drop)
             if (sm$islands > 0 && model %in% c("sar", "sdm", "sac", "sem", "sdem"))
-                note <- paste0(note, xl("<p><b>Warning:</b> units without neighbours are in the sample; the spatial terms are not identified for them.</p>"))
+                sp_notice(self, ".islandsmodel", xl("Units without neighbours are in the sample; the spatial terms are not identified for them."), "warning")
             if (!identical(o$wStyle, "W") && n > 1500)
                 jmvcore::reject(xl("With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised)."), code = "")
 
+            tick <- function() private$.checkpoint(FALSE)
             ldeng <- NULL
             if (model %in% c("sar", "sem", "sdm", "sdem", "sac") || isTRUE(o$compare))
                 ldeng <- sp_guard(sp_logdet_engine(W, wt$rowstd))
             fit <- sp_guard(sp_sreg(y, X, W, model, dz$lagcols, wt$rowstd, ldeng = ldeng))
-            if (isFALSE(fit$vcov_ok)) note <- paste0(note, xl("<p><b>Warning:</b> the covariance matrix could not be computed (singular Hessian); standard errors are missing.</p>"))
-            if (isTRUE(fit$hit_bound)) note <- paste0(note, xl("<p><b>Warning:</b> a spatial parameter is at the edge of its admissible range; check the weights.</p>"))
-            if (!is.null(fit$ldmethod)) note <- paste0(note, sprintf(xl("<p>Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood.</p>"), fit$ldmethod))
+            if (isFALSE(fit$vcov_ok)) sp_notice(self, ".vcov", xl("The covariance matrix could not be computed (singular Hessian); standard errors are missing."), "warning")
+            if (isTRUE(fit$hit_bound)) sp_notice(self, ".bound", xl("A spatial parameter is at the edge of its admissible range; check the weights."), "warning")
+            if (!is.null(fit$ldmethod)) sp_notice(self, ".ml", sprintf(xl("Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood."), fit$ldmethod))
 
             # ---- coefficients
             cf <- fit$coef
@@ -79,16 +95,16 @@ sregClass <- R6::R6Class(
             # ---- fit
             ll <- fit$ll; k <- fit$k
             r2 <- stats::cor(y, fit$fitted)^2
-            ft <- res$fit; ft$deleteRows()
-            addf <- function(key, label, v, p = NULL) ft$addRow(rowKey = key, values = list(item = label, value = v, p = if (is.null(p)) NA else p))
-            addf("n", xl("Observations"), n); addf("ll", xl("Log-likelihood"), ll); addf("aic", "AIC", -2 * ll + 2 * k); addf("bic", "BIC", -2 * ll + k * log(n))
-            addf("sigma", xl("Residual standard deviation"), fit$sigma); addf("r2", xl("Pseudo R-squared (squared correlation of y and fitted)"), r2)
-            if (!is.null(fit$lr)) addf("lr", sprintf(xl("Likelihood ratio test against OLS (chi-squared, %d df)"), fit$lr_df), fit$lr, fit$lr_p)
+            ft <- res$fit
+            setf <- function(key, v, p = NULL) ft$setRow(rowKey = key, values = list(value = v, p = if (is.null(p)) NA else p))
+            setf("n", n); setf("ll", ll); setf("aic", -2 * ll + 2 * k); setf("bic", -2 * ll + k * log(n))
+            setf("sigma", fit$sigma); setf("r2", r2)
+            if (!is.null(fit$lr)) setf("lr", fit$lr, fit$lr_p)
 
             # ---- LM diagnostics
             if (isTRUE(o$diag)) {
-                lt <- res$lmTests; lt$deleteRows()
-                for (i in seq_len(nrow(fit$diag))) lt$addRow(rowKey = i, values = as.list(fit$diag[i, ]))
+                lt <- res$lmTests
+                for (i in seq_len(nrow(fit$diag))) lt$setRow(rowKey = i, values = list(stat = fit$diag$stat[i], df = fit$diag$df[i], p = fit$diag$p[i]))
                 lt$setNote("n", xl("Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags)."))
             }
 
@@ -119,19 +135,17 @@ sregClass <- R6::R6Class(
 
             # ---- comparison
             if (isTRUE(o$compare)) {
-                cm <- res$compareTable; cm$deleteRows()
-                labs <- c(ols = "OLS", slx = "SLX", sar = "SAR", sem = "SEM", sdm = "SDM", sdem = "SDEM", sac = "SAC")
-                for (m in names(labs)) {
+                cm <- res$compareTable
+                for (m in c("ols", "slx", "sar", "sem", "sdm", "sdem", "sac")) {
+                    tick()
                     f <- tryCatch(sp_sreg(y, X, W, m, dz$lagcols, wt$rowstd, ldeng = ldeng), error = function(e) NULL)
-                    if (is.null(f)) { cm$addRow(rowKey = m, values = list(model = labs[[m]])); next }
-                    vals <- list(model = labs[[m]], rho = f$rho, lambda = f$lambda, ll = f$ll, k = f$k, aic = -2 * f$ll + 2 * f$k, bic = -2 * f$ll + f$k * log(n))
+                    if (is.null(f)) next
+                    vals <- list(rho = f$rho, lambda = f$lambda, ll = f$ll, k = f$k, aic = -2 * f$ll + 2 * f$k, bic = -2 * f$ll + f$k * log(n))
                     vals <- vals[!vapply(vals, function(x) length(x) != 1L || (is.numeric(x) && is.na(x)), logical(1))]
-                    cm$addRow(rowKey = m, values = vals)
+                    cm$setRow(rowKey = m, values = vals)
                 }
                 cm$setNote("n", xl("All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better."))
             }
-
-            res$notes$setContent(note)
 
             rn <- rownames(df)
             if (isTRUE(o$saveFitted) && res$saveFitted$isNotFilled()) { res$saveFitted$setRowNums(rn); res$saveFitted$setValues(as.numeric(fit$fitted)) }
@@ -179,3 +193,4 @@ sregClass <- R6::R6Class(
         }
     )
 )
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module

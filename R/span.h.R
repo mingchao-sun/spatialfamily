@@ -14,7 +14,7 @@ spanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             xVar = NULL,
             yVar = NULL,
             wSource = "coords",
-            wFile = "",
+            wFile = NULL,
             wIdField = "",
             wMethod = "auto",
             wK = 5,
@@ -26,8 +26,6 @@ spanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
-            showGuide = FALSE,
-            showHelp = FALSE,
             model = "sar",
             panelEffects = "individual",
             level = 95,
@@ -98,10 +96,19 @@ spanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "boundary",
                     "adjacency"),
                 default="coords")
-            private$..wFile <- jmvcore::OptionString$new(
+            private$..wFile <- jmvcore::OptionFile$new(
                 "wFile",
                 wFile,
-                default="")
+                multiple=TRUE,
+                extensions=list(
+                    "shp",
+                    "dbf",
+                    "geojson",
+                    "json",
+                    "csv",
+                    "txt",
+                    "gal",
+                    "gwt"))
             private$..wIdField <- jmvcore::OptionString$new(
                 "wIdField",
                 wIdField,
@@ -132,7 +139,7 @@ spanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "wPower",
                 wPower,
                 default=1,
-                min=0)
+                min=0.01)
             private$..wCutoff <- jmvcore::OptionNumber$new(
                 "wCutoff",
                 wCutoff,
@@ -164,14 +171,6 @@ spanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
-            private$..showGuide <- jmvcore::OptionBool$new(
-                "showGuide",
-                showGuide,
-                default=FALSE)
-            private$..showHelp <- jmvcore::OptionBool$new(
-                "showHelp",
-                showHelp,
-                default=FALSE)
             private$..model <- jmvcore::OptionList$new(
                 "model",
                 model,
@@ -234,8 +233,6 @@ spanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
-            self$.addOption(private$..showGuide)
-            self$.addOption(private$..showHelp)
             self$.addOption(private$..model)
             self$.addOption(private$..panelEffects)
             self$.addOption(private$..level)
@@ -264,8 +261,6 @@ spanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
-        showGuide = function() private$..showGuide$value,
-        showHelp = function() private$..showHelp$value,
         model = function() private$..model$value,
         panelEffects = function() private$..panelEffects$value,
         level = function() private$..level$value,
@@ -293,8 +288,6 @@ spanOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
-        ..showGuide = NA,
-        ..showHelp = NA,
         ..model = NA,
         ..panelEffects = NA,
         ..level = NA,
@@ -307,8 +300,6 @@ spanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "spanResults",
     inherit = jmvcore::Group,
     active = list(
-        guide = function() private$.items[["guide"]],
-        helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         coef = function() private$.items[["coef"]],
         fit = function() private$.items[["fit"]],
@@ -322,19 +313,9 @@ spanResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Spatial Panel Regression")
             self$add(jmvcore::Html$new(
                 options=options,
-                name="guide",
-                title="Data and setup guide",
-                visible="(showGuide)"))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="helpText",
-                title="Method notes",
-                visible="(showHelp)"))
-            self$add(jmvcore::Html$new(
-                options=options,
                 name="notes",
                 title="Notes",
-                visible=TRUE))
+                visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="coef",
@@ -540,8 +521,6 @@ spanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
-#' @param showGuide .
-#' @param showHelp .
 #' @param model .
 #' @param panelEffects .
 #' @param level .
@@ -550,8 +529,6 @@ spanBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param seed .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$guide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$coef} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fit} \tab \tab \tab \tab \tab a table \cr
@@ -575,7 +552,7 @@ span <- function(
     xVar,
     yVar,
     wSource = "coords",
-    wFile = "",
+    wFile = NULL,
     wIdField = "",
     wMethod = "auto",
     wK = 5,
@@ -587,8 +564,6 @@ span <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
-    showGuide = FALSE,
-    showHelp = FALSE,
     model = "sar",
     panelEffects = "individual",
     level = 95,
@@ -639,8 +614,6 @@ span <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
-        showGuide = showGuide,
-        showHelp = showHelp,
         model = model,
         panelEffects = panelEffects,
         level = level,

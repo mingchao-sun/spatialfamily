@@ -4,20 +4,10 @@ title: Industrial Agglomeration
 jrs: '1.1'
 
 items:
-    - name: guide
-      title: Data and setup guide
-      type: Html
-      visible: (showGuide)
-
-    - name: helpText
-      title: Method notes
-      type: Html
-      visible: (showHelp)
-
     - name: notes
       title: Notes
       type: Html
-      visible: true
+      visible: false
 
     - name: industryTable
       title: Concentration of the industries
@@ -26,22 +16,6 @@ items:
           - ellison1997
           - krugman1991
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - region
           - industry
           - value
@@ -83,22 +57,6 @@ items:
       refs:
           - krugman1991
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - region
           - industry
           - value
@@ -131,22 +89,6 @@ items:
       varDescription: Location quotient of the region-industry cell
       measureType: continuous
       clearWith:
-          - idVar
-          - xVar
-          - yVar
-          - wSource
-          - wFile
-          - wIdField
-          - wMethod
-          - wK
-          - wDist
-          - wPower
-          - wCutoff
-          - wOrder
-          - wCumul
-          - wSymm
-          - wLonLat
-          - wStyle
           - region
           - industry
           - value

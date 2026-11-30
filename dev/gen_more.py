@@ -37,7 +37,7 @@ write(name, "a", a_head(name, title, "Regression", "Geographically Weighted Regr
           - numeric
 
     - name: idVar
-      title: Unit id (optional, labels the local table)
+      title: Unit ID (Optional)
       type: Variable
       permitted:
           - numeric
@@ -113,15 +113,7 @@ write(name, "a", a_head(name, title, "Regression", "Geographically Weighted Regr
             title: Local t value
       default: coef
 
-    - name: showGuide
-      title: Data and setup guide
-      type: Bool
-      default: false
 
-    - name: showHelp
-      title: Method notes
-      type: Bool
-      default: false
 
     - name: saveR2
       title: Local R-squared
@@ -137,8 +129,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       type: Table
       refs:
           - brunsdon1996
-          - gwmodel
-""" + clear(GWR_CLEAR) + """      columns:
+""" + clear(GWR_CLEAR, weights=False) + """      columns:
           - name: term
             title: ''
             type: text
@@ -170,7 +161,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
     - name: diag
       title: Diagnostics
       type: Table
-""" + clear(GWR_CLEAR) + """      columns:
+""" + clear(GWR_CLEAR, weights=False) + """      columns:
           - name: item
             title: ''
             type: text
@@ -185,7 +176,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       title: Local estimates
       type: Table
       visible: (showLocal)
-""" + clear(GWR_CLEAR + ["idVar", "showLocal"]) + """      columns:
+""" + clear(GWR_CLEAR + ["idVar", "showLocal"], weights=False) + """      columns:
           - name: id
             title: Unit
             type: text
@@ -213,7 +204,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
           width: 520
           height: 440
           renderFun: .plotMap
-""" + clear(GWR_CLEAR + ["maps", "mapStat"]) + """
+""" + clear(GWR_CLEAR + ["maps", "mapStat"], weights=False) + """
     - name: mapInt
       title: Intercept
       type: Image
@@ -221,21 +212,21 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       height: 440
       renderFun: .plotMapInt
       visible: (maps)
-""" + clear(GWR_CLEAR + ["maps", "mapStat"]) + """
+""" + clear(GWR_CLEAR + ["maps", "mapStat"], weights=False) + """
     - name: saveR2
       title: Local R-squared
       type: Output
       varTitle: GWR local R2
       varDescription: Local R-squared of the geographically weighted regression
       measureType: continuous
-""" + clear(GWR_CLEAR) + """
+""" + clear(GWR_CLEAR, weights=False) + """
     - name: saveResid
       title: Residuals
       type: Output
       varTitle: GWR residuals
       varDescription: Residuals of the geographically weighted regression
       measureType: continuous
-""" + clear(GWR_CLEAR))
+""" + clear(GWR_CLEAR, weights=False))
 write(name, "u", """name: gwr
 title: Geographically Weighted Regression
 jus: '3.0'
@@ -247,7 +238,7 @@ children:
       stretchFactor: 1
       children:
           - type: TargetLayoutBox
-            label: Dependent variable
+            label: Dependent Variable
             children:
                 - type: VariablesListBox
                   name: dep
@@ -276,19 +267,19 @@ children:
                   height: small
                   maxItemCount: 1
           - type: TargetLayoutBox
-            label: Unit id (optional, labels the local table)
+            label: Unit ID (Optional)
             children:
                 - type: VariablesListBox
                   name: idVar
                   isTarget: true
                   height: small
                   maxItemCount: 1
-    - type: CheckBox
-      name: wLonLat
     - type: CollapseBox
-      label: Kernel and bandwidth
+      label: Kernel and Bandwidth
       collapsed: false
       children:
+          - type: CheckBox
+            name: wLonLat
           - type: ComboBox
             name: kernel
           - type: ComboBox
@@ -308,10 +299,11 @@ children:
             name: maps
           - type: ComboBox
             name: mapStat
+            enable: (maps)
           - type: CheckBox
             name: showLocal
     - type: CollapseBox
-      label: Save to the dataset
+      label: Save to Dataset
       collapsed: true
       children:
           - type: Output

@@ -11,5 +11,7 @@ First release. Nine analyses in the jamovi menu Spatial:
 - **Gravity Model (PPML)**: Poisson pseudo maximum likelihood with high-dimensional fixed effects and multiway clustering.
 - **Spatial DID (Spillovers)**: two-way fixed effects DID with distance rings, spatially lagged treatment and Conley standard errors.
 
+Boundary and neighbour list files are chosen with jamovi's file selector (jamovi 28.4 or later), so the analyses also work in jamovi Cloud; the guides and method notes are in the `docs` folder; the interface is available in Japanese and Chinese.
+
 Example data: Columbus (cross-section and a simulated panel), North Carolina SIDS, simulated region-industry employment, bilateral trade and a spillover DID.
 Validated against spdep, spatialreg, splm, GWmodel, sf and fixest in R and against Stata 19 (spregress, spxtregress, ppmlhdfe, reghdfe).

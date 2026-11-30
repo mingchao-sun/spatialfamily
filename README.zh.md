@@ -16,16 +16,16 @@
 | **空间 DID（溢出）** | 双向固定效应 DID，处理单位周围的距离环带、空间滞后处理变量、协变量；按单位聚类、稳健或 Conley 空间 HAC 标准误。 |
 | **空间回归** | 极大似然估计 OLS、SLX、SAR（空间滞后）、SEM（空间误差）、SDM（杜宾）、SDEM 和 SAC；对 OLS 残差的 LM 检验（误差、滞后、稳健、SARMA）；平均直接、间接和总效应（模拟标准误）；残差的 Moran's I；七个模型按对数似然、AIC、BIC 并列比较；可保存拟合值与残差。 |
 
-每个分析的输出部分都有"方法说明"和"数据与设置指南"。
+每个分析的数据与设置指南和方法说明见文档：[English](docs/en/README.md)、[日本語](docs/ja/README.md)、[中文](docs/zh/README.md)。
 
 ## 权重的来源
 - **坐标**：两列数值；经纬度需勾选"经度/纬度"（球面距离，单位 km）。
-- **边界文件**：多边形 shapefile（`.shp` 与同目录的 `.dbf`）或 GeoJSON；填写路径，选择数据中的 id 列，并填写文件中对应的 id 字段名。
-- **邻接表文件**：每行一条连接（`from,to` 或 `from,to,weight`）或 GAL/GWT 文件；id 需与数据中的 id 列一致。
-- 模块自带的示例文件可写作 `sample:columbus.geojson`、`sample:columbus_edges.csv`、`sample:nc.shp`、`sample:nc.geojson`。
+- **边界文件**：多边形 shapefile 或 GeoJSON，用文件选择按钮选取（shapefile 要同时选 `.shp` 和 `.dbf`）；选择数据中的 id 列，并填写文件中对应的 id 字段名。
+- **邻接表文件**：每行一条连接（`from,to` 或 `from,to,weight`）或 GAL/GWT 文件，用文件选择按钮选取；id 需与数据中的 id 列一致。
+- 所选文件会复制到 jamovi 会话中，因此在 jamovi Cloud 中也能使用，并保存在 `.omv` 文件里。示例文件（`columbus.geojson`、`columbus_edges.csv`、带 `nc.dbf` 的 `nc.shp`、`nc.geojson`）在本仓库的 [`data`](data) 文件夹中，需要先下载。
 
 ## 验证
-引擎只用基础 R 和 Matrix，已与 R 包 `spdep`、`spatialreg` 对照（`tests/reference.R`）：Moran's I、Geary's C、全局 G 及其方差与 p 值，局部 Moran（Ii、E、Var、z）、Gi 与 Gi\*，LM 检验，SAR/SEM/SDM/SDEM/SAC/SLX 的极大似然估计（对数似然、系数、rho、lambda、观测信息标准误）以及直接/间接效应，均在显示精度内一致。`tests/weights_ref.R` 将 shapefile 与 GeoJSON 读取、Queen/Rook 邻接、高阶邻接、k 近邻、距离带和 GAL 读取与 `spdep`、`sf` 对照。另与 `splm`、`GWmodel`、`fixest` 以及 Stata 19（`spregress`、`spxtregress`、`ppmlhdfe`、`reghdfe`）对照一致（`tests/`、`../stata_validation/07_spatial.do`）。示例数据：哥伦布市邻里犯罪（49 个单位）、北卡罗来纳县 SIDS（100 个县），以及模拟的空间面板、地区产业就业、双边贸易和溢出 DID 数据。
+引擎只用基础 R 和 Matrix，已与 R 包 `spdep`、`spatialreg` 对照（`tests/testthat/`）：Moran's I、Geary's C、全局 G 及其方差与 p 值，局部 Moran（Ii、E、Var、z）、Gi 与 Gi\*，LM 检验，SAR/SEM/SDM/SDEM/SAC/SLX 的极大似然估计（对数似然、系数、rho、lambda、观测信息标准误）以及直接/间接效应，均在显示精度内一致。`tests/testthat/` 将 shapefile 与 GeoJSON 读取、Queen/Rook 邻接、高阶邻接、k 近邻、距离带和 GAL 读取与 `spdep`、`sf` 对照。另与 `splm`、`GWmodel`、`fixest` 以及 Stata 19（`spregress`、`spxtregress`、`ppmlhdfe`、`reghdfe`）对照一致（`tests/`、`../stata_validation/07_spatial.do`）。示例数据：哥伦布市邻里犯罪（49 个单位）、北卡罗来纳县 SIDS（100 个县），以及模拟的空间面板、地区产业就业、双边贸易和溢出 DID 数据。
 
 ## 局限
 空间面板需要平衡面板和固定效应（无随机效应、动态面板）；GWR 最多 4000 个单位，无非平稳性的蒙特卡洛检验；空间断点回归请用 `rdfamily` 的地理 RD；Duranton-Overman 距离型集聚指标（需要企业坐标）未包含。超过 1500 个单位时空间回归要求行标准化权重。jamovi 无交互式地图，地图为静态图；仅读取多边形 shapefile 与 GeoJSON。

@@ -4,20 +4,10 @@ title: Local Spatial Autocorrelation
 jrs: '1.1'
 
 items:
-    - name: guide
-      title: Data and setup guide
-      type: Html
-      visible: (showGuide)
-
-    - name: helpText
-      title: Method notes
-      type: Html
-      visible: (showHelp)
-
     - name: notes
       title: Notes
       type: Html
-      visible: true
+      visible: false
 
     - name: counts
       title: Clusters
@@ -213,7 +203,7 @@ items:
       title: Local statistic
       type: Output
       varTitle: Local statistic
-      varDescription: Local Moran's I or Getis-Ord z-score
+      varDescription: Local Moran's I (the Getis-Ord z-score for Gi and Gi*)
       measureType: continuous
       clearWith:
           - idVar
@@ -243,7 +233,37 @@ items:
       title: Pseudo p-value
       type: Output
       varTitle: Local p-value
-      varDescription: Permutation pseudo p-value of the local statistic
+      varDescription: Permutation pseudo p-value of the local statistic (not adjusted for multiple testing)
+      measureType: continuous
+      clearWith:
+          - idVar
+          - xVar
+          - yVar
+          - wSource
+          - wFile
+          - wIdField
+          - wMethod
+          - wK
+          - wDist
+          - wPower
+          - wCutoff
+          - wOrder
+          - wCumul
+          - wSymm
+          - wLonLat
+          - wStyle
+          - var
+          - stat
+          - nperm
+          - seed
+          - alpha
+          - adjust
+
+    - name: savePadj
+      title: Adjusted p-value
+      type: Output
+      varTitle: Local p-value (adjusted)
+      varDescription: Permutation pseudo p-value adjusted for multiple testing (false discovery rate or Bonferroni, as chosen)
       measureType: continuous
       clearWith:
           - idVar

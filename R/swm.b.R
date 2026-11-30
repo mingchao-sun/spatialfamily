@@ -5,31 +5,33 @@ swmClass <- R6::R6Class(
     inherit = swmBase,
     private = list(
 
+        .init = function() {
+            sp_tr_set(self)
+            tb <- self$results$summary
+            rows <- c(units = xl("Units"), links = xl("Links (non-zero weights)"), pct = xl("Share of non-zero weights (%)"),
+                      mean = xl("Neighbours per unit: mean"), min = xl("Neighbours per unit: minimum"), max = xl("Neighbours per unit: maximum"),
+                      islands = xl("Units without neighbours"), ncomp = xl("Connected components"), largest = xl("Largest component (units)"),
+                      s0 = xl("Sum of the weights (S0)"))
+            for (k in names(rows)) tb$addRow(rowKey = k, values = list(item = rows[[k]]))
+        },
+
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "swm")
             if (!sp_ready(o)) {
-                res$notes$setContent(sp_ready_msg(o))
+                sp_empty(res, sp_ready_msg(o))
                 return()
             }
             sp <- sp_guard(sp_sample(self$data, character(0), o))
             wt <- sp_guard(sp_weights(sp$df, o))
-            sm <- sp_summary(wt$w$B)
-            note <- sp_weights_note(wt, sp$n_drop)
+            sm <- sp_weights_notices(self, wt, sp$n_drop)
 
-            tb <- res$summary; tb$deleteRows()
-            add <- function(k, v) tb$addRow(rowKey = k, values = list(item = k, value = v))
-            add(xl("Units"), format(sm$n))
-            add(xl("Links (non-zero weights)"), format(sm$links))
-            add(xl("Share of non-zero weights (%)"), sp_fmt(sm$pct, 2))
-            add(xl("Neighbours per unit: mean"), sp_fmt(sm$mean, 2))
-            add(xl("Neighbours per unit: minimum"), format(sm$min))
-            add(xl("Neighbours per unit: maximum"), format(sm$max))
-            add(xl("Units without neighbours"), format(sm$islands))
-            add(xl("Connected components"), sprintf(xl("%d (largest has %d units)"), sm$ncomp, max(tabulate(sm$comp))))
-            add(xl("Links are symmetric"), if (sm$symmetric) xl("yes") else xl("no"))
-            add(xl("Sum of the weights (S0)"), sp_fmt(sum(wt$W), 3))
+            tb <- res$summary
+            cnt <- function(k, v) tb$setRow(rowKey = k, values = list(count = as.integer(v)))
+            val <- function(k, v) tb$setRow(rowKey = k, values = list(value = v))
+            cnt("units", sm$n); cnt("links", sm$links); val("pct", sm$pct); val("mean", sm$mean); cnt("min", sm$min); cnt("max", sm$max)
+            cnt("islands", sm$islands); cnt("ncomp", sm$ncomp); cnt("largest", max(tabulate(sm$comp))); val("s0", sum(wt$W))
+            tb$setNote("sym", paste0(xl("Links are symmetric"), ": ", if (sm$symmetric) xl("yes") else xl("no")))
 
             nt <- res$nbTable; nt$deleteRows()
             tab <- table(sm$nnb)
@@ -37,10 +39,9 @@ swmClass <- R6::R6Class(
 
             if (isTRUE(o$linkPlot)) {
                 if (!is.null(wt$w$xy)) res$linkMap$setState(sp_map_state(wt$w, links = TRUE))
-                else note <- paste0(note, xl("<p>A map needs coordinates or a boundary file.</p>"))
+                else sp_notice(self, ".nomap", xl("A map needs coordinates or a boundary file."))
             }
             if (isTRUE(o$histPlot)) res$nbHist$setState(list(nnb = sm$nnb))
-            res$notes$setContent(note)
         },
 
         .plotLinks = function(image, ggtheme, theme, ...) {

@@ -11,9 +11,7 @@ aggOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             value = NULL,
             firms = NULL,
             showRegion = TRUE,
-            sortBy = "gamma",
-            showGuide = FALSE,
-            showHelp = FALSE, ...) {
+            sortBy = "gamma", ...) {
 
             super$initialize(
                 package="spatialfamily",
@@ -62,14 +60,6 @@ aggOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "total",
                     "name"),
                 default="gamma")
-            private$..showGuide <- jmvcore::OptionBool$new(
-                "showGuide",
-                showGuide,
-                default=FALSE)
-            private$..showHelp <- jmvcore::OptionBool$new(
-                "showHelp",
-                showHelp,
-                default=FALSE)
             private$..saveLQ <- jmvcore::OptionOutput$new(
                 "saveLQ")
 
@@ -79,8 +69,6 @@ aggOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..firms)
             self$.addOption(private$..showRegion)
             self$.addOption(private$..sortBy)
-            self$.addOption(private$..showGuide)
-            self$.addOption(private$..showHelp)
             self$.addOption(private$..saveLQ)
         }),
     active = list(
@@ -90,8 +78,6 @@ aggOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         firms = function() private$..firms$value,
         showRegion = function() private$..showRegion$value,
         sortBy = function() private$..sortBy$value,
-        showGuide = function() private$..showGuide$value,
-        showHelp = function() private$..showHelp$value,
         saveLQ = function() private$..saveLQ$value),
     private = list(
         ..region = NA,
@@ -100,8 +86,6 @@ aggOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..firms = NA,
         ..showRegion = NA,
         ..sortBy = NA,
-        ..showGuide = NA,
-        ..showHelp = NA,
         ..saveLQ = NA)
 )
 
@@ -109,8 +93,6 @@ aggResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "aggResults",
     inherit = jmvcore::Group,
     active = list(
-        guide = function() private$.items[["guide"]],
-        helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         industryTable = function() private$.items[["industryTable"]],
         regionTable = function() private$.items[["regionTable"]],
@@ -124,19 +106,9 @@ aggResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Industrial Agglomeration")
             self$add(jmvcore::Html$new(
                 options=options,
-                name="guide",
-                title="Data and setup guide",
-                visible="(showGuide)"))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="helpText",
-                title="Method notes",
-                visible="(showHelp)"))
-            self$add(jmvcore::Html$new(
-                options=options,
                 name="notes",
                 title="Notes",
-                visible=TRUE))
+                visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="industryTable",
@@ -145,22 +117,6 @@ aggResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "ellison1997",
                     "krugman1991"),
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "region",
                     "industry",
                     "value",
@@ -211,22 +167,6 @@ aggResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 refs=list(
                     "krugman1991"),
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "region",
                     "industry",
                     "value",
@@ -265,22 +205,6 @@ aggResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 varDescription="Location quotient of the region-industry cell",
                 measureType="continuous",
                 clearWith=list(
-                    "idVar",
-                    "xVar",
-                    "yVar",
-                    "wSource",
-                    "wFile",
-                    "wIdField",
-                    "wMethod",
-                    "wK",
-                    "wDist",
-                    "wPower",
-                    "wCutoff",
-                    "wOrder",
-                    "wCumul",
-                    "wSymm",
-                    "wLonLat",
-                    "wStyle",
                     "region",
                     "industry",
                     "value",
@@ -317,12 +241,8 @@ aggBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param firms .
 #' @param showRegion .
 #' @param sortBy .
-#' @param showGuide .
-#' @param showHelp .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$guide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$industryTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$regionTable} \tab \tab \tab \tab \tab a table \cr
@@ -343,9 +263,7 @@ agg <- function(
     value,
     firms,
     showRegion = TRUE,
-    sortBy = "gamma",
-    showGuide = FALSE,
-    showHelp = FALSE) {
+    sortBy = "gamma") {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("agg requires jmvcore to be installed (restart may be required)")
@@ -369,9 +287,7 @@ agg <- function(
         value = value,
         firms = firms,
         showRegion = showRegion,
-        sortBy = sortBy,
-        showGuide = showGuide,
-        showHelp = showHelp)
+        sortBy = sortBy)
 
     analysis <- aggClass$new(
         options = options,

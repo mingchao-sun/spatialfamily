@@ -5,12 +5,27 @@ gwrClass <- R6::R6Class(
     inherit = gwrBase,
     private = list(
 
+        .init = function() {
+            sp_tr_set(self)
+            o <- self$options; res <- self$results
+            nm <- c("(Intercept)", o$covs)
+            for (j in seq_along(nm)) res$summary$addRow(rowKey = j, values = list(term = nm[j]))
+            rows <- c(n = xl("Observations"), bw = xl("Bandwidth"), enp = xl("Effective number of parameters"), rss = xl("Residual sum of squares"), r2 = xl("R-squared"), aicc = "AICc")
+            for (k in names(rows)) res$diag$addRow(rowKey = k, values = list(item = rows[[k]]))
+            if (isTRUE(o$showLocal)) {
+                lt <- res$local
+                for (j in seq_along(nm)) {
+                    lt$addColumn(name = paste0("b", j), title = nm[j], type = "number")
+                    lt$addColumn(name = paste0("t", j), title = paste("t:", nm[j]), type = "number")
+                }
+            }
+        },
+
         .run = function() {
             sp_tr_set(self)
             o <- self$options; res <- self$results
-            sp_show_text(res, o, "gwr")
             if (is.null(o$dep) || length(o$covs) == 0 || is.null(o$xVar) || is.null(o$yVar)) {
-                res$notes$setContent(xl("<p>Select a dependent variable, at least one covariate and the two coordinate variables to begin.</p>"))
+                sp_empty(res, xl("<p>Select a dependent variable, at least one covariate and the two coordinate variables to begin.</p>"))
                 return()
             }
             vars <- c(o$dep, o$covs, o$xVar, o$yVar, o$idVar)
@@ -33,37 +48,34 @@ gwrClass <- R6::R6Class(
             adaptive <- identical(o$bwType, "adaptive")
             bw <- if (identical(o$bwMethod, "manual")) o$bw else NULL
             if (!is.null(bw) && bw <= 0) jmvcore::reject(xl("Enter a positive bandwidth."), code = "")
-            fit <- sp_guard(sp_gwr(y, X, xy, o$wLonLat, o$kernel, adaptive, bw, if (identical(o$bwMethod, "cv")) "cv" else "aicc"))
+            tick <- function() private$.checkpoint(FALSE)
+            fit <- sp_guard(sp_gwr(y, X, xy, o$wLonLat, o$kernel, adaptive, bw, if (identical(o$bwMethod, "cv")) "cv" else "aicc", tick))
 
-            note <- sprintf(xl("<p>%d observations%s. %s kernel, %s bandwidth %s%s.</p>"), n,
-                if (n_drop > 0) sprintf(xl(" (%d with missing values dropped)"), n_drop) else "",
+            sp_notice_dropped(self, n_drop)
+            sp_notice(self, ".gwr", sprintf(xl("%d observations. %s kernel, %s bandwidth %s%s."), n,
                 switch(o$kernel, bisquare = xl("Bi-square"), gaussian = xl("Gaussian"), exponential = xl("Exponential"), tricube = xl("Tricube"), boxcar = xl("Box-car")),
                 if (adaptive) xl("adaptive") else xl("fixed"), if (adaptive) sprintf(xl("%d nearest neighbours"), round(fit$bw)) else paste0(formatC(fit$bw, digits = 5, format = "g"), if (o$wLonLat) xl(" km") else xl(" (coordinate units)")),
-                if (is.null(bw)) sprintf(xl(", selected by %s"), if (identical(o$bwMethod, "cv")) xl("cross-validation") else "AICc") else xl(" (set manually)"))
-            if (adaptive && fit$bw < 2 * ncol(X) + 5) note <- paste0(note, xl("<p><b>Warning:</b> the bandwidth is small relative to the number of coefficients; local estimates may be unstable.</p>"))
-            res$notes$setContent(note)
+                if (is.null(bw)) sprintf(xl(", selected by %s"), if (identical(o$bwMethod, "cv")) xl("cross-validation") else "AICc") else xl(" (set manually)")))
+            if (adaptive && fit$bw < 2 * ncol(X) + 5)
+                sp_notice(self, ".smallbw", xl("The bandwidth is small relative to the number of coefficients; local estimates may be unstable."), "warning")
 
             nm <- colnames(X); p <- ncol(X)
-            st <- res$summary; st$deleteRows()
+            st <- res$summary
             for (j in seq_len(p)) {
                 b <- fit$beta[, j]; qs <- stats::quantile(b, c(0, 0.25, 0.5, 0.75, 1), names = FALSE)
-                st$addRow(rowKey = nm[j], values = list(term = nm[j], ols = fit$ols_coef[j], olsse = fit$ols_se[j], min = qs[1], q1 = qs[2], med = qs[3], q3 = qs[4], max = qs[5],
-                                                        nsig = 100 * mean(abs(fit$tval[, j]) > 1.96)))
+                st$setRow(rowKey = j, values = list(ols = fit$ols_coef[j], olsse = fit$ols_se[j], min = qs[1], q1 = qs[2], med = qs[3], q3 = qs[4], max = qs[5],
+                                                    nsig = 100 * mean(abs(fit$tval[, j]) > 1.96)))
             }
             st$setNote("n", xl("Quartiles of the local coefficients over the units; the last column is the share of units where the local coefficient is significant at about 5% (|t| > 1.96; not adjusted for multiple testing)."))
 
-            dt <- res$diag; dt$deleteRows()
-            add <- function(k, a, b = NA) dt$addRow(rowKey = k, values = list(item = k, gwr = a, ols = b))
-            add(xl("Observations"), n, n); add(xl("Bandwidth"), fit$bw); add(xl("Effective number of parameters"), fit$enp, p); add(xl("Residual sum of squares"), fit$rss, sum((y - X %*% fit$ols_coef)^2))
-            add(xl("R-squared"), fit$r2, fit$ols_r2); add("AICc", fit$aicc, fit$ols_aicc)
+            dt <- res$diag
+            set <- function(k, a, b = NA) dt$setRow(rowKey = k, values = list(gwr = a, ols = b))
+            set("n", n, n); set("bw", fit$bw); set("enp", fit$enp, p); set("rss", fit$rss, sum((y - X %*% fit$ols_coef)^2))
+            set("r2", fit$r2, fit$ols_r2); set("aicc", fit$aicc, fit$ols_aicc)
             dt$setNote("n", xl("A lower AICc than OLS means the spatially varying model fits better after the extra flexibility is penalised. The effective number of parameters is 2 tr(S) - tr(S'S)."))
 
             if (isTRUE(o$showLocal)) {
                 lt <- res$local; lt$deleteRows()
-                for (j in seq_len(p)) {
-                    lt$addColumn(name = paste0("b", j), title = nm[j], type = "number")
-                    lt$addColumn(name = paste0("t", j), title = paste("t:", nm[j]), type = "number")
-                }
                 ids <- if (!is.null(o$idVar)) as.character(df[[o$idVar]]) else rownames(df)
                 for (i in seq_len(n)) {
                     v <- list(id = ids[i], x = xy[i, 1], y = xy[i, 2], fitted = fit$yhat[i], r2 = fit$localR2[i])
@@ -101,3 +113,4 @@ gwrClass <- R6::R6Class(
         }
     )
 )
+if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; defined in common.R inside the module

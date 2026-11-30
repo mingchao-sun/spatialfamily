@@ -14,7 +14,7 @@ spdidOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             xVar = NULL,
             yVar = NULL,
             wSource = "coords",
-            wFile = "",
+            wFile = NULL,
             wIdField = "",
             wMethod = "auto",
             wK = 5,
@@ -26,8 +26,6 @@ spdidOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
-            showGuide = FALSE,
-            showHelp = FALSE,
             rings = "",
             lagTreat = FALSE,
             effects = "twoway",
@@ -98,10 +96,19 @@ spdidOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "boundary",
                     "adjacency"),
                 default="coords")
-            private$..wFile <- jmvcore::OptionString$new(
+            private$..wFile <- jmvcore::OptionFile$new(
                 "wFile",
                 wFile,
-                default="")
+                multiple=TRUE,
+                extensions=list(
+                    "shp",
+                    "dbf",
+                    "geojson",
+                    "json",
+                    "csv",
+                    "txt",
+                    "gal",
+                    "gwt"))
             private$..wIdField <- jmvcore::OptionString$new(
                 "wIdField",
                 wIdField,
@@ -132,7 +139,7 @@ spdidOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "wPower",
                 wPower,
                 default=1,
-                min=0)
+                min=0.01)
             private$..wCutoff <- jmvcore::OptionNumber$new(
                 "wCutoff",
                 wCutoff,
@@ -164,14 +171,6 @@ spdidOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
-            private$..showGuide <- jmvcore::OptionBool$new(
-                "showGuide",
-                showGuide,
-                default=FALSE)
-            private$..showHelp <- jmvcore::OptionBool$new(
-                "showHelp",
-                showHelp,
-                default=FALSE)
             private$..rings <- jmvcore::OptionString$new(
                 "rings",
                 rings,
@@ -234,8 +233,6 @@ spdidOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
-            self$.addOption(private$..showGuide)
-            self$.addOption(private$..showHelp)
             self$.addOption(private$..rings)
             self$.addOption(private$..lagTreat)
             self$.addOption(private$..effects)
@@ -265,8 +262,6 @@ spdidOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
-        showGuide = function() private$..showGuide$value,
-        showHelp = function() private$..showHelp$value,
         rings = function() private$..rings$value,
         lagTreat = function() private$..lagTreat$value,
         effects = function() private$..effects$value,
@@ -295,8 +290,6 @@ spdidOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
-        ..showGuide = NA,
-        ..showHelp = NA,
         ..rings = NA,
         ..lagTreat = NA,
         ..effects = NA,
@@ -310,8 +303,6 @@ spdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "spdidResults",
     inherit = jmvcore::Group,
     active = list(
-        guide = function() private$.items[["guide"]],
-        helpText = function() private$.items[["helpText"]],
         notes = function() private$.items[["notes"]],
         coef = function() private$.items[["coef"]],
         fit = function() private$.items[["fit"]]),
@@ -324,19 +315,9 @@ spdidResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 title="Spatial DID (Spillovers)")
             self$add(jmvcore::Html$new(
                 options=options,
-                name="guide",
-                title="Data and setup guide",
-                visible="(showGuide)"))
-            self$add(jmvcore::Html$new(
-                options=options,
-                name="helpText",
-                title="Method notes",
-                visible="(showHelp)"))
-            self$add(jmvcore::Html$new(
-                options=options,
                 name="notes",
                 title="Notes",
-                visible=TRUE))
+                visible=FALSE))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="coef",
@@ -488,8 +469,6 @@ spdidBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
-#' @param showGuide .
-#' @param showHelp .
 #' @param rings .
 #' @param lagTreat .
 #' @param effects .
@@ -499,8 +478,6 @@ spdidBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param level .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$guide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$helpText} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$notes} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$coef} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fit} \tab \tab \tab \tab \tab a table \cr
@@ -523,7 +500,7 @@ spdid <- function(
     xVar,
     yVar,
     wSource = "coords",
-    wFile = "",
+    wFile = NULL,
     wIdField = "",
     wMethod = "auto",
     wK = 5,
@@ -535,8 +512,6 @@ spdid <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
-    showGuide = FALSE,
-    showHelp = FALSE,
     rings = "",
     lagTreat = FALSE,
     effects = "twoway",
@@ -588,8 +563,6 @@ spdid <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
-        showGuide = showGuide,
-        showHelp = showHelp,
         rings = rings,
         lagTreat = lagTreat,
         effects = effects,
