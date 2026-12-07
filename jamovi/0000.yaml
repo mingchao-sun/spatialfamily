@@ -142,6 +142,8 @@ analyses:
     menuSubtitle: TWFE with distance rings and spillover to neighbours
     ns: spatialfamily
     category: analyses
+menuIcons:
+  Spatial: icons/spatialfamily.svg
 usesNative: true
 minApp: 28.4.0
 
