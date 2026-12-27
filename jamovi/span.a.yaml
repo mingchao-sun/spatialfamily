@@ -2,7 +2,7 @@
 name: span
 title: Spatial Panel Regression
 jas: '1.2'
-version: '1.0.0'
+version: '1.0.1'
 menuGroup: Spatial
 menuSubgroup: Regression
 menuTitle: Spatial Panel Regression

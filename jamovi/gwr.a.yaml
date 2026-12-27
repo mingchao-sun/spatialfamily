@@ -2,7 +2,7 @@
 name: gwr
 title: Geographically Weighted Regression
 jas: '1.2'
-version: '1.0.0'
+version: '1.0.1'
 menuGroup: Spatial
 menuSubgroup: Regression
 menuTitle: Geographically Weighted Regression

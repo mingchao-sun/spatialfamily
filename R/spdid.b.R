@@ -11,7 +11,8 @@ sp_parse_rings <- function(s) {
 }
 
 sp_ring_labels <- function(cuts, lonlat) {
-    vapply(seq_along(cuts), function(k) sprintf(xl("Ring %s-%s%s"), if (k == 1) "0" else formatC(cuts[k - 1], format = "g"), formatC(cuts[k], format = "g"), if (lonlat) xl(" km") else ""), "")
+    vapply(seq_along(cuts), function(k) jmvcore::format(if (lonlat) xl("Ring {from}-{to} km") else xl("Ring {from}-{to}"),
+        from = if (k == 1) "0" else formatC(cuts[k - 1], format = "g"), to = formatC(cuts[k], format = "g")), "")
 }
 
 spdidClass <- R6::R6Class(
@@ -26,12 +27,12 @@ spdidClass <- R6::R6Class(
             cuts <- sp_parse_rings(o$rings)
             if (is.null(cuts)) cuts <- numeric(0)
             lab <- sp_ring_labels(cuts, isTRUE(o$wLonLat))
-            terms <- c("Treatment", lab, if (isTRUE(o$lagTreat)) "W × Treatment", o$covs)
+            terms <- c(xl("Treatment"), lab, if (isTRUE(o$lagTreat)) xl("W × Treatment"), o$covs)
             for (i in seq_along(terms)) res$coef$addRow(rowKey = i, values = list(term = terms[i]))
             ft <- res$fit
             add <- function(k, label) ft$addRow(rowKey = k, values = list(item = label))
             add("n", xl("Observations")); add("N", xl("Units")); add("T", xl("Periods")); add("tr", xl("Treated unit-periods")); add("ev", xl("Units ever treated"))
-            for (k in seq_along(lab)) add(paste0("ring", k), sprintf(xl("Unit-periods in %s"), lab[k]))
+            for (k in seq_along(lab)) add(paste0("ring", k), jmvcore::format(xl("Unit-periods in {ring}"), ring = lab[k]))
             add("r2", xl("R-squared of the transformed model"))
         },
 
@@ -49,7 +50,12 @@ spdidClass <- R6::R6Class(
                 jmvcore::reject(xl("Distance rings and Conley standard errors need coordinates or a boundary file (polygon centroids), not a neighbour list."), code = "")
             if (!length(cuts) && !isTRUE(o$lagTreat))
                 jmvcore::reject(xl("Enter distance rings and/or tick the spatially lagged treatment; otherwise this is an ordinary two-way fixed effects DID."), code = "")
-            if (!sp_ready(o)) { sp_empty(res, sp_ready_msg(o, "")); return() }
+            if (!sp_ready(o)) {
+                sp_empty(res, sp_ready_msg(o,
+                    coords = xl("Select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."),
+                    file = xl("Select the weights file under <i>Spatial Weights</i> to begin.")))
+                return()
+            }
             if (identical(o$se, "conley") && o$conleyBw <= 0) jmvcore::reject(xl("Enter a positive distance bandwidth for the Conley standard errors."), code = "")
 
             sp <- sp_guard(sp_sample(self$data, c(o$dep, o$treat, o$covs, o$timeVar), o))
@@ -103,12 +109,19 @@ spdidClass <- R6::R6Class(
             fit <- sp_guard(sp_did_fit(y, X, ui, ti, o$se, Dm, if (identical(o$se, "conley")) o$conleyBw else NULL, o$conleyLag, o$effects, tick))
 
             sp_notice_dropped(self, sp$n_drop)
-            sp_notice(self, ".did", sprintf(xl("%d observations, %d units, %d periods. %s fixed effects; standard errors %s."), length(y), N, T,
-                switch(o$effects, twoway = xl("Unit and time"), unit = xl("Unit"), time = xl("Time")),
-                switch(o$se, cluster = sprintf(xl("clustered by unit (%d clusters)"), N), robust = xl("heteroskedasticity-robust"),
-                       conley = sprintf(xl("Conley spatial HAC (distance bandwidth %s%s, serial lag %d)"), formatC(o$conleyBw, format = "g"), if (wt$w$lonlat) xl(" km") else "", o$conleyLag))))
-            if (length(cuts)) sp_notice(self, ".rings", sprintf(xl("Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring."),
-                formatC(max(cuts), format = "g"), if (wt$w$lonlat) xl(" km") else ""))
+            size <- jmvcore::format(xl("{n} observations, {units} units, {periods} periods."), n = length(y), units = N, periods = T)
+            fe <- switch(o$effects, twoway = xl("Unit and time fixed effects."), unit = xl("Unit fixed effects."), time = xl("Time fixed effects."))
+            errors <- switch(o$se,
+                cluster = jmvcore::format(xl("Standard errors are clustered by unit ({g} clusters)."), g = N),
+                robust = xl("Standard errors are heteroskedasticity-robust."),
+                conley = jmvcore::format(if (wt$w$lonlat) xl("Standard errors are Conley spatial HAC (distance bandwidth {bw} km, serial lag {lag}).")
+                                         else xl("Standard errors are Conley spatial HAC (distance bandwidth {bw}, serial lag {lag})."),
+                                         bw = formatC(o$conleyBw, format = "g"), lag = o$conleyLag))
+            sp_notice(self, ".did", paste(size, fe, errors))
+            if (length(cuts)) sp_notice(self, ".rings", jmvcore::format(
+                if (wt$w$lonlat) xl("Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than {max} km. A treated unit has no ring.")
+                else xl("Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than {max}. A treated unit has no ring."),
+                max = formatC(max(cuts), format = "g")))
             if (isTRUE(o$lagTreat)) sp_notice(self, ".lag", xl("W × Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen)."))
 
             q <- stats::qt(1 - (1 - o$level / 100) / 2, fit$dfres)
@@ -116,8 +129,12 @@ spdidClass <- R6::R6Class(
             for (i in seq_len(nrow(cf)))
                 tb$setRow(rowKey = i, values = list(est = cf$est[i], se = cf$se[i], z = cf$est[i] / cf$se[i], p = 2 * stats::pt(-abs(cf$est[i] / cf$se[i]), fit$dfres),
                                                     lo = cf$est[i] - q * cf$se[i], hi = cf$est[i] + q * cf$se[i]))
-            tb$setNote("n", sprintf(xl("Dependent variable: %s. t statistics with %d degrees of freedom (number of clusters or units minus one)."), o$dep, fit$dfres))
-            tb$setNote("did", xl("With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small."))
+            dfnote <- switch(o$se,
+                cluster = xl("Dependent variable: {dep}. t statistics with {df} degrees of freedom (number of clusters minus one)."),
+                robust = xl("Dependent variable: {dep}. t statistics with {df} degrees of freedom (observations minus coefficients and fixed effects)."),
+                conley = xl("Dependent variable: {dep}. t statistics with {df} degrees of freedom (number of units minus one)."))
+            tb$setNote("n", jmvcore::format(dfnote, dep = o$dep, df = fit$dfres))
+            tb$setNote("did", xl("With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021). Spillovers also contaminate the control group when the rings are too small."))
 
             ft <- res$fit
             set <- function(k, v) ft$setRow(rowKey = k, values = list(value = v))

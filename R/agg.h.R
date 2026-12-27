@@ -218,7 +218,7 @@ aggBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "spatialfamily",
                 name = "agg",
-                version = c(1,0,0),
+                version = c(1,0,1),
                 options = options,
                 results = aggResults$new(options=options),
                 data = data,

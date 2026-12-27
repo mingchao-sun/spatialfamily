@@ -2,7 +2,7 @@
 name: swm
 title: Spatial Weights
 jas: '1.2'
-version: '1.0.0'
+version: '1.0.1'
 menuGroup: Spatial
 menuSubgroup: Weights
 menuTitle: Spatial Weights

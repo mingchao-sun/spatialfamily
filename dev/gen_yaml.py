@@ -254,7 +254,7 @@ def write(name, ext, text):
 
 
 def a_head(name, title, sub, mt, ms):
-    return ("---\nname: %s\ntitle: %s\njas: '1.2'\nversion: '1.0.0'\nmenuGroup: Spatial\nmenuSubgroup: %s\nmenuTitle: %s\nmenuSubtitle: %s\n\noptions:\n    - name: data\n      type: Data\n" %
+    return ("---\nname: %s\ntitle: %s\njas: '1.2'\nversion: '1.0.1'\nmenuGroup: Spatial\nmenuSubgroup: %s\nmenuTitle: %s\nmenuSubtitle: %s\n\noptions:\n    - name: data\n      type: Data\n" %
             (name, title, sub, mt, ms))
 
 

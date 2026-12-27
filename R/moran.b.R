@@ -19,7 +19,9 @@ moranClass <- R6::R6Class(
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (length(o$vars) == 0 || !sp_ready(o)) {
-                sp_empty(res, sp_ready_msg(o, if (length(o$vars) == 0) xl("Select one or more variables and set up the spatial weights. ") else ""))
+                sp_empty(res, sp_ready_msg(o,
+                    coords = xl("Select one or more variables, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."),
+                    file = xl("Select one or more variables, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin.")))
                 return()
             }
             sp <- sp_guard(sp_sample(self$data, o$vars, o))

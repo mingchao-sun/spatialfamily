@@ -9,12 +9,12 @@ gravityClass <- R6::R6Class(
         .feLabels = function() {
             o <- self$options
             fl <- character(0)
-            if (isTRUE(o$feOrigin)) fl <- c(fl, "origin")
-            if (isTRUE(o$feDest)) fl <- c(fl, "destination")
+            if (isTRUE(o$feOrigin)) fl <- c(fl, xl("origin"))
+            if (isTRUE(o$feDest)) fl <- c(fl, xl("destination"))
             if (isTRUE(o$fePair)) fl <- c(fl, xl("origin-destination pair"))
             if (isTRUE(o$feOrigTime)) fl <- c(fl, xl("origin × period"))
             if (isTRUE(o$feDestTime)) fl <- c(fl, xl("destination × period"))
-            if (isTRUE(o$feTime)) fl <- c(fl, "period")
+            if (isTRUE(o$feTime)) fl <- c(fl, xl("period"))
             fl
         },
 
@@ -26,7 +26,7 @@ gravityClass <- R6::R6Class(
             add <- function(k, label) ft$addRow(rowKey = k, values = list(item = label))
             add("n", xl("Observations used")); add("ll", xl("Pseudo log-likelihood")); add("dev", xl("Deviance")); add("r2", xl("Squared correlation of flow and fitted flow"))
             fl <- private$.feLabels()
-            for (i in seq_along(fl)) add(paste0("fe", i), sprintf(xl("Fixed effects: %s (groups)"), fl[i]))
+            for (i in seq_along(fl)) add(paste0("fe", i), jmvcore::format(xl("Fixed effects: {fe} (groups)"), fe = fl[i]))
             if (!identical(o$cluster, "robust")) add("cl", xl("Clusters (smallest)"))
             add("it", xl("Iterations"))
         },
@@ -67,10 +67,14 @@ gravityClass <- R6::R6Class(
             fit <- sp_guard(sp_ppml(y, X, fe, cl, tick = tick))
 
             sp_notice_dropped(self, n_drop)
-            sp_notice(self, ".gravity", sprintf(xl("%d observations; %d used. Fixed effects: %s. Standard errors: %s."), n, fit$n,
-                if (length(fl)) paste(fl, collapse = ", ") else xl("none (a constant is included)"),
-                switch(o$cluster, robust = xl("heteroskedasticity-robust"), origin = xl("clustered by origin"), dest = xl("clustered by destination"), pair = xl("clustered by origin-destination pair"), twoway = xl("two-way clustered by origin and destination"))))
-            if (fit$dropped > 0) sp_notice(self, ".separation", sprintf(xl("%d observations were dropped because their fixed-effect group has only zero flows."), fit$dropped))
+            size <- jmvcore::format(xl("{n} observations; {used} used."), n = n, used = fit$n)
+            fes <- if (length(fl)) jmvcore::format(xl("Fixed effects: {list}."), list = paste(fl, collapse = ", "))
+                   else xl("No fixed effects (a constant is included).")
+            errors <- switch(o$cluster, robust = xl("Standard errors are heteroskedasticity-robust."), origin = xl("Standard errors are clustered by origin."),
+                             dest = xl("Standard errors are clustered by destination."), pair = xl("Standard errors are clustered by origin-destination pair."),
+                             twoway = xl("Standard errors are two-way clustered by origin and destination."))
+            sp_notice(self, ".gravity", paste(size, fes, errors))
+            if (fit$dropped > 0) sp_notice(self, ".separation", jmvcore::format(xl("{n} observations were dropped because their fixed-effect group has only zero flows."), n = fit$dropped))
             if (dup && o$cluster == "pair") sp_notice(self, ".pairs", xl("Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for."))
             if (!fit$converged) sp_notice(self, ".converge", xl("The estimation did not converge in 100 iterations; check for separation or extreme values."), "strong")
             if (!is.null(fit$nclusters) && min(fit$nclusters) < 10) sp_notice(self, ".fewclusters", xl("Fewer than 10 clusters; the clustered standard errors are unreliable."), "warning")

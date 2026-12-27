@@ -1,3 +1,9 @@
+# spatialfamily 1.0.1
+
+- Japanese and Chinese: translatable text is now made of whole sentences with named placeholders; the gravity fixed-effect labels and the spatial DID row labels are translated.
+- Spatial DID: the note on the degrees of freedom now matches the type of standard errors; the reference to a DiD module was removed from the table note.
+- The module icon is declared with `menuIcons`; the stylesheet script was removed.
+
 # spatialfamily 1.0.0
 
 First release. Nine analyses in the jamovi menu Spatial:

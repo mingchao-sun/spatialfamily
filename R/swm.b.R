@@ -19,7 +19,9 @@ swmClass <- R6::R6Class(
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (!sp_ready(o)) {
-                sp_empty(res, sp_ready_msg(o))
+                sp_empty(res, sp_ready_msg(o,
+                    coords = xl("Select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."),
+                    file = xl("Select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin.")))
                 return()
             }
             sp <- sp_guard(sp_sample(self$data, character(0), o))
@@ -31,7 +33,7 @@ swmClass <- R6::R6Class(
             val <- function(k, v) tb$setRow(rowKey = k, values = list(value = v))
             cnt("units", sm$n); cnt("links", sm$links); val("pct", sm$pct); val("mean", sm$mean); cnt("min", sm$min); cnt("max", sm$max)
             cnt("islands", sm$islands); cnt("ncomp", sm$ncomp); cnt("largest", max(tabulate(sm$comp))); val("s0", sum(wt$W))
-            tb$setNote("sym", paste0(xl("Links are symmetric"), ": ", if (sm$symmetric) xl("yes") else xl("no")))
+            tb$setNote("sym", if (sm$symmetric) xl("The links are symmetric.") else xl("The links are not symmetric."))
 
             nt <- res$nbTable; nt$deleteRows()
             tab <- table(sm$nnb)

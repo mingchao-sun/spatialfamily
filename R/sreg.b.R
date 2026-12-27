@@ -50,7 +50,9 @@ sregClass <- R6::R6Class(
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$dep) || length(c(o$covs, o$noLag)) == 0 || !sp_ready(o)) {
-                sp_empty(res, sp_ready_msg(o, xl("Select a dependent variable, at least one covariate, and set up the spatial weights. ")))
+                sp_empty(res, sp_ready_msg(o,
+                    coords = xl("Select a dependent variable and at least one covariate, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."),
+                    file = xl("Select a dependent variable and at least one covariate, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin.")))
                 return()
             }
             model <- o$model
@@ -76,7 +78,9 @@ sregClass <- R6::R6Class(
             fit <- sp_guard(sp_sreg(y, X, W, model, dz$lagcols, wt$rowstd, ldeng = ldeng))
             if (isFALSE(fit$vcov_ok)) sp_notice(self, ".vcov", xl("The covariance matrix could not be computed (singular Hessian); standard errors are missing."), "warning")
             if (isTRUE(fit$hit_bound)) sp_notice(self, ".bound", xl("A spatial parameter is at the edge of its admissible range; check the weights."), "warning")
-            if (!is.null(fit$ldmethod)) sp_notice(self, ".ml", sprintf(xl("Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood."), fit$ldmethod))
+            if (!is.null(fit$ldmethod)) sp_notice(self, ".ml", paste(if (identical(fit$ldmethod, "eigenvalues")) xl("Maximum likelihood; the log-determinant is computed from eigenvalues.")
+                else xl("Maximum likelihood; the log-determinant is computed by a sparse LU grid with a spline."),
+                xl("Standard errors are from the Hessian of the full log-likelihood.")))
 
             # ---- coefficients
             cf <- fit$coef
@@ -89,8 +93,9 @@ sregClass <- R6::R6Class(
                 tb$addRow(rowKey = t, values = list(term = if (t %in% names(lab)) lab[[t]] else t, est = cf$est[i], se = cf$se[i], z = cf$z[i], p = cf$p[i],
                                                     lo = cf$est[i] - q * cf$se[i], hi = cf$est[i] + q * cf$se[i]))
             }
-            tb$setNote("n", sprintf(xl("Dependent variable: %s; %d observations. The statistic is %s."), o$dep, n,
-                                    if (identical(fit$stat_name, "t")) xl("t (ordinary least squares standard errors)") else xl("z (asymptotic)")))
+            note <- if (identical(fit$stat_name, "t")) xl("Dependent variable: {dep}; {n} observations. The statistic is t (ordinary least squares standard errors).")
+                    else xl("Dependent variable: {dep}; {n} observations. The statistic is z (asymptotic).")
+            tb$setNote("n", jmvcore::format(note, dep = o$dep, n = n))
 
             # ---- fit
             ll <- fit$ll; k <- fit$k
@@ -165,9 +170,9 @@ sregClass <- R6::R6Class(
                 if (m == "sac") vars$t <- NA
                 e <- sp_effects(fit, vars, W, nsim = o$nsim, seed = o$seed)
                 return(list(est = e$est, se = e$se, names = nm0[cols],
-                            note = paste0(if (is.null(e$se)) xl("Point estimates only (no simulations).") else
-                                   sprintf(xl("Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."), e$nsim),
-                                   if (is.null(fit$ldeng$ev)) xl(" With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%).") else "")))
+                            note = paste(c(if (is.null(e$se)) xl("Point estimates only (no simulations).")
+                                       else jmvcore::format(xl("Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients."), n = e$nsim),
+                                       if (is.null(fit$ldeng$ev)) xl("With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%).")), collapse = " ")))
             }
             # SLX / SDEM: linear in the coefficients
             V <- fit$vcov

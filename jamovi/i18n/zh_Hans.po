@@ -1574,22 +1574,6 @@ msgid "Fewer than 10 complete observations."
 msgstr "完整的观测少于 10 个。"
 
 #: R/common.R
-msgid "Weights: %s; style %s; %d units, mean %.1f neighbours."
-msgstr "权重：%s；形式 %s；%d 个个体，平均邻居个数 %.1f。"
-
-#: R/common.R
-msgid "row-standardised"
-msgstr "行标准化"
-
-#: R/common.R
-msgid "as built (binary or distance-based)"
-msgstr "保持原样（0/1 或基于距离）"
-
-#: R/common.R
-msgid "globally standardised"
-msgstr "全局标准化"
-
-#: R/common.R
 msgid "%d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."
 msgstr "有 %d 个个体没有邻居；它们的局部统计量没有定义，对全局统计量也没有贡献。"
 
@@ -1598,24 +1582,8 @@ msgid "%d observation(s) with missing values were dropped."
 msgstr "已剔除有缺失值的 %d 个观测。"
 
 #: R/common.R
-msgid " (standardised)"
-msgstr "（标准化）"
-
-#: R/common.R
 msgid "Spatial lag of the standardised value"
 msgstr "标准化值的空间滞后"
-
-#: R/common.R
-msgid "the two coordinate variables (X / longitude and Y / latitude)"
-msgstr "两个坐标变量（X / 经度和 Y / 纬度）"
-
-#: R/common.R
-msgid "the unit ID variable and the weights file"
-msgstr "个体标识符变量和权重文件"
-
-#: R/common.R
-msgid "<p>%sSelect %s under <i>Spatial Weights</i> to begin.</p>"
-msgstr "<p>%s请在<i>空间权重</i>中选择%s。</p>"
 
 #: R/engine_agg.R
 msgid "The dependent variable (flow) must not be negative."
@@ -1713,19 +1681,6 @@ msgid "The number of nearest neighbours must be between 1 and %d."
 msgstr "k 近邻的个数必须在 1 到 %d 之间。"
 
 #: R/engine_w.R
-#: R/gwr.b.R
-msgid "%d nearest neighbours"
-msgstr "%d 近邻"
-
-#: R/engine_w.R
-msgid "distance band, automatic threshold %s (smallest value that leaves no unit without a neighbour)"
-msgstr "距离带，自动阈值 %s（使每个个体都至少有一个邻居的最小值）"
-
-#: R/engine_w.R
-msgid "distance band, threshold %s"
-msgstr "距离带，阈值 %s"
-
-#: R/engine_w.R
 msgid "Inverse distance weights without a distance cutoff make a dense matrix; set a cutoff for more than 3000 units."
 msgstr "不设距离截断的反距离权重会形成稠密矩阵；个体数超过 3000 时请设置截断距离。"
 
@@ -1736,18 +1691,6 @@ msgstr "距离衰减指数必须为正。"
 #: R/engine_w.R
 msgid "Two units have the same location, so inverse distance is undefined; remove duplicates or use nearest neighbours."
 msgstr "有两个个体位于同一位置，反距离无法定义；请删除重复个体，或改用 k 近邻。"
-
-#: R/engine_w.R
-msgid "inverse distance, exponent %s%s"
-msgstr "反距离，指数 %s%s"
-
-#: R/engine_w.R
-msgid ", cutoff %s"
-msgstr "，截断 %s"
-
-#: R/engine_w.R
-msgid ", no cutoff"
-msgstr "，无截断"
 
 #: R/engine_w.R
 msgid "Unknown weights method for coordinates."
@@ -1815,10 +1758,6 @@ msgid "The coordinates are not valid longitude / latitude degrees; untick the lo
 msgstr "坐标不是有效的经度 / 纬度（度）；若使用投影坐标，请取消勾选经度/纬度选项。"
 
 #: R/engine_w.R
-msgid "coordinates: "
-msgstr "坐标："
-
-#: R/engine_w.R
 msgid "Choose the file with the spatial weights."
 msgstr "请选择包含空间权重的文件。"
 
@@ -1851,32 +1790,12 @@ msgid "%d unit(s) in the data have no match in the file (e.g. '%s'). Check the i
 msgstr "数据中有 %d 个个体在文件中找不到对应项（例如“%s”）。请检查标识符变量和标识字段（文本和数字的写法必须一致）。"
 
 #: R/engine_w.R
-msgid "%s contiguity from the boundary file"
-msgstr "由边界文件得到的 %s 邻接"
-
-#: R/engine_w.R
-msgid "polygon centroids: "
-msgstr "多边形质心："
-
-#: R/engine_w.R
 msgid "None of the ids in the file match the id variable in the data. Check that they use the same codes."
 msgstr "文件中的标识符没有一个与数据中的标识符变量相匹配；请检查两者是否使用了相同的编码。"
 
 #: R/engine_w.R
-msgid "neighbour list from file (%d links read, %d with both units in the data)"
-msgstr "来自文件的邻接列表（读取了 %d 条连接，其中两个个体都在数据中的有 %d 条）"
-
-#: R/engine_w.R
 msgid "Unknown weights source."
 msgstr "未知的权重来源。"
-
-#: R/engine_w.R
-msgid "%s; order %d%s"
-msgstr "%s；阶数 %d%s"
-
-#: R/engine_w.R
-msgid " (cumulative)"
-msgstr "（累计）"
 
 #: R/engine_w.R
 msgid "The weights have no links at all; check the settings (for example a larger distance band)."
@@ -1911,10 +1830,6 @@ msgid "Squared correlation of flow and fitted flow"
 msgstr "流量与拟合流量相关系数的平方"
 
 #: R/gravity.b.R
-msgid "Fixed effects: %s (groups)"
-msgstr "固定效应：%s（分组数）"
-
-#: R/gravity.b.R
 msgid "Clusters (smallest)"
 msgstr "聚类数（最小）"
 
@@ -1942,39 +1857,6 @@ msgstr "流量不能为负（零流量是允许的）。"
 #: R/gravity.b.R
 msgid "All flows are zero."
 msgstr "所有流量都为零。"
-
-#: R/gravity.b.R
-msgid "%d observations; %d used. Fixed effects: %s. Standard errors: %s."
-msgstr "共 %d 个观测，使用 %d 个。固定效应：%s。标准误：%s。"
-
-#: R/gravity.b.R
-msgid "none (a constant is included)"
-msgstr "无（含常数项）"
-
-#: R/gravity.b.R
-#: R/spdid.b.R
-msgid "heteroskedasticity-robust"
-msgstr "异方差稳健"
-
-#: R/gravity.b.R
-msgid "clustered by origin"
-msgstr "按来源地聚类"
-
-#: R/gravity.b.R
-msgid "clustered by destination"
-msgstr "按目的地聚类"
-
-#: R/gravity.b.R
-msgid "clustered by origin-destination pair"
-msgstr "按来源地-目的地对聚类"
-
-#: R/gravity.b.R
-msgid "two-way clustered by origin and destination"
-msgstr "按来源地和目的地双向聚类"
-
-#: R/gravity.b.R
-msgid "%d observations were dropped because their fixed-effect group has only zero flows."
-msgstr "因所在固定效应组的流量全为零，剔除了 %d 个观测。"
 
 #: R/gravity.b.R
 msgid "Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for."
@@ -2028,34 +1910,6 @@ msgid "Enter a positive bandwidth."
 msgstr "请输入正的带宽。"
 
 #: R/gwr.b.R
-msgid "%d observations. %s kernel, %s bandwidth %s%s."
-msgstr "%d 个观测。%s 核，%s 带宽 %s%s。"
-
-#: R/gwr.b.R
-msgid "adaptive"
-msgstr "自适应"
-
-#: R/gwr.b.R
-msgid "fixed"
-msgstr "固定"
-
-#: R/gwr.b.R
-msgid " (coordinate units)"
-msgstr "（坐标单位）"
-
-#: R/gwr.b.R
-msgid ", selected by %s"
-msgstr "，选择方式：%s"
-
-#: R/gwr.b.R
-msgid "cross-validation"
-msgstr "交叉验证"
-
-#: R/gwr.b.R
-msgid " (set manually)"
-msgstr "（手动设置）"
-
-#: R/gwr.b.R
 msgid "The bandwidth is small relative to the number of coefficients; local estimates may be unstable."
 msgstr "相对于系数的个数，带宽偏小，局部估计值可能不稳定。"
 
@@ -2066,18 +1920,6 @@ msgstr "各个体上局部系数的四分位数；最后一列是局部系数在
 #: R/gwr.b.R
 msgid "A lower AICc than OLS means the spatially varying model fits better after the extra flexibility is penalised. The effective number of parameters is 2 tr(S) - tr(S'S)."
 msgstr "AICc 低于 OLS，说明在扣除额外灵活性的代价之后，随空间变化的模型拟合更好。有效参数个数为 2 tr(S) − tr(S'S)。"
-
-#: R/gwr.b.R
-msgid "t value"
-msgstr "t 值"
-
-#: R/gwr.b.R
-msgid "coefficient"
-msgstr "系数"
-
-#: R/lisa.b.R
-msgid "Select a variable and set up the spatial weights. "
-msgstr "请选择变量并设置空间权重。"
 
 #: R/lisa.b.R
 msgid "Local Moran's I"
@@ -2092,22 +1934,6 @@ msgid "Getis-Ord Gi"
 msgstr "Getis-Ord Gi"
 
 #: R/lisa.b.R
-msgid "%s, %d permutations (conditional on each unit's own value), significance level %s%s."
-msgstr "%s，%d 次排列（以各个体自身的值为条件），显著性水平 %s%s。"
-
-#: R/lisa.b.R
-msgid ", no multiple-testing adjustment"
-msgstr "，未做多重检验调整"
-
-#: R/lisa.b.R
-msgid ", Benjamini-Hochberg false discovery rate"
-msgstr "，Benjamini-Hochberg 错误发现率"
-
-#: R/lisa.b.R
-msgid ", Bonferroni adjustment"
-msgstr "，Bonferroni 调整"
-
-#: R/lisa.b.R
 #: R/swm.b.R
 msgid "A map needs coordinates or a boundary file."
 msgstr "绘制地图需要坐标或边界文件。"
@@ -2119,10 +1945,6 @@ msgstr "莫兰指数（Moran's I）"
 #: R/moran.b.R
 msgid "Getis-Ord G"
 msgstr "Getis-Ord G"
-
-#: R/moran.b.R
-msgid "Select one or more variables and set up the spatial weights. "
-msgstr "请选择一个或多个变量并设置空间权重。"
 
 #: R/moran.b.R
 msgid "The variable '%s' has no variation."
@@ -2180,24 +2002,12 @@ msgid "Likelihood ratio test against the non-spatial model (%d df)"
 msgstr "相对于非空间模型的似然比检验（%d df）"
 
 #: R/span.b.R
-msgid "Select a dependent variable, covariates, the unit ID and the time period, and set up the spatial weights. "
-msgstr "请选择因变量、协变量、个体标识符和时期，并设置空间权重。"
-
-#: R/span.b.R
 msgid "Put at least one numeric covariate in the first covariate box to lag it."
 msgstr "要取滞后，请在第一个协变量框中至少放入一个数值协变量。"
 
 #: R/span.b.R
 msgid "With more than 1500 units the spatial regression needs row-standardised weights."
 msgstr "个体数超过 1500 时，空间回归需要行标准化权重。"
-
-#: R/span.b.R
-msgid "Balanced panel: %d units x %d periods = %d observations."
-msgstr "平衡面板：%d 个单位 × %d 期 = %d 个观测。"
-
-#: R/span.b.R
-msgid "%d unit(s) not observed in every period and %d row(s) with missing values were dropped."
-msgstr "已剔除未在每个时期都被观测到的 %d 个个体，以及有缺失值的 %d 行。"
 
 #: R/span.b.R
 msgid "The covariance matrix could not be computed; standard errors are missing."
@@ -2209,14 +2019,6 @@ msgid "A spatial parameter is at the edge of its admissible range; check the wei
 msgstr "某个空间参数处于其允许范围的边界；请检查权重。"
 
 #: R/span.b.R
-msgid "%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation."
-msgstr "%s。极大似然法（Elhorst, 2014）；空间滞后项在组内变换之前计算。"
-
-#: R/span.b.R
-msgid "Pooled model with a constant"
-msgstr "混合模型（含常数项）"
-
-#: R/span.b.R
 #: R/sreg.b.R
 msgid "rho (spatial lag of y)"
 msgstr "rho（y 的空间滞后）"
@@ -2225,19 +2027,6 @@ msgstr "rho（y 的空间滞后）"
 #: R/sreg.b.R
 msgid "lambda (spatial error)"
 msgstr "lambda（空间误差）"
-
-#: R/span.b.R
-msgid "Dependent variable: %s. The statistic is %s."
-msgstr "因变量：%s。统计量为 %s。"
-
-#: R/span.b.R
-msgid "t (degrees of freedom net of the fixed effects)"
-msgstr "t（自由度已扣除固定效应）"
-
-#: R/span.b.R
-#: R/sreg.b.R
-msgid "z (asymptotic)"
-msgstr "z（渐近）"
 
 #: R/span.b.R
 msgid "Effects are defined for models with a spatial lag of y (SAR, SDM) or spatially lagged covariates (SLX, SDEM)."
@@ -2269,20 +2058,12 @@ msgid "Direct = own coefficient, indirect = coefficient of the spatially lagged 
 msgstr "直接效应 = 自身的系数，间接效应 = 协变量空间滞后的系数，总效应 = 两者之和。"
 
 #: R/spdid.b.R
-msgid "Ring %s-%s%s"
-msgstr "距离环 %s–%s%s"
-
-#: R/spdid.b.R
 msgid "Treated unit-periods"
 msgstr "被处理的“个体-时期”数"
 
 #: R/spdid.b.R
 msgid "Units ever treated"
 msgstr "曾被处理的个体数"
-
-#: R/spdid.b.R
-msgid "Unit-periods in %s"
-msgstr "落在 %s 内的“个体-时期”数"
 
 #: R/spdid.b.R
 msgid "<p>Select the outcome, the treatment indicator, the time period and the unit ID to begin.</p>"
@@ -2333,36 +2114,8 @@ msgid "No untreated unit-period falls in %s; change the ring limits."
 msgstr "没有未处理的“个体-时期”落在 %s 内；请更改距离环的上限。"
 
 #: R/spdid.b.R
-msgid "%d observations, %d units, %d periods. %s fixed effects; standard errors %s."
-msgstr "%d 个观测、%d 个单位、%d 期。固定效应：%s；标准误：%s。"
-
-#: R/spdid.b.R
-msgid "Time"
-msgstr "时间"
-
-#: R/spdid.b.R
-msgid "clustered by unit (%d clusters)"
-msgstr "按个体聚类（%d 个聚类）"
-
-#: R/spdid.b.R
-msgid "Conley spatial HAC (distance bandwidth %s%s, serial lag %d)"
-msgstr "Conley 空间 HAC（距离带宽 %s%s，序列相关滞后 %d）"
-
-#: R/spdid.b.R
-msgid "Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring."
-msgstr "距离环效应比较的是：在该时期，离最近的处理个体处于该距离环内的未处理个体，与距离处理个体超过 %s%s 的未处理个体。处理个体本身没有距离环。"
-
-#: R/spdid.b.R
 msgid "W × Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen)."
 msgstr "W × 处理 是个体的邻居中被处理者的加权占比（权重形式按所选设置）。"
-
-#: R/spdid.b.R
-msgid "Dependent variable: %s. t statistics with %d degrees of freedom (number of clusters or units minus one)."
-msgstr "因变量：%s。t 统计量的自由度为 %d（聚类数或个体数减 1）。"
-
-#: R/spdid.b.R
-msgid "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small."
-msgstr "在采纳时点交叠或效应随时间变化时，双向固定效应可能有偏（Goodman-Bacon, 2021）；稳健估计量请参见 DiD 模块。距离环过小时，溢出效应还会污染控制组。"
 
 #: R/sreg.b.R
 msgid "Select at least one covariate."
@@ -2389,10 +2142,6 @@ msgid "Likelihood ratio test against OLS (chi-squared, %d df)"
 msgstr "相对于 OLS 的似然比检验（卡方，%d df）"
 
 #: R/sreg.b.R
-msgid "Select a dependent variable, at least one covariate, and set up the spatial weights. "
-msgstr "请选择因变量和至少一个协变量，并设置空间权重。"
-
-#: R/sreg.b.R
 msgid "The dependent variable has no variation."
 msgstr "因变量没有变化。"
 
@@ -2413,18 +2162,6 @@ msgid "The covariance matrix could not be computed (singular Hessian); standard 
 msgstr "无法计算协方差矩阵（海森矩阵奇异），因此没有标准误。"
 
 #: R/sreg.b.R
-msgid "Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood."
-msgstr "极大似然法；对数行列式的计算方式：%s。标准误由完整对数似然的海森矩阵得到。"
-
-#: R/sreg.b.R
-msgid "Dependent variable: %s; %d observations. The statistic is %s."
-msgstr "因变量：%s；%d 个观测。统计量为 %s。"
-
-#: R/sreg.b.R
-msgid "t (ordinary least squares standard errors)"
-msgstr "t（普通最小二乘标准误）"
-
-#: R/sreg.b.R
 msgid "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags)."
 msgstr "对因变量关于协变量做 OLS 回归（不含空间滞后）所得残差的检验。"
 
@@ -2439,10 +2176,6 @@ msgstr "残差 y − 拟合值（对含空间滞后的模型，拟合值包含 y
 #: R/sreg.b.R
 msgid "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better."
 msgstr "所有模型使用相同的权重和协变量；SLX、SDM 和 SDEM 对第一个框中的协变量取滞后。AIC 或 BIC 越低越好。"
-
-#: R/sreg.b.R
-msgid " With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%)."
-msgstr " 个体数超过 1500 时，直接效应使用随机迹近似（误差低于 1%）。"
 
 #: R/swm.b.R
 msgid "Links (non-zero weights)"
@@ -2480,18 +2213,6 @@ msgstr "最大连通分量（单位数）"
 msgid "Sum of the weights (S0)"
 msgstr "权重之和（S0）"
 
-#: R/swm.b.R
-msgid "Links are symmetric"
-msgstr "连接是对称的"
-
-#: R/swm.b.R
-msgid "yes"
-msgstr "是"
-
-#: R/swm.b.R
-msgid "no"
-msgstr "否"
-
 #: R code (class)
 msgid "Cold spot"
 msgstr "冷点"
@@ -2523,3 +2244,363 @@ msgstr "不显著"
 #: guide
 msgid "Treatment"
 msgstr "处理"
+
+#: R/gwr.b.R
+msgid "Adaptive bandwidth: {k} nearest neighbours."
+msgstr "自适应带宽：{k} 个最近邻。"
+
+#: R/sreg.b.R
+msgid "Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients."
+msgstr "平均效应（LeSage and Pace, 2009）；标准误由对 rho 和系数的 {n} 次模拟得到。"
+
+#: R/span.b.R
+msgid "Balanced panel: {units} units x {periods} periods = {n} observations."
+msgstr "平衡面板：{units} 个个体 × {periods} 期 = {n} 个观测值。"
+
+#: R/gwr.b.R
+msgid "Bi-square kernel."
+msgstr "双平方核。"
+
+#: R/gwr.b.R
+msgid "Box-car kernel."
+msgstr "矩形（box-car）核。"
+
+#: R/span.b.R
+msgid "Dependent variable: {dep}. The statistic is t (degrees of freedom net of the fixed effects)."
+msgstr "因变量：{dep}。统计量为 t（自由度已扣除固定效应）。"
+
+#: R/span.b.R
+msgid "Dependent variable: {dep}. The statistic is z (asymptotic)."
+msgstr "因变量：{dep}。统计量为 z（渐近）。"
+
+#: R/spdid.b.R
+msgid "Dependent variable: {dep}. t statistics with {df} degrees of freedom (number of clusters minus one)."
+msgstr "因变量：{dep}。t 统计量的自由度为 {df}（聚类数减一）。"
+
+#: R/spdid.b.R
+msgid "Dependent variable: {dep}. t statistics with {df} degrees of freedom (number of units minus one)."
+msgstr "因变量：{dep}。t 统计量的自由度为 {df}（个体数减一）。"
+
+#: R/spdid.b.R
+msgid "Dependent variable: {dep}. t statistics with {df} degrees of freedom (observations minus coefficients and fixed effects)."
+msgstr "因变量：{dep}。t 统计量的自由度为 {df}（观测数减去系数和固定效应个数）。"
+
+#: R/sreg.b.R
+msgid "Dependent variable: {dep}; {n} observations. The statistic is t (ordinary least squares standard errors)."
+msgstr "因变量：{dep}；{n} 个观测值。统计量为 t（普通最小二乘标准误）。"
+
+#: R/sreg.b.R
+msgid "Dependent variable: {dep}; {n} observations. The statistic is z (asymptotic)."
+msgstr "因变量：{dep}；{n} 个观测值。统计量为 z（渐近）。"
+
+#: R/engine_w.R
+msgid "Distance band with automatic threshold {thr} (the smallest value that leaves no unit without a neighbour)."
+msgstr "距离带：自动阈值 {thr}（使每个个体都至少有一个邻居的最小值）。"
+
+#: R/engine_w.R
+msgid "Distance band with threshold {thr}."
+msgstr "距离带：阈值 {thr}。"
+
+#: R/gwr.b.R
+msgid "Exponential kernel."
+msgstr "指数核。"
+
+#: R/gwr.b.R
+msgid "Fixed bandwidth: {bw} (coordinate units)."
+msgstr "固定带宽：{bw}（坐标单位）。"
+
+#: R/gwr.b.R
+msgid "Fixed bandwidth: {bw} km."
+msgstr "固定带宽：{bw} km。"
+
+#: R/gravity.b.R
+msgid "Fixed effects: {fe} (groups)"
+msgstr "固定效应：{fe}（组数）"
+
+#: R/gravity.b.R
+msgid "Fixed effects: {list}."
+msgstr "固定效应：{list}。"
+
+#: R/gwr.b.R
+msgid "Gaussian kernel."
+msgstr "高斯核。"
+
+#: R/engine_w.R
+msgid "Inverse distance weights with exponent {power} and cutoff {cutoff}."
+msgstr "反距离权重：指数 {power}，截断距离 {cutoff}。"
+
+#: R/engine_w.R
+msgid "Inverse distance weights with exponent {power} and no cutoff."
+msgstr "反距离权重：指数 {power}，不设截断距离。"
+
+#: R/span.b.R
+msgid "Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation."
+msgstr "最大似然估计（Elhorst, 2014）；空间滞后项在组内变换之前计算。"
+
+#: R/sreg.b.R
+msgid "Maximum likelihood; the log-determinant is computed by a sparse LU grid with a spline."
+msgstr "最大似然估计；对数行列式由稀疏 LU 分解网格加样条插值计算。"
+
+#: R/sreg.b.R
+msgid "Maximum likelihood; the log-determinant is computed from eigenvalues."
+msgstr "最大似然估计；对数行列式由特征值计算。"
+
+#: R/engine_w.R
+msgid "Neighbour list from the file ({read} links read, {used} with both units in the data)."
+msgstr "来自文件的邻接列表（读取 {read} 条链接，两端个体都在数据中的有 {used} 条）。"
+
+#: R/engine_w.R
+msgid "Neighbours are computed from the coordinates."
+msgstr "邻居关系由坐标计算。"
+
+#: R/engine_w.R
+msgid "Neighbours are computed from the polygon centroids."
+msgstr "邻居关系由多边形质心计算。"
+
+#: R/engine_w.R
+msgid "Neighbours of order {order}."
+msgstr "{order} 阶邻居。"
+
+#: R/engine_w.R
+msgid "Neighbours up to order {order} (cumulative)."
+msgstr "{order} 阶以内的邻居（累积）。"
+
+#: R/gravity.b.R
+msgid "No fixed effects (a constant is included)."
+msgstr "不含固定效应（包含常数项）。"
+
+#: R/span.b.R
+msgid "Pooled model with a constant."
+msgstr "含常数项的混合模型。"
+
+#: R/engine_w.R
+msgid "Queen contiguity from the boundary file."
+msgstr "由边界文件得到的 Queen 邻接。"
+
+#: R/spdid.b.R
+msgid "Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than {max} km. A treated unit has no ring."
+msgstr "环带效应将该期最近的处理个体位于环带内的未处理个体，与距离超过 {max} km 的未处理个体进行比较。处理个体不属于任何环带。"
+
+#: R/spdid.b.R
+msgid "Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than {max}. A treated unit has no ring."
+msgstr "环带效应将该期最近的处理个体位于环带内的未处理个体，与距离超过 {max} 的未处理个体进行比较。处理个体不属于任何环带。"
+
+#: R/spdid.b.R
+msgid "Ring {from}-{to}"
+msgstr "环带 {from}-{to}"
+
+#: R/spdid.b.R
+msgid "Ring {from}-{to} km"
+msgstr "环带 {from}-{to} km"
+
+#: R/engine_w.R
+msgid "Rook contiguity from the boundary file."
+msgstr "由边界文件得到的 Rook 邻接。"
+
+#: R/sreg.b.R
+msgid "Select a dependent variable and at least one covariate, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."
+msgstr "请选择因变量和至少一个协变量，并在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+
+#: R/sreg.b.R
+msgid "Select a dependent variable and at least one covariate, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin."
+msgstr "请选择因变量和至少一个协变量，并在<i>空间权重</i>中指定个体标识变量和权重文件。"
+
+#: R/span.b.R
+msgid "Select a dependent variable, covariates, the unit ID and the time period, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."
+msgstr "请选择因变量、协变量、个体标识和时期，并在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+
+#: R/span.b.R
+msgid "Select a dependent variable, covariates, the unit ID and the time period, and select the weights file under <i>Spatial Weights</i> to begin."
+msgstr "请选择因变量、协变量、个体标识和时期，并在<i>空间权重</i>中指定权重文件。"
+
+#: R/lisa.b.R
+msgid "Select a variable, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."
+msgstr "请选择一个变量，并在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+
+#: R/lisa.b.R
+msgid "Select a variable, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin."
+msgstr "请选择一个变量，并在<i>空间权重</i>中指定个体标识变量和权重文件。"
+
+#: R/moran.b.R
+msgid "Select one or more variables, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."
+msgstr "请选择一个或多个变量，并在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+
+#: R/moran.b.R
+msgid "Select one or more variables, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin."
+msgstr "请选择一个或多个变量，并在<i>空间权重</i>中指定个体标识变量和权重文件。"
+
+#: R/spdid.b.R
+msgid "Select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."
+msgstr "请在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+
+#: R/swm.b.R
+msgid "Select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin."
+msgstr "请在<i>空间权重</i>中指定个体标识变量和权重文件。"
+
+#: R/spdid.b.R
+msgid "Select the weights file under <i>Spatial Weights</i> to begin."
+msgstr "请在<i>空间权重</i>中指定权重文件。"
+
+#: R/spdid.b.R
+msgid "Standard errors are Conley spatial HAC (distance bandwidth {bw} km, serial lag {lag})."
+msgstr "标准误为 Conley 空间 HAC（距离带宽 {bw} km，序列滞后 {lag}）。"
+
+#: R/spdid.b.R
+msgid "Standard errors are Conley spatial HAC (distance bandwidth {bw}, serial lag {lag})."
+msgstr "标准误为 Conley 空间 HAC（距离带宽 {bw}，序列滞后 {lag}）。"
+
+#: R/gravity.b.R
+msgid "Standard errors are clustered by destination."
+msgstr "标准误按目的地聚类。"
+
+#: R/gravity.b.R
+msgid "Standard errors are clustered by origin-destination pair."
+msgstr "标准误按起点-终点对聚类。"
+
+#: R/gravity.b.R
+msgid "Standard errors are clustered by origin."
+msgstr "标准误按起点聚类。"
+
+#: R/spdid.b.R
+msgid "Standard errors are clustered by unit ({g} clusters)."
+msgstr "标准误按个体聚类（{g} 个聚类）。"
+
+#: R/sreg.b.R
+msgid "Standard errors are from the Hessian of the full log-likelihood."
+msgstr "标准误由完整对数似然的 Hessian 矩阵计算。"
+
+#: R/gravity.b.R
+msgid "Standard errors are heteroskedasticity-robust."
+msgstr "标准误为异方差稳健标准误。"
+
+#: R/gravity.b.R
+msgid "Standard errors are two-way clustered by origin and destination."
+msgstr "标准误按起点和终点双向聚类。"
+
+#: R/gwr.b.R
+msgid "The bandwidth was selected by AICc."
+msgstr "带宽由 AICc 选择。"
+
+#: R/gwr.b.R
+msgid "The bandwidth was selected by cross-validation."
+msgstr "带宽由交叉验证选择。"
+
+#: R/gwr.b.R
+msgid "The bandwidth was set manually."
+msgstr "带宽为手动设定。"
+
+#: R/swm.b.R
+msgid "The links are not symmetric."
+msgstr "链接不对称。"
+
+#: R/swm.b.R
+msgid "The links are symmetric."
+msgstr "链接是对称的。"
+
+#: R/common.R
+msgid "The weights are globally standardised."
+msgstr "权重为全局标准化。"
+
+#: R/common.R
+msgid "The weights are row-standardised."
+msgstr "权重已行标准化。"
+
+#: R/common.R
+msgid "The weights are used as built (binary or distance-based)."
+msgstr "权重保持构造时的取值（二元或基于距离）。"
+
+#: R/span.b.R
+msgid "Time fixed effects."
+msgstr "时间固定效应。"
+
+#: R/gwr.b.R
+msgid "Tricube kernel."
+msgstr "三立方核。"
+
+#: R/span.b.R
+msgid "Unit and time fixed effects."
+msgstr "个体和时间固定效应。"
+
+#: R/span.b.R
+msgid "Unit fixed effects."
+msgstr "个体固定效应。"
+
+#: R/spdid.b.R
+msgid "Unit-periods in {ring}"
+msgstr "位于{ring}的个体-时期数"
+
+#: R/spdid.b.R
+msgid "W × Treatment"
+msgstr "W × 处理"
+
+#: R/sreg.b.R
+msgid "With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%)."
+msgstr "个体超过 1500 个时，直接效应使用随机迹近似（误差低于 1%）。"
+
+#: R/spdid.b.R
+msgid "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021). Spillovers also contaminate the control group when the rings are too small."
+msgstr "当处理分批实施或效应随时间变化时，双向固定效应可能有偏（Goodman-Bacon, 2021）。环带过小时，溢出效应还会污染对照组。"
+
+#: R/gravity.b.R
+msgid "destination"
+msgstr "终点"
+
+#: R/gravity.b.R
+msgid "origin"
+msgstr "起点"
+
+#: R/gravity.b.R
+msgid "period"
+msgstr "时期"
+
+#: R/engine_w.R
+msgid "{k} nearest neighbours."
+msgstr "{k} 个最近邻。"
+
+#: R/gravity.b.R
+msgid "{n} observations were dropped because their fixed-effect group has only zero flows."
+msgstr "由于所在固定效应组的流量全为零，删除了 {n} 个观测值。"
+
+#: R/spdid.b.R
+msgid "{n} observations, {units} units, {periods} periods."
+msgstr "{n} 个观测值，{units} 个个体，{periods} 个时期。"
+
+#: R/gwr.b.R
+msgid "{n} observations."
+msgstr "{n} 个观测值。"
+
+#: R/gravity.b.R
+msgid "{n} observations; {used} used."
+msgstr "{n} 个观测值；使用 {used} 个。"
+
+#: R/common.R
+msgid "{n} units with {mean} neighbours on average."
+msgstr "{n} 个个体，平均邻居数 {mean}。"
+
+#: R/lisa.b.R
+msgid "{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Benjamini-Hochberg false discovery rate."
+msgstr "{stat}：{n} 次置换（以各个体自身取值为条件），显著性水平 {alpha}，Benjamini-Hochberg 错误发现率校正。"
+
+#: R/lisa.b.R
+msgid "{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Bonferroni adjustment."
+msgstr "{stat}：{n} 次置换（以各个体自身取值为条件），显著性水平 {alpha}，Bonferroni 校正。"
+
+#: R/lisa.b.R
+msgid "{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, no multiple-testing adjustment."
+msgstr "{stat}：{n} 次置换（以各个体自身取值为条件），显著性水平 {alpha}，未做多重检验校正。"
+
+#: R/span.b.R
+msgid "{units} unit(s) not observed in every period and {rows} row(s) with missing values were dropped."
+msgstr "删除了 {units} 个未在所有时期都有观测的个体和 {rows} 个含缺失值的行。"
+
+#: R/common.R
+msgid "{var} (standardised)"
+msgstr "{var}（标准化）"
+
+#: R/gwr.b.R
+msgid "{var}: coefficient"
+msgstr "{var}：系数"
+
+#: R/gwr.b.R
+msgid "{var}: t value"
+msgstr "{var}：t 值"

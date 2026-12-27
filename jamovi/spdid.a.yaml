@@ -2,7 +2,7 @@
 name: spdid
 title: Spatial DID (Spillovers)
 jas: '1.2'
-version: '1.0.0'
+version: '1.0.1'
 menuGroup: Spatial
 menuSubgroup: Causal
 menuTitle: Spatial DID (Spillovers)

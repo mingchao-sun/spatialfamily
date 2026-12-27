@@ -38,7 +38,9 @@ spanClass <- R6::R6Class(
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$dep) || length(c(o$covs, o$noLag)) == 0 || is.null(o$timeVar) || is.null(o$idVar) || !sp_ready(o)) {
-                sp_empty(res, sp_ready_msg(o, xl("Select a dependent variable, covariates, the unit ID and the time period, and set up the spatial weights. ")))
+                sp_empty(res, sp_ready_msg(o,
+                    coords = xl("Select a dependent variable, covariates, the unit ID and the time period, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."),
+                    file = xl("Select a dependent variable, covariates, the unit ID and the time period, and select the weights file under <i>Spatial Weights</i> to begin.")))
                 return()
             }
             model <- o$model; eff <- o$panelEffects
@@ -57,14 +59,15 @@ spanClass <- R6::R6Class(
             if (!identical(o$wStyle, "W") && N > 1500) jmvcore::reject(xl("With more than 1500 units the spatial regression needs row-standardised weights."), code = "")
 
             sm <- sp_weights_notices(self, wt, 0)
-            sp_notice(self, ".panel", sprintf(xl("Balanced panel: %d units x %d periods = %d observations."), N, T, N * T))
+            sp_notice(self, ".panel", jmvcore::format(xl("Balanced panel: {units} units x {periods} periods = {n} observations."), units = N, periods = T, n = N * T))
             if (pd$n_unit_drop > 0 || sp$n_drop > 0)
-                sp_notice(self, ".paneldrop", sprintf(xl("%d unit(s) not observed in every period and %d row(s) with missing values were dropped."), pd$n_unit_drop, sp$n_drop))
+                sp_notice(self, ".paneldrop", jmvcore::format(xl("{units} unit(s) not observed in every period and {rows} row(s) with missing values were dropped."), units = pd$n_unit_drop, rows = sp$n_drop))
             fit <- sp_guard(sp_panel_fit(y, X, W, N, T, model, eff, lagcols, wt$rowstd))
             if (isFALSE(fit$vcov_ok)) sp_notice(self, ".vcov", xl("The covariance matrix could not be computed; standard errors are missing."), "warning")
             if (isTRUE(fit$hit_bound)) sp_notice(self, ".bound", xl("A spatial parameter is at the edge of its admissible range; check the weights."), "warning")
-            sp_notice(self, ".ml", sprintf(xl("%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation."),
-                switch(eff, individual = xl("Unit fixed effects"), time = xl("Time fixed effects"), twoway = xl("Unit and time fixed effects"), none = xl("Pooled model with a constant"))))
+            sp_notice(self, ".ml", paste(
+                switch(eff, individual = xl("Unit fixed effects."), time = xl("Time fixed effects."), twoway = xl("Unit and time fixed effects."), none = xl("Pooled model with a constant.")),
+                xl("Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.")))
 
             cf <- fit$coef
             q <- if (identical(fit$stat_name, "t")) stats::qt(1 - (1 - o$level / 100) / 2, fit$dfres) else stats::qnorm(1 - (1 - o$level / 100) / 2)
@@ -76,7 +79,9 @@ spanClass <- R6::R6Class(
                 tb$addRow(rowKey = t, values = list(term = if (t %in% names(lab)) lab[[t]] else t, est = cf$est[i], se = cf$se[i], z = cf$z[i], p = cf$p[i],
                                                     lo = cf$est[i] - q * cf$se[i], hi = cf$est[i] + q * cf$se[i]))
             }
-            tb$setNote("n", sprintf(xl("Dependent variable: %s. The statistic is %s."), o$dep, if (identical(fit$stat_name, "t")) xl("t (degrees of freedom net of the fixed effects)") else xl("z (asymptotic)")))
+            note <- if (identical(fit$stat_name, "t")) xl("Dependent variable: {dep}. The statistic is t (degrees of freedom net of the fixed effects).")
+                    else xl("Dependent variable: {dep}. The statistic is z (asymptotic).")
+            tb$setNote("n", jmvcore::format(note, dep = o$dep))
 
             nobs <- N * T; ll <- fit$ll; k <- fit$k
             ft <- res$fit

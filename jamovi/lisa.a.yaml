@@ -2,7 +2,7 @@
 name: lisa
 title: Local Spatial Autocorrelation
 jas: '1.2'
-version: '1.0.0'
+version: '1.0.1'
 menuGroup: Spatial
 menuSubgroup: Autocorrelation
 menuTitle: Local (LISA, Getis-Ord Gi*)

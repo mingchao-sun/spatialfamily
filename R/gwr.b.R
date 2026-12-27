@@ -52,10 +52,16 @@ gwrClass <- R6::R6Class(
             fit <- sp_guard(sp_gwr(y, X, xy, o$wLonLat, o$kernel, adaptive, bw, if (identical(o$bwMethod, "cv")) "cv" else "aicc", tick))
 
             sp_notice_dropped(self, n_drop)
-            sp_notice(self, ".gwr", sprintf(xl("%d observations. %s kernel, %s bandwidth %s%s."), n,
-                switch(o$kernel, bisquare = xl("Bi-square"), gaussian = xl("Gaussian"), exponential = xl("Exponential"), tricube = xl("Tricube"), boxcar = xl("Box-car")),
-                if (adaptive) xl("adaptive") else xl("fixed"), if (adaptive) sprintf(xl("%d nearest neighbours"), round(fit$bw)) else paste0(formatC(fit$bw, digits = 5, format = "g"), if (o$wLonLat) xl(" km") else xl(" (coordinate units)")),
-                if (is.null(bw)) sprintf(xl(", selected by %s"), if (identical(o$bwMethod, "cv")) xl("cross-validation") else "AICc") else xl(" (set manually)")))
+            size <- jmvcore::format(xl("{n} observations."), n = n)
+            kern <- switch(o$kernel, bisquare = xl("Bi-square kernel."), gaussian = xl("Gaussian kernel."), exponential = xl("Exponential kernel."),
+                           tricube = xl("Tricube kernel."), boxcar = xl("Box-car kernel."))
+            width <- if (adaptive) jmvcore::format(xl("Adaptive bandwidth: {k} nearest neighbours."), k = round(fit$bw))
+                     else jmvcore::format(if (o$wLonLat) xl("Fixed bandwidth: {bw} km.") else xl("Fixed bandwidth: {bw} (coordinate units)."),
+                                          bw = formatC(fit$bw, digits = 5, format = "g"))
+            chosen <- if (!is.null(bw)) xl("The bandwidth was set manually.")
+                      else if (identical(o$bwMethod, "cv")) xl("The bandwidth was selected by cross-validation.")
+                      else xl("The bandwidth was selected by AICc.")
+            sp_notice(self, ".gwr", paste(size, kern, width, chosen))
             if (adaptive && fit$bw < 2 * ncol(X) + 5)
                 sp_notice(self, ".smallbw", xl("The bandwidth is small relative to the number of coefficients; local estimates may be unstable."), "warning")
 
@@ -86,9 +92,10 @@ gwrClass <- R6::R6Class(
 
             if (isTRUE(o$maps)) {
                 stat <- if (identical(o$mapStat, "t")) fit$tval else fit$beta
-                lab <- if (identical(o$mapStat, "t")) xl("t value") else xl("coefficient")
-                for (j in 2:p) res$mapPlots$get(key = nm[j])$setState(list(x = xy[, 1], y = xy[, 2], v = stat[, j], label = paste(nm[j], lab), lonlat = o$wLonLat, t = identical(o$mapStat, "t")))
-                res$mapInt$setState(list(x = xy[, 1], y = xy[, 2], v = stat[, 1], label = paste(xl("Intercept"), lab), lonlat = o$wLonLat, t = identical(o$mapStat, "t")))
+                isT <- identical(o$mapStat, "t")
+                lab <- if (isT) xl("{var}: t value") else xl("{var}: coefficient")
+                for (j in 2:p) res$mapPlots$get(key = nm[j])$setState(list(x = xy[, 1], y = xy[, 2], v = stat[, j], label = jmvcore::format(lab, var = nm[j]), lonlat = o$wLonLat, t = isT))
+                res$mapInt$setState(list(x = xy[, 1], y = xy[, 2], v = stat[, 1], label = jmvcore::format(lab, var = xl("Intercept")), lonlat = o$wLonLat, t = isT))
             }
 
             rn <- rownames(df)

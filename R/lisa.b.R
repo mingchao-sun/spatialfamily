@@ -17,7 +17,9 @@ lisaClass <- R6::R6Class(
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$var) || !sp_ready(o)) {
-                sp_empty(res, sp_ready_msg(o, if (is.null(o$var)) xl("Select a variable and set up the spatial weights. ") else ""))
+                sp_empty(res, sp_ready_msg(o,
+                    coords = xl("Select a variable, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin."),
+                    file = xl("Select a variable, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin.")))
                 return()
             }
             sp <- sp_guard(sp_sample(self$data, o$var, o))
@@ -45,8 +47,11 @@ lisaClass <- R6::R6Class(
 
             sp_weights_notices(self, wt, sp$n_drop)
             statname <- switch(o$stat, localmoran = xl("Local Moran's I"), gistar = xl("Getis-Ord Gi*"), gi = xl("Getis-Ord Gi"))
-            sp_notice(self, ".method", sprintf(xl("%s, %d permutations (conditional on each unit's own value), significance level %s%s."), statname, o$nperm, o$alpha,
-                switch(o$adjust, none = xl(", no multiple-testing adjustment"), fdr = xl(", Benjamini-Hochberg false discovery rate"), bonferroni = xl(", Bonferroni adjustment"))))
+            method <- switch(o$adjust,
+                none = xl("{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, no multiple-testing adjustment."),
+                fdr = xl("{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Benjamini-Hochberg false discovery rate."),
+                bonferroni = xl("{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Bonferroni adjustment."))
+            sp_notice(self, ".method", jmvcore::format(method, stat = statname, n = o$nperm, alpha = o$alpha))
 
             ct <- res$counts
             tab <- table(cls)

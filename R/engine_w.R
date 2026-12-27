@@ -36,16 +36,16 @@ sp_links_coords <- function(xy, method, k = 5, dband = 0, power = 1, cutoff = 0,
             nb <- order(d)[seq_len(k)]
             ii[[i]] <- rep.int(i, k); jj[[i]] <- nb; xx[[i]] <- rep.int(1, k)
         }
-        desc <- sprintf(xl("%d nearest neighbours"), k)
+        desc <- jmvcore::format(xl("{k} nearest neighbours."), k = k)
     } else if (method == "dist") {
         thr <- dband
         if (thr <= 0) {
             thr <- 0
             for (i in seq_len(n)) { d <- sp_dist_from(xy, i, lonlat); d[i] <- Inf; thr <- max(thr, min(d)) }
             thr <- thr * (1 + 1e-9)
-            desc <- sprintf(xl("distance band, automatic threshold %s (smallest value that leaves no unit without a neighbour)"),
-                            formatC(thr, format = "g", digits = 6))
-        } else desc <- sprintf(xl("distance band, threshold %s"), formatC(thr, format = "g", digits = 6))
+            desc <- jmvcore::format(xl("Distance band with automatic threshold {thr} (the smallest value that leaves no unit without a neighbour)."),
+                                    thr = formatC(thr, format = "g", digits = 6))
+        } else desc <- jmvcore::format(xl("Distance band with threshold {thr}."), thr = formatC(thr, format = "g", digits = 6))
         for (i in seq_len(n)) {
             d <- sp_dist_from(xy, i, lonlat); d[i] <- Inf
             nb <- which(d <= thr)
@@ -61,7 +61,9 @@ sp_links_coords <- function(xy, method, k = 5, dband = 0, power = 1, cutoff = 0,
             if (any(d[nb] <= 0)) stop(xl("Two units have the same location, so inverse distance is undefined; remove duplicates or use nearest neighbours."), call. = FALSE)
             ii[[i]] <- rep.int(i, length(nb)); jj[[i]] <- nb; xx[[i]] <- d[nb]^(-power)
         }
-        desc <- sprintf(xl("inverse distance, exponent %s%s"), formatC(power, format = "g"), if (cutoff > 0) sprintf(xl(", cutoff %s"), formatC(cutoff, format = "g", digits = 6)) else xl(", no cutoff"))
+        desc <- if (cutoff > 0)
+            jmvcore::format(xl("Inverse distance weights with exponent {power} and cutoff {cutoff}."), power = formatC(power, format = "g"), cutoff = formatC(cutoff, format = "g", digits = 6))
+        else jmvcore::format(xl("Inverse distance weights with exponent {power} and no cutoff."), power = formatC(power, format = "g"))
     } else stop(xl("Unknown weights method for coordinates."), call. = FALSE)
     B <- Matrix::sparseMatrix(i = unlist(ii), j = unlist(jj), x = unlist(xx), dims = c(n, n))
     list(B = B, desc = desc)
@@ -355,7 +357,7 @@ sp_build_weights <- function(df, s) {
         if (lonlat && (any(abs(xy[, 1]) > 180) || any(abs(xy[, 2]) > 90)))
             stop(xl("The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates."), call. = FALSE)
         L <- sp_links_coords(xy, s$method, s$k, s$dband, s$power, s$cutoff, lonlat)
-        B <- L$B; desc <- paste0(xl("coordinates: "), L$desc)
+        B <- L$B; desc <- paste(xl("Neighbours are computed from the coordinates."), L$desc)
     } else {
         if (length(sp_norm_files(s$file)) == 0) stop(xl("Choose the file with the spatial weights."), call. = FALSE)
         fp <- sp_pick_files(s$file, if (src == "boundary") "boundary" else "adjacency")
@@ -378,10 +380,10 @@ sp_build_weights <- function(df, s) {
             units <- b$units[m]
             cent <- sp_centroids(units)
             if (s$method %in% c("queen", "rook")) {
-                B <- sp_contig(units, s$method); desc <- sprintf(xl("%s contiguity from the boundary file"), s$method)
+                B <- sp_contig(units, s$method); desc <- if (identical(s$method, "rook")) xl("Rook contiguity from the boundary file.") else xl("Queen contiguity from the boundary file.")
             } else {
                 L <- sp_links_coords(cent, s$method, s$k, s$dband, s$power, s$cutoff, lonlat)
-                B <- L$B; desc <- paste0(xl("polygon centroids: "), L$desc)
+                B <- L$B; desc <- paste(xl("Neighbours are computed from the polygon centroids."), L$desc)
             }
             xy <- cent; geom <- units
         } else if (src == "adjacency") {
@@ -390,14 +392,14 @@ sp_build_weights <- function(df, s) {
             if (all(is.na(fi) | is.na(ti))) stop(xl("None of the ids in the file match the id variable in the data. Check that they use the same codes."), call. = FALSE)
             ok <- !is.na(fi) & !is.na(ti)
             B <- Matrix::sparseMatrix(i = fi[ok], j = ti[ok], x = e$w[ok], dims = c(n, n))
-            desc <- sprintf(xl("neighbour list from file (%d links read, %d with both units in the data)"), nrow(e), sum(ok))
+            desc <- jmvcore::format(xl("Neighbour list from the file ({read} links read, {used} with both units in the data)."), read = nrow(e), used = sum(ok))
         } else stop(xl("Unknown weights source."), call. = FALSE)
     }
     B <- as(B, "CsparseMatrix"); Matrix::diag(B) <- 0; B <- Matrix::drop0(B)
     if (isTRUE(s$symm)) B <- sp_symmetrize(B)
     if (s$order > 1 && (src != "coords" || s$method %in% c("knn", "dist"))) {
         B <- sp_order(B, s$order, isTRUE(s$cumul))
-        desc <- sprintf(xl("%s; order %d%s"), desc, s$order, if (isTRUE(s$cumul)) xl(" (cumulative)") else "")
+        desc <- paste(desc, jmvcore::format(if (isTRUE(s$cumul)) xl("Neighbours up to order {order} (cumulative).") else xl("Neighbours of order {order}."), order = s$order))
     }
     if (length(B@x) == 0) stop(xl("The weights have no links at all; check the settings (for example a larger distance band)."), call. = FALSE)
     list(B = B, ids = ids, xy = xy, geom = geom, lonlat = lonlat, desc = desc)

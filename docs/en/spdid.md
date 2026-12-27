@@ -47,4 +47,4 @@ y_{it} = α_{i} + γ_{t} + τ D_{it} + ∑_{k} δ_{k} R^{k}_{it} + θ (W D)_{it}
 
 **Standard errors.** Clustered: sandwich with the small-sample factor G/(G-1) (N-1)/(N-K) as in fixest and Stata. Conley: sum over periods s, t within the serial lag of Ψ_{t}' K Ψ_{s} with Bartlett weights in distance and time. The coefficients and clustered standard errors agree with fixest::feols; the Conley matrix agrees with its definition computed by explicit loops.
 
-**Caution.** With staggered adoption or heterogeneous effects the two-way estimator mixes already-treated units into the comparison (Goodman-Bacon, 2021). Use it for a single adoption date or check the result with the robust estimators in the DiD module.
+**Caution.** With staggered adoption or heterogeneous effects the two-way estimator mixes already-treated units into the comparison (Goodman-Bacon, 2021). Use it for a single adoption date or check the result with an estimator designed for staggered adoption (for example Callaway and Sant'Anna, 2021).

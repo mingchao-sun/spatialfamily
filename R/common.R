@@ -63,8 +63,9 @@ sp_weights <- function(df, o) {
 # Notices about the weights (description, units without neighbours) and about the dropped rows.
 sp_weights_notices <- function(self, wt, n_drop = 0) {
     sm <- sp_summary(wt$w$B)
-    sp_notice(self, ".weights", sprintf(xl("Weights: %s; style %s; %d units, mean %.1f neighbours."), wt$w$desc,
-                   switch(wt$s$style, W = xl("row-standardised"), B = xl("as built (binary or distance-based)"), C = xl("globally standardised"), wt$s$style), sm$n, sm$mean))
+    style <- switch(wt$s$style, W = xl("The weights are row-standardised."), B = xl("The weights are used as built (binary or distance-based)."),
+                    C = xl("The weights are globally standardised."), "")
+    sp_notice(self, ".weights", paste(wt$w$desc, style, jmvcore::format(xl("{n} units with {mean} neighbours on average."), n = sm$n, mean = sprintf("%.1f", sm$mean))))
     if (sm$islands > 0)
         sp_notice(self, ".islands", sprintf(xl("%d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."), sm$islands), "warning")
     sp_notice_dropped(self, n_drop)
@@ -156,7 +157,7 @@ sp_scatter_plot <- function(z, Wz, ggtheme, varname, slope = NULL, cls = NULL) {
     } else p <- p + ggplot2::geom_point(size = 1.8, alpha = 0.7, colour = "#2c7bb6")
     b <- if (is.null(slope)) unname(stats::coef(stats::lm(Wz ~ z, d))[2]) else slope
     p + ggplot2::geom_abline(intercept = 0, slope = b, colour = "#d7191c", linewidth = 0.7) +
-        ggplot2::labs(x = paste0(varname, xl(" (standardised)")), y = xl("Spatial lag of the standardised value")) + ggtheme
+        ggplot2::labs(x = jmvcore::format(xl("{var} (standardised)"), var = varname), y = xl("Spatial lag of the standardised value")) + ggtheme
 }
 
 # Is the weights source set up well enough to run?
@@ -165,11 +166,8 @@ sp_ready <- function(o) {
     !is.null(o$idVar) && length(sp_norm_files(o$wFile)) > 0
 }
 
-sp_ready_msg <- function(o, extra = "") {
-    what <- if (identical(o$wSource, "coords")) xl("the two coordinate variables (X / longitude and Y / latitude)")
-            else xl("the unit ID variable and the weights file")
-    sprintf(xl("<p>%sSelect %s under <i>Spatial Weights</i> to begin.</p>"), extra, what)
-}
+# The "to begin" hint. Each analysis passes its own complete sentences for the two weights sources.
+sp_ready_msg <- function(o, coords, file) paste0("<p>", if (identical(o$wSource, "coords")) coords else file, "</p>")
 
 sp_hist_plot <- function(nnb, ggtheme) {
     d <- data.frame(k = nnb)

@@ -385,7 +385,7 @@ moranBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "spatialfamily",
                 name = "moran",
-                version = c(1,0,0),
+                version = c(1,0,1),
                 options = options,
                 results = moranResults$new(options=options),
                 data = data,

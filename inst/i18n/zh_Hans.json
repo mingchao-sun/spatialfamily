@@ -860,38 +860,14 @@
             "Fewer than 10 complete observations.": [
                 "完整的观测少于 10 个。"
             ],
-            "Weights: %s; style %s; %d units, mean %.1f neighbours.": [
-                "权重：%s；形式 %s；%d 个个体，平均邻居个数 %.1f。"
-            ],
-            "row-standardised": [
-                "行标准化"
-            ],
-            "as built (binary or distance-based)": [
-                "保持原样（0/1 或基于距离）"
-            ],
-            "globally standardised": [
-                "全局标准化"
-            ],
             "%d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones.": [
                 "有 %d 个个体没有邻居；它们的局部统计量没有定义，对全局统计量也没有贡献。"
             ],
             "%d observation(s) with missing values were dropped.": [
                 "已剔除有缺失值的 %d 个观测。"
             ],
-            " (standardised)": [
-                "（标准化）"
-            ],
             "Spatial lag of the standardised value": [
                 "标准化值的空间滞后"
-            ],
-            "the two coordinate variables (X / longitude and Y / latitude)": [
-                "两个坐标变量（X / 经度和 Y / 纬度）"
-            ],
-            "the unit ID variable and the weights file": [
-                "个体标识符变量和权重文件"
-            ],
-            "<p>%sSelect %s under <i>Spatial Weights</i> to begin.</p>": [
-                "<p>%s请在<i>空间权重</i>中选择%s。</p>"
             ],
             "The dependent variable (flow) must not be negative.": [
                 "因变量（流量）不能为负。"
@@ -962,15 +938,6 @@
             "The number of nearest neighbours must be between 1 and %d.": [
                 "k 近邻的个数必须在 1 到 %d 之间。"
             ],
-            "%d nearest neighbours": [
-                "%d 近邻"
-            ],
-            "distance band, automatic threshold %s (smallest value that leaves no unit without a neighbour)": [
-                "距离带，自动阈值 %s（使每个个体都至少有一个邻居的最小值）"
-            ],
-            "distance band, threshold %s": [
-                "距离带，阈值 %s"
-            ],
             "Inverse distance weights without a distance cutoff make a dense matrix; set a cutoff for more than 3000 units.": [
                 "不设距离截断的反距离权重会形成稠密矩阵；个体数超过 3000 时请设置截断距离。"
             ],
@@ -979,15 +946,6 @@
             ],
             "Two units have the same location, so inverse distance is undefined; remove duplicates or use nearest neighbours.": [
                 "有两个个体位于同一位置，反距离无法定义；请删除重复个体，或改用 k 近邻。"
-            ],
-            "inverse distance, exponent %s%s": [
-                "反距离，指数 %s%s"
-            ],
-            ", cutoff %s": [
-                "，截断 %s"
-            ],
-            ", no cutoff": [
-                "，无截断"
             ],
             "Unknown weights method for coordinates.": [
                 "未知的基于坐标的权重构造方法。"
@@ -1037,9 +995,6 @@
             "The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates.": [
                 "坐标不是有效的经度 / 纬度（度）；若使用投影坐标，请取消勾选经度/纬度选项。"
             ],
-            "coordinates: ": [
-                "坐标："
-            ],
             "Choose the file with the spatial weights.": [
                 "请选择包含空间权重的文件。"
             ],
@@ -1064,26 +1019,11 @@
             "%d unit(s) in the data have no match in the file (e.g. '%s'). Check the id variable and the id field (text and numbers must look the same).": [
                 "数据中有 %d 个个体在文件中找不到对应项（例如“%s”）。请检查标识符变量和标识字段（文本和数字的写法必须一致）。"
             ],
-            "%s contiguity from the boundary file": [
-                "由边界文件得到的 %s 邻接"
-            ],
-            "polygon centroids: ": [
-                "多边形质心："
-            ],
             "None of the ids in the file match the id variable in the data. Check that they use the same codes.": [
                 "文件中的标识符没有一个与数据中的标识符变量相匹配；请检查两者是否使用了相同的编码。"
             ],
-            "neighbour list from file (%d links read, %d with both units in the data)": [
-                "来自文件的邻接列表（读取了 %d 条连接，其中两个个体都在数据中的有 %d 条）"
-            ],
             "Unknown weights source.": [
                 "未知的权重来源。"
-            ],
-            "%s; order %d%s": [
-                "%s；阶数 %d%s"
-            ],
-            " (cumulative)": [
-                "（累计）"
             ],
             "The weights have no links at all; check the settings (for example a larger distance band).": [
                 "权重中没有任何连接；请检查设置（例如增大距离带）。"
@@ -1109,9 +1049,6 @@
             "Squared correlation of flow and fitted flow": [
                 "流量与拟合流量相关系数的平方"
             ],
-            "Fixed effects: %s (groups)": [
-                "固定效应：%s（分组数）"
-            ],
             "Clusters (smallest)": [
                 "聚类数（最小）"
             ],
@@ -1132,30 +1069,6 @@
             ],
             "All flows are zero.": [
                 "所有流量都为零。"
-            ],
-            "%d observations; %d used. Fixed effects: %s. Standard errors: %s.": [
-                "共 %d 个观测，使用 %d 个。固定效应：%s。标准误：%s。"
-            ],
-            "none (a constant is included)": [
-                "无（含常数项）"
-            ],
-            "heteroskedasticity-robust": [
-                "异方差稳健"
-            ],
-            "clustered by origin": [
-                "按来源地聚类"
-            ],
-            "clustered by destination": [
-                "按目的地聚类"
-            ],
-            "clustered by origin-destination pair": [
-                "按来源地-目的地对聚类"
-            ],
-            "two-way clustered by origin and destination": [
-                "按来源地和目的地双向聚类"
-            ],
-            "%d observations were dropped because their fixed-effect group has only zero flows.": [
-                "因所在固定效应组的流量全为零，剔除了 %d 个观测。"
             ],
             "Some origin-destination pairs appear in several rows (several periods), which is what clustering by pair is for.": [
                 "有些“来源地-目的地”对出现在多行中（多个时期），按对聚类正是为此设计的。"
@@ -1193,27 +1106,6 @@
             "Enter a positive bandwidth.": [
                 "请输入正的带宽。"
             ],
-            "%d observations. %s kernel, %s bandwidth %s%s.": [
-                "%d 个观测。%s 核，%s 带宽 %s%s。"
-            ],
-            "adaptive": [
-                "自适应"
-            ],
-            "fixed": [
-                "固定"
-            ],
-            " (coordinate units)": [
-                "（坐标单位）"
-            ],
-            ", selected by %s": [
-                "，选择方式：%s"
-            ],
-            "cross-validation": [
-                "交叉验证"
-            ],
-            " (set manually)": [
-                "（手动设置）"
-            ],
             "The bandwidth is small relative to the number of coefficients; local estimates may be unstable.": [
                 "相对于系数的个数，带宽偏小，局部估计值可能不稳定。"
             ],
@@ -1222,15 +1114,6 @@
             ],
             "A lower AICc than OLS means the spatially varying model fits better after the extra flexibility is penalised. The effective number of parameters is 2 tr(S) - tr(S'S).": [
                 "AICc 低于 OLS，说明在扣除额外灵活性的代价之后，随空间变化的模型拟合更好。有效参数个数为 2 tr(S) − tr(S'S)。"
-            ],
-            "t value": [
-                "t 值"
-            ],
-            "coefficient": [
-                "系数"
-            ],
-            "Select a variable and set up the spatial weights. ": [
-                "请选择变量并设置空间权重。"
             ],
             "Local Moran's I": [
                 "局部莫兰指数"
@@ -1241,18 +1124,6 @@
             "Getis-Ord Gi": [
                 "Getis-Ord Gi"
             ],
-            "%s, %d permutations (conditional on each unit's own value), significance level %s%s.": [
-                "%s，%d 次排列（以各个体自身的值为条件），显著性水平 %s%s。"
-            ],
-            ", no multiple-testing adjustment": [
-                "，未做多重检验调整"
-            ],
-            ", Benjamini-Hochberg false discovery rate": [
-                "，Benjamini-Hochberg 错误发现率"
-            ],
-            ", Bonferroni adjustment": [
-                "，Bonferroni 调整"
-            ],
             "A map needs coordinates or a boundary file.": [
                 "绘制地图需要坐标或边界文件。"
             ],
@@ -1261,9 +1132,6 @@
             ],
             "Getis-Ord G": [
                 "Getis-Ord G"
-            ],
-            "Select one or more variables and set up the spatial weights. ": [
-                "请选择一个或多个变量并设置空间权重。"
             ],
             "The variable '%s' has no variation.": [
                 "变量“%s”没有变化。"
@@ -1304,20 +1172,11 @@
             "Likelihood ratio test against the non-spatial model (%d df)": [
                 "相对于非空间模型的似然比检验（%d df）"
             ],
-            "Select a dependent variable, covariates, the unit ID and the time period, and set up the spatial weights. ": [
-                "请选择因变量、协变量、个体标识符和时期，并设置空间权重。"
-            ],
             "Put at least one numeric covariate in the first covariate box to lag it.": [
                 "要取滞后，请在第一个协变量框中至少放入一个数值协变量。"
             ],
             "With more than 1500 units the spatial regression needs row-standardised weights.": [
                 "个体数超过 1500 时，空间回归需要行标准化权重。"
-            ],
-            "Balanced panel: %d units x %d periods = %d observations.": [
-                "平衡面板：%d 个单位 × %d 期 = %d 个观测。"
-            ],
-            "%d unit(s) not observed in every period and %d row(s) with missing values were dropped.": [
-                "已剔除未在每个时期都被观测到的 %d 个个体，以及有缺失值的 %d 行。"
             ],
             "The covariance matrix could not be computed; standard errors are missing.": [
                 "无法计算协方差矩阵，因此没有标准误。"
@@ -1325,26 +1184,11 @@
             "A spatial parameter is at the edge of its admissible range; check the weights.": [
                 "某个空间参数处于其允许范围的边界；请检查权重。"
             ],
-            "%s. Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.": [
-                "%s。极大似然法（Elhorst, 2014）；空间滞后项在组内变换之前计算。"
-            ],
-            "Pooled model with a constant": [
-                "混合模型（含常数项）"
-            ],
             "rho (spatial lag of y)": [
                 "rho（y 的空间滞后）"
             ],
             "lambda (spatial error)": [
                 "lambda（空间误差）"
-            ],
-            "Dependent variable: %s. The statistic is %s.": [
-                "因变量：%s。统计量为 %s。"
-            ],
-            "t (degrees of freedom net of the fixed effects)": [
-                "t（自由度已扣除固定效应）"
-            ],
-            "z (asymptotic)": [
-                "z（渐近）"
             ],
             "Effects are defined for models with a spatial lag of y (SAR, SDM) or spatially lagged covariates (SLX, SDEM).": [
                 "只有含 y 的空间滞后的模型（SAR、SDM）或含协变量空间滞后的模型（SLX、SDEM）才定义这些效应。"
@@ -1364,17 +1208,11 @@
             "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum.": [
                 "直接效应 = 自身的系数，间接效应 = 协变量空间滞后的系数，总效应 = 两者之和。"
             ],
-            "Ring %s-%s%s": [
-                "距离环 %s–%s%s"
-            ],
             "Treated unit-periods": [
                 "被处理的“个体-时期”数"
             ],
             "Units ever treated": [
                 "曾被处理的个体数"
-            ],
-            "Unit-periods in %s": [
-                "落在 %s 内的“个体-时期”数"
             ],
             "<p>Select the outcome, the treatment indicator, the time period and the unit ID to begin.</p>": [
                 "<p>请选择结果变量、处理指示变量、时期和个体标识符，以开始分析。</p>"
@@ -1412,29 +1250,8 @@
             "No untreated unit-period falls in %s; change the ring limits.": [
                 "没有未处理的“个体-时期”落在 %s 内；请更改距离环的上限。"
             ],
-            "%d observations, %d units, %d periods. %s fixed effects; standard errors %s.": [
-                "%d 个观测、%d 个单位、%d 期。固定效应：%s；标准误：%s。"
-            ],
-            "Time": [
-                "时间"
-            ],
-            "clustered by unit (%d clusters)": [
-                "按个体聚类（%d 个聚类）"
-            ],
-            "Conley spatial HAC (distance bandwidth %s%s, serial lag %d)": [
-                "Conley 空间 HAC（距离带宽 %s%s，序列相关滞后 %d）"
-            ],
-            "Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than %s%s. A treated unit has no ring.": [
-                "距离环效应比较的是：在该时期，离最近的处理个体处于该距离环内的未处理个体，与距离处理个体超过 %s%s 的未处理个体。处理个体本身没有距离环。"
-            ],
             "W × Treatment is the weighted share of a unit's neighbours that are treated (weights style as chosen).": [
                 "W × 处理 是个体的邻居中被处理者的加权占比（权重形式按所选设置）。"
-            ],
-            "Dependent variable: %s. t statistics with %d degrees of freedom (number of clusters or units minus one).": [
-                "因变量：%s。t 统计量的自由度为 %d（聚类数或个体数减 1）。"
-            ],
-            "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021); see the DiD module for robust estimators. Spillovers also contaminate the control group when the rings are too small.": [
-                "在采纳时点交叠或效应随时间变化时，双向固定效应可能有偏（Goodman-Bacon, 2021）；稳健估计量请参见 DiD 模块。距离环过小时，溢出效应还会污染控制组。"
             ],
             "Select at least one covariate.": [
                 "请至少选择一个协变量。"
@@ -1454,9 +1271,6 @@
             "Likelihood ratio test against OLS (chi-squared, %d df)": [
                 "相对于 OLS 的似然比检验（卡方，%d df）"
             ],
-            "Select a dependent variable, at least one covariate, and set up the spatial weights. ": [
-                "请选择因变量和至少一个协变量，并设置空间权重。"
-            ],
             "The dependent variable has no variation.": [
                 "因变量没有变化。"
             ],
@@ -1472,15 +1286,6 @@
             "The covariance matrix could not be computed (singular Hessian); standard errors are missing.": [
                 "无法计算协方差矩阵（海森矩阵奇异），因此没有标准误。"
             ],
-            "Maximum likelihood; log-determinant by %s. Standard errors from the Hessian of the full log-likelihood.": [
-                "极大似然法；对数行列式的计算方式：%s。标准误由完整对数似然的海森矩阵得到。"
-            ],
-            "Dependent variable: %s; %d observations. The statistic is %s.": [
-                "因变量：%s；%d 个观测。统计量为 %s。"
-            ],
-            "t (ordinary least squares standard errors)": [
-                "t（普通最小二乘标准误）"
-            ],
             "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags).": [
                 "对因变量关于协变量做 OLS 回归（不含空间滞后）所得残差的检验。"
             ],
@@ -1492,9 +1297,6 @@
             ],
             "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better.": [
                 "所有模型使用相同的权重和协变量；SLX、SDM 和 SDEM 对第一个框中的协变量取滞后。AIC 或 BIC 越低越好。"
-            ],
-            " With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%).": [
-                " 个体数超过 1500 时，直接效应使用随机迹近似（误差低于 1%）。"
             ],
             "Links (non-zero weights)": [
                 "连接数（非零权重）"
@@ -1523,15 +1325,6 @@
             "Sum of the weights (S0)": [
                 "权重之和（S0）"
             ],
-            "Links are symmetric": [
-                "连接是对称的"
-            ],
-            "yes": [
-                "是"
-            ],
-            "no": [
-                "否"
-            ],
             "Cold spot": [
                 "冷点"
             ],
@@ -1555,6 +1348,276 @@
             ],
             "Treatment": [
                 "处理"
+            ],
+            "Adaptive bandwidth: {k} nearest neighbours.": [
+                "自适应带宽：{k} 个最近邻。"
+            ],
+            "Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients.": [
+                "平均效应（LeSage and Pace, 2009）；标准误由对 rho 和系数的 {n} 次模拟得到。"
+            ],
+            "Balanced panel: {units} units x {periods} periods = {n} observations.": [
+                "平衡面板：{units} 个个体 × {periods} 期 = {n} 个观测值。"
+            ],
+            "Bi-square kernel.": [
+                "双平方核。"
+            ],
+            "Box-car kernel.": [
+                "矩形（box-car）核。"
+            ],
+            "Dependent variable: {dep}. The statistic is t (degrees of freedom net of the fixed effects).": [
+                "因变量：{dep}。统计量为 t（自由度已扣除固定效应）。"
+            ],
+            "Dependent variable: {dep}. The statistic is z (asymptotic).": [
+                "因变量：{dep}。统计量为 z（渐近）。"
+            ],
+            "Dependent variable: {dep}. t statistics with {df} degrees of freedom (number of clusters minus one).": [
+                "因变量：{dep}。t 统计量的自由度为 {df}（聚类数减一）。"
+            ],
+            "Dependent variable: {dep}. t statistics with {df} degrees of freedom (number of units minus one).": [
+                "因变量：{dep}。t 统计量的自由度为 {df}（个体数减一）。"
+            ],
+            "Dependent variable: {dep}. t statistics with {df} degrees of freedom (observations minus coefficients and fixed effects).": [
+                "因变量：{dep}。t 统计量的自由度为 {df}（观测数减去系数和固定效应个数）。"
+            ],
+            "Dependent variable: {dep}; {n} observations. The statistic is t (ordinary least squares standard errors).": [
+                "因变量：{dep}；{n} 个观测值。统计量为 t（普通最小二乘标准误）。"
+            ],
+            "Dependent variable: {dep}; {n} observations. The statistic is z (asymptotic).": [
+                "因变量：{dep}；{n} 个观测值。统计量为 z（渐近）。"
+            ],
+            "Distance band with automatic threshold {thr} (the smallest value that leaves no unit without a neighbour).": [
+                "距离带：自动阈值 {thr}（使每个个体都至少有一个邻居的最小值）。"
+            ],
+            "Distance band with threshold {thr}.": [
+                "距离带：阈值 {thr}。"
+            ],
+            "Exponential kernel.": [
+                "指数核。"
+            ],
+            "Fixed bandwidth: {bw} (coordinate units).": [
+                "固定带宽：{bw}（坐标单位）。"
+            ],
+            "Fixed bandwidth: {bw} km.": [
+                "固定带宽：{bw} km。"
+            ],
+            "Fixed effects: {fe} (groups)": [
+                "固定效应：{fe}（组数）"
+            ],
+            "Fixed effects: {list}.": [
+                "固定效应：{list}。"
+            ],
+            "Gaussian kernel.": [
+                "高斯核。"
+            ],
+            "Inverse distance weights with exponent {power} and cutoff {cutoff}.": [
+                "反距离权重：指数 {power}，截断距离 {cutoff}。"
+            ],
+            "Inverse distance weights with exponent {power} and no cutoff.": [
+                "反距离权重：指数 {power}，不设截断距离。"
+            ],
+            "Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.": [
+                "最大似然估计（Elhorst, 2014）；空间滞后项在组内变换之前计算。"
+            ],
+            "Maximum likelihood; the log-determinant is computed by a sparse LU grid with a spline.": [
+                "最大似然估计；对数行列式由稀疏 LU 分解网格加样条插值计算。"
+            ],
+            "Maximum likelihood; the log-determinant is computed from eigenvalues.": [
+                "最大似然估计；对数行列式由特征值计算。"
+            ],
+            "Neighbour list from the file ({read} links read, {used} with both units in the data).": [
+                "来自文件的邻接列表（读取 {read} 条链接，两端个体都在数据中的有 {used} 条）。"
+            ],
+            "Neighbours are computed from the coordinates.": [
+                "邻居关系由坐标计算。"
+            ],
+            "Neighbours are computed from the polygon centroids.": [
+                "邻居关系由多边形质心计算。"
+            ],
+            "Neighbours of order {order}.": [
+                "{order} 阶邻居。"
+            ],
+            "Neighbours up to order {order} (cumulative).": [
+                "{order} 阶以内的邻居（累积）。"
+            ],
+            "No fixed effects (a constant is included).": [
+                "不含固定效应（包含常数项）。"
+            ],
+            "Pooled model with a constant.": [
+                "含常数项的混合模型。"
+            ],
+            "Queen contiguity from the boundary file.": [
+                "由边界文件得到的 Queen 邻接。"
+            ],
+            "Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than {max} km. A treated unit has no ring.": [
+                "环带效应将该期最近的处理个体位于环带内的未处理个体，与距离超过 {max} km 的未处理个体进行比较。处理个体不属于任何环带。"
+            ],
+            "Ring effects compare untreated units whose nearest treated unit is within the ring, in that period, with untreated units farther than {max}. A treated unit has no ring.": [
+                "环带效应将该期最近的处理个体位于环带内的未处理个体，与距离超过 {max} 的未处理个体进行比较。处理个体不属于任何环带。"
+            ],
+            "Ring {from}-{to}": [
+                "环带 {from}-{to}"
+            ],
+            "Ring {from}-{to} km": [
+                "环带 {from}-{to} km"
+            ],
+            "Rook contiguity from the boundary file.": [
+                "由边界文件得到的 Rook 邻接。"
+            ],
+            "Select a dependent variable and at least one covariate, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin.": [
+                "请选择因变量和至少一个协变量，并在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+            ],
+            "Select a dependent variable and at least one covariate, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin.": [
+                "请选择因变量和至少一个协变量，并在<i>空间权重</i>中指定个体标识变量和权重文件。"
+            ],
+            "Select a dependent variable, covariates, the unit ID and the time period, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin.": [
+                "请选择因变量、协变量、个体标识和时期，并在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+            ],
+            "Select a dependent variable, covariates, the unit ID and the time period, and select the weights file under <i>Spatial Weights</i> to begin.": [
+                "请选择因变量、协变量、个体标识和时期，并在<i>空间权重</i>中指定权重文件。"
+            ],
+            "Select a variable, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin.": [
+                "请选择一个变量，并在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+            ],
+            "Select a variable, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin.": [
+                "请选择一个变量，并在<i>空间权重</i>中指定个体标识变量和权重文件。"
+            ],
+            "Select one or more variables, and select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin.": [
+                "请选择一个或多个变量，并在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+            ],
+            "Select one or more variables, and select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin.": [
+                "请选择一个或多个变量，并在<i>空间权重</i>中指定个体标识变量和权重文件。"
+            ],
+            "Select the two coordinate variables (X / longitude and Y / latitude) under <i>Spatial Weights</i> to begin.": [
+                "请在<i>空间权重</i>中指定两个坐标变量（X / 经度和 Y / 纬度）。"
+            ],
+            "Select the unit ID variable and the weights file under <i>Spatial Weights</i> to begin.": [
+                "请在<i>空间权重</i>中指定个体标识变量和权重文件。"
+            ],
+            "Select the weights file under <i>Spatial Weights</i> to begin.": [
+                "请在<i>空间权重</i>中指定权重文件。"
+            ],
+            "Standard errors are Conley spatial HAC (distance bandwidth {bw} km, serial lag {lag}).": [
+                "标准误为 Conley 空间 HAC（距离带宽 {bw} km，序列滞后 {lag}）。"
+            ],
+            "Standard errors are Conley spatial HAC (distance bandwidth {bw}, serial lag {lag}).": [
+                "标准误为 Conley 空间 HAC（距离带宽 {bw}，序列滞后 {lag}）。"
+            ],
+            "Standard errors are clustered by destination.": [
+                "标准误按目的地聚类。"
+            ],
+            "Standard errors are clustered by origin-destination pair.": [
+                "标准误按起点-终点对聚类。"
+            ],
+            "Standard errors are clustered by origin.": [
+                "标准误按起点聚类。"
+            ],
+            "Standard errors are clustered by unit ({g} clusters).": [
+                "标准误按个体聚类（{g} 个聚类）。"
+            ],
+            "Standard errors are from the Hessian of the full log-likelihood.": [
+                "标准误由完整对数似然的 Hessian 矩阵计算。"
+            ],
+            "Standard errors are heteroskedasticity-robust.": [
+                "标准误为异方差稳健标准误。"
+            ],
+            "Standard errors are two-way clustered by origin and destination.": [
+                "标准误按起点和终点双向聚类。"
+            ],
+            "The bandwidth was selected by AICc.": [
+                "带宽由 AICc 选择。"
+            ],
+            "The bandwidth was selected by cross-validation.": [
+                "带宽由交叉验证选择。"
+            ],
+            "The bandwidth was set manually.": [
+                "带宽为手动设定。"
+            ],
+            "The links are not symmetric.": [
+                "链接不对称。"
+            ],
+            "The links are symmetric.": [
+                "链接是对称的。"
+            ],
+            "The weights are globally standardised.": [
+                "权重为全局标准化。"
+            ],
+            "The weights are row-standardised.": [
+                "权重已行标准化。"
+            ],
+            "The weights are used as built (binary or distance-based).": [
+                "权重保持构造时的取值（二元或基于距离）。"
+            ],
+            "Time fixed effects.": [
+                "时间固定效应。"
+            ],
+            "Tricube kernel.": [
+                "三立方核。"
+            ],
+            "Unit and time fixed effects.": [
+                "个体和时间固定效应。"
+            ],
+            "Unit fixed effects.": [
+                "个体固定效应。"
+            ],
+            "Unit-periods in {ring}": [
+                "位于{ring}的个体-时期数"
+            ],
+            "W × Treatment": [
+                "W × 处理"
+            ],
+            "With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%).": [
+                "个体超过 1500 个时，直接效应使用随机迹近似（误差低于 1%）。"
+            ],
+            "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021). Spillovers also contaminate the control group when the rings are too small.": [
+                "当处理分批实施或效应随时间变化时，双向固定效应可能有偏（Goodman-Bacon, 2021）。环带过小时，溢出效应还会污染对照组。"
+            ],
+            "destination": [
+                "终点"
+            ],
+            "origin": [
+                "起点"
+            ],
+            "period": [
+                "时期"
+            ],
+            "{k} nearest neighbours.": [
+                "{k} 个最近邻。"
+            ],
+            "{n} observations were dropped because their fixed-effect group has only zero flows.": [
+                "由于所在固定效应组的流量全为零，删除了 {n} 个观测值。"
+            ],
+            "{n} observations, {units} units, {periods} periods.": [
+                "{n} 个观测值，{units} 个个体，{periods} 个时期。"
+            ],
+            "{n} observations.": [
+                "{n} 个观测值。"
+            ],
+            "{n} observations; {used} used.": [
+                "{n} 个观测值；使用 {used} 个。"
+            ],
+            "{n} units with {mean} neighbours on average.": [
+                "{n} 个个体，平均邻居数 {mean}。"
+            ],
+            "{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Benjamini-Hochberg false discovery rate.": [
+                "{stat}：{n} 次置换（以各个体自身取值为条件），显著性水平 {alpha}，Benjamini-Hochberg 错误发现率校正。"
+            ],
+            "{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Bonferroni adjustment.": [
+                "{stat}：{n} 次置换（以各个体自身取值为条件），显著性水平 {alpha}，Bonferroni 校正。"
+            ],
+            "{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, no multiple-testing adjustment.": [
+                "{stat}：{n} 次置换（以各个体自身取值为条件），显著性水平 {alpha}，未做多重检验校正。"
+            ],
+            "{units} unit(s) not observed in every period and {rows} row(s) with missing values were dropped.": [
+                "删除了 {units} 个未在所有时期都有观测的个体和 {rows} 个含缺失值的行。"
+            ],
+            "{var} (standardised)": [
+                "{var}（标准化）"
+            ],
+            "{var}: coefficient": [
+                "{var}：系数"
+            ],
+            "{var}: t value": [
+                "{var}：t 值"
             ]
         }
     }
