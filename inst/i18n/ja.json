@@ -1097,9 +1097,6 @@
             "A covariate has no variation.": [
                 "変動のない共変量があります。"
             ],
-            "Many units share the same location; geographically weighted regression needs distinct locations.": [
-                "同じ位置にある個体が多数あります。地理的加重回帰には、位置が異なる必要があります。"
-            ],
             "Enter a positive bandwidth.": [
                 "バンド幅には正の値を入力してください。"
             ],
@@ -1675,6 +1672,51 @@
             ],
             "{n} row(s) have missing values in {vars}. The analysis stops, because dropping rows would change which units are neighbours (the weights are built from the rows that are used). Fill in the missing values, exclude those rows with a filter if leaving them out is intended, or set Missing values to Drop the rows.": [
                 "{n}行に欠測があります（変数：{vars}）。行を除くと、どの個体が隣接個体になるかが変わるため（重みは使われる行から作ります）、分析を止めます。欠測を埋めるか、それらの行を除くことが意図どおりならフィルターで除外するか、「欠測値」を「行を除く」に設定してください。"
+            ],
+            "Neighbours of order {order} are built from symmetric links: two units are first-order neighbours if either names the other.": [
+                "次数{order}の隣接は、対称なリンクから作ります。どちらか一方が他方を隣接個体に挙げていれば、2つの個体は1次の隣接個体です。"
+            ],
+            "The coordinate variables ({x}, {y}) are named like longitude and latitude, but the option 'Coordinates are longitude / latitude' is off, so the distances treat degrees as planar units and are distorted. Tick the option if they are degrees.": [
+                "座標変数（{x}、{y}）は経度と緯度のような名前ですが、「座標は経度/緯度」のオプションがオフのため、距離は度を平面の単位として扱い、ゆがみます。度であれば、このオプションにチェックを入れてください。"
+            ],
+            "The coordinate variables seem to be swapped: X / longitude is '{x}' and Y / latitude is '{y}'.": [
+                "座標変数が入れ替わっているようです。X / 経度が「{x}」、Y / 緯度が「{y}」になっています。"
+            ],
+            "The first-order links here were not symmetric, so this adds links.": [
+                "ここでは1次のリンクが対称でなかったため、リンクが増えます。"
+            ],
+            "The order of neighbours ({order}) is ignored for inverse distance weights from coordinates.": [
+                "座標による逆距離の重みでは、隣接の次数（{order}）は無視されます。"
+            ],
+            "The two variables may be swapped: X / longitude takes the longitude and Y / latitude the latitude.": [
+                "2つの変数が入れ替わっている可能性があります。X / 経度には経度を、Y / 緯度には緯度を指定します。"
+            ],
+            "{dup} of the {n} units share a location with an earlier unit (more than 20%); geographically weighted regression needs mostly distinct locations.": [
+                "{dup}個の個体が、前にある個体と同じ位置にあります（全{n}個体の20%超）。地理的加重回帰には、大部分の位置が異なる必要があります。"
+            ],
+            "{k}nd": [
+                "{k}番目"
+            ],
+            "{k}rd": [
+                "{k}番目"
+            ],
+            "{k}st": [
+                "{k}番目"
+            ],
+            "{k}th": [
+                "{k}番目"
+            ],
+            "{n} unit(s) have neighbours whose weights sum to zero or less (negative weights in the file), so row-standardisation cannot apply to them and they are treated as units without neighbours.": [
+                "隣接個体の重みの合計がゼロ以下になる個体が{n}個あります（ファイルに負の重みがあります）。これらには行基準化を適用できないため、隣接個体のない個体として扱います。"
+            ],
+            "{n} unit(s) have ties at the distance of their {kth} nearest neighbour, so which of the tied units become neighbours depends on the order of the rows in the data.": [
+                "{n}個の個体で、{kth}の近傍までの距離に同順位があります。そのため、同順位の個体のどれが隣接個体になるかは、データの行の順序によって変わります。"
+            ],
+            "{n} unit(s) share their location with another unit (for example several properties in one building) and are each other's nearest neighbours at distance zero.": [
+                "{n}個の個体が、ほかの個体と同じ位置にあります（たとえば1つの建物にある複数の物件）。それらは距離ゼロで互いの最近傍になります。"
+            ],
+            "{n} units share their location with another unit; they get the same weights in every local regression. Above 20% of the units the analysis is refused.": [
+                "{n}個の個体が、ほかの個体と同じ位置にあります。これらはどの局所回帰でも同じ重みを受けます。個体の20%を超えると、分析は行いません。"
             ]
         }
     }

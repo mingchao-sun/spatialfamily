@@ -43,9 +43,10 @@ gwrClass <- R6::R6Class(
             xy <- cbind(sp_num(df[[o$xVar]]), sp_num(df[[o$yVar]]))
             if (o$wLonLat && (any(abs(xy[, 1]) > 180) || any(abs(xy[, 2]) > 90)))
                 jmvcore::reject(xl("The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates."), code = "")
+            ndup <- 0L
             if (anyDuplicated(xy)) {
-                dup <- sum(duplicated(xy))
-                if (dup > 0.2 * n) jmvcore::reject(xl("Many units share the same location; geographically weighted regression needs distinct locations."), code = "")
+                dup <- sum(duplicated(xy)); ndup <- sum(duplicated(xy) | duplicated(xy, fromLast = TRUE))
+                if (dup > 0.2 * n) jmvcore::reject(jmvcore::format(xl("{dup} of the {n} units share a location with an earlier unit (more than 20%); geographically weighted regression needs mostly distinct locations."), dup = dup, n = n), code = "")
             }
             adaptive <- identical(o$bwType, "adaptive")
             bw <- if (identical(o$bwMethod, "manual")) o$bw else NULL
@@ -54,6 +55,8 @@ gwrClass <- R6::R6Class(
             fit <- sp_guard(sp_gwr(y, X, xy, o$wLonLat, o$kernel, adaptive, bw, if (identical(o$bwMethod, "cv")) "cv" else "aicc", tick))
 
             sp_notice_dropped(self, n_drop, weights = TRUE)
+            sp_coord_notices(self, df, list(wSource = "coords", xVar = o$xVar, yVar = o$yVar, wLonLat = o$wLonLat))
+            if (ndup > 0) sp_notice(self, ".dupgwr", jmvcore::format(xl("{n} units share their location with another unit; they get the same weights in every local regression. Above 20% of the units the analysis is refused."), n = ndup), "warning")
             size <- jmvcore::format(xl("{n} observations."), n = n)
             kern <- switch(o$kernel, bisquare = xl("Bi-square kernel."), gaussian = xl("Gaussian kernel."), exponential = xl("Exponential kernel."),
                            tricube = xl("Tricube kernel."), boxcar = xl("Box-car kernel."))

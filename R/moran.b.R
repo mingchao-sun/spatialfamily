@@ -27,6 +27,7 @@ moranClass <- R6::R6Class(
             sp <- sp_guard(sp_sample(self$data, o$vars, o))
             wt <- sp_guard(sp_weights(sp$df, o))
             sp_weights_notices(self, wt, sp$n_drop)
+            sp_coord_notices(self, sp$df, o)
             S <- sp_S(wt$W)
             set.seed(o$seed)
             tb <- res$global

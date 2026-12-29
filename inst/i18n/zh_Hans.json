@@ -1097,9 +1097,6 @@
             "A covariate has no variation.": [
                 "有协变量没有变化。"
             ],
-            "Many units share the same location; geographically weighted regression needs distinct locations.": [
-                "许多个体位于同一位置；地理加权回归要求位置各不相同。"
-            ],
             "Enter a positive bandwidth.": [
                 "请输入正的带宽。"
             ],
@@ -1675,6 +1672,51 @@
             ],
             "{n} row(s) have missing values in {vars}. The analysis stops, because dropping rows would change which units are neighbours (the weights are built from the rows that are used). Fill in the missing values, exclude those rows with a filter if leaving them out is intended, or set Missing values to Drop the rows.": [
                 "有 {n} 行在 {vars} 中有缺失值。由于剔除行会改变哪些个体互为邻居（权重由所用的行构建），分析已停止。请填补缺失值；如果确实要排除这些行，请用筛选将其排除；或者把“缺失值”设为“剔除行”。"
+            ],
+            "Neighbours of order {order} are built from symmetric links: two units are first-order neighbours if either names the other.": [
+                "{order} 阶邻居由对称连接构建：只要两个个体中任一方把另一方列为邻居，二者就是一阶邻居。"
+            ],
+            "The coordinate variables ({x}, {y}) are named like longitude and latitude, but the option 'Coordinates are longitude / latitude' is off, so the distances treat degrees as planar units and are distorted. Tick the option if they are degrees.": [
+                "坐标变量（{x}、{y}）的名称像经度和纬度，但“坐标为经度 / 纬度”选项未勾选，因此距离把度当作平面单位，会产生失真。如果它们是度，请勾选该选项。"
+            ],
+            "The coordinate variables seem to be swapped: X / longitude is '{x}' and Y / latitude is '{y}'.": [
+                "坐标变量似乎放反了：X / 经度为“{x}”，Y / 纬度为“{y}”。"
+            ],
+            "The first-order links here were not symmetric, so this adds links.": [
+                "这里的一阶连接并不对称，因此会增加连接。"
+            ],
+            "The order of neighbours ({order}) is ignored for inverse distance weights from coordinates.": [
+                "对由坐标得到的反距离权重，邻接阶数（{order}）不起作用。"
+            ],
+            "The two variables may be swapped: X / longitude takes the longitude and Y / latitude the latitude.": [
+                "两个变量可能放反了：X / 经度应放经度，Y / 纬度应放纬度。"
+            ],
+            "{dup} of the {n} units share a location with an earlier unit (more than 20%); geographically weighted regression needs mostly distinct locations.": [
+                "有 {dup} 个个体与前面的某个个体位置相同（共 {n} 个个体，超过 20%）；地理加权回归要求大部分位置各不相同。"
+            ],
+            "{k}nd": [
+                "第 {k} 个"
+            ],
+            "{k}rd": [
+                "第 {k} 个"
+            ],
+            "{k}st": [
+                "第 {k} 个"
+            ],
+            "{k}th": [
+                "第 {k} 个"
+            ],
+            "{n} unit(s) have neighbours whose weights sum to zero or less (negative weights in the file), so row-standardisation cannot apply to them and they are treated as units without neighbours.": [
+                "有 {n} 个个体的邻居权重之和小于或等于零（文件中有负权重），因此无法对它们做行标准化，它们被视为没有邻居的个体。"
+            ],
+            "{n} unit(s) have ties at the distance of their {kth} nearest neighbour, so which of the tied units become neighbours depends on the order of the rows in the data.": [
+                "有 {n} 个个体在其{kth}近邻的距离上出现并列，因此并列的个体中哪些成为邻居取决于数据中行的顺序。"
+            ],
+            "{n} unit(s) share their location with another unit (for example several properties in one building) and are each other's nearest neighbours at distance zero.": [
+                "有 {n} 个个体与另一个个体位置相同（例如同一栋楼中的几处房产），它们在距离为零处互为最近邻。"
+            ],
+            "{n} units share their location with another unit; they get the same weights in every local regression. Above 20% of the units the analysis is refused.": [
+                "有 {n} 个个体与另一个个体位置相同；它们在每个局部回归中得到相同的权重。若超过个体的 20%，将拒绝进行分析。"
             ]
         }
     }

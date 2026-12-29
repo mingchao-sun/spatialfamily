@@ -79,8 +79,52 @@ sp_weights_notices <- function(self, wt, n_drop = 0) {
     sp_notice(self, ".weights", paste(wt$w$desc, style, jmvcore::format(xl("{n} units with {mean} neighbours on average."), n = sm$n, mean = sprintf("%.1f", sm$mean))))
     if (sm$islands > 0)
         sp_notice(self, ".islands", sprintf(xl("%d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."), sm$islands), "warning")
+    sp_weights_warnings(self, wt$w)
+    if (identical(wt$s$style, "W")) {          # rows whose weights sum to zero or less cannot be row-standardised
+        bad <- sum(sm$nnb > 0 & as.numeric(Matrix::rowSums(wt$w$B)) <= 0)
+        if (bad > 0) sp_notice(self, ".rowsum", jmvcore::format(xl("{n} unit(s) have neighbours whose weights sum to zero or less (negative weights in the file), so row-standardisation cannot apply to them and they are treated as units without neighbours."), n = bad), "warning")
+    }
     sp_notice_dropped(self, n_drop, weights = TRUE)
     invisible(sm)
+}
+
+# Notices about how the weights were built: ties at the k-th nearest neighbour and shared locations, higher orders (built
+# from symmetric links), and the order ignored for inverse distance from coordinates.
+sp_weights_warnings <- function(self, w) {
+    if (isTRUE(w$ties > 0) || isTRUE(w$dups > 0))
+        sp_notice(self, ".ties", paste(c(
+            if (isTRUE(w$ties > 0)) jmvcore::format(xl("{n} unit(s) have ties at the distance of their {kth} nearest neighbour, so which of the tied units become neighbours depends on the order of the rows in the data."), n = w$ties, kth = sp_ordinal(w$k)),
+            if (isTRUE(w$dups > 0)) jmvcore::format(xl("{n} unit(s) share their location with another unit (for example several properties in one building) and are each other's nearest neighbours at distance zero."), n = w$dups)), collapse = " "), "warning")
+    if (isTRUE(w$order_applied))
+        sp_notice(self, ".order", paste(c(jmvcore::format(xl("Neighbours of order {order} are built from symmetric links: two units are first-order neighbours if either names the other."), order = as.integer(w$order)),
+                                          if (isTRUE(w$asym_first)) xl("The first-order links here were not symmetric, so this adds links.")), collapse = " "))
+    if (isTRUE(w$order_ignored))
+        sp_notice(self, ".orderidw", jmvcore::format(xl("The order of neighbours ({order}) is ignored for inverse distance weights from coordinates."), order = as.integer(w$order)), "warning")
+}
+
+# 1st, 2nd, 3rd, 4th, ..., 11th, 12th, 13th, 21st, ... (each form translatable, for example 5th = 5番目, 第 5 个)
+sp_ordinal <- function(k) {
+    k <- as.integer(k)
+    f <- if (k %% 100 %in% 11:13) xl("{k}th") else switch(as.character(k %% 10), "1" = xl("{k}st"), "2" = xl("{k}nd"), "3" = xl("{k}rd"), xl("{k}th"))
+    jmvcore::format(f, k = k)
+}
+
+# Notices about coordinates that look like degrees (longitude / latitude option off) or swapped (option on), from their
+# names: lat, lon, lng, long, latitude or longitude (also in camelCase, xLon). Ranges alone are not used, because ordinary
+# projected coordinates (Columbus's X and Y, for example) fall within the ranges of degrees too.
+sp_coord_notices <- function(self, df, o) {
+    if (!identical(o$wSource, "coords") && !is.null(o$wSource)) return(invisible(NULL))
+    if (is.null(o$xVar) || is.null(o$yVar)) return(invisible(NULL))
+    tok <- function(v) tolower(strsplit(gsub("([a-z])([A-Z])", "\\1 \\2", v), "[^A-Za-z]+")[[1]])
+    isLat <- function(v) any(tok(v) %in% c("lat", "latitude"))
+    isLon <- function(v) any(tok(v) %in% c("lon", "lng", "long", "longitude"))
+    if (!isTRUE(o$wLonLat)) {
+        if (isLat(o$xVar) || isLon(o$xVar) || isLat(o$yVar) || isLon(o$yVar))
+            sp_notice(self, ".degnames", jmvcore::format(xl("The coordinate variables ({x}, {y}) are named like longitude and latitude, but the option 'Coordinates are longitude / latitude' is off, so the distances treat degrees as planar units and are distorted. Tick the option if they are degrees."), x = o$xVar, y = o$yVar), "warning")
+    } else if (isLat(o$xVar) || isLon(o$yVar)) {
+        sp_notice(self, ".swapped", jmvcore::format(xl("The coordinate variables seem to be swapped: X / longitude is '{x}' and Y / latitude is '{y}'."), x = o$xVar, y = o$yVar), "warning")
+    }
+    invisible(NULL)
 }
 
 # weights = TRUE (the analyses that build weights or kernels from the rows used) adds that dropping units changes which

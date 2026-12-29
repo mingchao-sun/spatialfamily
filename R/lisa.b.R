@@ -46,6 +46,7 @@ lisaClass <- R6::R6Class(
             cls <- factor(cls, levels = levs)
 
             sp_weights_notices(self, wt, sp$n_drop)
+            sp_coord_notices(self, sp$df, o)
             statname <- switch(o$stat, localmoran = xl("Local Moran's I"), gistar = xl("Getis-Ord Gi*"), gi = xl("Getis-Ord Gi"))
             method <- switch(o$adjust,
                 none = xl("{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, no multiple-testing adjustment."),

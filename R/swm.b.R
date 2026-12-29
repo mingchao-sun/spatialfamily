@@ -27,6 +27,7 @@ swmClass <- R6::R6Class(
             sp <- sp_guard(sp_sample(self$data, character(0), o))
             wt <- sp_guard(sp_weights(sp$df, o))
             sm <- sp_weights_notices(self, wt, sp$n_drop)
+            sp_coord_notices(self, sp$df, o)
 
             tb <- res$summary
             cnt <- function(k, v) tb$setRow(rowKey = k, values = list(count = as.integer(v)))

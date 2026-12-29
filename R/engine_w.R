@@ -28,12 +28,16 @@ sp_links_coords <- function(xy, method, k = 5, dband = 0, power = 1, cutoff = 0,
     n <- nrow(xy)
     if (n < 3) stop(xl("At least 3 units are needed to build spatial weights."), call. = FALSE)
     ii <- vector("list", n); jj <- vector("list", n); xx <- vector("list", n)
-    desc <- ""
+    desc <- ""; ties <- 0L; dups <- 0L
     if (method == "knn") {
         if (k < 1 || k >= n) stop(sprintf(xl("The number of nearest neighbours must be between 1 and %d."), n - 1), call. = FALSE)
         for (i in seq_len(n)) {
             d <- sp_dist_from(xy, i, lonlat); d[i] <- Inf
-            nb <- order(d)[seq_len(k)]
+            o <- order(d); nb <- o[seq_len(k)]
+            # a tie at the k-th distance (the choice among the tied units follows the row order), and a location shared
+            # with another unit
+            if (k < n - 1 && d[o[k + 1]] - d[o[k]] <= 1e-12 * max(d[o[k]], 1e-300)) ties <- ties + 1L
+            if (d[o[1]] == 0) dups <- dups + 1L
             ii[[i]] <- rep.int(i, k); jj[[i]] <- nb; xx[[i]] <- rep.int(1, k)
         }
         desc <- jmvcore::format(xl("{k} nearest neighbours."), k = k)
@@ -49,6 +53,7 @@ sp_links_coords <- function(xy, method, k = 5, dband = 0, power = 1, cutoff = 0,
         for (i in seq_len(n)) {
             d <- sp_dist_from(xy, i, lonlat); d[i] <- Inf
             nb <- which(d <= thr)
+            if (any(d == 0)) dups <- dups + 1L                     # a location shared with another unit
             ii[[i]] <- rep.int(i, length(nb)); jj[[i]] <- nb; xx[[i]] <- rep.int(1, length(nb))
         }
     } else if (method == "idw") {
@@ -66,7 +71,7 @@ sp_links_coords <- function(xy, method, k = 5, dband = 0, power = 1, cutoff = 0,
         else jmvcore::format(xl("Inverse distance weights with exponent {power} and no cutoff."), power = formatC(power, format = "g"))
     } else stop(xl("Unknown weights method for coordinates."), call. = FALSE)
     B <- Matrix::sparseMatrix(i = unlist(ii), j = unlist(jj), x = unlist(xx), dims = c(n, n))
-    list(B = B, desc = desc)
+    list(B = B, desc = desc, ties = ties, dups = dups)
 }
 
 # ------------------------------------------------------------ graph helpers ----
@@ -348,16 +353,17 @@ sp_contig <- function(units, type = "queen") {
 sp_build_weights <- function(df, s) {
     n <- nrow(df)
     src <- s$source
-    desc <- ""; xy <- NULL; geom <- NULL; lonlat <- isTRUE(s$lonlat); ids <- as.character(seq_len(n))
+    desc <- ""; xy <- NULL; geom <- NULL; lonlat <- isTRUE(s$lonlat); ids <- as.character(seq_len(n)); ties <- 0L; dups <- 0L
     if (src == "coords") {
         if (is.null(s$xvar) || is.null(s$yvar)) stop(xl("Select the two coordinate variables (x / longitude and y / latitude)."), call. = FALSE)
         xy <- cbind(sp_num(df[[s$xvar]]), sp_num(df[[s$yvar]]))
         if (!is.null(s$idvar)) ids <- as.character(df[[s$idvar]])
         if (!s$method %in% c("knn", "dist", "idw")) stop(xl("With coordinates choose nearest neighbours, distance band or inverse distance."), call. = FALSE)
         if (lonlat && (any(abs(xy[, 1]) > 180) || any(abs(xy[, 2]) > 90)))
-            stop(xl("The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates."), call. = FALSE)
+            stop(paste(c(xl("The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates."),
+                         if (all(abs(xy[, 1]) <= 90) && all(abs(xy[, 2]) <= 180)) xl("The two variables may be swapped: X / longitude takes the longitude and Y / latitude the latitude.")), collapse = " "), call. = FALSE)
         L <- sp_links_coords(xy, s$method, s$k, s$dband, s$power, s$cutoff, lonlat)
-        B <- L$B; desc <- paste(xl("Neighbours are computed from the coordinates."), L$desc)
+        B <- L$B; desc <- paste(xl("Neighbours are computed from the coordinates."), L$desc); ties <- L$ties; dups <- L$dups
     } else {
         if (length(sp_norm_files(s$file)) == 0) stop(xl("Choose the file with the spatial weights."), call. = FALSE)
         fp <- sp_pick_files(s$file, if (src == "boundary") "boundary" else "adjacency")
@@ -383,7 +389,7 @@ sp_build_weights <- function(df, s) {
                 B <- sp_contig(units, s$method); desc <- if (identical(s$method, "rook")) xl("Rook contiguity from the boundary file.") else xl("Queen contiguity from the boundary file.")
             } else {
                 L <- sp_links_coords(cent, s$method, s$k, s$dband, s$power, s$cutoff, lonlat)
-                B <- L$B; desc <- paste(xl("Neighbours are computed from the polygon centroids."), L$desc)
+                B <- L$B; desc <- paste(xl("Neighbours are computed from the polygon centroids."), L$desc); ties <- L$ties; dups <- L$dups
             }
             xy <- cent; geom <- units
         } else if (src == "adjacency") {
@@ -397,12 +403,15 @@ sp_build_weights <- function(df, s) {
     }
     B <- as(B, "CsparseMatrix"); Matrix::diag(B) <- 0; B <- Matrix::drop0(B)
     if (isTRUE(s$symm)) B <- sp_symmetrize(B)
+    order_applied <- FALSE; order_ignored <- FALSE; asym_first <- FALSE
     if (s$order > 1 && (src != "coords" || s$method %in% c("knn", "dist"))) {
-        B <- sp_order(B, s$order, isTRUE(s$cumul))
+        asym_first <- !isTRUE(all((B != 0) == (Matrix::t(B) != 0)))
+        B <- sp_order(B, s$order, isTRUE(s$cumul)); order_applied <- TRUE
         desc <- paste(desc, jmvcore::format(if (isTRUE(s$cumul)) xl("Neighbours up to order {order} (cumulative).") else xl("Neighbours of order {order}."), order = s$order))
-    }
+    } else if (s$order > 1) order_ignored <- TRUE
     if (length(B@x) == 0) stop(xl("The weights have no links at all; check the settings (for example a larger distance band)."), call. = FALSE)
-    list(B = B, ids = ids, xy = xy, geom = geom, lonlat = lonlat, desc = desc)
+    list(B = B, ids = ids, xy = xy, geom = geom, lonlat = lonlat, desc = desc, ties = ties, dups = dups, k = s$k,
+         order = s$order, order_applied = order_applied, order_ignored = order_ignored, asym_first = asym_first)
 }
 
 # Weights as used by the statistics for the chosen style.

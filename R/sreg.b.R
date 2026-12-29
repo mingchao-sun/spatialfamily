@@ -78,6 +78,7 @@ sregClass <- R6::R6Class(
             if (qr(X)$rank < ncol(X)) jmvcore::reject(xl("The covariates are collinear; remove a redundant variable."), code = "")
             W <- wt$W
             sm <- sp_weights_notices(self, wt, sp$n_drop)
+            sp_coord_notices(self, df, o)
             if (sm$islands > 0 && model %in% c("sar", "sdm", "sac", "sem", "sdem"))
                 sp_notice(self, ".islandsmodel", xl("Units without neighbours are in the sample; the spatial terms are not identified for them."), "warning")
 
