@@ -154,6 +154,16 @@ options:
 
 
 
+    - name: missing
+      title: Missing values
+      type: List
+      options:
+          - name: drop
+            title: Drop the rows
+          - name: stop
+            title: Stop the analysis
+      default: drop
+
     - name: inference
       title: Inference
       type: List

@@ -12,6 +12,7 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             yVar = NULL,
             idVar = NULL,
             wLonLat = FALSE,
+            missing = "drop",
             kernel = "bisquare",
             bwType = "adaptive",
             bwMethod = "aicc",
@@ -65,6 +66,13 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "wLonLat",
                 wLonLat,
                 default=FALSE)
+            private$..missing <- jmvcore::OptionList$new(
+                "missing",
+                missing,
+                options=list(
+                    "drop",
+                    "stop"),
+                default="drop")
             private$..kernel <- jmvcore::OptionList$new(
                 "kernel",
                 kernel,
@@ -114,6 +122,10 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "saveR2")
             private$..saveResid <- jmvcore::OptionOutput$new(
                 "saveResid")
+            private$..saveCoef <- jmvcore::OptionOutput$new(
+                "saveCoef")
+            private$..saveT <- jmvcore::OptionOutput$new(
+                "saveT")
 
             self$.addOption(private$..dep)
             self$.addOption(private$..covs)
@@ -121,6 +133,7 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..yVar)
             self$.addOption(private$..idVar)
             self$.addOption(private$..wLonLat)
+            self$.addOption(private$..missing)
             self$.addOption(private$..kernel)
             self$.addOption(private$..bwType)
             self$.addOption(private$..bwMethod)
@@ -130,6 +143,8 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..mapStat)
             self$.addOption(private$..saveR2)
             self$.addOption(private$..saveResid)
+            self$.addOption(private$..saveCoef)
+            self$.addOption(private$..saveT)
         }),
     active = list(
         dep = function() private$..dep$value,
@@ -138,6 +153,7 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         yVar = function() private$..yVar$value,
         idVar = function() private$..idVar$value,
         wLonLat = function() private$..wLonLat$value,
+        missing = function() private$..missing$value,
         kernel = function() private$..kernel$value,
         bwType = function() private$..bwType$value,
         bwMethod = function() private$..bwMethod$value,
@@ -146,7 +162,9 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         maps = function() private$..maps$value,
         mapStat = function() private$..mapStat$value,
         saveR2 = function() private$..saveR2$value,
-        saveResid = function() private$..saveResid$value),
+        saveResid = function() private$..saveResid$value,
+        saveCoef = function() private$..saveCoef$value,
+        saveT = function() private$..saveT$value),
     private = list(
         ..dep = NA,
         ..covs = NA,
@@ -154,6 +172,7 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..yVar = NA,
         ..idVar = NA,
         ..wLonLat = NA,
+        ..missing = NA,
         ..kernel = NA,
         ..bwType = NA,
         ..bwMethod = NA,
@@ -162,7 +181,9 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..maps = NA,
         ..mapStat = NA,
         ..saveR2 = NA,
-        ..saveResid = NA)
+        ..saveResid = NA,
+        ..saveCoef = NA,
+        ..saveT = NA)
 )
 
 gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -176,7 +197,9 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         mapPlots = function() private$.items[["mapPlots"]],
         mapInt = function() private$.items[["mapInt"]],
         saveR2 = function() private$.items[["saveR2"]],
-        saveResid = function() private$.items[["saveResid"]]),
+        saveResid = function() private$.items[["saveResid"]],
+        saveCoef = function() private$.items[["saveCoef"]],
+        saveT = function() private$.items[["saveT"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -204,7 +227,8 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "kernel",
                     "bwType",
                     "bwMethod",
-                    "bw"),
+                    "bw",
+                    "missing"),
                 columns=list(
                     list(
                         `name`="term", 
@@ -255,7 +279,8 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "kernel",
                     "bwType",
                     "bwMethod",
-                    "bw"),
+                    "bw",
+                    "missing"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -284,6 +309,7 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "bwType",
                     "bwMethod",
                     "bw",
+                    "missing",
                     "idVar",
                     "showLocal"),
                 columns=list(
@@ -329,6 +355,7 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "bwType",
                     "bwMethod",
                     "bw",
+                    "missing",
                     "maps",
                     "mapStat")))
             self$add(jmvcore::Image$new(
@@ -349,6 +376,7 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "bwType",
                     "bwMethod",
                     "bw",
+                    "missing",
                     "maps",
                     "mapStat")))
             self$add(jmvcore::Output$new(
@@ -367,7 +395,8 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "kernel",
                     "bwType",
                     "bwMethod",
-                    "bw")))
+                    "bw",
+                    "missing")))
             self$add(jmvcore::Output$new(
                 options=options,
                 name="saveResid",
@@ -384,7 +413,42 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "kernel",
                     "bwType",
                     "bwMethod",
-                    "bw")))}))
+                    "bw",
+                    "missing")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="saveCoef",
+                title="Local coefficients",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "dep",
+                    "covs",
+                    "xVar",
+                    "yVar",
+                    "wLonLat",
+                    "kernel",
+                    "bwType",
+                    "bwMethod",
+                    "bw",
+                    "missing")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="saveT",
+                title="Local t values",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "dep",
+                    "covs",
+                    "xVar",
+                    "yVar",
+                    "wLonLat",
+                    "kernel",
+                    "bwType",
+                    "bwMethod",
+                    "bw",
+                    "missing")))}))
 
 gwrBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "gwrBase",
@@ -417,6 +481,7 @@ gwrBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param yVar .
 #' @param idVar .
 #' @param wLonLat .
+#' @param missing .
 #' @param kernel .
 #' @param bwType .
 #' @param bwMethod .
@@ -434,6 +499,8 @@ gwrBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$mapInt} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$saveR2} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$saveResid} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$saveCoef} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$saveT} \tab \tab \tab \tab \tab an output \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
@@ -451,6 +518,7 @@ gwr <- function(
     yVar,
     idVar,
     wLonLat = FALSE,
+    missing = "drop",
     kernel = "bisquare",
     bwType = "adaptive",
     bwMethod = "aicc",
@@ -484,6 +552,7 @@ gwr <- function(
         yVar = yVar,
         idVar = idVar,
         wLonLat = wLonLat,
+        missing = missing,
         kernel = kernel,
         bwType = bwType,
         bwMethod = bwMethod,

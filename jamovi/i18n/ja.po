@@ -1636,10 +1636,6 @@ msgid "Covariate(s) without variation after removing the fixed effects: %s. Remo
 msgstr "固定効果を除いたあとに変動のない共変量：%s。取り除いてください（時間で変わらない共変量は、個体固定効果のもとでは推定できません）。"
 
 #: R/engine_reg.R
-msgid "With more than 1500 units the spatial regression needs row-standardised weights (style W)."
-msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です（形式W）。"
-
-#: R/engine_reg.R
 msgid "LM error"
 msgstr "LM検定（誤差）"
 
@@ -1723,10 +1719,6 @@ msgstr "shapefile（.shp とその .dbf ファイル）または GeoJSON ファ�
 #: R/engine_w.R
 msgid "Choose a neighbour list file (.csv, .txt, .gal or .gwt)."
 msgstr "隣接リストファイル（.csv、.txt、.gal、.gwt）を選んでください。"
-
-#: R/engine_w.R
-msgid "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file)."
-msgstr "境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。"
 
 #: R/engine_w.R
 msgid "The file '%s' needs to be selected again."
@@ -1902,10 +1894,6 @@ msgid "A covariate has no variation."
 msgstr "変動のない共変量があります。"
 
 #: R/gwr.b.R
-msgid "Many units share the same location; geographically weighted regression needs distinct locations."
-msgstr "同じ位置にある個体が多数あります。地理的加重回帰には、位置が異なる必要があります。"
-
-#: R/gwr.b.R
 msgid "Enter a positive bandwidth."
 msgstr "バンド幅には正の値を入力してください。"
 
@@ -2006,10 +1994,6 @@ msgid "Put at least one numeric covariate in the first covariate box to lag it."
 msgstr "ラグをとるには、最初の共変量のボックスに数値の共変量を1つ以上入れてください。"
 
 #: R/span.b.R
-msgid "With more than 1500 units the spatial regression needs row-standardised weights."
-msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です。"
-
-#: R/span.b.R
 msgid "The covariance matrix could not be computed; standard errors are missing."
 msgstr "共分散行列を計算できなかったため、標準誤差がありません。"
 
@@ -2041,21 +2025,6 @@ msgstr "直接効果"
 #: R/sreg.b.R
 msgid "Indirect"
 msgstr "間接効果"
-
-#: R/span.b.R
-#: R/sreg.b.R
-msgid "Point estimates only (no simulations)."
-msgstr "点推定値のみ（シミュレーションなし）。"
-
-#: R/span.b.R
-#: R/sreg.b.R
-msgid "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."
-msgstr "平均的な効果（LeSage and Pace, 2009）。標準誤差は、rhoと係数の%d回のシミュレーションによります。"
-
-#: R/span.b.R
-#: R/sreg.b.R
-msgid "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum."
-msgstr "直接効果 = 自身の係数、間接効果 = 共変量の空間ラグの係数、総合効果 = その和。"
 
 #: R/spdid.b.R
 msgid "Treated unit-periods"
@@ -2138,10 +2107,6 @@ msgid "Pseudo R-squared (squared correlation of y and fitted)"
 msgstr "擬似R2（yと当てはめ値の相関の2乗）"
 
 #: R/sreg.b.R
-msgid "Likelihood ratio test against OLS (chi-squared, %d df)"
-msgstr "OLSに対する尤度比検定（カイ2乗、%d df）"
-
-#: R/sreg.b.R
 msgid "The dependent variable has no variation."
 msgstr "従属変数に変動がありません。"
 
@@ -2154,24 +2119,12 @@ msgid "Units without neighbours are in the sample; the spatial terms are not ide
 msgstr "隣接個体のない個体が標本に含まれています。それらについては、空間の項が識別されません。"
 
 #: R/sreg.b.R
-msgid "With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised)."
-msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です（形式を「行基準化」にしてください）。"
-
-#: R/sreg.b.R
-msgid "The covariance matrix could not be computed (singular Hessian); standard errors are missing."
-msgstr "共分散行列を計算できなかった（ヘッセ行列が特異）ため、標準誤差がありません。"
-
-#: R/sreg.b.R
 msgid "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags)."
 msgstr "従属変数を共変量に回帰したOLS（空間ラグなし）の残差に対する検定。"
 
 #: R/sreg.b.R
 msgid "Direct, indirect and total effects are defined for models with a spatial lag (SAR, SDM, SAC) or spatially lagged covariates (SLX, SDEM)."
 msgstr "直接効果、間接効果、総合効果が定義されるのは、空間ラグを持つモデル（SAR、SDM、SAC）か、共変量の空間ラグを持つモデル（SLX、SDEM）です。"
-
-#: R/sreg.b.R
-msgid "Residuals y - fitted (for models with a spatial lag the fitted values include the spatial lag of y). The test treats the residuals as an observed variable."
-msgstr "残差 y − 当てはめ値（空間ラグを持つモデルでは、当てはめ値にyの空間ラグが含まれます）。この検定は、残差を観測された変数として扱います。"
 
 #: R/sreg.b.R
 msgid "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better."
@@ -2248,10 +2201,6 @@ msgstr "処置"
 #: R/gwr.b.R
 msgid "Adaptive bandwidth: {k} nearest neighbours."
 msgstr "適応型バンド幅：最近隣{k}個。"
-
-#: R/sreg.b.R
-msgid "Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients."
-msgstr "平均効果（LeSage and Pace, 2009）。標準誤差はrhoと係数の{n}回のシミュレーションによる。"
 
 #: R/span.b.R
 msgid "Balanced panel: {units} units x {periods} periods = {n} observations."
@@ -2336,10 +2285,6 @@ msgstr "逆距離重み：指数{power}、打ち切りなし。"
 #: R/span.b.R
 msgid "Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation."
 msgstr "最尤法（Elhorst, 2014）。空間ラグはwithin変換の前に計算されます。"
-
-#: R/sreg.b.R
-msgid "Maximum likelihood; the log-determinant is computed by a sparse LU grid with a spline."
-msgstr "最尤法。対数行列式は疎行列LU分解のグリッドとスプラインで計算します。"
 
 #: R/sreg.b.R
 msgid "Maximum likelihood; the log-determinant is computed from eigenvalues."
@@ -2465,10 +2410,6 @@ msgstr "標準誤差は出発地でクラスター化。"
 msgid "Standard errors are clustered by unit ({g} clusters)."
 msgstr "標準誤差は個体でクラスター化（{g}クラスター）。"
 
-#: R/sreg.b.R
-msgid "Standard errors are from the Hessian of the full log-likelihood."
-msgstr "標準誤差は完全対数尤度のヘッセ行列から計算します。"
-
 #: R/gravity.b.R
 msgid "Standard errors are heteroskedasticity-robust."
 msgstr "標準誤差は不均一分散に頑健。"
@@ -2532,10 +2473,6 @@ msgstr "{ring}の個体・期数"
 #: R/spdid.b.R
 msgid "W × Treatment"
 msgstr "W × 処置"
-
-#: R/sreg.b.R
-msgid "With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%)."
-msgstr "個体数が1500を超える場合、直接効果は確率的トレース近似を使います（誤差1%未満）。"
 
 #: R/spdid.b.R
 msgid "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021). Spillovers also contaminate the control group when the rings are too small."
@@ -2604,3 +2541,372 @@ msgstr "{var}：係数"
 #: R/gwr.b.R
 msgid "{var}: t value"
 msgstr "{var}：t値"
+
+#: R/sreg.b.R
+msgid ""
+"Standard errors are from the analytic observed information matrix of the "
+"full log-likelihood."
+msgstr "標準誤差は完全対数尤度の解析的な観測情報行列から計算します。"
+
+#: R/sreg.b.R
+msgid ""
+"The covariance matrix could not be computed (the information matrix is not "
+"positive definite, for example when an estimate is at the edge of its "
+"admissible range); standard errors are missing."
+msgstr "共分散行列を計算できなかった（情報行列が正定値でない。たとえば推定値が許容範囲の端にある場合）ため、標準誤差がありません。"
+
+#: R/sreg.b.R
+msgid ""
+"Maximum likelihood; the log-determinant is computed exactly by a sparse LU "
+"decomposition at every evaluation."
+msgstr "最尤法。対数行列式は、評価のたびに疎行列LU分解で厳密に計算します。"
+
+#: R/engine_reg.R
+msgid ""
+"The weights are dense ({pct}% of all pairs of units are neighbours, for "
+"example inverse distance without a cutoff). With more than 1500 units the "
+"spatial regression needs sparse weights: set a distance cutoff, or use "
+"nearest neighbours or a distance band."
+msgstr ""
+"重みが密です（個体のすべての組のうち{pct}%が隣接。たとえば打ち切りのない逆距離）。1500"
+"個体を超える場合、空間回帰には疎な重みが必要です。距離の打ち切りを設定するか、近傍か距離帯を使ってください。"
+
+#: R/engine_reg.R
+msgid "The weights have no links at all; check the settings."
+msgstr "重みにリンクがまったくありません。設定を確認してください。"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid ""
+"Direct = own coefficient, indirect = c times the coefficient of the "
+"spatially lagged covariate, with c = {c} (the mean row sum of W), total = "
+"their sum."
+msgstr "直接効果 = 自身の係数、間接効果 = c × 共変量の空間ラグの係数（c = {c}。Wの行和の平均）、総合効果 = その和。"
+
+#: R/sreg.b.R
+msgid ""
+"Average effects (LeSage and Pace, 2009). Standard errors and z by the delta "
+"method. Lower and upper limits: percentiles of {n} simulated effects (draws "
+"of rho and the coefficients from their estimated normal distribution); p: "
+"twice the smaller share of simulated effects on either side of zero. Near "
+"the cutoff z and p may disagree because the simulated effects can be skewed; "
+"the limits and p are the ones to use."
+msgstr ""
+"平均的な効果（LeSage and Pace, "
+"2009）。標準誤差とzはデルタ法によります。下限・上限：シミュレーションした{n}"
+"個の効果のパーセンタイル（rhoと係数を、推定された正規分布から抽出）。p：ゼロの両側にあるシミュレーション効果の割合のうち、小さいほうの2"
+"倍。シミュレーションした効果は歪むことがあるため、有意性の境目の近くではzとpが食い違うことがあります。その場合は下限・上限とpを使ってください。"
+
+#: R/sreg.b.R
+msgid ""
+"Average effects (LeSage and Pace, 2009). Standard errors, limits and "
+"p-values by the delta method (normal distribution, no simulations)."
+msgstr "平均的な効果（LeSage and Pace, 2009）。標準誤差、下限・上限、p値はデルタ法によります（正規分布、シミュレーションなし）。"
+
+#: R/sreg.b.R
+msgid ""
+"Average effects (LeSage and Pace, 2009); point estimates only, because the "
+"covariance matrix could not be computed."
+msgstr "平均的な効果（LeSage and Pace, 2009）。共分散行列を計算できなかったため、点推定値のみです。"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid ""
+"{discarded} of {n} simulated values of rho ({pct}%) fell outside the "
+"admissible interval ({lower}, {upper}) and were discarded; the limits and "
+"p-values of the effects use the other {used}."
+msgstr ""
+"rhoのシミュレーション値{discarded}個（{n}個中、{pct}%）が許容区間（{lower}, "
+"{upper}）の外にあったため捨てました。効果の下限・上限とp値は、残りの{used}個を使います。"
+
+#: R/sreg.b.R
+msgid ""
+"Likelihood ratio test (chi-squared, 1 df) of lambda = 0 in the spatial lag + "
+"error model (SAC) with the same covariates and weights. A small p-value "
+"means that spatial error dependence remains after the spatial lag."
+msgstr ""
+"同じ共変量と重みによる空間ラグ＋誤差モデル（SAC）での lambda = 0 の尤度比検定（カイ2乗、1 "
+"df）。p値が小さければ、空間ラグを入れても空間誤差の依存が残っていることを意味します。"
+
+#: R/sreg.b.R
+msgid ""
+"Likelihood ratio test (chi-squared, 1 df) of rho = 0 in the spatial lag + "
+"error model (SAC) with the same covariates and weights. A small p-value "
+"means that spatial lag dependence remains after the spatial error."
+msgstr ""
+"同じ共変量と重みによる空間ラグ＋誤差モデル（SAC）での rho = 0 の尤度比検定（カイ2乗、1 "
+"df）。p値が小さければ、空間誤差を入れても空間ラグの依存が残っていることを意味します。"
+
+#: R/sreg.b.R
+msgid ""
+"Moran's I of the least squares residuals with its moments under "
+"randomisation (two-sided). A small p-value means that spatial dependence "
+"remains in the residuals."
+msgstr "最小二乗残差のモランのI。モーメントはランダム化のもとで求めます（両側）。p値が小さければ、残差に空間的依存が残っていることを意味します。"
+
+#: R/sreg.b.R
+msgid ""
+"No test is shown after the {model} model: Moran's I of the residuals of a "
+"model estimated by maximum likelihood is not a valid test, and the module "
+"has no other test for this model."
+msgstr ""
+"{model}"
+"モデルの後には検定を示しません。最尤法で推定したモデルの残差のモランのIは妥当な検定ではなく、このモデルに対するほかの検定はこのモジュールにありません。"
+
+#: sreg/results/moranTable.title
+msgid "Remaining spatial dependence"
+msgstr "残る空間的依存"
+
+#: R/sreg.b.R
+msgid "Spatial error dependence (SAR against SAC)"
+msgstr "空間誤差の依存（SACに対するSAR）"
+
+#: R/sreg.b.R
+msgid "Spatial lag dependence (SEM against SAC)"
+msgstr "空間ラグの依存（SACに対するSEM）"
+
+#: sreg/options/moranRes.title
+msgid "Test of remaining spatial dependence"
+msgstr "残る空間的依存の検定"
+
+#: R/sreg.b.R
+msgid ""
+"The SAC estimate behind this test is at the edge of the admissible range; "
+"the maximum may lie beyond it, so the statistic may be too small."
+msgstr "この検定のもとになるSACの推定値が許容範囲の端にあります。最大値はその外にあるかもしれないため、統計量が小さすぎる可能性があります。"
+
+#: R/sreg.b.R
+msgid ""
+"Against OLS: OLS on the covariates without spatial lags (df = the spatial "
+"parameter plus the lagged covariates). Against SLX: OLS on the covariates "
+"and their spatial lags (df = the spatial parameter)."
+msgstr ""
+"OLSに対する検定：空間ラグのない共変量によるOLS（df = "
+"空間パラメータの数＋ラグをとった共変量の数）。SLXに対する検定：共変量とその空間ラグによるOLS（df = 空間パラメータの数）。"
+
+#: R/sreg.b.R
+msgid ""
+"Against OLS: OLS on the same covariates (df = the number of spatial "
+"parameters)."
+msgstr "OLSに対する検定：同じ共変量によるOLS（df = 空間パラメータの数）。"
+
+#: R/sreg.b.R
+msgid "Likelihood ratio test against OLS"
+msgstr "OLSに対する尤度比検定"
+
+#: R/sreg.b.R
+msgid "Likelihood ratio test against OLS (chi-squared, {df} df)"
+msgstr "OLSに対する尤度比検定（カイ2乗、{df} df）"
+
+#: R/sreg.b.R
+msgid "Likelihood ratio test against SLX"
+msgstr "SLXに対する尤度比検定"
+
+#: R/sreg.b.R
+msgid "Likelihood ratio test against SLX (chi-squared, {df} df)"
+msgstr "SLXに対する尤度比検定（カイ2乗、{df} df）"
+
+#: R/span.b.R
+msgid "Likelihood ratio test against the panel SLX model ({df} df)"
+msgstr "パネルSLXモデルに対する尤度比検定（{df} df）"
+
+#: R/span.b.R
+msgid ""
+"Factors are not lagged in the panel analysis: {vars} enter(s) without a "
+"spatial lag."
+msgstr "パネル分析では因子のラグをとりません。{vars} は空間ラグなしで入ります。"
+
+#: gwr/options/missing/drop.title
+#: lisa/options/missing/drop.title
+#: moran/options/missing/drop.title
+#: sreg/options/missing/drop.title
+#: swm/options/missing/drop.title
+msgid "Drop the rows"
+msgstr "行を除く"
+
+#: gwr/options/missing.title
+#: lisa/options/missing.title
+#: moran/options/missing.title
+#: sreg/options/missing.title
+#: swm/options/missing.title
+msgid "Missing values"
+msgstr "欠測値"
+
+#: gwr/options/missing/stop.title
+#: lisa/options/missing/stop.title
+#: moran/options/missing/stop.title
+#: sreg/options/missing/stop.title
+#: swm/options/missing/stop.title
+msgid "Stop the analysis"
+msgstr "分析を止める"
+
+#: R/common.R
+msgid ""
+"{n} observation(s) with missing values were dropped. The weights are built "
+"from the remaining units, so dropping units changes which units are "
+"neighbours."
+msgstr "欠測のある{n}個の観測を除きました。重みは残りの個体から作るため、個体を除くと、どの個体が隣接個体になるかが変わります。"
+
+#: R/common.R
+msgid ""
+"{n} row(s) have missing values in {vars}. The analysis stops, because "
+"dropping rows would change which units are neighbours (the weights are built "
+"from the rows that are used). Fill in the missing values, exclude those rows "
+"with a filter if leaving them out is intended, or set Missing values to Drop "
+"the rows."
+msgstr ""
+"{n}行に欠測があります（変数：{vars}"
+"）。行を除くと、どの個体が隣接個体になるかが変わるため（重みは使われる行から作ります）、分析を止めます。欠測を埋めるか、それらの行を除くことが意図どおりな"
+"らフィルターで除外するか、「欠測値」を「行を除く」に設定してください。"
+
+#: R/common.R
+msgid ""
+"Neighbours of order {order} are built from symmetric links: two units are "
+"first-order neighbours if either names the other."
+msgstr "次数{order}の隣接は、対称なリンクから作ります。どちらか一方が他方を隣接個体に挙げていれば、2つの個体は1次の隣接個体です。"
+
+#: R/common.R
+msgid ""
+"The coordinate variables ({x}, {y}) are named like longitude and latitude, "
+"but the option 'Coordinates are longitude / latitude' is off, so the "
+"distances treat degrees as planar units and are distorted. Tick the option "
+"if they are degrees."
+msgstr ""
+"座標変数（{x}、{y}）は経度と緯度のような名前ですが、「座標は経度/"
+"緯度」のオプションがオフのため、距離は度を平面の単位として扱い、ゆがみます。度であれば、このオプションにチェックを入れてください。"
+
+#: R/common.R
+msgid ""
+"The coordinate variables seem to be swapped: X / longitude is '{x}' and Y / "
+"latitude is '{y}'."
+msgstr "座標変数が入れ替わっているようです。X / 経度が「{x}」、Y / 緯度が「{y}」になっています。"
+
+#: R/common.R
+msgid "The first-order links here were not symmetric, so this adds links."
+msgstr "ここでは1次のリンクが対称でなかったため、リンクが増えます。"
+
+#: R/common.R
+msgid ""
+"The order of neighbours ({order}) is ignored for inverse distance weights "
+"from coordinates."
+msgstr "座標による逆距離の重みでは、隣接の次数（{order}）は無視されます。"
+
+#: R/engine_w.R
+msgid ""
+"The two variables may be swapped: X / longitude takes the longitude and Y / "
+"latitude the latitude."
+msgstr "2つの変数が入れ替わっている可能性があります。X / 経度には経度を、Y / 緯度には緯度を指定します。"
+
+#: R/gwr.b.R
+msgid ""
+"{dup} of the {n} units share a location with an earlier unit (more than "
+"20%); geographically weighted regression needs mostly distinct locations."
+msgstr "{dup}個の個体が、前にある個体と同じ位置にあります（全{n}個体の20%超）。地理的加重回帰には、大部分の位置が異なる必要があります。"
+
+#: R/common.R
+msgid "{k}nd"
+msgstr "{k}番目"
+
+#: R/common.R
+msgid "{k}rd"
+msgstr "{k}番目"
+
+#: R/common.R
+msgid "{k}st"
+msgstr "{k}番目"
+
+#: R/common.R
+msgid "{k}th"
+msgstr "{k}番目"
+
+#: R/common.R
+msgid ""
+"{n} unit(s) have neighbours whose weights sum to zero or less (negative "
+"weights in the file), so row-standardisation cannot apply to them and they "
+"are treated as units without neighbours."
+msgstr ""
+"隣接個体の重みの合計がゼロ以下になる個体が{n}"
+"個あります（ファイルに負の重みがあります）。これらには行基準化を適用できないため、隣接個体のない個体として扱います。"
+
+#: R/common.R
+msgid ""
+"{n} unit(s) have ties at the distance of their {kth} nearest neighbour, so "
+"which of the tied units become neighbours depends on the order of the rows "
+"in the data."
+msgstr "{n}個の個体で、{kth}の近傍までの距離に同順位があります。そのため、同順位の個体のどれが隣接個体になるかは、データの行の順序によって変わります。"
+
+#: R/common.R
+msgid ""
+"{n} unit(s) share their location with another unit (for example several "
+"properties in one building) and are each other's nearest neighbours at "
+"distance zero."
+msgstr "{n}個の個体が、ほかの個体と同じ位置にあります（たとえば1つの建物にある複数の物件）。それらは距離ゼロで互いの最近傍になります。"
+
+#: R/gwr.b.R
+msgid ""
+"{n} units share their location with another unit; they get the same weights "
+"in every local regression. Above 20% of the units the analysis is refused."
+msgstr "{n}個の個体が、ほかの個体と同じ位置にあります。これらはどの局所回帰でも同じ重みを受けます。個体の20%を超えると、分析は行いません。"
+
+#: R/lisa.b.R
+msgid ""
+"With {units} units and {perms} permutations the smallest possible "
+"Bonferroni-adjusted p-value is {p}, above the significance level {alpha}, so "
+"no unit can be significant. At least {needed} permutations are needed."
+msgstr ""
+"{units}個体、順列{perms}回では、Bonferroniの調整後のp値の最小値は{p}で、有意水準{alpha}"
+"を上回るため、どの個体も有意になりえません。少なくとも{needed}回の順列が必要です。"
+
+#: R/lisa.b.R
+msgid ""
+"p-values: two-sided conditional permutation test, p = 2 min(k_ge + 1, k_le + "
+"1) / (R + 1), at most 1, where R = {perms} permutations and k_ge (k_le) "
+"counts the permuted statistics at or above (at or below) the observed one. "
+"The smallest possible p-value is {pmin}."
+msgstr ""
+"p値：両側の条件付き順列検定。p = 2 min(k_ge + 1, k_le + 1) / (R + 1)（最大1）。ここで R = {perms} "
+"は順列の数、k_ge（k_le）は観測値以上（以下）の順列統計量の数です。p値の最小値は{pmin}です。"
+
+#: R/engine_w.R
+msgid ""
+"Choose one boundary or neighbour list file (a shapefile may come with its "
+".dbf file). Browse adds the files you choose to the list under it: remove "
+"the ones you do not want with the × next to their names."
+msgstr ""
+"境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。Browse "
+"で選んだファイルは、その下の一覧に追加されます。不要なファイルは、名前の横の × で削除してください。"
+
+#: R/gwr.b.R
+msgid "GWR b: {term}"
+msgstr "GWR b: {term}"
+
+#: R/gwr.b.R
+msgid "GWR t: {term}"
+msgstr "GWR t: {term}"
+
+#: R/gwr.b.R
+msgid "Local coefficient of {term} in the geographically weighted regression"
+msgstr "地理的加重回帰における{term}の局所係数"
+
+#: gwr/options/saveCoef.title
+#: gwr/results/saveCoef.title
+msgid "Local coefficients"
+msgstr "局所係数"
+
+#: R/gwr.b.R
+msgid "Local t value of {term} in the geographically weighted regression"
+msgstr "地理的加重回帰における{term}の局所t値"
+
+#: gwr/options/saveT.title
+#: gwr/results/saveT.title
+msgid "Local t values"
+msgstr "局所t値"
+
+#: R/common.R
+msgid ""
+"The table shows the first {shown} of the {n} units, in data order. Every "
+"other result uses all units. To get the values of every unit, use Save to "
+"Dataset."
+msgstr ""
+"表には、データの順で最初の{shown}個体を示しています（全{n}"
+"個体中）。ほかの結果はすべての個体を使っています。すべての個体の値を得るには、「データセットに保存」を使ってください。"

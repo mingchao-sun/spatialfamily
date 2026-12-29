@@ -14,7 +14,7 @@
 | **产业集聚** | 由地区×产业就业表计算：区位基尼系数、赫芬达尔指数、Ellison-Glaeser γ（可用企业数）、地区 Krugman 专业化指数，区位熵可保存回数据集。 |
 | **引力模型（PPML）** | 含零流量的双边流量泊松伪极大似然，高维固定效应（来源地、目的地、配对、来源地×期、目的地×期、期）；稳健、聚类和双向聚类标准误。 |
 | **空间 DID（溢出）** | 双向固定效应 DID，处理单位周围的距离环带、空间滞后处理变量、协变量；按单位聚类、稳健或 Conley 空间 HAC 标准误。 |
-| **空间回归** | 极大似然估计 OLS、SLX、SAR（空间滞后）、SEM（空间误差）、SDM（杜宾）、SDEM 和 SAC；对 OLS 残差的 LM 检验（误差、滞后、稳健、SARMA）；平均直接、间接和总效应（模拟标准误）；残差的 Moran's I；七个模型按对数似然、AIC、BIC 并列比较；可保存拟合值与残差。 |
+| **空间回归** | 极大似然估计 OLS、SLX、SAR（空间滞后）、SEM（空间误差）、SDM（杜宾）、SDEM 和 SAC；对 OLS 残差的 LM 检验（误差、滞后、稳健、SARMA）；平均直接、间接和总效应（delta 方法标准误，以及由 50,000 次模拟得到的上下限和 p 值）；剩余空间依赖的检验（OLS 和 SLX 之后为残差的 Moran's I，SAR 和 SEM 之后为相对于 SAC 的似然比检验）；相对于 OLS 的似然比检验（SDM 和 SDEM 还相对于 SLX）；七个模型按对数似然、AIC、BIC 并列比较；可保存拟合值与残差。 |
 
 每个分析的数据与设置指南和方法说明见文档：[English](docs/en/README.md)、[日本語](docs/ja/README.md)、[中文](docs/zh/README.md)。
 
@@ -28,7 +28,7 @@
 引擎只用基础 R 和 Matrix，已与 R 包 `spdep`、`spatialreg` 对照（`tests/testthat/`）：Moran's I、Geary's C、全局 G 及其方差与 p 值，局部 Moran（Ii、E、Var、z）、Gi 与 Gi\*，LM 检验，SAR/SEM/SDM/SDEM/SAC/SLX 的极大似然估计（对数似然、系数、rho、lambda、观测信息标准误）以及直接/间接效应，均在显示精度内一致。`tests/testthat/` 将 shapefile 与 GeoJSON 读取、Queen/Rook 邻接、高阶邻接、k 近邻、距离带和 GAL 读取与 `spdep`、`sf` 对照。另与 `splm`、`GWmodel`、`fixest` 以及 Stata 19（`spregress`、`spxtregress`、`ppmlhdfe`、`reghdfe`）对照一致（`tests/`、`../stata_validation/07_spatial.do`）。示例数据：哥伦布市邻里犯罪（49 个单位）、北卡罗来纳县 SIDS（100 个县），以及模拟的空间面板、地区产业就业、双边贸易和溢出 DID 数据。
 
 ## 局限
-空间面板需要平衡面板和固定效应（无随机效应、动态面板）；GWR 最多 4000 个单位，无非平稳性的蒙特卡洛检验；空间断点回归请用 `rdfamily` 的地理 RD；Duranton-Overman 距离型集聚指标（需要企业坐标）未包含。超过 1500 个单位时空间回归要求行标准化权重。jamovi 无交互式地图，地图为静态图；仅读取多边形 shapefile 与 GeoJSON。
+空间面板需要平衡面板和固定效应（无随机效应、动态面板）；GWR 最多 4000 个单位，无非平稳性的蒙特卡洛检验；空间断点回归请用 `rdfamily` 的地理 RD；Duranton-Overman 距离型集聚指标（需要企业坐标）未包含。超过 1500 个单位时，空间回归在每次求值时用稀疏 LU 分解精确计算对数行列式，不接受稠密权重（如不设截断的反距离）。jamovi 无交互式地图，地图为静态图；仅读取多边形 shapefile 与 GeoJSON。
 
 ## 安装
 - **jamovi 模块库**：在 jamovi 右上角打开模块按钮，进入 *jamovi library*，搜索并安装（模块上架后）。

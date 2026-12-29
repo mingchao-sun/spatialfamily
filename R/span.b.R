@@ -28,13 +28,17 @@ spanClass <- R6::R6Class(
             sp_tr_set(self)
             o <- self$options; res <- self$results
             sp_ci_title(res$coef, o$level)
+            sp_ci_title(res$effectsTable, o$level)
             rows <- c(N = xl("Units"), T = xl("Periods"), n = xl("Observations"), ll = xl("Log-likelihood (within-transformed data)"), aic = "AIC", bic = "BIC",
                       sigma = xl("Residual standard deviation"), r2 = xl("R-squared of the transformed model"))
-            if (o$model %in% c("sar", "sem", "sdm", "sdem")) rows <- c(rows, lr = sprintf(xl("Likelihood ratio test against the non-spatial model (%d df)"), 1))
+            # SDM and SDEM: the model without the spatial parameter still has the lagged covariates, so the test is against SLX
+            if (o$model %in% c("sar", "sem")) rows <- c(rows, lr = sprintf(xl("Likelihood ratio test against the non-spatial model (%d df)"), 1))
+            if (o$model %in% c("sdm", "sdem")) rows <- c(rows, lr = jmvcore::format(xl("Likelihood ratio test against the panel SLX model ({df} df)"), df = 1L))
             for (k in names(rows)) res$fit$addRow(rowKey = k, values = list(item = rows[[k]]))
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$dep) || length(c(o$covs, o$noLag)) == 0 || is.null(o$timeVar) || is.null(o$idVar) || !sp_ready(o)) {
@@ -55,8 +59,10 @@ spanClass <- R6::R6Class(
             W <- wt$W
             dz <- sp_guard(sp_design(df, o$covs, o$noLag))
             X <- dz$X[, -1, drop = FALSE]; lagcols <- dz$lagcols - 1
+            fac <- o$covs[vapply(o$covs, function(v) is.factor(df[[v]]), logical(1))]
+            if (length(fac) && model %in% c("slx", "sdm", "sdem"))
+                sp_notice(self, ".faclag", jmvcore::format(xl("Factors are not lagged in the panel analysis: {vars} enter(s) without a spatial lag."), vars = paste(fac, collapse = ", ")), "warning")
             y <- sp_num(df[[o$dep]])
-            if (!identical(o$wStyle, "W") && N > 1500) jmvcore::reject(xl("With more than 1500 units the spatial regression needs row-standardised weights."), code = "")
 
             sm <- sp_weights_notices(self, wt, 0)
             sp_notice(self, ".panel", jmvcore::format(xl("Balanced panel: {units} units x {periods} periods = {n} observations."), units = N, periods = T, n = N * T))
@@ -95,12 +101,18 @@ spanClass <- R6::R6Class(
                 ev <- private$.effects(fit, X, lagcols, W, o)
                 if (is.null(ev)) et$setNote("n", xl("Effects are defined for models with a spatial lag of y (SAR, SDM) or spatially lagged covariates (SLX, SDEM)."))
                 else {
+                    na <- function(x, v, j) if (is.null(x)) NA_real_ else x[v, j]
+                    et$getColumn("z")$setTitle(if (model == "slx") "t" else "z")
                     for (v in seq_len(nrow(ev$est))) for (j in 1:3) {
                         kind <- c(xl("Direct"), xl("Indirect"), xl("Total"))[j]
-                        se <- if (is.null(ev$se)) NA_real_ else ev$se[v, j]; z <- ev$est[v, j] / se
-                        et$addRow(rowKey = paste(v, kind), values = list(term = ev$names[v], kind = kind, est = ev$est[v, j], se = se, z = z, p = if (is.na(z)) NA_real_ else 2 * stats::pnorm(-abs(z))))
+                        et$addRow(rowKey = paste(v, kind), values = list(term = ev$names[v], kind = kind, est = ev$est[v, j], se = na(ev$se, v, j),
+                                                                       z = ev$est[v, j] / na(ev$se, v, j), p = na(ev$p, v, j), lo = na(ev$lo, v, j), hi = na(ev$hi, v, j)))
                     }
                     et$setNote("n", ev$note)
+                    if (isTRUE(ev$discarded > 0.01 * o$nsim))
+                        sp_notice(self, ".draws", jmvcore::format(xl("{discarded} of {n} simulated values of rho ({pct}%) fell outside the admissible interval ({lower}, {upper}) and were discarded; the limits and p-values of the effects use the other {used}."),
+                                                          discarded = sp_count(ev$discarded), n = sp_count(o$nsim), pct = sprintf("%.1f", 100 * ev$discarded / o$nsim), lower = sp_fmt(fit$bounds[1], 4),
+                                                          upper = sp_fmt(fit$bounds[2], 4), used = sp_count(o$nsim - ev$discarded)), "warning")
                 }
             }
         },
@@ -114,21 +126,26 @@ spanClass <- R6::R6Class(
             vars <- data.frame(b = cols, t = ifelse(is.na(tpos), NA, nX + shift + tpos))
             if (m %in% c("sar", "sdm")) {
                 if (m == "sar") vars$t <- NA
-                e <- sp_effects(fit, vars, W, nsim = o$nsim, seed = o$seed)
-                return(list(est = e$est, se = e$se, names = fit$pnames[cols],
-                            note = if (is.null(e$se)) xl("Point estimates only (no simulations).") else sprintf(xl("Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."), e$nsim)))
+                e <- sp_effects(fit, vars, W, nsim = o$nsim, seed = o$seed, level = o$level / 100)
+                return(list(est = e$est, se = e$se, lo = e$lo, hi = e$hi, p = e$p, names = fit$pnames[cols], discarded = e$discarded, note = sp_effects_note(e)))
             }
+            # SLX / SDEM: indirect = c theta with c = 1'W1/N, the mean row sum of the N x N weights (as in the cross-section)
+            cW <- mean(Matrix::rowSums(W))
             V <- fit$vcov; B <- fit$beta
             ix <- function(i) if (is.null(rownames(V))) i else fit$pnames[i]       # the ML covariance also holds lambda and sigma2
             est <- matrix(NA_real_, nrow(vars), 3); se <- est
             for (i in seq_len(nrow(vars))) {
                 b <- vars$b[i]; t <- vars$t[i]; th <- if (is.na(t)) 0 else B[t]
-                est[i, ] <- c(B[b], th, B[b] + th)
+                est[i, ] <- c(B[b], cW * th, B[b] + cW * th)
                 vb <- V[ix(b), ix(b)]
                 if (is.na(t)) se[i, ] <- c(sqrt(vb), NA, sqrt(vb))
-                else se[i, ] <- c(sqrt(vb), sqrt(V[ix(t), ix(t)]), sqrt(vb + V[ix(t), ix(t)] + 2 * V[ix(b), ix(t)]))
+                else se[i, ] <- c(sqrt(vb), cW * sqrt(V[ix(t), ix(t)]), sqrt(vb + cW^2 * V[ix(t), ix(t)] + 2 * cW * V[ix(b), ix(t)]))
             }
-            list(est = est, se = se, names = fit$pnames[cols], note = xl("Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum."))
+            # limits and p-values: t with the residual degrees of freedom for SLX (as in the coefficients table), normal for SDEM
+            a <- (1 - o$level / 100) / 2
+            q <- if (m == "slx") stats::qt(1 - a, fit$dfres) else stats::qnorm(1 - a)
+            pv <- if (m == "slx") 2 * stats::pt(-abs(est / se), fit$dfres) else 2 * stats::pnorm(-abs(est / se))
+            list(est = est, se = se, lo = est - q * se, hi = est + q * se, p = pv, names = fit$pnames[cols], note = jmvcore::format(xl("Direct = own coefficient, indirect = c times the coefficient of the spatially lagged covariate, with c = {c} (the mean row sum of W), total = their sum."), c = sp_fmt(cW, 4)))
         }
     )
 )

@@ -16,6 +16,7 @@ moranClass <- R6::R6Class(
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (length(o$vars) == 0 || !sp_ready(o)) {
@@ -27,6 +28,7 @@ moranClass <- R6::R6Class(
             sp <- sp_guard(sp_sample(self$data, o$vars, o))
             wt <- sp_guard(sp_weights(sp$df, o))
             sp_weights_notices(self, wt, sp$n_drop)
+            sp_coord_notices(self, sp$df, o)
             S <- sp_S(wt$W)
             set.seed(o$seed)
             tb <- res$global

@@ -29,6 +29,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
       columns:
           - name: item
             title: ''
@@ -60,6 +61,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
       columns:
           - name: k
             title: Neighbours
@@ -95,6 +97,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
 
     - name: nbHist
       title: Number of neighbours
@@ -120,3 +123,4 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing

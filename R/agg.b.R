@@ -37,7 +37,7 @@ aggClass <- R6::R6Class(
             for (k in seq_len(nrow(ind))) {
                 r <- ind[k, ]
                 it$addRow(rowKey = k, values = list(industry = r$industry, total = r$total, share = r$share, nreg = as.integer(r$nreg), hhi = r$hhi, G = r$G,
-                                                    H = if (is.na(r$H)) NA_real_ else r$H, gamma = r$gamma, gini = r$gini))
+                                                    H = if (is.na(r$H)) NA else r$H, gamma = r$gamma, gini = r$gini))
             }
             it$setNote("n", xl("G = sum of squared differences between the industry's regional shares and the regions' shares of total employment; gamma = Ellison-Glaeser index (about 0 = as concentrated as a random allocation, above 0.05 clearly concentrated, above 0.02 moderately); Gini = locational Gini of Krugman (0 = the industry is spread like total employment, 1 = all in one region)."))
 

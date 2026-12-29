@@ -131,6 +131,7 @@ items:
           - showEffects
           - nsim
           - seed
+          - level
       columns:
           - name: term
             title: Covariate
@@ -151,3 +152,9 @@ items:
             title: p
             type: number
             format: zto,pvalue
+          - name: lo
+            title: Lower
+            type: number
+          - name: hi
+            title: Upper
+            type: number

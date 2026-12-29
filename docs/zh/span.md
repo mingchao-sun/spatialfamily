@@ -33,7 +33,7 @@
 - **边界文件**：多边形 shapefile 或 GeoJSON 文件，用文件选择按钮选取。shapefile 需要同时选择 `.shp` 和 `.dbf` 文件（个体标识符在属性表中；`.shx` 和 `.prj` 不需要）。选择数据中保存个体标识符的列，并填写文件中保存同一标识符的字段名（例如 `fips`）。由多边形可生成 Queen 邻接（共享边或顶点）和 Rook 邻接（共享边）；k 近邻、距离带或反距离则使用多边形的质心。
 - **邻接列表文件**：每行一条连接的文本文件（`from,to` 或 `from,to,weight`，允许有标题行），或 GeoDa/spdep 的 `.gal`、`.gwt` 文件。文件中的 id 必须与数据中的个体标识符列使用相同的编码。
 
-所选文件会被复制到 jamovi 会话中，因此这些分析在 jamovi Cloud 中也能使用，文件也会保存在 .omv 文件里。模块自带的示例文件（`columbus.geojson`、`columbus_edges.csv`、带 `nc.dbf` 的 `nc.shp`、`nc.geojson`）在 GitHub 仓库（https://github.com/mingchao-sun/spatialfamily）的 `data` 文件夹中，需要先下载才能使用示例。数据必须一个单位一行。分析变量有缺失值的行会在构造权重之前剔除（基于文件的权重会把该单位从邻接结构中去掉）。
+所选文件会被复制到 jamovi 会话中，因此这些分析在 jamovi Cloud 中也能使用，文件也会保存在 .omv 文件里。模块自带的示例文件（`columbus.geojson`、`columbus_edges.csv`、带 `nc.dbf` 的 `nc.shp`、`nc.geojson`）在 GitHub 仓库（https://github.com/mingchao-sun/spatialfamily）的 `data` 文件夹中，需要先下载才能使用示例。数据必须一个单位一行。分析变量有缺失值的行会在构造权重之前剔除（基于文件的权重会把该单位从邻接结构中去掉），因此剔除单位会改变哪些单位互为邻居。在空间权重、全局、局部、空间回归和 GWR 中，可以用*缺失值*选项改为停止分析。
 
 ## 形式
 
@@ -43,6 +43,6 @@
 
 **模型。**y_{it} = ρ ∑_{j} w_{ij} y_{jt} + x_{it}β + ∑_{j} w_{ij} x_{jt}θ + μ_{i} + τ_{t} + ε_{it}（SAR：θ = 0；SEM：误差存在空间自相关）。
 
-**估计。**在构造空间滞后项之后，用组内变换（减去个体均值、时间均值或两者）去除固定效应；集中化对数似然为 −(NT/2) ln(σ²) + T ln|I − ρW|（Elhorst, 2003, 2014），对 ρ（或 λ）最大化。标准误来自完整对数似然的海森矩阵，并乘以 NT / (NT − 固定效应个数)，以反映固定效应所占用的自由度（与 Stata 的 spxtregress 相同）。没有应用 Lee and Yu (2010) 的偏误修正。
+**估计。**在构造空间滞后项之后，用组内变换（减去个体均值、时间均值或两者）去除固定效应；集中化对数似然为 −(NT/2) ln(σ²) + T ln|I − ρW|（Elhorst, 2003, 2014），对 ρ（或 λ）最大化。标准误来自完整对数似然的解析观测信息矩阵，并乘以 NT / (NT − 固定效应个数)，以反映固定效应所占用的自由度（与 Stata 的 spxtregress 相同）。没有应用 Lee and Yu (2010) 的偏误修正。
 
 **核对。**对个体固定效应和双向固定效应（SAR、SEM、SDM），结果与 R 包 splm 的 spml 一致；对混合模型，与 spatialreg 一致。

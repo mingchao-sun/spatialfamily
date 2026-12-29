@@ -22,6 +22,7 @@ gwrClass <- R6::R6Class(
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$dep) || length(o$covs) == 0 || is.null(o$xVar) || is.null(o$yVar)) {
@@ -30,7 +31,9 @@ gwrClass <- R6::R6Class(
             }
             vars <- c(o$dep, o$covs, o$xVar, o$yVar, o$idVar)
             df <- self$data[, unique(vars), drop = FALSE]
-            keep <- stats::complete.cases(df); n_drop <- sum(!keep); df <- df[keep, , drop = FALSE]
+            keep <- stats::complete.cases(df); n_drop <- sum(!keep)
+            sp_guard(sp_missing_stop(df, keep, o))
+            df <- df[keep, , drop = FALSE]
             n <- nrow(df)
             if (n < 20) jmvcore::reject(xl("Fewer than 20 complete observations."), code = "")
             y <- sp_num(df[[o$dep]])
@@ -41,9 +44,10 @@ gwrClass <- R6::R6Class(
             xy <- cbind(sp_num(df[[o$xVar]]), sp_num(df[[o$yVar]]))
             if (o$wLonLat && (any(abs(xy[, 1]) > 180) || any(abs(xy[, 2]) > 90)))
                 jmvcore::reject(xl("The coordinates are not valid longitude / latitude degrees; untick the longitude/latitude option for projected coordinates."), code = "")
+            ndup <- 0L
             if (anyDuplicated(xy)) {
-                dup <- sum(duplicated(xy))
-                if (dup > 0.2 * n) jmvcore::reject(xl("Many units share the same location; geographically weighted regression needs distinct locations."), code = "")
+                dup <- sum(duplicated(xy)); ndup <- sum(duplicated(xy) | duplicated(xy, fromLast = TRUE))
+                if (dup > 0.2 * n) jmvcore::reject(jmvcore::format(xl("{dup} of the {n} units share a location with an earlier unit (more than 20%); geographically weighted regression needs mostly distinct locations."), dup = dup, n = n), code = "")
             }
             adaptive <- identical(o$bwType, "adaptive")
             bw <- if (identical(o$bwMethod, "manual")) o$bw else NULL
@@ -51,13 +55,15 @@ gwrClass <- R6::R6Class(
             tick <- function() private$.checkpoint(FALSE)
             fit <- sp_guard(sp_gwr(y, X, xy, o$wLonLat, o$kernel, adaptive, bw, if (identical(o$bwMethod, "cv")) "cv" else "aicc", tick))
 
-            sp_notice_dropped(self, n_drop)
+            sp_notice_dropped(self, n_drop, weights = TRUE)
+            sp_coord_notices(self, df, list(wSource = "coords", xVar = o$xVar, yVar = o$yVar, wLonLat = o$wLonLat))
+            if (ndup > 0) sp_notice(self, ".dupgwr", jmvcore::format(xl("{n} units share their location with another unit; they get the same weights in every local regression. Above 20% of the units the analysis is refused."), n = ndup), "warning")
             size <- jmvcore::format(xl("{n} observations."), n = n)
             kern <- switch(o$kernel, bisquare = xl("Bi-square kernel."), gaussian = xl("Gaussian kernel."), exponential = xl("Exponential kernel."),
                            tricube = xl("Tricube kernel."), boxcar = xl("Box-car kernel."))
             width <- if (adaptive) jmvcore::format(xl("Adaptive bandwidth: {k} nearest neighbours."), k = round(fit$bw))
                      else jmvcore::format(if (o$wLonLat) xl("Fixed bandwidth: {bw} km.") else xl("Fixed bandwidth: {bw} (coordinate units)."),
-                                          bw = formatC(fit$bw, digits = 5, format = "g"))
+                                          bw = trimws(formatC(fit$bw, digits = 5, format = "g")))
             chosen <- if (!is.null(bw)) xl("The bandwidth was set manually.")
                       else if (identical(o$bwMethod, "cv")) xl("The bandwidth was selected by cross-validation.")
                       else xl("The bandwidth was selected by AICc.")
@@ -83,11 +89,13 @@ gwrClass <- R6::R6Class(
             if (isTRUE(o$showLocal)) {
                 lt <- res$local; lt$deleteRows()
                 ids <- if (!is.null(o$idVar)) as.character(df[[o$idVar]]) else rownames(df)
-                for (i in seq_len(n)) {
+                nshow <- min(n, sp_row_limit)                                     # at most sp_row_limit rows
+                for (i in seq_len(nshow)) {
                     v <- list(id = ids[i], x = xy[i, 1], y = xy[i, 2], fitted = fit$yhat[i], r2 = fit$localR2[i])
                     for (j in seq_len(p)) { v[[paste0("b", j)]] <- fit$beta[i, j]; v[[paste0("t", j)]] <- fit$tval[i, j] }
                     lt$addRow(rowKey = i, values = v)
                 }
+                sp_limit_note(lt, nshow, n)
             }
 
             if (isTRUE(o$maps)) {
@@ -101,6 +109,20 @@ gwrClass <- R6::R6Class(
             rn <- rownames(df)
             if (isTRUE(o$saveR2) && res$saveR2$isNotFilled()) { res$saveR2$setRowNums(rn); res$saveR2$setValues(as.numeric(fit$localR2)) }
             if (isTRUE(o$saveResid) && res$saveResid$isNotFilled()) { res$saveResid$setRowNums(rn); res$saveResid$setValues(as.numeric(fit$resid)) }
+            # one column per term, intercept included; the keys are the term names, so a column keeps its term when
+            # covariates are added, removed or reordered (the outputs are cleared when the covariates change)
+            if (isTRUE(o$saveCoef) && res$saveCoef$isNotFilled())
+                private$.saveTerms(res$saveCoef, nm, fit$beta, rn, xl("GWR b: {term}"), xl("Local coefficient of {term} in the geographically weighted regression"))
+            if (isTRUE(o$saveT) && res$saveT$isNotFilled())
+                private$.saveTerms(res$saveT, nm, fit$tval, rn, xl("GWR t: {term}"), xl("Local t value of {term} in the geographically weighted regression"))
+        },
+
+        .saveTerms = function(out, nm, M, rn, title, desc) {
+            lab <- ifelse(nm == "(Intercept)", xl("Intercept"), nm)
+            fill <- function(s) vapply(lab, function(l) jmvcore::format(s, term = l), "", USE.NAMES = FALSE)
+            out$set(keys = nm, titles = fill(title), descriptions = fill(desc), measureTypes = rep("continuous", length(nm)))
+            out$setRowNums(rn)
+            for (j in seq_along(nm)) out$setValues(index = j, values = as.numeric(M[, j]))
         },
 
         .plotMap = function(image, ggtheme, theme, ...) {

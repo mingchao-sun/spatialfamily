@@ -2,7 +2,7 @@
 
 # ============================================================================ gwr
 name, title = "gwr", "Geographically Weighted Regression"
-GWR_CLEAR = ["dep", "covs", "xVar", "yVar", "wLonLat", "kernel", "bwType", "bwMethod", "bw"]
+GWR_CLEAR = ["dep", "covs", "xVar", "yVar", "wLonLat", "kernel", "bwType", "bwMethod", "bw", "missing"]
 write(name, "a", a_head(name, title, "Regression", "Geographically Weighted Regression", "Local coefficients that vary over space (GWR)") + """
     - name: dep
       title: Dependent variable
@@ -48,7 +48,7 @@ write(name, "a", a_head(name, title, "Regression", "Geographically Weighted Regr
       title: Coordinates are longitude / latitude (distances in km)
       type: Bool
       default: false
-
+""" + MISS_A + """
     - name: kernel
       title: Kernel
       type: List
@@ -121,6 +121,14 @@ write(name, "a", a_head(name, title, "Regression", "Geographically Weighted Regr
 
     - name: saveResid
       title: Residuals
+      type: Output
+
+    - name: saveCoef
+      title: Local coefficients
+      type: Output
+
+    - name: saveT
+      title: Local t values
       type: Output
 """)
 write(name, "r", R_HEAD.format(name=name, title=title) + """
@@ -226,6 +234,18 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       varTitle: GWR residuals
       varDescription: Residuals of the geographically weighted regression
       measureType: continuous
+""" + clear(GWR_CLEAR, weights=False) + """
+    - name: saveCoef
+      title: Local coefficients
+      type: Output
+      initInRun: true
+      measureType: continuous
+""" + clear(GWR_CLEAR, weights=False) + """
+    - name: saveT
+      title: Local t values
+      type: Output
+      initInRun: true
+      measureType: continuous
 """ + clear(GWR_CLEAR, weights=False))
 write(name, "u", """name: gwr
 title: Geographically Weighted Regression
@@ -291,7 +311,7 @@ children:
             label: Manual bandwidth (neighbours, or distance)
             format: number
             enable: (bwMethod:manual)
-    - type: CollapseBox
+""" + MISS_U + """    - type: CollapseBox
       label: Results
       collapsed: false
       children:
@@ -310,4 +330,8 @@ children:
             name: saveR2
           - type: Output
             name: saveResid
+          - type: Output
+            name: saveCoef
+          - type: Output
+            name: saveT
 """ + OUTPUT_U)

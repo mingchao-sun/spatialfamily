@@ -23,6 +23,7 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
+            missing = "drop",
             stat = "localmoran",
             nperm = 999,
             seed = 1,
@@ -149,6 +150,13 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
+            private$..missing <- jmvcore::OptionList$new(
+                "missing",
+                missing,
+                options=list(
+                    "drop",
+                    "stop"),
+                default="drop")
             private$..stat <- jmvcore::OptionList$new(
                 "stat",
                 stat,
@@ -220,6 +228,7 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
+            self$.addOption(private$..missing)
             self$.addOption(private$..stat)
             self$.addOption(private$..nperm)
             self$.addOption(private$..seed)
@@ -251,6 +260,7 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
+        missing = function() private$..missing$value,
         stat = function() private$..stat$value,
         nperm = function() private$..nperm$value,
         seed = function() private$..seed$value,
@@ -281,6 +291,7 @@ lisaOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
+        ..missing = NA,
         ..stat = NA,
         ..nperm = NA,
         ..seed = NA,
@@ -344,6 +355,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "var",
                     "stat",
                     "nperm",
@@ -385,6 +397,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "var",
                     "stat",
                     "nperm",
@@ -452,6 +465,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "var",
                     "stat",
                     "nperm",
@@ -484,6 +498,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "var",
                     "stat",
                     "nperm",
@@ -515,6 +530,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "var",
                     "stat",
                     "nperm",
@@ -545,6 +561,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "var",
                     "stat",
                     "nperm",
@@ -575,6 +592,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "var",
                     "stat",
                     "nperm",
@@ -605,6 +623,7 @@ lisaResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "var",
                     "stat",
                     "nperm",
@@ -654,6 +673,7 @@ lisaBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
+#' @param missing .
 #' @param stat .
 #' @param nperm .
 #' @param seed .
@@ -701,6 +721,7 @@ lisa <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
+    missing = "drop",
     stat = "localmoran",
     nperm = 999,
     seed = 1,
@@ -744,6 +765,7 @@ lisa <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
+        missing = missing,
         stat = stat,
         nperm = nperm,
         seed = seed,

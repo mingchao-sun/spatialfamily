@@ -174,6 +174,16 @@ options:
 
 
 
+    - name: missing
+      title: Missing values
+      type: List
+      options:
+          - name: drop
+            title: Drop the rows
+          - name: stop
+            title: Stop the analysis
+      default: drop
+
     - name: model
       title: Model
       type: List
@@ -214,18 +224,19 @@ options:
     - name: nsim
       title: Simulations for the effects
       type: Integer
-      default: 500
+      default: 50000
       min: 0
-      max: 10000
+      max: 200000
 
     - name: seed
       title: Random seed
       type: Integer
       default: 1
       min: 1
+      max: 2147483647
 
     - name: moranRes
-      title: Moran's I of the residuals
+      title: Test of remaining spatial dependence
       type: Bool
       default: true
 

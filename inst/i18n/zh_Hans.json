@@ -905,9 +905,6 @@
             "Covariate(s) without variation after removing the fixed effects: %s. Remove them (a time-invariant covariate cannot be estimated with unit fixed effects).": [
                 "去除固定效应之后没有变化的协变量：%s。请把它们去掉（不随时间变化的协变量无法在个体固定效应下估计）。"
             ],
-            "With more than 1500 units the spatial regression needs row-standardised weights (style W).": [
-                "个体数超过 1500 时，空间回归需要行标准化权重（形式 W）。"
-            ],
             "LM error": [
                 "LM 检验（误差）"
             ],
@@ -970,9 +967,6 @@
             ],
             "Choose a neighbour list file (.csv, .txt, .gal or .gwt).": [
                 "请选择邻接列表文件（.csv、.txt、.gal 或 .gwt）。"
-            ],
-            "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file).": [
-                "请只选择一个边界文件或邻接列表文件（shapefile 可附带其 .dbf 文件）。"
             ],
             "The file '%s' needs to be selected again.": [
                 "需要重新选择文件“%s”。"
@@ -1100,9 +1094,6 @@
             "A covariate has no variation.": [
                 "有协变量没有变化。"
             ],
-            "Many units share the same location; geographically weighted regression needs distinct locations.": [
-                "许多个体位于同一位置；地理加权回归要求位置各不相同。"
-            ],
             "Enter a positive bandwidth.": [
                 "请输入正的带宽。"
             ],
@@ -1175,9 +1166,6 @@
             "Put at least one numeric covariate in the first covariate box to lag it.": [
                 "要取滞后，请在第一个协变量框中至少放入一个数值协变量。"
             ],
-            "With more than 1500 units the spatial regression needs row-standardised weights.": [
-                "个体数超过 1500 时，空间回归需要行标准化权重。"
-            ],
             "The covariance matrix could not be computed; standard errors are missing.": [
                 "无法计算协方差矩阵，因此没有标准误。"
             ],
@@ -1198,15 +1186,6 @@
             ],
             "Indirect": [
                 "间接效应"
-            ],
-            "Point estimates only (no simulations).": [
-                "仅给出点估计（没有模拟）。"
-            ],
-            "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients.": [
-                "平均效应（LeSage and Pace, 2009）；标准误来自对 rho 和系数的 %d 次模拟。"
-            ],
-            "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum.": [
-                "直接效应 = 自身的系数，间接效应 = 协变量空间滞后的系数，总效应 = 两者之和。"
             ],
             "Treated unit-periods": [
                 "被处理的“个体-时期”数"
@@ -1268,9 +1247,6 @@
             "Pseudo R-squared (squared correlation of y and fitted)": [
                 "伪 R 方（y 与拟合值相关系数的平方）"
             ],
-            "Likelihood ratio test against OLS (chi-squared, %d df)": [
-                "相对于 OLS 的似然比检验（卡方，%d df）"
-            ],
             "The dependent variable has no variation.": [
                 "因变量没有变化。"
             ],
@@ -1280,20 +1256,11 @@
             "Units without neighbours are in the sample; the spatial terms are not identified for them.": [
                 "样本中含有没有邻居的个体；对它们来说，空间项无法识别。"
             ],
-            "With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised).": [
-                "个体数超过 1500 时，空间回归需要行标准化权重（请把形式设为行标准化）。"
-            ],
-            "The covariance matrix could not be computed (singular Hessian); standard errors are missing.": [
-                "无法计算协方差矩阵（海森矩阵奇异），因此没有标准误。"
-            ],
             "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags).": [
                 "对因变量关于协变量做 OLS 回归（不含空间滞后）所得残差的检验。"
             ],
             "Direct, indirect and total effects are defined for models with a spatial lag (SAR, SDM, SAC) or spatially lagged covariates (SLX, SDEM).": [
                 "只有含空间滞后的模型（SAR、SDM、SAC）或含协变量空间滞后的模型（SLX、SDEM）才定义直接效应、间接效应和总效应。"
-            ],
-            "Residuals y - fitted (for models with a spatial lag the fitted values include the spatial lag of y). The test treats the residuals as an observed variable.": [
-                "残差 y − 拟合值（对含空间滞后的模型，拟合值包含 y 的空间滞后）。该检验把残差当作观测到的变量。"
             ],
             "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better.": [
                 "所有模型使用相同的权重和协变量；SLX、SDM 和 SDEM 对第一个框中的协变量取滞后。AIC 或 BIC 越低越好。"
@@ -1351,9 +1318,6 @@
             ],
             "Adaptive bandwidth: {k} nearest neighbours.": [
                 "自适应带宽：{k} 个最近邻。"
-            ],
-            "Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients.": [
-                "平均效应（LeSage and Pace, 2009）；标准误由对 rho 和系数的 {n} 次模拟得到。"
             ],
             "Balanced panel: {units} units x {periods} periods = {n} observations.": [
                 "平衡面板：{units} 个个体 × {periods} 期 = {n} 个观测值。"
@@ -1417,9 +1381,6 @@
             ],
             "Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.": [
                 "最大似然估计（Elhorst, 2014）；空间滞后项在组内变换之前计算。"
-            ],
-            "Maximum likelihood; the log-determinant is computed by a sparse LU grid with a spline.": [
-                "最大似然估计；对数行列式由稀疏 LU 分解网格加样条插值计算。"
             ],
             "Maximum likelihood; the log-determinant is computed from eigenvalues.": [
                 "最大似然估计；对数行列式由特征值计算。"
@@ -1514,9 +1475,6 @@
             "Standard errors are clustered by unit ({g} clusters).": [
                 "标准误按个体聚类（{g} 个聚类）。"
             ],
-            "Standard errors are from the Hessian of the full log-likelihood.": [
-                "标准误由完整对数似然的 Hessian 矩阵计算。"
-            ],
             "Standard errors are heteroskedasticity-robust.": [
                 "标准误为异方差稳健标准误。"
             ],
@@ -1564,9 +1522,6 @@
             ],
             "W × Treatment": [
                 "W × 处理"
-            ],
-            "With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%).": [
-                "个体超过 1500 个时，直接效应使用随机迹近似（误差低于 1%）。"
             ],
             "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021). Spillovers also contaminate the control group when the rings are too small.": [
                 "当处理分批实施或效应随时间变化时，双向固定效应可能有偏（Goodman-Bacon, 2021）。环带过小时，溢出效应还会污染对照组。"
@@ -1618,6 +1573,177 @@
             ],
             "{var}: t value": [
                 "{var}：t 值"
+            ],
+            "Standard errors are from the analytic observed information matrix of the full log-likelihood.": [
+                "标准误由完整对数似然的解析观测信息矩阵计算。"
+            ],
+            "The covariance matrix could not be computed (the information matrix is not positive definite, for example when an estimate is at the edge of its admissible range); standard errors are missing.": [
+                "无法计算协方差矩阵（信息矩阵不是正定的，例如估计值处于允许范围的边界时），因此没有标准误。"
+            ],
+            "Maximum likelihood; the log-determinant is computed exactly by a sparse LU decomposition at every evaluation.": [
+                "最大似然估计；对数行列式在每次求值时由稀疏 LU 分解精确计算。"
+            ],
+            "The weights are dense ({pct}% of all pairs of units are neighbours, for example inverse distance without a cutoff). With more than 1500 units the spatial regression needs sparse weights: set a distance cutoff, or use nearest neighbours or a distance band.": [
+                "权重是稠密的（所有个体对中有 {pct}% 互为邻居，例如不设截断的反距离）。个体数超过 1500 时，空间回归需要稀疏权重：请设置距离截断，或使用近邻或距离带。"
+            ],
+            "The weights have no links at all; check the settings.": [
+                "权重中没有任何连接；请检查设置。"
+            ],
+            "Direct = own coefficient, indirect = c times the coefficient of the spatially lagged covariate, with c = {c} (the mean row sum of W), total = their sum.": [
+                "直接效应 = 自身的系数，间接效应 = c 乘以协变量空间滞后的系数（c = {c}，即 W 行和的均值），总效应 = 两者之和。"
+            ],
+            "Average effects (LeSage and Pace, 2009). Standard errors and z by the delta method. Lower and upper limits: percentiles of {n} simulated effects (draws of rho and the coefficients from their estimated normal distribution); p: twice the smaller share of simulated effects on either side of zero. Near the cutoff z and p may disagree because the simulated effects can be skewed; the limits and p are the ones to use.": [
+                "平均效应（LeSage and Pace, 2009）。标准误和 z 由 delta 方法得到。下限和上限：{n} 个模拟效应的百分位数（从估计的正态分布中抽取 rho 和系数）；p：模拟效应落在零两侧的比例中较小者的两倍。模拟效应可能有偏斜，因此在显著性临界值附近 z 与 p 可能不一致；此时应以上下限和 p 为准。"
+            ],
+            "Average effects (LeSage and Pace, 2009). Standard errors, limits and p-values by the delta method (normal distribution, no simulations).": [
+                "平均效应（LeSage and Pace, 2009）。标准误、上下限和 p 值由 delta 方法得到（正态分布，未做模拟）。"
+            ],
+            "Average effects (LeSage and Pace, 2009); point estimates only, because the covariance matrix could not be computed.": [
+                "平均效应（LeSage and Pace, 2009）；由于无法计算协方差矩阵，只给出点估计。"
+            ],
+            "{discarded} of {n} simulated values of rho ({pct}%) fell outside the admissible interval ({lower}, {upper}) and were discarded; the limits and p-values of the effects use the other {used}.": [
+                "rho 的 {discarded} 个模拟值（共 {n} 个，占 {pct}%）落在允许区间（{lower}, {upper}）之外，已被舍弃；效应的上下限和 p 值使用其余 {used} 个。"
+            ],
+            "Likelihood ratio test (chi-squared, 1 df) of lambda = 0 in the spatial lag + error model (SAC) with the same covariates and weights. A small p-value means that spatial error dependence remains after the spatial lag.": [
+                "在使用相同协变量和权重的空间滞后＋误差模型（SAC）中对 lambda = 0 做似然比检验（卡方，1 df）。p 值小表示在加入空间滞后之后仍存在空间误差依赖。"
+            ],
+            "Likelihood ratio test (chi-squared, 1 df) of rho = 0 in the spatial lag + error model (SAC) with the same covariates and weights. A small p-value means that spatial lag dependence remains after the spatial error.": [
+                "在使用相同协变量和权重的空间滞后＋误差模型（SAC）中对 rho = 0 做似然比检验（卡方，1 df）。p 值小表示在加入空间误差之后仍存在空间滞后依赖。"
+            ],
+            "Moran's I of the least squares residuals with its moments under randomisation (two-sided). A small p-value means that spatial dependence remains in the residuals.": [
+                "最小二乘残差的莫兰指数，其矩在随机化假设下计算（双侧）。p 值小表示残差中仍存在空间依赖。"
+            ],
+            "No test is shown after the {model} model: Moran's I of the residuals of a model estimated by maximum likelihood is not a valid test, and the module has no other test for this model.": [
+                "{model} 模型之后不显示检验：用极大似然估计的模型，其残差的莫兰指数不是有效的检验，而本模块没有针对该模型的其他检验。"
+            ],
+            "Remaining spatial dependence": [
+                "剩余的空间依赖"
+            ],
+            "Spatial error dependence (SAR against SAC)": [
+                "空间误差依赖（SAR 对 SAC）"
+            ],
+            "Spatial lag dependence (SEM against SAC)": [
+                "空间滞后依赖（SEM 对 SAC）"
+            ],
+            "Test of remaining spatial dependence": [
+                "剩余空间依赖的检验"
+            ],
+            "The SAC estimate behind this test is at the edge of the admissible range; the maximum may lie beyond it, so the statistic may be too small.": [
+                "此检验所依据的 SAC 估计值处于允许范围的边界；最大值可能位于范围之外，因此统计量可能偏小。"
+            ],
+            "Against OLS: OLS on the covariates without spatial lags (df = the spatial parameter plus the lagged covariates). Against SLX: OLS on the covariates and their spatial lags (df = the spatial parameter).": [
+                "相对于 OLS 的检验：以不含空间滞后的协变量做 OLS（df = 空间参数个数加上取滞后的协变量个数）。相对于 SLX 的检验：以协变量及其空间滞后做 OLS（df = 空间参数个数）。"
+            ],
+            "Against OLS: OLS on the same covariates (df = the number of spatial parameters).": [
+                "相对于 OLS 的检验：以相同的协变量做 OLS（df = 空间参数个数）。"
+            ],
+            "Likelihood ratio test against OLS": [
+                "相对于 OLS 的似然比检验"
+            ],
+            "Likelihood ratio test against OLS (chi-squared, {df} df)": [
+                "相对于 OLS 的似然比检验（卡方，{df} df）"
+            ],
+            "Likelihood ratio test against SLX": [
+                "相对于 SLX 的似然比检验"
+            ],
+            "Likelihood ratio test against SLX (chi-squared, {df} df)": [
+                "相对于 SLX 的似然比检验（卡方，{df} df）"
+            ],
+            "Likelihood ratio test against the panel SLX model ({df} df)": [
+                "相对于面板 SLX 模型的似然比检验（{df} df）"
+            ],
+            "Factors are not lagged in the panel analysis: {vars} enter(s) without a spatial lag.": [
+                "面板分析不对因子变量取滞后：{vars} 不带空间滞后进入模型。"
+            ],
+            "Drop the rows": [
+                "剔除行"
+            ],
+            "Missing values": [
+                "缺失值"
+            ],
+            "Stop the analysis": [
+                "停止分析"
+            ],
+            "{n} observation(s) with missing values were dropped. The weights are built from the remaining units, so dropping units changes which units are neighbours.": [
+                "已剔除有缺失值的 {n} 个观测。权重由剩余的个体构建，因此剔除个体会改变哪些个体互为邻居。"
+            ],
+            "{n} row(s) have missing values in {vars}. The analysis stops, because dropping rows would change which units are neighbours (the weights are built from the rows that are used). Fill in the missing values, exclude those rows with a filter if leaving them out is intended, or set Missing values to Drop the rows.": [
+                "有 {n} 行在 {vars} 中有缺失值。由于剔除行会改变哪些个体互为邻居（权重由所用的行构建），分析已停止。请填补缺失值；如果确实要排除这些行，请用筛选将其排除；或者把“缺失值”设为“剔除行”。"
+            ],
+            "Neighbours of order {order} are built from symmetric links: two units are first-order neighbours if either names the other.": [
+                "{order} 阶邻居由对称连接构建：只要两个个体中任一方把另一方列为邻居，二者就是一阶邻居。"
+            ],
+            "The coordinate variables ({x}, {y}) are named like longitude and latitude, but the option 'Coordinates are longitude / latitude' is off, so the distances treat degrees as planar units and are distorted. Tick the option if they are degrees.": [
+                "坐标变量（{x}、{y}）的名称像经度和纬度，但“坐标为经度 / 纬度”选项未勾选，因此距离把度当作平面单位，会产生失真。如果它们是度，请勾选该选项。"
+            ],
+            "The coordinate variables seem to be swapped: X / longitude is '{x}' and Y / latitude is '{y}'.": [
+                "坐标变量似乎放反了：X / 经度为“{x}”，Y / 纬度为“{y}”。"
+            ],
+            "The first-order links here were not symmetric, so this adds links.": [
+                "这里的一阶连接并不对称，因此会增加连接。"
+            ],
+            "The order of neighbours ({order}) is ignored for inverse distance weights from coordinates.": [
+                "对由坐标得到的反距离权重，邻接阶数（{order}）不起作用。"
+            ],
+            "The two variables may be swapped: X / longitude takes the longitude and Y / latitude the latitude.": [
+                "两个变量可能放反了：X / 经度应放经度，Y / 纬度应放纬度。"
+            ],
+            "{dup} of the {n} units share a location with an earlier unit (more than 20%); geographically weighted regression needs mostly distinct locations.": [
+                "有 {dup} 个个体与前面的某个个体位置相同（共 {n} 个个体，超过 20%）；地理加权回归要求大部分位置各不相同。"
+            ],
+            "{k}nd": [
+                "第 {k} 个"
+            ],
+            "{k}rd": [
+                "第 {k} 个"
+            ],
+            "{k}st": [
+                "第 {k} 个"
+            ],
+            "{k}th": [
+                "第 {k} 个"
+            ],
+            "{n} unit(s) have neighbours whose weights sum to zero or less (negative weights in the file), so row-standardisation cannot apply to them and they are treated as units without neighbours.": [
+                "有 {n} 个个体的邻居权重之和小于或等于零（文件中有负权重），因此无法对它们做行标准化，它们被视为没有邻居的个体。"
+            ],
+            "{n} unit(s) have ties at the distance of their {kth} nearest neighbour, so which of the tied units become neighbours depends on the order of the rows in the data.": [
+                "有 {n} 个个体在其{kth}近邻的距离上出现并列，因此并列的个体中哪些成为邻居取决于数据中行的顺序。"
+            ],
+            "{n} unit(s) share their location with another unit (for example several properties in one building) and are each other's nearest neighbours at distance zero.": [
+                "有 {n} 个个体与另一个个体位置相同（例如同一栋楼中的几处房产），它们在距离为零处互为最近邻。"
+            ],
+            "{n} units share their location with another unit; they get the same weights in every local regression. Above 20% of the units the analysis is refused.": [
+                "有 {n} 个个体与另一个个体位置相同；它们在每个局部回归中得到相同的权重。若超过个体的 20%，将拒绝进行分析。"
+            ],
+            "With {units} units and {perms} permutations the smallest possible Bonferroni-adjusted p-value is {p}, above the significance level {alpha}, so no unit can be significant. At least {needed} permutations are needed.": [
+                "在 {units} 个个体、{perms} 次排列下，Bonferroni 调整后 p 值的最小可能值为 {p}，高于显著性水平 {alpha}，因此没有个体能够显著。至少需要 {needed} 次排列。"
+            ],
+            "p-values: two-sided conditional permutation test, p = 2 min(k_ge + 1, k_le + 1) / (R + 1), at most 1, where R = {perms} permutations and k_ge (k_le) counts the permuted statistics at or above (at or below) the observed one. The smallest possible p-value is {pmin}.": [
+                "p 值：双侧条件排列检验，p = 2 min(k_ge + 1, k_le + 1) / (R + 1)，最大为 1，其中 R = {perms} 为排列次数，k_ge（k_le）为大于等于（小于等于）观测值的排列统计量个数。p 值的最小可能值为 {pmin}。"
+            ],
+            "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file). Browse adds the files you choose to the list under it: remove the ones you do not want with the × next to their names.": [
+                "请只选择一个边界文件或邻接列表文件（shapefile 可附带其 .dbf 文件）。用 Browse 选择的文件会添加到其下方的列表中：不需要的文件请用其名称旁边的 × 删除。"
+            ],
+            "GWR b: {term}": [
+                "GWR b: {term}"
+            ],
+            "GWR t: {term}": [
+                "GWR t: {term}"
+            ],
+            "Local coefficient of {term} in the geographically weighted regression": [
+                "地理加权回归中 {term} 的局部系数"
+            ],
+            "Local coefficients": [
+                "局部系数"
+            ],
+            "Local t value of {term} in the geographically weighted regression": [
+                "地理加权回归中 {term} 的局部 t 值"
+            ],
+            "Local t values": [
+                "局部 t 值"
+            ],
+            "The table shows the first {shown} of the {n} units, in data order. Every other result uses all units. To get the values of every unit, use Save to Dataset.": [
+                "表中按数据顺序显示前 {shown} 个个体（共 {n} 个）。其他所有结果都使用全部个体。要获得每个个体的值，请使用“保存到数据集”。"
             ]
         }
     }

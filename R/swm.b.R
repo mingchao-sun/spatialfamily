@@ -16,6 +16,7 @@ swmClass <- R6::R6Class(
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (!sp_ready(o)) {
@@ -27,6 +28,7 @@ swmClass <- R6::R6Class(
             sp <- sp_guard(sp_sample(self$data, character(0), o))
             wt <- sp_guard(sp_weights(sp$df, o))
             sm <- sp_weights_notices(self, wt, sp$n_drop)
+            sp_coord_notices(self, sp$df, o)
 
             tb <- res$summary
             cnt <- function(k, v) tb$setRow(rowKey = k, values = list(count = as.integer(v)))
@@ -41,7 +43,7 @@ swmClass <- R6::R6Class(
 
             if (isTRUE(o$linkPlot)) {
                 if (!is.null(wt$w$xy)) res$linkMap$setState(sp_map_state(wt$w, links = TRUE))
-                else sp_notice(self, ".nomap", xl("A map needs coordinates or a boundary file."))
+                else { res$linkMap$setVisible(FALSE); sp_notice(self, ".nomap", xl("A map needs coordinates or a boundary file.")) }   # no empty plot
             }
             if (isTRUE(o$histPlot)) res$nbHist$setState(list(nnb = sm$nnb))
         },

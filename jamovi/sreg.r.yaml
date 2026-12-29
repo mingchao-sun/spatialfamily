@@ -32,6 +32,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
           - dep
           - covs
           - noLag
@@ -81,6 +82,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
           - dep
           - covs
           - noLag
@@ -120,6 +122,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
           - dep
           - covs
           - noLag
@@ -162,6 +165,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
           - dep
           - covs
           - noLag
@@ -169,6 +173,7 @@ items:
           - effects
           - nsim
           - seed
+          - level
       columns:
           - name: term
             title: Covariate
@@ -189,11 +194,17 @@ items:
             title: p
             type: number
             format: zto,pvalue
+          - name: lo
+            title: Lower
+            type: number
+          - name: hi
+            title: Upper
+            type: number
 
     - name: moranTable
-      title: Moran's I of the residuals
+      title: Remaining spatial dependence
       type: Table
-      rows: 1
+      rows: 0
       visible: (moranRes)
       clearWith:
           - idVar
@@ -212,12 +223,16 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
           - dep
           - covs
           - noLag
           - model
           - moranRes
       columns:
+          - name: test
+            title: Test
+            type: text
           - name: stat
             title: Statistic
             type: number
@@ -227,6 +242,9 @@ items:
           - name: z
             title: z
             type: number
+          - name: df
+            title: df
+            type: integer
           - name: p
             title: p
             type: number
@@ -253,6 +271,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
           - dep
           - covs
           - noLag
@@ -270,15 +289,18 @@ items:
           - name: ll
             title: Log-likelihood
             type: number
+            format: zto
           - name: k
             title: Parameters
             type: integer
           - name: aic
             title: AIC
             type: number
+            format: zto
           - name: bic
             title: BIC
             type: number
+            format: zto
 
     - name: saveFitted
       title: Fitted values
@@ -303,6 +325,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
           - dep
           - covs
           - noLag
@@ -331,6 +354,7 @@ items:
           - wSymm
           - wLonLat
           - wStyle
+          - missing
           - dep
           - covs
           - noLag

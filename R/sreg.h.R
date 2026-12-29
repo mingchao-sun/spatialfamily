@@ -25,11 +25,12 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
+            missing = "drop",
             model = "sar",
             level = 95,
             diag = TRUE,
             effects = TRUE,
-            nsim = 500,
+            nsim = 50000,
             seed = 1,
             moranRes = TRUE,
             compare = FALSE, ...) {
@@ -169,6 +170,13 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
+            private$..missing <- jmvcore::OptionList$new(
+                "missing",
+                missing,
+                options=list(
+                    "drop",
+                    "stop"),
+                default="drop")
             private$..model <- jmvcore::OptionList$new(
                 "model",
                 model,
@@ -198,14 +206,15 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..nsim <- jmvcore::OptionInteger$new(
                 "nsim",
                 nsim,
-                default=500,
+                default=50000,
                 min=0,
-                max=10000)
+                max=200000)
             private$..seed <- jmvcore::OptionInteger$new(
                 "seed",
                 seed,
                 default=1,
-                min=1)
+                min=1,
+                max=2147483647)
             private$..moranRes <- jmvcore::OptionBool$new(
                 "moranRes",
                 moranRes,
@@ -238,6 +247,7 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
+            self$.addOption(private$..missing)
             self$.addOption(private$..model)
             self$.addOption(private$..level)
             self$.addOption(private$..diag)
@@ -269,6 +279,7 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
+        missing = function() private$..missing$value,
         model = function() private$..model$value,
         level = function() private$..level$value,
         diag = function() private$..diag$value,
@@ -299,6 +310,7 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
+        ..missing = NA,
         ..model = NA,
         ..level = NA,
         ..diag = NA,
@@ -360,6 +372,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -416,6 +429,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -458,6 +472,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -504,13 +519,15 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
                     "model",
                     "effects",
                     "nsim",
-                    "seed"),
+                    "seed",
+                    "level"),
                 columns=list(
                     list(
                         `name`="term", 
@@ -536,12 +553,20 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="p", 
                         `title`="p", 
                         `type`="number", 
-                        `format`="zto,pvalue"))))
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="lo", 
+                        `title`="Lower", 
+                        `type`="number"),
+                    list(
+                        `name`="hi", 
+                        `title`="Upper", 
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="moranTable",
-                title="Moran's I of the residuals",
-                rows=1,
+                title="Remaining spatial dependence",
+                rows=0,
                 visible="(moranRes)",
                 clearWith=list(
                     "idVar",
@@ -560,12 +585,17 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
                     "model",
                     "moranRes"),
                 columns=list(
+                    list(
+                        `name`="test", 
+                        `title`="Test", 
+                        `type`="text"),
                     list(
                         `name`="stat", 
                         `title`="Statistic", 
@@ -578,6 +608,10 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="z", 
                         `title`="z", 
                         `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="integer"),
                     list(
                         `name`="p", 
                         `title`="p", 
@@ -605,6 +639,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -625,7 +660,8 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="ll", 
                         `title`="Log-likelihood", 
-                        `type`="number"),
+                        `type`="number", 
+                        `format`="zto"),
                     list(
                         `name`="k", 
                         `title`="Parameters", 
@@ -633,11 +669,13 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="aic", 
                         `title`="AIC", 
-                        `type`="number"),
+                        `type`="number", 
+                        `format`="zto"),
                     list(
                         `name`="bic", 
                         `title`="BIC", 
-                        `type`="number"))))
+                        `type`="number", 
+                        `format`="zto"))))
             self$add(jmvcore::Output$new(
                 options=options,
                 name="saveFitted",
@@ -662,6 +700,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -690,6 +729,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -739,6 +779,7 @@ sregBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
+#' @param missing .
 #' @param model .
 #' @param level .
 #' @param diag .
@@ -788,11 +829,12 @@ sreg <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
+    missing = "drop",
     model = "sar",
     level = 95,
     diag = TRUE,
     effects = TRUE,
-    nsim = 500,
+    nsim = 50000,
     seed = 1,
     moranRes = TRUE,
     compare = FALSE) {
@@ -837,6 +879,7 @@ sreg <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
+        missing = missing,
         model = model,
         level = level,
         diag = diag,

@@ -92,6 +92,8 @@ children:
             name: wLonLat
           - type: ComboBox
             name: wStyle
+          - type: ComboBox
+            name: missing
     - type: CollapseBox
       label: Statistic and Inference
       collapsed: false

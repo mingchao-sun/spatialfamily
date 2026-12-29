@@ -62,6 +62,8 @@ children:
             label: Manual bandwidth (neighbours, or distance)
             format: number
             enable: (bwMethod:manual)
+          - type: ComboBox
+            name: missing
     - type: CollapseBox
       label: Results
       collapsed: false
@@ -81,3 +83,7 @@ children:
             name: saveR2
           - type: Output
             name: saveResid
+          - type: Output
+            name: saveCoef
+          - type: Output
+            name: saveT

@@ -16,12 +16,12 @@ Expected with a manual adaptive bandwidth of 25 (identical to GWmodel::gwr.basic
 
 ## Data layout
 
-One row per location with numeric coordinates (x, y or longitude, latitude; tick the longitude/latitude option for degrees, distances are then great-circle kilometres). Rows with missing values are dropped. At most 4000 units.
+One row per location with numeric coordinates (x, y or longitude, latitude; tick the longitude/latitude option for degrees, distances are then great-circle kilometres). Rows with missing values are dropped (or the analysis stops, with *Missing values*). At most 4000 units; the table of local estimates shows the first 400.
 
 ## Options
 
 - **Kernel**: how weight declines with distance. Bi-square, tricube and box-car give zero weight beyond the bandwidth, Gaussian and exponential never reach zero.
-- **Bandwidth**: adaptive = the number of nearest neighbours that enter each local regression (the same number everywhere, so it adapts to sparse and dense areas), fixed = a distance. Select by AICc (the usual choice) or cross-validation, or set it by hand.
+- **Bandwidth**: adaptive = the number of nearest neighbours that enter each local regression (the same number everywhere, so it adapts to sparse and dense areas), fixed = a distance. Select by AICc (the usual choice) or cross-validation, or set it by hand. The selection runs a golden-section search and also evaluates 10 bandwidths over the whole range, refined by the same search, and keeps the better result, because the criterion can have several local minima.
 - **Maps**: the local coefficient (or its t value) at each unit.
 
 # Geographically Weighted Regression: method notes

@@ -14,6 +14,7 @@ lisaClass <- R6::R6Class(
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$var) || !sp_ready(o)) {
@@ -46,12 +47,25 @@ lisaClass <- R6::R6Class(
             cls <- factor(cls, levels = levs)
 
             sp_weights_notices(self, wt, sp$n_drop)
+            sp_coord_notices(self, sp$df, o)
             statname <- switch(o$stat, localmoran = xl("Local Moran's I"), gistar = xl("Getis-Ord Gi*"), gi = xl("Getis-Ord Gi"))
             method <- switch(o$adjust,
                 none = xl("{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, no multiple-testing adjustment."),
                 fdr = xl("{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Benjamini-Hochberg false discovery rate."),
                 bonferroni = xl("{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Bonferroni adjustment."))
             sp_notice(self, ".method", jmvcore::format(method, stat = statname, n = o$nperm, alpha = o$alpha))
+
+            # the definition of the p-value, and whether Bonferroni can flag any unit with this many permutations
+            pmin2 <- 2 / (o$nperm + 1)
+            pnote <- jmvcore::format(xl("p-values: two-sided conditional permutation test, p = 2 min(k_ge + 1, k_le + 1) / (R + 1), at most 1, where R = {perms} permutations and k_ge (k_le) counts the permuted statistics at or above (at or below) the observed one. The smallest possible p-value is {pmin}."),
+                                     perms = o$nperm, pmin = sp_fmt(pmin2, 4))
+            res$counts$setNote("p", pnote)
+            if (identical(o$adjust, "bonferroni")) {
+                m <- sum(!is.na(p)); best <- min(1, m * pmin2)
+                if (best > o$alpha)
+                    sp_notice(self, ".bonferroni", jmvcore::format(xl("With {units} units and {perms} permutations the smallest possible Bonferroni-adjusted p-value is {p}, above the significance level {alpha}, so no unit can be significant. At least {needed} permutations are needed."),
+                                                                   units = m, perms = o$nperm, p = sp_fmt(best, 4), alpha = o$alpha, needed = as.integer(ceiling(2 * m / o$alpha - 1))), "warning")
+            }
 
             ct <- res$counts
             tab <- table(cls)
@@ -61,14 +75,17 @@ lisaClass <- R6::R6Class(
                 ut <- res$units; ut$deleteRows()
                 ids <- if (!is.null(o$idVar)) as.character(df[[o$idVar]]) else rownames(df)
                 lagx <- as.numeric(wt$W %*% x)
-                for (i in seq_len(n))
+                nshow <- min(n, sp_row_limit)                                     # at most sp_row_limit rows
+                for (i in seq_len(nshow))
                     ut$addRow(rowKey = i, values = list(id = ids[i], x = x[i], lag = lagx[i], stat = stat[i], z = zst[i], p = p[i], padj = padj[i], cls = xl(as.character(cls[i]))))
+                ut$setNote("p", pnote)
+                sp_limit_note(ut, nshow, n)
             }
 
             pal <- list(levs = levs, cols = unname(sp_cols_lisa[levs]))     # unnamed vectors: jamovi's state storage may drop names
             if (isTRUE(o$map)) {
                 if (!is.null(wt$w$xy)) res$clusterMap$setState(list(st = sp_map_state(wt$w, value = as.character(cls)), pal = pal, label = switch(o$stat, localmoran = "LISA", gistar = "Gi*", gi = "Gi")))
-                else sp_notice(self, ".nomap", xl("A map needs coordinates or a boundary file."))
+                else { res$clusterMap$setVisible(FALSE); sp_notice(self, ".nomap", xl("A map needs coordinates or a boundary file.")) }   # no empty plot
             }
             if (isTRUE(o$scatter)) {
                 zs <- zc / sqrt(sum(zc^2) / n)
@@ -106,8 +123,9 @@ lisaClass <- R6::R6Class(
             sp_tr_set(self)
             s <- image$state
             if (is.null(s)) return(FALSE)
-            p <- sp_scatter_plot(s$z, s$Wz, ggtheme, s$name, cls = xlv(s$cls))
-            print(p + ggplot2::scale_colour_manual(values = stats::setNames(s$pal$cols, xlv(s$pal$levs)), name = NULL, drop = TRUE))
+            pal <- stats::setNames(s$pal$cols, xlv(s$pal$levs))                # the map's classes, colours and order
+            p <- sp_scatter_plot(s$z, s$Wz, ggtheme, s$name, cls = xlv(s$cls), pal = pal)
+            print(p + ggplot2::scale_colour_manual(values = pal, name = NULL, drop = FALSE))
             TRUE
         }
     )

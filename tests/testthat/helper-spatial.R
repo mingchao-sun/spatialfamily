@@ -31,3 +31,46 @@ run_analysis <- function(fn, data, ...) {
 }
 ok <- function(label, fn, data, ...) testthat::test_that(label, testthat::expect_no_error(run_analysis(fn, data, ...)))
 err <- function(label, fn, data, ...) testthat::test_that(label, testthat::expect_error(run_analysis(fn, data, ...)))
+
+# Columbus (49 neighbourhoods) with its contiguity weights built directly from the edge list of the data folder
+# (230 links), in style "W" (row-standardised) or "B" (binary). Independent of the module's weights code.
+sp_columbus <- function(style = "W") {
+    d <- read.csv(sp_data("columbus.csv")); e <- read.csv(sp_data("columbus_edges.csv"))
+    B <- matrix(0, nrow(d), nrow(d)); B[cbind(match(e$from, d$id), match(e$to, d$id))] <- 1
+    W <- if (style == "W") B / rowSums(B) else B
+    list(d = d, W = Matrix::Matrix(W, sparse = TRUE), Wd = W)
+}
+
+# Full log-likelihood of y = rho W y + X b + u, u = lambda W u + e at (rho, lambda, b, s2), with dense determinants.
+sp_ref_loglik <- function(th, y, X, W, useRho, useLam) {
+    n <- length(y); k <- 0; rho <- 0; lam <- 0
+    if (useRho) { rho <- th[1]; k <- 1 }
+    if (useLam) { lam <- th[k + 1]; k <- k + 1 }
+    b <- th[k + seq_len(ncol(X))]; s2 <- th[length(th)]
+    A <- diag(n) - rho * W; B <- diag(n) - lam * W
+    e <- as.numeric(B %*% (A %*% y - X %*% b))
+    as.numeric(determinant(A)$modulus + determinant(B)$modulus) - n / 2 * log(2 * pi * s2) - sum(e^2) / (2 * s2)
+}
+
+# Standard errors from a numerical Hessian of sp_ref_loglik with a step proportional to each parameter
+# (central differences, Richardson extrapolation over two steps).
+sp_ref_se <- function(th, ...) {
+    f <- function(v) sp_ref_loglik(v, ...); k <- length(th)
+    H <- function(h) {
+        out <- matrix(0, k, k)
+        for (i in 1:k) for (j in i:k) {
+            ei <- replace(numeric(k), i, h[i]); ej <- replace(numeric(k), j, h[j])
+            out[i, j] <- out[j, i] <- (f(th + ei + ej) - f(th + ei - ej) - f(th - ei + ej) + f(th - ei - ej)) / (4 * h[i] * h[j])
+        }
+        out
+    }
+    h <- 1e-3 * pmax(abs(th), 1e-2 * max(abs(th)))
+    Hr <- (4 * H(h / 2) - H(h)) / 3
+    sqrt(diag(solve(-Hr)))
+}
+
+# The notices of a headless result, as a named character vector (name = the notice's name).
+sp_notices <- function(res) {
+    n <- Filter(function(x) inherits(x, "Notice"), res$items)
+    vapply(n, function(x) as.character(x$content), "")
+}
