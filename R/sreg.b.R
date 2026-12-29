@@ -142,11 +142,30 @@ sregClass <- R6::R6Class(
                 }
             }
 
-            # ---- Moran's I of the residuals
+            # ---- remaining spatial dependence: Moran's I of the residuals after OLS and SLX; after SAR and SEM a likelihood
+            # ratio test against SAC; none after SDM, SDEM and SAC. (Moran's I of the residuals of a model estimated by
+            # maximum likelihood is not a valid test: it rejects almost always after a correct SEM and almost never after
+            # a correct SAR.)
             if (isTRUE(o$moranRes)) {
-                mr <- sp_moran(fit$resid, W, "randomisation", "two.sided")
-                res$moranTable$setRow(rowNo = 1, values = list(stat = mr$stat, exp = mr$expect, z = mr$z, p = mr$p))
-                res$moranTable$setNote("n", xl("Residuals y - fitted (for models with a spatial lag the fitted values include the spatial lag of y). The test treats the residuals as an observed variable."))
+                mt <- res$moranTable
+                for (cl in c("exp", "z")) mt$getColumn(cl)$setVisible(model %in% c("ols", "slx"))     # Moran's I only
+                mt$getColumn("df")$setVisible(model %in% c("sar", "sem"))                            # likelihood ratio only
+                if (model %in% c("ols", "slx")) {
+                    mr <- sp_moran(fit$resid, W, "randomisation", "two.sided")
+                    mt$addRow(rowKey = "moran", values = list(test = xl("Moran's I of the residuals"), stat = mr$stat, exp = mr$expect, z = mr$z, p = mr$p))
+                    mt$setNote("n", xl("Moran's I of the least squares residuals with its moments under randomisation (two-sided). A small p-value means that spatial dependence remains in the residuals."))
+                } else if (model %in% c("sar", "sem")) {
+                    tick()
+                    rm <- sp_guard(sp_remaining(fit, y, X, W))
+                    lab <- if (model == "sar") xl("Spatial error dependence (SAR against SAC)") else xl("Spatial lag dependence (SEM against SAC)")
+                    mt$addRow(rowKey = "lr", values = list(test = lab, stat = rm$lr, df = 1L, p = rm$p))
+                    mt$setNote("n", if (model == "sar")
+                        xl("Likelihood ratio test (chi-squared, 1 df) of lambda = 0 in the spatial lag + error model (SAC) with the same covariates and weights. A small p-value means that spatial error dependence remains after the spatial lag.")
+                        else xl("Likelihood ratio test (chi-squared, 1 df) of rho = 0 in the spatial lag + error model (SAC) with the same covariates and weights. A small p-value means that spatial lag dependence remains after the spatial error."))
+                    if (isTRUE(rm$hit_bound)) mt$setNote("bound", xl("The SAC estimate behind this test is at the edge of the admissible range; the maximum may lie beyond it, so the statistic may be too small."))
+                } else {
+                    mt$setNote("n", jmvcore::format(xl("No test is shown after the {model} model: Moran's I of the residuals of a model estimated by maximum likelihood is not a valid test, and the module has no other test for this model."), model = toupper(model)))
+                }
             }
 
             # ---- comparison

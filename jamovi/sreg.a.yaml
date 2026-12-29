@@ -226,7 +226,7 @@ options:
       max: 2147483647
 
     - name: moranRes
-      title: Moran's I of the residuals
+      title: Test of remaining spatial dependence
       type: Bool
       default: true
 

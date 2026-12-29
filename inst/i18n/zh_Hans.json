@@ -1271,9 +1271,6 @@
             "Direct, indirect and total effects are defined for models with a spatial lag (SAR, SDM, SAC) or spatially lagged covariates (SLX, SDEM).": [
                 "只有含空间滞后的模型（SAR、SDM、SAC）或含协变量空间滞后的模型（SLX、SDEM）才定义直接效应、间接效应和总效应。"
             ],
-            "Residuals y - fitted (for models with a spatial lag the fitted values include the spatial lag of y). The test treats the residuals as an observed variable.": [
-                "残差 y − 拟合值（对含空间滞后的模型，拟合值包含 y 的空间滞后）。该检验把残差当作观测到的变量。"
-            ],
             "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better.": [
                 "所有模型使用相同的权重和协变量；SLX、SDM 和 SDEM 对第一个框中的协变量取滞后。AIC 或 BIC 越低越好。"
             ],
@@ -1615,6 +1612,33 @@
             ],
             "{discarded} of {n} simulated values of rho ({pct}%) fell outside the admissible interval ({lower}, {upper}) and were discarded; the limits and p-values of the effects use the other {used}.": [
                 "rho 的 {discarded} 个模拟值（共 {n} 个，占 {pct}%）落在允许区间（{lower}, {upper}）之外，已被舍弃；效应的上下限和 p 值使用其余 {used} 个。"
+            ],
+            "Likelihood ratio test (chi-squared, 1 df) of lambda = 0 in the spatial lag + error model (SAC) with the same covariates and weights. A small p-value means that spatial error dependence remains after the spatial lag.": [
+                "在使用相同协变量和权重的空间滞后＋误差模型（SAC）中对 lambda = 0 做似然比检验（卡方，1 df）。p 值小表示在加入空间滞后之后仍存在空间误差依赖。"
+            ],
+            "Likelihood ratio test (chi-squared, 1 df) of rho = 0 in the spatial lag + error model (SAC) with the same covariates and weights. A small p-value means that spatial lag dependence remains after the spatial error.": [
+                "在使用相同协变量和权重的空间滞后＋误差模型（SAC）中对 rho = 0 做似然比检验（卡方，1 df）。p 值小表示在加入空间误差之后仍存在空间滞后依赖。"
+            ],
+            "Moran's I of the least squares residuals with its moments under randomisation (two-sided). A small p-value means that spatial dependence remains in the residuals.": [
+                "最小二乘残差的莫兰指数，其矩在随机化假设下计算（双侧）。p 值小表示残差中仍存在空间依赖。"
+            ],
+            "No test is shown after the {model} model: Moran's I of the residuals of a model estimated by maximum likelihood is not a valid test, and the module has no other test for this model.": [
+                "{model} 模型之后不显示检验：用极大似然估计的模型，其残差的莫兰指数不是有效的检验，而本模块没有针对该模型的其他检验。"
+            ],
+            "Remaining spatial dependence": [
+                "剩余的空间依赖"
+            ],
+            "Spatial error dependence (SAR against SAC)": [
+                "空间误差依赖（SAR 对 SAC）"
+            ],
+            "Spatial lag dependence (SEM against SAC)": [
+                "空间滞后依赖（SEM 对 SAC）"
+            ],
+            "Test of remaining spatial dependence": [
+                "剩余空间依赖的检验"
+            ],
+            "The SAC estimate behind this test is at the edge of the admissible range; the maximum may lie beyond it, so the statistic may be too small.": [
+                "此检验所依据的 SAC 估计值处于允许范围的边界；最大值可能位于范围之外，因此统计量可能偏小。"
             ]
         }
     }

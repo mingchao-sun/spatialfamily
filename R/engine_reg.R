@@ -239,7 +239,7 @@ sp_sreg_ols <- function(y, X, pnames, ols, ll_ols, out) {
 }
 
 # Concentrated log-likelihood over (rho, lambda) and its maximiser. Returns list(rho, lambda, conc), conc(rho, lam) -> list(ll, beta, s2, e).
-sp_sreg_optim <- function(y, X, W, model, le, Wy) {
+sp_sreg_optim <- function(y, X, W, model, le, Wy, known = list(), nstart = 4L) {
     n <- length(y)
     WX <- as.matrix(W %*% X); WWy <- as.numeric(W %*% Wy)
     useRho <- model %in% c("sar", "sdm", "sac"); useLam <- model %in% c("sem", "sdem", "sac")
@@ -263,17 +263,25 @@ sp_sreg_optim <- function(y, X, W, model, le, Wy) {
         # SAC: starting values are the lag-only maximum (rho, 0), the error-only maximum (0, lambda), zero, their
         # midpoint and the best two points of a 7 x 7 grid over the square; the four best distinct starts are refined by
         # Newton steps (sp_newton2), and the best result is kept.
+        # `known` (the test of remaining dependence): the lag-only or error-only maximum of the fitted model; the start
+        # on the other axis is then the best of the grid values with the known parameter at 0 (no new log-determinant)
         f2 <- function(v) { s <- tryCatch(conc(v[1], v[2])$ll, error = function(e) NA); if (is.finite(s)) s else -1e300 }
-        st1 <- stats::optimize(function(r) f2(c(r, 0)), c(lo, hi), maximum = TRUE)$maximum
-        st2 <- stats::optimize(function(l) f2(c(0, l)), c(lo, hi), maximum = TRUE)$maximum
         gv <- lo + (hi - lo) * c(0.02, 0.15, 0.35, 0.5, 0.65, 0.85, 0.98)
+        axis <- function(i) { v <- vapply(gv, function(g) f2(if (i == 1) c(g, 0) else c(0, g)), 0); gv[which.max(v)] }
+        if (length(known)) {
+            st1 <- if (!is.null(known$rho)) known$rho else axis(1)
+            st2 <- if (!is.null(known$lambda)) known$lambda else axis(2)
+        } else {
+            st1 <- stats::optimize(function(r) f2(c(r, 0)), c(lo, hi), maximum = TRUE)$maximum
+            st2 <- stats::optimize(function(l) f2(c(0, l)), c(lo, hi), maximum = TRUE)$maximum
+        }
         G <- expand.grid(r = gv, l = gv); G$v <- mapply(function(r, l) f2(c(r, l)), G$r, G$l)
         G <- G[order(-G$v), ][1:2, ]
         cand <- list(c(st1, 0), c(0, st2), c(0, 0), c(st1, st2) / 2, c(G$r[1], G$l[1]), c(G$r[2], G$l[2]))
         cand <- lapply(cand, function(st) pmin(pmax(st, lo), hi))
         cand <- cand[order(-vapply(cand, f2, 0))]
         keep <- list()
-        for (st in cand) if (length(keep) < 4 && all(vapply(keep, function(k) max(abs(k - st)) > 1e-3 * (hi - lo), TRUE))) keep[[length(keep) + 1]] <- st
+        for (st in cand) if (length(keep) < nstart && all(vapply(keep, function(k) max(abs(k - st)) > 1e-3 * (hi - lo), TRUE))) keep[[length(keep) + 1]] <- st
         best <- NULL
         for (st in keep) {
             p <- sp_newton2(f2, st, lo, hi)
@@ -426,6 +434,19 @@ sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen
     out$lr <- 2 * (out$ll - ll_ols); out$lr_df <- cv$nr
     out$lr_p <- stats::pchisq(out$lr, cv$nr, lower.tail = FALSE)
     out
+}
+
+# Remaining spatial dependence after a SAR or SEM fit: likelihood ratio test against SAC with the same covariates and
+# weights (1 df): lambda = 0 after SAR, rho = 0 after SEM. hit_bound: the SAC estimate is at an end of the interval,
+# where the maximum may lie beyond it and the statistic may be too small.
+sp_remaining <- function(fit, y, X, W) {
+    le <- fit$ldeng
+    op <- sp_sreg_optim(y, X, W, "sac", le, as.numeric(W %*% y), known = if (fit$model == "sar") list(rho = fit$rho) else list(lambda = fit$lambda), nstart = 3L)
+    ll_sac <- op$conc(op$rho, op$lambda)$ll
+    lr <- max(0, 2 * (ll_sac - fit$ll))
+    at <- function(v) v - le$lo < 1e-3 * abs(le$lo) + 1e-6 || le$hi - v < 1e-3 * abs(le$hi) + 1e-6
+    list(lr = lr, df = 1, p = stats::pchisq(lr, 1, lower.tail = FALSE), ll_sac = ll_sac, rho = op$rho, lambda = op$lambda,
+         hit_bound = at(op$rho) || at(op$lambda))
 }
 
 # ----------------------------------------------------------- impact measures ---

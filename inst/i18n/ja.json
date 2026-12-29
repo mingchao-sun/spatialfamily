@@ -1271,9 +1271,6 @@
             "Direct, indirect and total effects are defined for models with a spatial lag (SAR, SDM, SAC) or spatially lagged covariates (SLX, SDEM).": [
                 "直接効果、間接効果、総合効果が定義されるのは、空間ラグを持つモデル（SAR、SDM、SAC）か、共変量の空間ラグを持つモデル（SLX、SDEM）です。"
             ],
-            "Residuals y - fitted (for models with a spatial lag the fitted values include the spatial lag of y). The test treats the residuals as an observed variable.": [
-                "残差 y − 当てはめ値（空間ラグを持つモデルでは、当てはめ値にyの空間ラグが含まれます）。この検定は、残差を観測された変数として扱います。"
-            ],
             "All models use the same weights and covariates; SLX, SDM and SDEM lag the covariates in the first box. A lower AIC or BIC is better.": [
                 "すべてのモデルで、同じ重みと共変量を使います。SLX、SDM、SDEMでは、最初のボックスの共変量にラグをとります。AICやBICが低いほど良いモデルです。"
             ],
@@ -1615,6 +1612,33 @@
             ],
             "{discarded} of {n} simulated values of rho ({pct}%) fell outside the admissible interval ({lower}, {upper}) and were discarded; the limits and p-values of the effects use the other {used}.": [
                 "rhoのシミュレーション値{discarded}個（{n}個中、{pct}%）が許容区間（{lower}, {upper}）の外にあったため捨てました。効果の下限・上限とp値は、残りの{used}個を使います。"
+            ],
+            "Likelihood ratio test (chi-squared, 1 df) of lambda = 0 in the spatial lag + error model (SAC) with the same covariates and weights. A small p-value means that spatial error dependence remains after the spatial lag.": [
+                "同じ共変量と重みによる空間ラグ＋誤差モデル（SAC）での lambda = 0 の尤度比検定（カイ2乗、1 df）。p値が小さければ、空間ラグを入れても空間誤差の依存が残っていることを意味します。"
+            ],
+            "Likelihood ratio test (chi-squared, 1 df) of rho = 0 in the spatial lag + error model (SAC) with the same covariates and weights. A small p-value means that spatial lag dependence remains after the spatial error.": [
+                "同じ共変量と重みによる空間ラグ＋誤差モデル（SAC）での rho = 0 の尤度比検定（カイ2乗、1 df）。p値が小さければ、空間誤差を入れても空間ラグの依存が残っていることを意味します。"
+            ],
+            "Moran's I of the least squares residuals with its moments under randomisation (two-sided). A small p-value means that spatial dependence remains in the residuals.": [
+                "最小二乗残差のモランのI。モーメントはランダム化のもとで求めます（両側）。p値が小さければ、残差に空間的依存が残っていることを意味します。"
+            ],
+            "No test is shown after the {model} model: Moran's I of the residuals of a model estimated by maximum likelihood is not a valid test, and the module has no other test for this model.": [
+                "{model}モデルの後には検定を示しません。最尤法で推定したモデルの残差のモランのIは妥当な検定ではなく、このモデルに対するほかの検定はこのモジュールにありません。"
+            ],
+            "Remaining spatial dependence": [
+                "残る空間的依存"
+            ],
+            "Spatial error dependence (SAR against SAC)": [
+                "空間誤差の依存（SACに対するSAR）"
+            ],
+            "Spatial lag dependence (SEM against SAC)": [
+                "空間ラグの依存（SACに対するSEM）"
+            ],
+            "Test of remaining spatial dependence": [
+                "残る空間的依存の検定"
+            ],
+            "The SAC estimate behind this test is at the edge of the admissible range; the maximum may lie beyond it, so the statistic may be too small.": [
+                "この検定のもとになるSACの推定値が許容範囲の端にあります。最大値はその外にあるかもしれないため、統計量が小さすぎる可能性があります。"
             ]
         }
     }

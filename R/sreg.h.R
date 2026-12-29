@@ -550,8 +550,8 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="moranTable",
-                title="Moran's I of the residuals",
-                rows=1,
+                title="Remaining spatial dependence",
+                rows=0,
                 visible="(moranRes)",
                 clearWith=list(
                     "idVar",
@@ -577,6 +577,10 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "moranRes"),
                 columns=list(
                     list(
+                        `name`="test", 
+                        `title`="Test", 
+                        `type`="text"),
+                    list(
                         `name`="stat", 
                         `title`="Statistic", 
                         `type`="number"),
@@ -588,6 +592,10 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="z", 
                         `title`="z", 
                         `type`="number"),
+                    list(
+                        `name`="df", 
+                        `title`="df", 
+                        `type`="integer"),
                     list(
                         `name`="p", 
                         `title`="p", 

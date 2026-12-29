@@ -812,7 +812,7 @@ write(name, "a", a_head(name, title, "Regression", "Spatial Regression", "SAR, S
       max: 2147483647
 
     - name: moranRes
-      title: Moran's I of the residuals
+      title: Test of remaining spatial dependence
       type: Bool
       default: true
 
@@ -930,11 +930,14 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
             type: number
 
     - name: moranTable
-      title: Moran's I of the residuals
+      title: Remaining spatial dependence
       type: Table
-      rows: 1
+      rows: 0
       visible: (moranRes)
 """ + clear(SREG_CLEAR + ["moranRes"]) + """      columns:
+          - name: test
+            title: Test
+            type: text
           - name: stat
             title: Statistic
             type: number
@@ -944,6 +947,9 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
           - name: z
             title: z
             type: number
+          - name: df
+            title: df
+            type: integer
           - name: p
             title: p
             type: number

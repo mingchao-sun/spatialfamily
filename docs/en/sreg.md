@@ -19,6 +19,7 @@ Expected for SAR with the neighbour list `columbus_edges.csv` and row-standardis
 
 - **Diagnostics for OLS**: Lagrange multiplier tests of spatial error and spatial lag dependence in the OLS residuals, and their robust versions. If only one robust test is significant, choose that model; if both are, a Durbin model is the usual next step.
 - **Effects**: with a spatial lag, a change in a covariate in unit i spills over to the others, so the coefficient is not the marginal effect. The table gives the average direct, indirect (spillover) and total effects with delta-method standard errors, and lower and upper limits and p-values from simulations. Spatial lagged covariates (SLX, SDEM) have direct = own coefficient and indirect = c times the coefficient of the lagged variable, where c is the mean row sum of W (1 for row-standardised weights).
+- **Remaining spatial dependence**: after OLS and SLX, Moran's I of the residuals; after SAR and SEM, a likelihood ratio test against SAC, which asks whether the other kind of dependence remains. After SDM, SDEM and SAC no test is shown, because Moran's I of the residuals of a maximum likelihood model is not a valid test.
 - **Compare models**: log-likelihood, AIC and BIC of all models on the same weights.
 
 Regressors listed in *Covariates* are lagged (WX) in the SLX, SDM and SDEM models when they are numeric; regressors in *Covariates not to be lagged* enter only as themselves. A constant is always included.
