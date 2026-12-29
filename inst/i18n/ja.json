@@ -1657,6 +1657,9 @@
             ],
             "Likelihood ratio test against the panel SLX model ({df} df)": [
                 "パネルSLXモデルに対する尤度比検定（{df} df）"
+            ],
+            "Factors are not lagged in the panel analysis: {vars} enter(s) without a spatial lag.": [
+                "パネル分析では因子のラグをとりません。{vars} は空間ラグなしで入ります。"
             ]
         }
     }

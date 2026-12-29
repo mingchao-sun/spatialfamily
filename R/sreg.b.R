@@ -1,7 +1,9 @@
 # jamovi analysis class: spatial regression (maximum likelihood).
 
 # Regressor matrix: intercept, then the covariates (factors as dummies). `lag` marks the columns that get a spatial lag.
-sp_design <- function(df, covs, nolag) {
+# lag_factors = TRUE (spatial regression): a factor in the first box gets a spatial lag of each of its dummies,
+# "W:<factor> (<level>)". The panel and gravity analyses keep lag_factors = FALSE.
+sp_design <- function(df, covs, nolag, lag_factors = FALSE) {
     vars <- c(covs, nolag)
     if (length(vars) == 0) stop(xl("Select at least one covariate."), call. = FALSE)
     both <- intersect(covs, nolag)
@@ -13,7 +15,7 @@ sp_design <- function(df, covs, nolag) {
             x <- droplevels(x)
             if (nlevels(x) < 2) stop(sprintf(xl("The covariate '%s' has fewer than two levels."), v), call. = FALSE)
             mm <- stats::model.matrix(~x)[, -1, drop = FALSE]
-            for (j in seq_len(ncol(mm))) { nm <- paste0(v, " (", levels(x)[j + 1], ")"); cols[[nm]] <- mm[, j]; lag[nm] <- FALSE; src[nm] <- v }
+            for (j in seq_len(ncol(mm))) { nm <- paste0(v, " (", levels(x)[j + 1], ")"); cols[[nm]] <- mm[, j]; lag[nm] <- lag_factors && v %in% covs; src[nm] <- v }
         } else {
             x <- as.numeric(x)
             if (stats::sd(x) == 0) stop(sprintf(xl("The covariate '%s' has no variation."), v), call. = FALSE)
@@ -71,7 +73,7 @@ sregClass <- R6::R6Class(
             wt <- sp_guard(sp_weights(df, o))
             y <- sp_num(df[[o$dep]])
             if (stats::sd(y) == 0) jmvcore::reject(xl("The dependent variable has no variation."), code = "")
-            dz <- sp_guard(sp_design(df, o$covs, o$noLag))
+            dz <- sp_guard(sp_design(df, o$covs, o$noLag, lag_factors = TRUE))
             X <- dz$X
             if (qr(X)$rank < ncol(X)) jmvcore::reject(xl("The covariates are collinear; remove a redundant variable."), code = "")
             W <- wt$W

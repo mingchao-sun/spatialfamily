@@ -10,6 +10,7 @@ Corrections (results that can change for an existing user are marked **changes r
 - **Standard errors, limits and p-values of the effects** (**changes results**): delta-method standard errors and z; lower and upper limits and p-values from 50,000 simulations (Cholesky draws), so they no longer depend on the units of the variables. New columns Lower and Upper; the default number of simulations is 50,000 (analyses saved with an earlier version keep their own number, 500 by default). z is estimate / delta-method SE, so near the cutoff it can disagree with the simulated p; the note says to use the limits and p. SLX effects now take their limits and p-values from t with the residual degrees of freedom, as the coefficients table does (normal before); SDEM from the normal. Also in the spatial panel.
 - **Remaining spatial dependence** (**changes results**): Moran's I of the residuals is kept after OLS and SLX; after SAR and SEM the table shows a likelihood ratio test against SAC; after SDM, SDEM and SAC no test is shown.
 - **Likelihood ratio test against OLS of SDM and SDEM** (**changes results**): it is now against OLS (df = 1 + the lagged covariates); a second row gives the test against SLX. In the spatial panel the SDM and SDEM test is unchanged and is now labelled as what it is, a test against the panel SLX model.
+- **Factors among the lagged covariates** (**changes results**): each dummy gets its spatial lag in SLX, SDM and SDEM. The panel analysis says that it does not lag factors.
 
 # spatialfamily 1.0.1
 

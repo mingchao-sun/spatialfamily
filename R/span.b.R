@@ -58,6 +58,9 @@ spanClass <- R6::R6Class(
             W <- wt$W
             dz <- sp_guard(sp_design(df, o$covs, o$noLag))
             X <- dz$X[, -1, drop = FALSE]; lagcols <- dz$lagcols - 1
+            fac <- o$covs[vapply(o$covs, function(v) is.factor(df[[v]]), logical(1))]
+            if (length(fac) && model %in% c("slx", "sdm", "sdem"))
+                sp_notice(self, ".faclag", jmvcore::format(xl("Factors are not lagged in the panel analysis: {vars} enter(s) without a spatial lag."), vars = paste(fac, collapse = ", ")), "warning")
             y <- sp_num(df[[o$dep]])
 
             sm <- sp_weights_notices(self, wt, 0)

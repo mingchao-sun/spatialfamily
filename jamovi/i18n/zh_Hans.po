@@ -2714,3 +2714,9 @@ msgstr "相对于 SLX 的似然比检验（卡方，{df} df）"
 #: R/span.b.R
 msgid "Likelihood ratio test against the panel SLX model ({df} df)"
 msgstr "相对于面板 SLX 模型的似然比检验（{df} df）"
+
+#: R/span.b.R
+msgid ""
+"Factors are not lagged in the panel analysis: {vars} enter(s) without a "
+"spatial lag."
+msgstr "面板分析不对因子变量取滞后：{vars} 不带空间滞后进入模型。"
