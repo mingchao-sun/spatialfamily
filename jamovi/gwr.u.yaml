@@ -83,3 +83,7 @@ children:
             name: saveR2
           - type: Output
             name: saveResid
+          - type: Output
+            name: saveCoef
+          - type: Output
+            name: saveT

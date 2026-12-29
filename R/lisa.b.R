@@ -75,9 +75,11 @@ lisaClass <- R6::R6Class(
                 ut <- res$units; ut$deleteRows()
                 ids <- if (!is.null(o$idVar)) as.character(df[[o$idVar]]) else rownames(df)
                 lagx <- as.numeric(wt$W %*% x)
-                for (i in seq_len(n))
+                nshow <- min(n, sp_row_limit)                                     # at most sp_row_limit rows
+                for (i in seq_len(nshow))
                     ut$addRow(rowKey = i, values = list(id = ids[i], x = x[i], lag = lagx[i], stat = stat[i], z = zst[i], p = p[i], padj = padj[i], cls = xl(as.character(cls[i]))))
                 ut$setNote("p", pnote)
+                sp_limit_note(ut, nshow, n)
             }
 
             pal <- list(levs = levs, cols = unname(sp_cols_lisa[levs]))     # unnamed vectors: jamovi's state storage may drop names

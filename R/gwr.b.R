@@ -89,11 +89,13 @@ gwrClass <- R6::R6Class(
             if (isTRUE(o$showLocal)) {
                 lt <- res$local; lt$deleteRows()
                 ids <- if (!is.null(o$idVar)) as.character(df[[o$idVar]]) else rownames(df)
-                for (i in seq_len(n)) {
+                nshow <- min(n, sp_row_limit)                                     # at most sp_row_limit rows
+                for (i in seq_len(nshow)) {
                     v <- list(id = ids[i], x = xy[i, 1], y = xy[i, 2], fitted = fit$yhat[i], r2 = fit$localR2[i])
                     for (j in seq_len(p)) { v[[paste0("b", j)]] <- fit$beta[i, j]; v[[paste0("t", j)]] <- fit$tval[i, j] }
                     lt$addRow(rowKey = i, values = v)
                 }
+                sp_limit_note(lt, nshow, n)
             }
 
             if (isTRUE(o$maps)) {
@@ -107,6 +109,20 @@ gwrClass <- R6::R6Class(
             rn <- rownames(df)
             if (isTRUE(o$saveR2) && res$saveR2$isNotFilled()) { res$saveR2$setRowNums(rn); res$saveR2$setValues(as.numeric(fit$localR2)) }
             if (isTRUE(o$saveResid) && res$saveResid$isNotFilled()) { res$saveResid$setRowNums(rn); res$saveResid$setValues(as.numeric(fit$resid)) }
+            # one column per term, intercept included; the keys are the term names, so a column keeps its term when
+            # covariates are added, removed or reordered (the outputs are cleared when the covariates change)
+            if (isTRUE(o$saveCoef) && res$saveCoef$isNotFilled())
+                private$.saveTerms(res$saveCoef, nm, fit$beta, rn, xl("GWR b: {term}"), xl("Local coefficient of {term} in the geographically weighted regression"))
+            if (isTRUE(o$saveT) && res$saveT$isNotFilled())
+                private$.saveTerms(res$saveT, nm, fit$tval, rn, xl("GWR t: {term}"), xl("Local t value of {term} in the geographically weighted regression"))
+        },
+
+        .saveTerms = function(out, nm, M, rn, title, desc) {
+            lab <- ifelse(nm == "(Intercept)", xl("Intercept"), nm)
+            fill <- function(s) vapply(lab, function(l) jmvcore::format(s, term = l), "", USE.NAMES = FALSE)
+            out$set(keys = nm, titles = fill(title), descriptions = fill(desc), measureTypes = rep("continuous", length(nm)))
+            out$setRowNums(rn)
+            for (j in seq_along(nm)) out$setValues(index = j, values = as.numeric(M[, j]))
         },
 
         .plotMap = function(image, ggtheme, theme, ...) {

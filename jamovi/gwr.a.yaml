@@ -140,3 +140,11 @@ options:
     - name: saveResid
       title: Residuals
       type: Output
+
+    - name: saveCoef
+      title: Local coefficients
+      type: Output
+
+    - name: saveT
+      title: Local t values
+      type: Output

@@ -194,3 +194,37 @@ items:
           - bwMethod
           - bw
           - missing
+
+    - name: saveCoef
+      title: Local coefficients
+      type: Output
+      initInRun: true
+      measureType: continuous
+      clearWith:
+          - dep
+          - covs
+          - xVar
+          - yVar
+          - wLonLat
+          - kernel
+          - bwType
+          - bwMethod
+          - bw
+          - missing
+
+    - name: saveT
+      title: Local t values
+      type: Output
+      initInRun: true
+      measureType: continuous
+      clearWith:
+          - dep
+          - covs
+          - xVar
+          - yVar
+          - wLonLat
+          - kernel
+          - bwType
+          - bwMethod
+          - bw
+          - missing

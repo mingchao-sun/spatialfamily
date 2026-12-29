@@ -2875,3 +2875,38 @@ msgid ""
 msgstr ""
 "境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。Browse "
 "で選んだファイルは、その下の一覧に追加されます。不要なファイルは、名前の横の × で削除してください。"
+
+#: R/gwr.b.R
+msgid "GWR b: {term}"
+msgstr "GWR b: {term}"
+
+#: R/gwr.b.R
+msgid "GWR t: {term}"
+msgstr "GWR t: {term}"
+
+#: R/gwr.b.R
+msgid "Local coefficient of {term} in the geographically weighted regression"
+msgstr "地理的加重回帰における{term}の局所係数"
+
+#: gwr/options/saveCoef.title
+#: gwr/results/saveCoef.title
+msgid "Local coefficients"
+msgstr "局所係数"
+
+#: R/gwr.b.R
+msgid "Local t value of {term} in the geographically weighted regression"
+msgstr "地理的加重回帰における{term}の局所t値"
+
+#: gwr/options/saveT.title
+#: gwr/results/saveT.title
+msgid "Local t values"
+msgstr "局所t値"
+
+#: R/common.R
+msgid ""
+"The table shows the first {shown} of the {n} units, in data order. Every "
+"other result uses all units. To get the values of every unit, use Save to "
+"Dataset."
+msgstr ""
+"表には、データの順で最初の{shown}個体を示しています（全{n}"
+"個体中）。ほかの結果はすべての個体を使っています。すべての個体の値を得るには、「データセットに保存」を使ってください。"

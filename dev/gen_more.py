@@ -122,6 +122,14 @@ write(name, "a", a_head(name, title, "Regression", "Geographically Weighted Regr
     - name: saveResid
       title: Residuals
       type: Output
+
+    - name: saveCoef
+      title: Local coefficients
+      type: Output
+
+    - name: saveT
+      title: Local t values
+      type: Output
 """)
 write(name, "r", R_HEAD.format(name=name, title=title) + """
     - name: summary
@@ -226,6 +234,18 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       varTitle: GWR residuals
       varDescription: Residuals of the geographically weighted regression
       measureType: continuous
+""" + clear(GWR_CLEAR, weights=False) + """
+    - name: saveCoef
+      title: Local coefficients
+      type: Output
+      initInRun: true
+      measureType: continuous
+""" + clear(GWR_CLEAR, weights=False) + """
+    - name: saveT
+      title: Local t values
+      type: Output
+      initInRun: true
+      measureType: continuous
 """ + clear(GWR_CLEAR, weights=False))
 write(name, "u", """name: gwr
 title: Geographically Weighted Regression
@@ -310,4 +330,8 @@ children:
             name: saveR2
           - type: Output
             name: saveResid
+          - type: Output
+            name: saveCoef
+          - type: Output
+            name: saveT
 """ + OUTPUT_U)

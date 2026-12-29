@@ -1723,6 +1723,27 @@
             ],
             "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file). Browse adds the files you choose to the list under it: remove the ones you do not want with the × next to their names.": [
                 "请只选择一个边界文件或邻接列表文件（shapefile 可附带其 .dbf 文件）。用 Browse 选择的文件会添加到其下方的列表中：不需要的文件请用其名称旁边的 × 删除。"
+            ],
+            "GWR b: {term}": [
+                "GWR b: {term}"
+            ],
+            "GWR t: {term}": [
+                "GWR t: {term}"
+            ],
+            "Local coefficient of {term} in the geographically weighted regression": [
+                "地理加权回归中 {term} 的局部系数"
+            ],
+            "Local coefficients": [
+                "局部系数"
+            ],
+            "Local t value of {term} in the geographically weighted regression": [
+                "地理加权回归中 {term} 的局部 t 值"
+            ],
+            "Local t values": [
+                "局部 t 值"
+            ],
+            "The table shows the first {shown} of the {n} units, in data order. Every other result uses all units. To get the values of every unit, use Save to Dataset.": [
+                "表中按数据顺序显示前 {shown} 个个体（共 {n} 个）。其他所有结果都使用全部个体。要获得每个个体的值，请使用“保存到数据集”。"
             ]
         }
     }

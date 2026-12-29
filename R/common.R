@@ -302,5 +302,16 @@ sp_na_cells <- function(group) {
     invisible(NULL)
 }
 
+# The tables that list every unit (Local's "Table of all units", GWR's "Table of local estimates") show at most
+# sp_row_limit units, the first ones in data order: jamovi's table code takes longer for each row the more rows the table
+# already has (2,000 rows took about 2.5 minutes; at 2,000 units 400 rows add about 4.6 s). Only the table is limited:
+# every other number, count, map and saved column uses all units.
+sp_row_limit <- 400L
+sp_limit_note <- function(table, shown, n) {
+    if (n > shown)
+        table$setNote("limit", jmvcore::format(xl("The table shows the first {shown} of the {n} units, in data order. Every other result uses all units. To get the values of every unit, use Save to Dataset."),
+                                               shown = sp_count(shown), n = sp_count(n)))
+}
+
 # A count with thousands separators (50,000).
 sp_count <- function(x) formatC(as.numeric(x), format = "d", big.mark = ",")

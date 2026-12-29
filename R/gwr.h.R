@@ -122,6 +122,10 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "saveR2")
             private$..saveResid <- jmvcore::OptionOutput$new(
                 "saveResid")
+            private$..saveCoef <- jmvcore::OptionOutput$new(
+                "saveCoef")
+            private$..saveT <- jmvcore::OptionOutput$new(
+                "saveT")
 
             self$.addOption(private$..dep)
             self$.addOption(private$..covs)
@@ -139,6 +143,8 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..mapStat)
             self$.addOption(private$..saveR2)
             self$.addOption(private$..saveResid)
+            self$.addOption(private$..saveCoef)
+            self$.addOption(private$..saveT)
         }),
     active = list(
         dep = function() private$..dep$value,
@@ -156,7 +162,9 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         maps = function() private$..maps$value,
         mapStat = function() private$..mapStat$value,
         saveR2 = function() private$..saveR2$value,
-        saveResid = function() private$..saveResid$value),
+        saveResid = function() private$..saveResid$value,
+        saveCoef = function() private$..saveCoef$value,
+        saveT = function() private$..saveT$value),
     private = list(
         ..dep = NA,
         ..covs = NA,
@@ -173,7 +181,9 @@ gwrOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..maps = NA,
         ..mapStat = NA,
         ..saveR2 = NA,
-        ..saveResid = NA)
+        ..saveResid = NA,
+        ..saveCoef = NA,
+        ..saveT = NA)
 )
 
 gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -187,7 +197,9 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         mapPlots = function() private$.items[["mapPlots"]],
         mapInt = function() private$.items[["mapInt"]],
         saveR2 = function() private$.items[["saveR2"]],
-        saveResid = function() private$.items[["saveResid"]]),
+        saveResid = function() private$.items[["saveResid"]],
+        saveCoef = function() private$.items[["saveCoef"]],
+        saveT = function() private$.items[["saveT"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -402,6 +414,40 @@ gwrResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "bwType",
                     "bwMethod",
                     "bw",
+                    "missing")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="saveCoef",
+                title="Local coefficients",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "dep",
+                    "covs",
+                    "xVar",
+                    "yVar",
+                    "wLonLat",
+                    "kernel",
+                    "bwType",
+                    "bwMethod",
+                    "bw",
+                    "missing")))
+            self$add(jmvcore::Output$new(
+                options=options,
+                name="saveT",
+                title="Local t values",
+                initInRun=TRUE,
+                measureType="continuous",
+                clearWith=list(
+                    "dep",
+                    "covs",
+                    "xVar",
+                    "yVar",
+                    "wLonLat",
+                    "kernel",
+                    "bwType",
+                    "bwMethod",
+                    "bw",
                     "missing")))}))
 
 gwrBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -453,6 +499,8 @@ gwrBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$mapInt} \tab \tab \tab \tab \tab an image \cr
 #'   \code{results$saveR2} \tab \tab \tab \tab \tab an output \cr
 #'   \code{results$saveResid} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$saveCoef} \tab \tab \tab \tab \tab an output \cr
+#'   \code{results$saveT} \tab \tab \tab \tab \tab an output \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
