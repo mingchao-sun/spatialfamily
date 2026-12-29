@@ -2851,3 +2851,22 @@ msgid ""
 "{n} units share their location with another unit; they get the same weights "
 "in every local regression. Above 20% of the units the analysis is refused."
 msgstr "{n}個の個体が、ほかの個体と同じ位置にあります。これらはどの局所回帰でも同じ重みを受けます。個体の20%を超えると、分析は行いません。"
+
+#: R/lisa.b.R
+msgid ""
+"With {units} units and {perms} permutations the smallest possible "
+"Bonferroni-adjusted p-value is {p}, above the significance level {alpha}, so "
+"no unit can be significant. At least {needed} permutations are needed."
+msgstr ""
+"{units}個体、順列{perms}回では、Bonferroniの調整後のp値の最小値は{p}で、有意水準{alpha}"
+"を上回るため、どの個体も有意になりえません。少なくとも{needed}回の順列が必要です。"
+
+#: R/lisa.b.R
+msgid ""
+"p-values: two-sided conditional permutation test, p = 2 min(k_ge + 1, k_le + "
+"1) / (R + 1), at most 1, where R = {perms} permutations and k_ge (k_le) "
+"counts the permuted statistics at or above (at or below) the observed one. "
+"The smallest possible p-value is {pmin}."
+msgstr ""
+"p値：両側の条件付き順列検定。p = 2 min(k_ge + 1, k_le + 1) / (R + 1)（最大1）。ここで R = {perms} "
+"は順列の数、k_ge（k_le）は観測値以上（以下）の順列統計量の数です。p値の最小値は{pmin}です。"

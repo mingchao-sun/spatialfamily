@@ -54,6 +54,18 @@ lisaClass <- R6::R6Class(
                 bonferroni = xl("{stat}: {n} permutations (conditional on each unit's own value), significance level {alpha}, Bonferroni adjustment."))
             sp_notice(self, ".method", jmvcore::format(method, stat = statname, n = o$nperm, alpha = o$alpha))
 
+            # the definition of the p-value, and whether Bonferroni can flag any unit with this many permutations
+            pmin2 <- 2 / (o$nperm + 1)
+            pnote <- jmvcore::format(xl("p-values: two-sided conditional permutation test, p = 2 min(k_ge + 1, k_le + 1) / (R + 1), at most 1, where R = {perms} permutations and k_ge (k_le) counts the permuted statistics at or above (at or below) the observed one. The smallest possible p-value is {pmin}."),
+                                     perms = o$nperm, pmin = sp_fmt(pmin2, 4))
+            res$counts$setNote("p", pnote)
+            if (identical(o$adjust, "bonferroni")) {
+                m <- sum(!is.na(p)); best <- min(1, m * pmin2)
+                if (best > o$alpha)
+                    sp_notice(self, ".bonferroni", jmvcore::format(xl("With {units} units and {perms} permutations the smallest possible Bonferroni-adjusted p-value is {p}, above the significance level {alpha}, so no unit can be significant. At least {needed} permutations are needed."),
+                                                                   units = m, perms = o$nperm, p = sp_fmt(best, 4), alpha = o$alpha, needed = as.integer(ceiling(2 * m / o$alpha - 1))), "warning")
+            }
+
             ct <- res$counts
             tab <- table(cls)
             for (l in levs) ct$setRow(rowKey = l, values = list(n = as.integer(tab[[l]]), pct = 100 * as.numeric(tab[[l]]) / n))
@@ -64,6 +76,7 @@ lisaClass <- R6::R6Class(
                 lagx <- as.numeric(wt$W %*% x)
                 for (i in seq_len(n))
                     ut$addRow(rowKey = i, values = list(id = ids[i], x = x[i], lag = lagx[i], stat = stat[i], z = zst[i], p = p[i], padj = padj[i], cls = xl(as.character(cls[i]))))
+                ut$setNote("p", pnote)
             }
 
             pal <- list(levs = levs, cols = unname(sp_cols_lisa[levs]))     # unnamed vectors: jamovi's state storage may drop names

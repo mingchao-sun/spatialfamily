@@ -2844,3 +2844,22 @@ msgid ""
 "{n} units share their location with another unit; they get the same weights "
 "in every local regression. Above 20% of the units the analysis is refused."
 msgstr "有 {n} 个个体与另一个个体位置相同；它们在每个局部回归中得到相同的权重。若超过个体的 20%，将拒绝进行分析。"
+
+#: R/lisa.b.R
+msgid ""
+"With {units} units and {perms} permutations the smallest possible "
+"Bonferroni-adjusted p-value is {p}, above the significance level {alpha}, so "
+"no unit can be significant. At least {needed} permutations are needed."
+msgstr ""
+"在 {units} 个个体、{perms} 次排列下，Bonferroni 调整后 p 值的最小可能值为 {p}，高于显著性水平 "
+"{alpha}，因此没有个体能够显著。至少需要 {needed} 次排列。"
+
+#: R/lisa.b.R
+msgid ""
+"p-values: two-sided conditional permutation test, p = 2 min(k_ge + 1, k_le + "
+"1) / (R + 1), at most 1, where R = {perms} permutations and k_ge (k_le) "
+"counts the permuted statistics at or above (at or below) the observed one. "
+"The smallest possible p-value is {pmin}."
+msgstr ""
+"p 值：双侧条件排列检验，p = 2 min(k_ge + 1, k_le + 1) / (R + 1)，最大为 1，其中 R = {perms} "
+"为排列次数，k_ge（k_le）为大于等于（小于等于）观测值的排列统计量个数。p 值的最小可能值为 {pmin}。"

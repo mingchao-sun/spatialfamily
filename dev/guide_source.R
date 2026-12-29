@@ -142,7 +142,7 @@ sp_notes_raw <- function(key) {
         xl("<p><b>Local Moran's I</b> (Anselin, 1995): I<sub>i</sub> = z<sub>i</sub> &sum;<sub>j</sub> w<sub>ij</sub> z<sub>j</sub> / m<sub>2</sub>. A unit is High-High when its value and its neighbours' average are both above the mean, Low-Low when both are below, and High-Low / Low-High when they differ (spatial outliers). "),
         xl("Only units whose permutation p-value is below the chosen level (after adjustment) are classified.</p>"),
         xl("<p><b>Getis-Ord Gi*</b> (Ord and Getis, 1995) is the z-score of the sum of a unit's value and its neighbours' values (Gi leaves the unit's own value out). Large positive z marks hot spots, large negative z cold spots.</p>"),
-        xl("<p><b>Permutation inference.</b> For each unit its own value is held fixed and the other values are randomly assigned to its neighbours (conditional permutation); the p-value is (rank + 1) / (permutations + 1). "),
+        xl("<p><b>Permutation inference.</b> For each unit its own value is held fixed and the other values are randomly assigned to its neighbours (conditional permutation); the two-sided p-value is 2 min(k<sub>&ge;</sub> + 1, k<sub>&le;</sub> + 1) / (R + 1), at most 1, where R is the number of permutations and k<sub>&ge;</sub> (k<sub>&le;</sub>) counts the permuted statistics at or above (at or below) the observed one; its smallest value is 2 / (R + 1). "),
         xl("The analytical z-scores agree with spdep's localmoran (unconditional) and localG.</p>")),
     sreg = paste0(
         xl("<h3>Spatial Regression: method notes</h3>"),

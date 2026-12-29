@@ -13,6 +13,7 @@ Corrections (results that can change for an existing user are marked **changes r
 - **Factors among the lagged covariates** (**changes results**): each dummy gets its spatial lag in SLX, SDM and SDEM. The panel analysis says that it does not lag factors.
 - **Missing values**: an option in Spatial Weights, Global, Local, Spatial Regression and GWR: drop the rows (the default, as before) or stop the analysis. The notice about dropped rows says that dropping units changes which units are neighbours.
 - **Notices about the weights**: coordinate variables named like longitude and latitude (lon, lat, ...) with the option off, or swapped, ties at the k-th nearest neighbour, shared locations, higher orders, the order ignored for inverse distance, rows that cannot be row-standardised, shared locations in GWR (the refusal states its 20% threshold).
+- **Local statistics**: a note defines the permutation p-value; a warning when the Bonferroni adjustment cannot flag any unit.
 
 # spatialfamily 1.0.1
 

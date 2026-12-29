@@ -34,4 +34,4 @@ The files are copied into the jamovi session, so the analyses also work in jamov
 
 **Getis-Ord Gi*** (Ord and Getis, 1995) is the z-score of the sum of a unit's value and its neighbours' values (Gi leaves the unit's own value out). Large positive z marks hot spots, large negative z cold spots.
 
-**Permutation inference.** For each unit its own value is held fixed and the other values are randomly assigned to its neighbours (conditional permutation); the p-value is (rank + 1) / (permutations + 1). The analytical z-scores agree with spdep's localmoran (unconditional) and localG.
+**Permutation inference.** For each unit its own value is held fixed and the other values are randomly assigned to its neighbours (conditional permutation); the two-sided p-value is 2 min(k_{≥} + 1, k_{≤} + 1) / (R + 1), at most 1, where R is the number of permutations and k_{≥} (k_{≤}) counts the permuted statistics at or above (at or below) the observed one; its smallest value is 2 / (R + 1). The analytical z-scores agree with spdep's localmoran (unconditional) and localG.
