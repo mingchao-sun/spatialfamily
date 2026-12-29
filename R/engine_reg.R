@@ -6,12 +6,13 @@ if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; 
 #   sar  rho free                     sdm   rho free, X replaced by [X, WX]
 #   sem  lambda free                  sdem  lambda free, X replaced by [X, WX]
 #   sac  rho and lambda free (same W)
-# The concentrated log-likelihood is maximised over (rho, lambda); standard errors come from the Hessian of the full
-# log-likelihood in (rho, lambda, b, s2) using the analytic gradient.
+# The concentrated log-likelihood is maximised over (rho, lambda); standard errors come from the analytic observed
+# information matrix of the full log-likelihood in (rho, lambda, b, s2).
 
 # ------------------------------------------------------------ log-determinant --
 
-# Returns list(ld = function(r), dld = function(r), lo, hi, method, ev)
+# Returns list(ld = function(r), dld = function(r), d2ld = function(r), lo, hi, method, ev)
+# dld and d2ld are the first and second derivatives of ld: dld(r) = -tr(G), d2ld(r) = -tr(G^2), G = W (I - r W)^-1.
 sp_logdet_engine <- function(W, rowstd, eigen_max = 1500) {
     n <- nrow(W)
     if (n <= eigen_max) {
@@ -22,6 +23,7 @@ sp_logdet_engine <- function(W, rowstd, eigen_max = 1500) {
         eps <- 1e-4
         list(ld = function(r) sum(log(Mod(1 - r * ev))),
              dld = function(r) sum(Re(-ev / (1 - r * ev))),
+             d2ld = function(r) sum(Re(-ev^2 / (1 - r * ev)^2)),
              lo = lo + eps * abs(lo), hi = hi - eps * abs(hi), method = "eigenvalues", ev = ev, rs = rowstd)
     } else {
         if (!rowstd) stop(xl("With more than 1500 units the spatial regression needs row-standardised weights (style W)."), call. = FALSE)
@@ -30,7 +32,7 @@ sp_logdet_engine <- function(W, rowstd, eigen_max = 1500) {
         I <- Matrix::Diagonal(n)
         ld <- vapply(gr, function(r) as.numeric(Matrix::determinant(I - r * W, logarithm = TRUE)$modulus), 0)
         f <- stats::splinefun(gr, ld, method = "natural")
-        list(ld = function(r) f(r), dld = function(r) f(r, deriv = 1), lo = lo, hi = hi, method = "sparse LU grid + spline", ev = NULL, rs = rowstd)
+        list(ld = function(r) f(r), dld = function(r) f(r, deriv = 1), d2ld = function(r) f(r, deriv = 2), lo = lo, hi = hi, method = "sparse LU grid + spline", ev = NULL, rs = rowstd)
     }
 }
 
@@ -63,11 +65,15 @@ sp_lm_tests <- function(y, X, W) {
 
 # ------------------------------------------------------------------- the fit ----
 
-# OLS / SLX: the usual least squares fit with the degrees-of-freedom corrected covariance.
+# OLS / SLX: the usual least squares fit with the degrees-of-freedom corrected covariance. (X'X)^-1 comes from the QR
+# decomposition of X with its columns scaled to unit length, so that covariates in very different units (prices in
+# dollars next to shares) do not make it fail.
 sp_sreg_ols <- function(y, X, pnames, ols, ll_ols, out) {
     n <- length(y); p <- ncol(X)
     s2_ols <- sum(ols$residuals^2) / n
-    XtXi <- solve(crossprod(X)); beta <- as.numeric(ols$coefficients)
+    sc <- 1 / sqrt(colSums(X^2)); q <- qr(X * rep(sc, each = n))
+    XtXi <- chol2inv(qr.R(q))[order(q$pivot), order(q$pivot), drop = FALSE] * outer(sc, sc)
+    beta <- as.numeric(ols$coefficients)
     V <- XtXi * s2_ols * n / (n - p)        # usual OLS covariance (df-corrected)
     out$coef <- data.frame(term = pnames, est = beta, se = sqrt(diag(V)), stringsAsFactors = FALSE)
     out$vcov <- V; out$beta <- beta; out$rho <- NA_real_; out$lambda <- NA_real_
@@ -117,42 +123,46 @@ sp_sreg_optim <- function(y, X, W, model, le, Wy) {
     list(rho = rho, lambda = lam, conc = conc, WX = WX, useRho = useRho, useLam = useLam)
 }
 
-# Covariance of (rho, lambda, beta, sigma2) from the numerical Hessian of the full log-likelihood (analytic gradient).
+# Covariance of (rho, lambda, beta, sigma2): the inverse of the analytic observed information matrix of the full
+# log-likelihood. With A = I - rho W, B = I - lambda W, r = A y - X b, e = B r:
+#   I_rr = tr[(W A^-1)^2] + (BWy)'(BWy)/s2       I_ll = tr[(W B^-1)^2] + (Wr)'(Wr)/s2
+#   I_rl = [(BWy)'(Wr) + e'W Wy]/s2              I_bb = (BX)'(BX)/s2
+#   I_br = (BX)'(BWy)/s2                         I_bl = [(BX)'(Wr) + (WX)'e]/s2
+#   I_ss = -n/(2 s2^2) + e'e/s2^3                I_ts = -e'(de/dt)/s2^2, de/drho = -BWy, de/dlambda = -Wr, de/db = -BX
+# tr[(W A^-1)^2] = -d2ld(rho). The matrix is inverted after scaling its rows and columns by 1/sqrt(I_jj), so the result
+# does not depend on the units of y and X (a numerical Hessian with a fixed step fails when they are very large or small).
 sp_sreg_vcov <- function(y, X, W, Wy, WX, le, pnames, rho, lam, beta, s2, useRho, useLam) {
     n <- length(y); p <- ncol(X)
     nm <- c(if (useRho) "rho", if (useLam) "lambda", pnames, "sigma2")
     nr <- useRho + useLam
-    unpack <- function(ph) list(rho = if (useRho) ph[1] else 0, lam = if (useLam) ph[1 + useRho] else 0, b = ph[nr + seq_len(p)], s2 = ph[nr + p + 1])
-    fullpieces <- function(ph) {
-        u <- unpack(ph)
-        Ay <- y - u$rho * Wy; r <- Ay - as.numeric(X %*% u$b)
-        Br <- if (u$lam != 0) r - u$lam * as.numeric(W %*% r) else r
-        list(u = u, r = r, e = Br)
+    r <- y - rho * Wy - as.numeric(X %*% beta); Wr <- as.numeric(W %*% r)
+    e <- if (lam != 0) r - lam * Wr else r
+    BX <- if (lam != 0) X - lam * WX else X
+    WWy <- if (useRho && useLam) as.numeric(W %*% Wy) else NULL
+    BWy <- if (useRho && lam != 0) Wy - lam * WWy else Wy
+    k <- length(nm); I <- matrix(0, k, k, dimnames = list(nm, nm)); ib <- pnames
+    I[ib, ib] <- crossprod(BX) / s2
+    I[ib, "sigma2"] <- I["sigma2", ib] <- crossprod(BX, e) / s2^2
+    I["sigma2", "sigma2"] <- -n / (2 * s2^2) + sum(e^2) / s2^3
+    if (useRho) {
+        I["rho", "rho"] <- -le$d2ld(rho) + sum(BWy^2) / s2
+        I[ib, "rho"] <- I["rho", ib] <- crossprod(BX, BWy) / s2
+        I["rho", "sigma2"] <- I["sigma2", "rho"] <- sum(e * BWy) / s2^2
     }
-    negll <- function(ph) {
-        f <- fullpieces(ph); if (f$u$s2 <= 0) return(1e300)
-        -((if (useRho) le$ld(f$u$rho) else 0) + (if (useLam) le$ld(f$u$lam) else 0) - n / 2 * log(2 * pi * f$u$s2) - sum(f$e^2) / (2 * f$u$s2))
+    if (useLam) {
+        I["lambda", "lambda"] <- -le$d2ld(lam) + sum(Wr^2) / s2
+        I[ib, "lambda"] <- I["lambda", ib] <- (crossprod(BX, Wr) + crossprod(WX, e)) / s2
+        I["lambda", "sigma2"] <- I["sigma2", "lambda"] <- sum(e * Wr) / s2^2
     }
-    neggr <- function(ph) {
-        f <- fullpieces(ph); u <- f$u; e <- f$e
-        Xt <- if (u$lam != 0) X - u$lam * WX else X
-        g <- numeric(length(ph))
-        if (useRho) {
-            BWy <- if (u$lam != 0) Wy - u$lam * as.numeric(W %*% Wy) else Wy
-            g[1] <- le$dld(u$rho) + sum(e * BWy) / u$s2
-        }
-        if (useLam) g[1 + useRho] <- le$dld(u$lam) + sum(e * as.numeric(W %*% f$r)) / u$s2
-        g[nr + seq_len(p)] <- as.numeric(crossprod(Xt, e)) / u$s2
-        g[nr + p + 1] <- -n / (2 * u$s2) + sum(e^2) / (2 * u$s2^2)
-        -g
-    }
-    ph0 <- c(if (useRho) rho, if (useLam) lam, beta, s2)
-    H <- tryCatch(stats::optimHess(ph0, negll, neggr), error = function(e) NULL)
-    V <- if (!is.null(H)) tryCatch(solve(H), error = function(e) NULL) else NULL
+    if (useRho && useLam) I["rho", "lambda"] <- I["lambda", "rho"] <- (sum(BWy * Wr) + sum(e * WWy)) / s2
+    d <- 1 / sqrt(abs(diag(I)))
+    Is <- I * outer(d, d)
+    ok <- all(is.finite(Is)) && !is.null(tryCatch(chol(Is), error = function(e) NULL))     # positive definite
+    V <- if (ok) tryCatch(solve(Is) * outer(d, d), error = function(e) NULL) else NULL
     ok <- !(is.null(V) || any(!is.finite(diag(V))) || any(diag(V) <= 0))
-    if (!ok) V <- matrix(NA_real_, length(ph0), length(ph0))
+    if (!ok) V <- matrix(NA_real_, k, k)
     dimnames(V) <- list(nm, nm)
-    list(V = V, ok = ok, est = ph0, nm = nm, nr = nr)
+    list(V = V, ok = ok, est = c(if (useRho) rho, if (useLam) lam, beta, s2), nm = nm, nr = nr)
 }
 
 sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen_max = 1500, ldeng = NULL, Wy = NULL, diag = TRUE) {

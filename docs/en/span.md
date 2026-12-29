@@ -43,6 +43,6 @@ The files are copied into the jamovi session, so the analyses also work in jamov
 
 **Model.** y_{it} = ρ ∑_{j} w_{ij} y_{jt} + x_{it}β + ∑_{j} w_{ij} x_{jt}θ + μ_{i} + τ_{t} + ε_{it} (SAR: θ = 0; SEM: spatially autocorrelated errors).
 
-**Estimation.** Fixed effects are removed by the within transformation (unit means, time means or both) after the spatial lags are formed; the concentrated log-likelihood is -(NT/2) ln(σ²) + T ln|I - ρW| (Elhorst, 2003, 2014), maximised over ρ (or λ). Standard errors come from the Hessian of the full log-likelihood, multiplied by NT / (NT - number of fixed effects) for the degrees of freedom used by the fixed effects (as Stata's spxtregress does). The bias corrections of Lee and Yu (2010) are not applied.
+**Estimation.** Fixed effects are removed by the within transformation (unit means, time means or both) after the spatial lags are formed; the concentrated log-likelihood is -(NT/2) ln(σ²) + T ln|I - ρW| (Elhorst, 2003, 2014), maximised over ρ (or λ). Standard errors come from the analytic observed information matrix of the full log-likelihood, multiplied by NT / (NT - number of fixed effects) for the degrees of freedom used by the fixed effects (as Stata's spxtregress does). The bias corrections of Lee and Yu (2010) are not applied.
 
 **Checks.** Results agree with spml in the R package splm for unit and two-way fixed effects (SAR, SEM, SDM) and with spatialreg for the pooled model.

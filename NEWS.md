@@ -1,3 +1,9 @@
+# spatialfamily (development version)
+
+Corrections (results that can change for an existing user are marked **changes results**):
+
+- **Spatial Regression, standard errors** (**changes results**): from the analytic observed information matrix instead of a numerical Hessian with a fixed step; they no longer go missing or wrong when the variables are in large or small units (prices in dollars). OLS and SLX invert X'X with scaled columns. Also in the spatial panel analysis.
+
 # spatialfamily 1.0.1
 
 - Japanese and Chinese: translatable text is now made of whole sentences with named placeholders; the gravity fixed-effect labels and the spatial DID row labels are translated.

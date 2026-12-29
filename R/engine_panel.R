@@ -55,7 +55,7 @@ sp_panel_fit <- function(y, X, W, N, T, model = "sar", effects = "individual", l
     }
     Wbig <- Matrix::kronecker(Matrix::Diagonal(T), W)
     le <- sp_logdet_engine(W, rowstd, eigen_max)
-    lew <- list(ld = function(r) T * le$ld(r), dld = function(r) T * le$dld(r), lo = le$lo, hi = le$hi, method = le$method, ev = le$ev, rs = le$rs)
+    lew <- list(ld = function(r) T * le$ld(r), dld = function(r) T * le$dld(r), d2ld = function(r) T * le$d2ld(r), lo = le$lo, hi = le$hi, method = le$method, ev = le$ev, rs = le$rs)
     core <- if (model %in% c("sar", "sdm")) "sar" else "sem"
     Wys <- if (core == "sar") sp_panel_transform(sp_panel_lag(y, W, N, T), N, T, effects) else NULL
     f <- sp_sreg(ys, Xs, Wbig, core, NULL, rowstd, ldeng = lew, Wy = Wys, diag = FALSE)

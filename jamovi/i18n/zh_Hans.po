@@ -2158,10 +2158,6 @@ msgid "With more than 1500 units the spatial regression needs row-standardised w
 msgstr "个体数超过 1500 时，空间回归需要行标准化权重（请把形式设为行标准化）。"
 
 #: R/sreg.b.R
-msgid "The covariance matrix could not be computed (singular Hessian); standard errors are missing."
-msgstr "无法计算协方差矩阵（海森矩阵奇异），因此没有标准误。"
-
-#: R/sreg.b.R
 msgid "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags)."
 msgstr "对因变量关于协变量做 OLS 回归（不含空间滞后）所得残差的检验。"
 
@@ -2465,10 +2461,6 @@ msgstr "标准误按起点聚类。"
 msgid "Standard errors are clustered by unit ({g} clusters)."
 msgstr "标准误按个体聚类（{g} 个聚类）。"
 
-#: R/sreg.b.R
-msgid "Standard errors are from the Hessian of the full log-likelihood."
-msgstr "标准误由完整对数似然的 Hessian 矩阵计算。"
-
 #: R/gravity.b.R
 msgid "Standard errors are heteroskedasticity-robust."
 msgstr "标准误为异方差稳健标准误。"
@@ -2604,3 +2596,16 @@ msgstr "{var}：系数"
 #: R/gwr.b.R
 msgid "{var}: t value"
 msgstr "{var}：t 值"
+
+#: R/sreg.b.R
+msgid ""
+"Standard errors are from the analytic observed information matrix of the "
+"full log-likelihood."
+msgstr "标准误由完整对数似然的解析观测信息矩阵计算。"
+
+#: R/sreg.b.R
+msgid ""
+"The covariance matrix could not be computed (the information matrix is not "
+"positive definite, for example when an estimate is at the edge of its "
+"admissible range); standard errors are missing."
+msgstr "无法计算协方差矩阵（信息矩阵不是正定的，例如估计值处于允许范围的边界时），因此没有标准误。"

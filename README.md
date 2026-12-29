@@ -60,7 +60,7 @@ The test suite also runs every analysis headless, including bad input. `dev/perf
 - Not included: spatial RD (use the geographic RD of the `rdfamily` module), the Duranton-Overman distance-based concentration measure (needs plant coordinates), multiscale GWR, spatial multilevel models.
 - The Ellison-Glaeser index approximates the plant Herfindahl from establishment counts; plant-level data give exact values.
 - Spatial regression with more than 1,500 units needs row-standardised weights (the log-determinant then comes from a sparse decomposition and the direct effects from a stochastic trace approximation, error below 1%).
-- Standard errors are the observed-information (numerical Hessian) ones; spatialreg's default reports the asymptotic ones, which differ slightly in small samples.
+- Standard errors come from the analytic observed information matrix; spatialreg's default reports the asymptotic ones, which differ slightly in small samples.
 - jamovi has no interactive map; maps are static images. Shapefiles must be polygons; point and line shapefiles and other formats (GeoPackage, KML) are not read.
 - The total effect with non-row-standardised weights follows LeSage and Pace (the mean row sum of the multiplier matrix); spatialreg reports a different quantity for binary weights.
 

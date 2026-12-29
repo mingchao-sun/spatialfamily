@@ -76,11 +76,11 @@ sregClass <- R6::R6Class(
             if (model %in% c("sar", "sem", "sdm", "sdem", "sac") || isTRUE(o$compare))
                 ldeng <- sp_guard(sp_logdet_engine(W, wt$rowstd))
             fit <- sp_guard(sp_sreg(y, X, W, model, dz$lagcols, wt$rowstd, ldeng = ldeng))
-            if (isFALSE(fit$vcov_ok)) sp_notice(self, ".vcov", xl("The covariance matrix could not be computed (singular Hessian); standard errors are missing."), "warning")
+            if (isFALSE(fit$vcov_ok)) sp_notice(self, ".vcov", xl("The covariance matrix could not be computed (the information matrix is not positive definite, for example when an estimate is at the edge of its admissible range); standard errors are missing."), "warning")
             if (isTRUE(fit$hit_bound)) sp_notice(self, ".bound", xl("A spatial parameter is at the edge of its admissible range; check the weights."), "warning")
             if (!is.null(fit$ldmethod)) sp_notice(self, ".ml", paste(if (identical(fit$ldmethod, "eigenvalues")) xl("Maximum likelihood; the log-determinant is computed from eigenvalues.")
                 else xl("Maximum likelihood; the log-determinant is computed by a sparse LU grid with a spline."),
-                xl("Standard errors are from the Hessian of the full log-likelihood.")))
+                xl("Standard errors are from the analytic observed information matrix of the full log-likelihood.")))
 
             # ---- coefficients
             cf <- fit$coef

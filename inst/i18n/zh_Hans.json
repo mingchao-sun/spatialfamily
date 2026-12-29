@@ -1283,9 +1283,6 @@
             "With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised).": [
                 "个体数超过 1500 时，空间回归需要行标准化权重（请把形式设为行标准化）。"
             ],
-            "The covariance matrix could not be computed (singular Hessian); standard errors are missing.": [
-                "无法计算协方差矩阵（海森矩阵奇异），因此没有标准误。"
-            ],
             "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags).": [
                 "对因变量关于协变量做 OLS 回归（不含空间滞后）所得残差的检验。"
             ],
@@ -1514,9 +1511,6 @@
             "Standard errors are clustered by unit ({g} clusters).": [
                 "标准误按个体聚类（{g} 个聚类）。"
             ],
-            "Standard errors are from the Hessian of the full log-likelihood.": [
-                "标准误由完整对数似然的 Hessian 矩阵计算。"
-            ],
             "Standard errors are heteroskedasticity-robust.": [
                 "标准误为异方差稳健标准误。"
             ],
@@ -1618,6 +1612,12 @@
             ],
             "{var}: t value": [
                 "{var}：t 值"
+            ],
+            "Standard errors are from the analytic observed information matrix of the full log-likelihood.": [
+                "标准误由完整对数似然的解析观测信息矩阵计算。"
+            ],
+            "The covariance matrix could not be computed (the information matrix is not positive definite, for example when an estimate is at the edge of its admissible range); standard errors are missing.": [
+                "无法计算协方差矩阵（信息矩阵不是正定的，例如估计值处于允许范围的边界时），因此没有标准误。"
             ]
         }
     }

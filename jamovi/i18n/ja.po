@@ -2158,10 +2158,6 @@ msgid "With more than 1500 units the spatial regression needs row-standardised w
 msgstr "1500個体を超える場合、空間回帰には行基準化した重みが必要です（形式を「行基準化」にしてください）。"
 
 #: R/sreg.b.R
-msgid "The covariance matrix could not be computed (singular Hessian); standard errors are missing."
-msgstr "共分散行列を計算できなかった（ヘッセ行列が特異）ため、標準誤差がありません。"
-
-#: R/sreg.b.R
 msgid "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags)."
 msgstr "従属変数を共変量に回帰したOLS（空間ラグなし）の残差に対する検定。"
 
@@ -2465,10 +2461,6 @@ msgstr "標準誤差は出発地でクラスター化。"
 msgid "Standard errors are clustered by unit ({g} clusters)."
 msgstr "標準誤差は個体でクラスター化（{g}クラスター）。"
 
-#: R/sreg.b.R
-msgid "Standard errors are from the Hessian of the full log-likelihood."
-msgstr "標準誤差は完全対数尤度のヘッセ行列から計算します。"
-
 #: R/gravity.b.R
 msgid "Standard errors are heteroskedasticity-robust."
 msgstr "標準誤差は不均一分散に頑健。"
@@ -2604,3 +2596,16 @@ msgstr "{var}：係数"
 #: R/gwr.b.R
 msgid "{var}: t value"
 msgstr "{var}：t値"
+
+#: R/sreg.b.R
+msgid ""
+"Standard errors are from the analytic observed information matrix of the "
+"full log-likelihood."
+msgstr "標準誤差は完全対数尤度の解析的な観測情報行列から計算します。"
+
+#: R/sreg.b.R
+msgid ""
+"The covariance matrix could not be computed (the information matrix is not "
+"positive definite, for example when an estimate is at the edge of its "
+"admissible range); standard errors are missing."
+msgstr "共分散行列を計算できなかった（情報行列が正定値でない。たとえば推定値が許容範囲の端にある場合）ため、標準誤差がありません。"

@@ -39,7 +39,7 @@ The files are copied into the jamovi session, so the analyses also work in jamov
 
 **Models.** y = ρWy + Xβ + WXθ + u, with u = λWu + ε. SAR: only ρ; SEM: only λ; SDM: ρ and θ; SDEM: λ and θ; SAC: ρ and λ; SLX: only θ (estimated by OLS).
 
-**Estimation.** Maximum likelihood (Ord, 1975): the likelihood is concentrated over ρ and λ and the log-determinant ln|I - ρW| is computed from the eigenvalues of W (up to 1500 units) or from a sparse LU decomposition on a grid (larger samples, row-standardised weights only). ρ and λ are restricted to the range where I - ρW is invertible. Standard errors come from the numerical Hessian of the full log-likelihood (observed information); the estimates and log-likelihoods agree with spatialreg.
+**Estimation.** Maximum likelihood (Ord, 1975): the likelihood is concentrated over ρ and λ and the log-determinant ln|I - ρW| is computed from the eigenvalues of W (up to 1500 units) or from a sparse LU decomposition on a grid (larger samples, row-standardised weights only). ρ and λ are restricted to the range where I - ρW is invertible. Standard errors come from the analytic observed information matrix of the full log-likelihood, inverted after scaling, so they do not depend on the units of the variables; the estimates and log-likelihoods agree with spatialreg.
 
 **Effects.** In a model with ρ the derivative ∂y/∂x_{k} is the matrix (I - ρW)⁻¹(β_{k}I + θ_{k}W). The average direct effect is the mean of its diagonal, the total effect the mean row sum, the indirect effect their difference (LeSage and Pace, 2009). Standard errors come from simulating ρ and the coefficients from their joint asymptotic normal distribution.
 
