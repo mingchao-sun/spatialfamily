@@ -21,7 +21,7 @@ One row per location with numeric coordinates (x, y or longitude, latitude; tick
 ## Options
 
 - **Kernel**: how weight declines with distance. Bi-square, tricube and box-car give zero weight beyond the bandwidth, Gaussian and exponential never reach zero.
-- **Bandwidth**: adaptive = the number of nearest neighbours that enter each local regression (the same number everywhere, so it adapts to sparse and dense areas), fixed = a distance. Select by AICc (the usual choice) or cross-validation, or set it by hand.
+- **Bandwidth**: adaptive = the number of nearest neighbours that enter each local regression (the same number everywhere, so it adapts to sparse and dense areas), fixed = a distance. Select by AICc (the usual choice) or cross-validation, or set it by hand. The selection runs a golden-section search and also evaluates 10 bandwidths over the whole range, refined by the same search, and keeps the better result, because the criterion can have several local minima.
 - **Maps**: the local coefficient (or its t value) at each unit.
 
 # Geographically Weighted Regression: method notes

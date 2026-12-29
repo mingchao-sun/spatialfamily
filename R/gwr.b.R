@@ -63,7 +63,7 @@ gwrClass <- R6::R6Class(
                            tricube = xl("Tricube kernel."), boxcar = xl("Box-car kernel."))
             width <- if (adaptive) jmvcore::format(xl("Adaptive bandwidth: {k} nearest neighbours."), k = round(fit$bw))
                      else jmvcore::format(if (o$wLonLat) xl("Fixed bandwidth: {bw} km.") else xl("Fixed bandwidth: {bw} (coordinate units)."),
-                                          bw = formatC(fit$bw, digits = 5, format = "g"))
+                                          bw = trimws(formatC(fit$bw, digits = 5, format = "g")))
             chosen <- if (!is.null(bw)) xl("The bandwidth was set manually.")
                       else if (identical(o$bwMethod, "cv")) xl("The bandwidth was selected by cross-validation.")
                       else xl("The bandwidth was selected by AICc.")
