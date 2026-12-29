@@ -6,6 +6,7 @@ Corrections (results that can change for an existing user are marked **changes r
 - **Above 1,500 units** (**changes results**): exact log-determinant, traces and effects by a sparse LU decomposition instead of a spline and stochastic traces; weights that are not row-standardised are accepted when they are sparse; dense weights (for example inverse distance without a cutoff), which earlier versions fitted when row-standardised, are refused. Also in the spatial panel analysis.
 - **SAC** (**changes results**, slightly): several starting values and a final Newton step reach the maximum of the likelihood.
 - **Effects of SAR, SDM and SAC with units that have no neighbours** (**changes results**): the general forms instead of 1 / (1 - rho). Also in the spatial panel analysis.
+- **Effects of SLX and SDEM** (**changes results**): the indirect effect is c times the coefficient of the lagged covariate, c = the mean row sum of W (1 for row-standardised weights without units that have no neighbours). Also in the spatial panel analysis.
 
 # spatialfamily 1.0.1
 

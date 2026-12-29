@@ -171,14 +171,16 @@ sregClass <- R6::R6Class(
                             note = paste(c(if (is.null(e$se)) xl("Point estimates only (no simulations).")
                                        else jmvcore::format(xl("Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients."), n = e$nsim)), collapse = " ")))
             }
-            # SLX / SDEM: linear in the coefficients
+            # SLX / SDEM: linear in the coefficients. W enters only through W X theta, so with c = 1'W1/n (the mean row
+            # sum of W; diag W = 0): direct = b, indirect = c theta, total = b + c theta (LeSage and Pace, 2009, Ch. 2.7).
+            cW <- mean(Matrix::rowSums(W))
             V <- fit$vcov
             est <- matrix(NA_real_, nrow(vars), 3); se <- est
             B <- fit$beta
             for (i in seq_len(nrow(vars))) {
                 b <- vars$b[i]; t <- vars$t[i]
                 th <- if (is.na(t)) 0 else B[t]
-                est[i, ] <- c(B[b], th, B[b] + th)
+                est[i, ] <- c(B[b], cW * th, B[b] + cW * th)
                 if (isTRUE(fit$vcov_ok) || m == "slx") {
                     vb <- if (m == "slx") V[b, b] else V[nm0[b], nm0[b]]
                     if (is.na(t)) { se[i, ] <- c(sqrt(vb), NA, sqrt(vb)) }
@@ -186,12 +188,12 @@ sregClass <- R6::R6Class(
                         nmt <- fit$pnames[t]
                         vt <- if (m == "slx") V[t, t] else V[nmt, nmt]
                         cv <- if (m == "slx") V[b, t] else V[nm0[b], nmt]
-                        se[i, ] <- c(sqrt(vb), sqrt(vt), sqrt(vb + vt + 2 * cv))
+                        se[i, ] <- c(sqrt(vb), cW * sqrt(vt), sqrt(vb + cW^2 * vt + 2 * cW * cv))
                     }
                 }
             }
             list(est = est, se = se, names = nm0[cols],
-                 note = xl("Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum."))
+                 note = jmvcore::format(xl("Direct = own coefficient, indirect = c times the coefficient of the spatially lagged covariate, with c = {c} (the mean row sum of W), total = their sum."), c = sp_fmt(cW, 4)))
         }
     )
 )

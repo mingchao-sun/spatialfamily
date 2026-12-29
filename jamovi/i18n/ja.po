@@ -2044,11 +2044,6 @@ msgstr "点推定値のみ（シミュレーションなし）。"
 msgid "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."
 msgstr "平均的な効果（LeSage and Pace, 2009）。標準誤差は、rhoと係数の%d回のシミュレーションによります。"
 
-#: R/span.b.R
-#: R/sreg.b.R
-msgid "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum."
-msgstr "直接効果 = 自身の係数、間接効果 = 共変量の空間ラグの係数、総合効果 = その和。"
-
 #: R/spdid.b.R
 msgid "Treated unit-periods"
 msgstr "処置を受けた個体と時点の組の数"
@@ -2609,3 +2604,11 @@ msgstr ""
 #: R/engine_reg.R
 msgid "The weights have no links at all; check the settings."
 msgstr "重みにリンクがまったくありません。設定を確認してください。"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid ""
+"Direct = own coefficient, indirect = c times the coefficient of the "
+"spatially lagged covariate, with c = {c} (the mean row sum of W), total = "
+"their sum."
+msgstr "直接効果 = 自身の係数、間接効果 = c × 共変量の空間ラグの係数（c = {c}。Wの行和の平均）、総合効果 = その和。"

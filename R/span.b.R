@@ -117,17 +117,19 @@ spanClass <- R6::R6Class(
                 return(list(est = e$est, se = e$se, names = fit$pnames[cols],
                             note = if (is.null(e$se)) xl("Point estimates only (no simulations).") else sprintf(xl("Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."), e$nsim)))
             }
+            # SLX / SDEM: indirect = c theta with c = 1'W1/N, the mean row sum of the N x N weights (as in the cross-section)
+            cW <- mean(Matrix::rowSums(W))
             V <- fit$vcov; B <- fit$beta
             ix <- function(i) if (is.null(rownames(V))) i else fit$pnames[i]       # the ML covariance also holds lambda and sigma2
             est <- matrix(NA_real_, nrow(vars), 3); se <- est
             for (i in seq_len(nrow(vars))) {
                 b <- vars$b[i]; t <- vars$t[i]; th <- if (is.na(t)) 0 else B[t]
-                est[i, ] <- c(B[b], th, B[b] + th)
+                est[i, ] <- c(B[b], cW * th, B[b] + cW * th)
                 vb <- V[ix(b), ix(b)]
                 if (is.na(t)) se[i, ] <- c(sqrt(vb), NA, sqrt(vb))
-                else se[i, ] <- c(sqrt(vb), sqrt(V[ix(t), ix(t)]), sqrt(vb + V[ix(t), ix(t)] + 2 * V[ix(b), ix(t)]))
+                else se[i, ] <- c(sqrt(vb), cW * sqrt(V[ix(t), ix(t)]), sqrt(vb + cW^2 * V[ix(t), ix(t)] + 2 * cW * V[ix(b), ix(t)]))
             }
-            list(est = est, se = se, names = fit$pnames[cols], note = xl("Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum."))
+            list(est = est, se = se, names = fit$pnames[cols], note = jmvcore::format(xl("Direct = own coefficient, indirect = c times the coefficient of the spatially lagged covariate, with c = {c} (the mean row sum of W), total = their sum."), c = sp_fmt(cW, 4)))
         }
     )
 )

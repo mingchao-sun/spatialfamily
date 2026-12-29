@@ -2044,11 +2044,6 @@ msgstr "仅给出点估计（没有模拟）。"
 msgid "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."
 msgstr "平均效应（LeSage and Pace, 2009）；标准误来自对 rho 和系数的 %d 次模拟。"
 
-#: R/span.b.R
-#: R/sreg.b.R
-msgid "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum."
-msgstr "直接效应 = 自身的系数，间接效应 = 协变量空间滞后的系数，总效应 = 两者之和。"
-
 #: R/spdid.b.R
 msgid "Treated unit-periods"
 msgstr "被处理的“个体-时期”数"
@@ -2609,3 +2604,11 @@ msgstr ""
 #: R/engine_reg.R
 msgid "The weights have no links at all; check the settings."
 msgstr "权重中没有任何连接；请检查设置。"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid ""
+"Direct = own coefficient, indirect = c times the coefficient of the "
+"spatially lagged covariate, with c = {c} (the mean row sum of W), total = "
+"their sum."
+msgstr "直接效应 = 自身的系数，间接效应 = c 乘以协变量空间滞后的系数（c = {c}，即 W 行和的均值），总效应 = 两者之和。"

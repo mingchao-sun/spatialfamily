@@ -1199,9 +1199,6 @@
             "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients.": [
                 "平均效应（LeSage and Pace, 2009）；标准误来自对 rho 和系数的 %d 次模拟。"
             ],
-            "Direct = own coefficient, indirect = coefficient of the spatially lagged covariate, total = their sum.": [
-                "直接效应 = 自身的系数，间接效应 = 协变量空间滞后的系数，总效应 = 两者之和。"
-            ],
             "Treated unit-periods": [
                 "被处理的“个体-时期”数"
             ],
@@ -1612,6 +1609,9 @@
             ],
             "The weights have no links at all; check the settings.": [
                 "权重中没有任何连接；请检查设置。"
+            ],
+            "Direct = own coefficient, indirect = c times the coefficient of the spatially lagged covariate, with c = {c} (the mean row sum of W), total = their sum.": [
+                "直接效应 = 自身的系数，间接效应 = c 乘以协变量空间滞后的系数（c = {c}，即 W 行和的均值），总效应 = 两者之和。"
             ]
         }
     }
