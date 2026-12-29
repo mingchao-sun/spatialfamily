@@ -29,7 +29,7 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             level = 95,
             diag = TRUE,
             effects = TRUE,
-            nsim = 500,
+            nsim = 50000,
             seed = 1,
             moranRes = TRUE,
             compare = FALSE, ...) {
@@ -198,14 +198,15 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..nsim <- jmvcore::OptionInteger$new(
                 "nsim",
                 nsim,
-                default=500,
+                default=50000,
                 min=0,
-                max=10000)
+                max=200000)
             private$..seed <- jmvcore::OptionInteger$new(
                 "seed",
                 seed,
                 default=1,
-                min=1)
+                min=1,
+                max=2147483647)
             private$..moranRes <- jmvcore::OptionBool$new(
                 "moranRes",
                 moranRes,
@@ -510,7 +511,8 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "model",
                     "effects",
                     "nsim",
-                    "seed"),
+                    "seed",
+                    "level"),
                 columns=list(
                     list(
                         `name`="term", 
@@ -536,7 +538,15 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="p", 
                         `title`="p", 
                         `type`="number", 
-                        `format`="zto,pvalue"))))
+                        `format`="zto,pvalue"),
+                    list(
+                        `name`="lo", 
+                        `title`="Lower", 
+                        `type`="number"),
+                    list(
+                        `name`="hi", 
+                        `title`="Upper", 
+                        `type`="number"))))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="moranTable",
@@ -792,7 +802,7 @@ sreg <- function(
     level = 95,
     diag = TRUE,
     effects = TRUE,
-    nsim = 500,
+    nsim = 50000,
     seed = 1,
     moranRes = TRUE,
     compare = FALSE) {

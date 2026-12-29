@@ -2034,16 +2034,6 @@ msgstr "直接効果"
 msgid "Indirect"
 msgstr "間接効果"
 
-#: R/span.b.R
-#: R/sreg.b.R
-msgid "Point estimates only (no simulations)."
-msgstr "点推定値のみ（シミュレーションなし）。"
-
-#: R/span.b.R
-#: R/sreg.b.R
-msgid "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients."
-msgstr "平均的な効果（LeSage and Pace, 2009）。標準誤差は、rhoと係数の%d回のシミュレーションによります。"
-
 #: R/spdid.b.R
 msgid "Treated unit-periods"
 msgstr "処置を受けた個体と時点の組の数"
@@ -2227,10 +2217,6 @@ msgstr "処置"
 #: R/gwr.b.R
 msgid "Adaptive bandwidth: {k} nearest neighbours."
 msgstr "適応型バンド幅：最近隣{k}個。"
-
-#: R/sreg.b.R
-msgid "Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients."
-msgstr "平均効果（LeSage and Pace, 2009）。標準誤差はrhoと係数の{n}回のシミュレーションによる。"
 
 #: R/span.b.R
 msgid "Balanced panel: {units} units x {periods} periods = {n} observations."
@@ -2612,3 +2598,39 @@ msgid ""
 "spatially lagged covariate, with c = {c} (the mean row sum of W), total = "
 "their sum."
 msgstr "直接効果 = 自身の係数、間接効果 = c × 共変量の空間ラグの係数（c = {c}。Wの行和の平均）、総合効果 = その和。"
+
+#: R/sreg.b.R
+msgid ""
+"Average effects (LeSage and Pace, 2009). Standard errors and z by the delta "
+"method. Lower and upper limits: percentiles of {n} simulated effects (draws "
+"of rho and the coefficients from their estimated normal distribution); p: "
+"twice the smaller share of simulated effects on either side of zero. Near "
+"the cutoff z and p may disagree because the simulated effects can be skewed; "
+"the limits and p are the ones to use."
+msgstr ""
+"平均的な効果（LeSage and Pace, "
+"2009）。標準誤差とzはデルタ法によります。下限・上限：シミュレーションした{n}"
+"個の効果のパーセンタイル（rhoと係数を、推定された正規分布から抽出）。p：ゼロの両側にあるシミュレーション効果の割合のうち、小さいほうの2"
+"倍。シミュレーションした効果は歪むことがあるため、有意性の境目の近くではzとpが食い違うことがあります。その場合は下限・上限とpを使ってください。"
+
+#: R/sreg.b.R
+msgid ""
+"Average effects (LeSage and Pace, 2009). Standard errors, limits and "
+"p-values by the delta method (normal distribution, no simulations)."
+msgstr "平均的な効果（LeSage and Pace, 2009）。標準誤差、下限・上限、p値はデルタ法によります（正規分布、シミュレーションなし）。"
+
+#: R/sreg.b.R
+msgid ""
+"Average effects (LeSage and Pace, 2009); point estimates only, because the "
+"covariance matrix could not be computed."
+msgstr "平均的な効果（LeSage and Pace, 2009）。共分散行列を計算できなかったため、点推定値のみです。"
+
+#: R/span.b.R
+#: R/sreg.b.R
+msgid ""
+"{discarded} of {n} simulated values of rho ({pct}%) fell outside the "
+"admissible interval ({lower}, {upper}) and were discarded; the limits and "
+"p-values of the effects use the other {used}."
+msgstr ""
+"rhoのシミュレーション値{discarded}個（{n}個中、{pct}%）が許容区間（{lower}, "
+"{upper}）の外にあったため捨てました。効果の下限・上限とp値は、残りの{used}個を使います。"

@@ -800,15 +800,16 @@ write(name, "a", a_head(name, title, "Regression", "Spatial Regression", "SAR, S
     - name: nsim
       title: Simulations for the effects
       type: Integer
-      default: 500
+      default: 50000
       min: 0
-      max: 10000
+      max: 200000
 
     - name: seed
       title: Random seed
       type: Integer
       default: 1
       min: 1
+      max: 2147483647
 
     - name: moranRes
       title: Moran's I of the residuals
@@ -901,7 +902,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       visible: (effects)
       refs:
           - lesage2009
-""" + clear(SREG_CLEAR + ["effects", "nsim", "seed"]) + """      columns:
+""" + clear(SREG_CLEAR + ["effects", "nsim", "seed", "level"]) + """      columns:
           - name: term
             title: Covariate
             type: text
@@ -921,6 +922,12 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
             title: p
             type: number
             format: zto,pvalue
+          - name: lo
+            title: Lower
+            type: number
+          - name: hi
+            title: Upper
+            type: number
 
     - name: moranTable
       title: Moran's I of the residuals
@@ -1137,15 +1144,16 @@ write(name, "a", a_head(name, title, "Regression", "Spatial Panel Regression", "
     - name: nsim
       title: Simulations for the effects
       type: Integer
-      default: 500
+      default: 50000
       min: 0
-      max: 10000
+      max: 200000
 
     - name: seed
       title: Random seed
       type: Integer
       default: 1
       min: 1
+      max: 2147483647
 """)
 write(name, "r", R_HEAD.format(name=name, title=title) + """
     - name: coef
@@ -1197,7 +1205,7 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
       title: Average effects of the covariates
       type: Table
       visible: (showEffects)
-""" + clear(SPAN_CLEAR + ["showEffects", "nsim", "seed"]) + """      columns:
+""" + clear(SPAN_CLEAR + ["showEffects", "nsim", "seed", "level"]) + """      columns:
           - name: term
             title: Covariate
             type: text
@@ -1217,6 +1225,12 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
             title: p
             type: number
             format: zto,pvalue
+          - name: lo
+            title: Lower
+            type: number
+          - name: hi
+            title: Upper
+            type: number
 """)
 write(name, "u", """name: span
 title: Spatial Panel Regression

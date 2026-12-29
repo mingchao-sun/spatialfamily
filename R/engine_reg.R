@@ -32,7 +32,7 @@ sp_logdet_engine <- function(W, rowstd, eigen_max = 1500) {
         list(ld = function(r) sum(log(Mod(1 - r * ev))),
              dld = function(r) -tr1(r),
              d2ld = function(r) sum(Re(-ev^2 / (1 - r * ev)^2)),
-             tr1 = tr1, interp = function(a, b) function(rv) vapply(rv, tr1, 0),
+             tr1 = tr1, interp = function(a, b) { f <- sp_cheb_pieces(tr1, a, b, lo, hi); function(rv) f(rv)[, 1] },
              lo = lo + eps * abs(lo), hi = hi - eps * abs(hi), method = "eigenvalues", ev = ev, rs = rowstd)
     } else {
         W <- methods::as(W, "CsparseMatrix")
@@ -67,6 +67,34 @@ sp_cheb_eval <- function(a, t) {
     N <- length(a); b1 <- b2 <- 0 * t
     if (N >= 2) for (k in (N - 1):1) { b0 <- a[k + 1] + 2 * t * b1 - b2; b2 <- b1; b1 <- b0 }
     a[1] + t * b1 - b2
+}
+
+# Piecewise Chebyshev interpolant of a smooth function f(r) (one or more values) on [a, b] inside (lo, hi), where both
+# ends may be singularities: 15 exact values per piece, half-width min(0.5 R, d / 3) with R the half-width of (lo, hi)
+# and d the distance of the piece's centre to the nearer end. Returns function(rv) -> matrix, one row per value of rv.
+sp_cheb_pieces <- function(f, a, b, lo, hi, N = 15L) {
+    R <- (hi - lo) / 2
+    a <- max(a, lo + 1e-12 * R); b <- min(b, hi - 1e-12 * R)
+    hfun <- function(c) min(0.5 * R, min(c - lo, hi - c) / 3)
+    pieces <- list(); x <- a
+    repeat {
+        c <- stats::uniroot(function(c) c - hfun(c) - x, c(x, min(x + 0.55 * R, (x + hi) / 2)), tol = 1e-14 * R)$root
+        h <- hfun(c)
+        v <- vapply(c + h * sp_cheb_nodes(N), function(r) as.numeric(f(r)), numeric(length(f(c))))
+        v <- matrix(v, ncol = N)
+        pieces[[length(pieces) + 1]] <- list(c = c, h = h, a = lapply(seq_len(nrow(v)), function(j) sp_cheb_coef(v[j, ])))
+        x <- c + h
+        if (x >= b || length(pieces) > 400) break
+    }
+    left <- vapply(pieces, function(p) p$c - p$h, 0)
+    function(rv) {
+        k <- pmax(1L, findInterval(rv, left)); out <- matrix(NA_real_, length(rv), length(pieces[[1]]$a))
+        for (j in unique(k)) {
+            i <- which(k == j); p <- pieces[[j]]
+            for (q in seq_along(p$a)) out[i, q] <- sp_cheb_eval(p$a[[q]], (rv[i] - p$c) / p$h)
+        }
+        out
+    }
 }
 
 # Upper bound on the spectral radius of a sparse W (Collatz-Wielandt: tau(W) <= tau(|W|) <= max_i (|W| x)_i / x_i for
@@ -430,32 +458,84 @@ sp_effects_point <- function(rho, beta, vars, W, ldeng, tr = NULL) {
     do.call(rbind, res)
 }
 
-# Simulated inference (draws from the asymptotic normal distribution of rho and beta).
-sp_effects <- function(fit, vars, W, nsim = 500, seed = 1) {
+# Means of (I - r W)^-1 1 and (I - r W)^-1 W 1 and their derivatives in r (d/dr (I - rW)^-1 v = (I - rW)^-1 W (I - rW)^-1 v).
+sp_effects_mult <- function(r, W, deriv = TRUE) {
     n <- nrow(W)
-    est <- sp_effects_point(fit$rho, fit$beta, vars, W, fit$ldeng)
-    out <- list(est = est, se = NULL, sims = NULL)
-    if (isTRUE(fit$vcov_ok) && nsim > 0) {
-        nm <- c("rho", fit$pnames)
-        mu <- c(fit$rho, fit$beta)
-        V <- fit$vcov[nm, nm, drop = FALSE]
-        set.seed(seed)
-        ev <- eigen(V, symmetric = TRUE)
-        L <- ev$vectors %*% diag(sqrt(pmax(ev$values, 0)), length(mu))
-        draws <- 0; keep <- list()
-        tries <- 0
-        while (sum(vapply(keep, nrow, 1L)) < nsim && tries < 5) {
-            Z <- matrix(stats::rnorm(length(mu) * nsim), nsim)
-            D <- sweep(Z %*% t(L), 2, mu, "+")
-            D <- D[D[, 1] > fit$bounds[1] & D[, 1] < fit$bounds[2], , drop = FALSE]
-            keep[[length(keep) + 1]] <- D; tries <- tries + 1
-        }
-        D <- do.call(rbind, keep); D <- D[seq_len(min(nrow(D), nsim)), , drop = FALSE]
-        tr <- fit$ldeng$interp(min(D[, 1]), max(D[, 1]))(D[, 1])
-        sims <- lapply(seq_len(nrow(D)), function(s) sp_effects_point(D[s, 1], D[s, -1], vars, W, fit$ldeng, tr[s]))
-        arr <- simplify2array(sims)                      # vars x 3 x nsim
-        out$se <- apply(arr, c(1, 2), stats::sd)
-        out$nsim <- nrow(D)
+    dense <- length(methods::as(W, "CsparseMatrix")@x) > 0.1 * n * n
+    A <- if (dense) diag(n) - r * as.matrix(W) else Matrix::Diagonal(n) - r * W
+    f <- if (dense) NULL else Matrix::lu(A)
+    sv <- function(v) as.matrix(if (dense) solve(A, v) else Matrix::solve(f, v))
+    ab <- sv(cbind(1, as.numeric(Matrix::rowSums(W))))
+    out <- c(m0 = mean(ab[, 1]), m1 = mean(ab[, 2]))
+    if (deriv) { dd <- sv(as.matrix(W %*% ab)); out <- c(out, dm0 = mean(dd[, 1]), dm1 = mean(dd[, 2])) }
+    out
+}
+
+# Average direct, indirect and total effects of a model with a spatial lag (SAR, SDM, SAC), with inference
+# (LeSage and Pace, 2009, Ch. 2.7, 5.6). With S = (I - rho W)^-1 and G = W S:
+#   direct_k = [b_k tr(S) + th_k tr(SW)] / n = [b_k (n + rho tr(G)) + th_k tr(G)] / n,
+#   total_k  = b_k mean(S 1) + th_k mean(S W 1),   indirect = total - direct.
+# Standard errors by the delta method with the covariance of (rho, b) (d tr(G)/d rho = tr(G^2)). Limits and p-values from
+# `nsim` draws of (rho, b) from N(estimate, V), drawn with the Cholesky factor of the correlation matrix scaled by the
+# standard errors (so the draws do not depend on the units of the variables), draws of rho outside the admissible
+# interval discarded: the limits are percentiles of the simulated effects at the confidence level, and
+# p = 2 (min(#effects <= 0, #effects >= 0) + 1) / (B + 1), at most 1. With nsim = 0, or fewer than 2 usable draws, the
+# limits and p-values come from the normal distribution with the delta-method standard error.
+sp_effects <- function(fit, vars, W, nsim = 50000, seed = 1, level = 0.95) {
+    le <- fit$ldeng; n <- nrow(W); rho <- fit$rho; beta <- fit$beta
+    tr1 <- le$tr1(rho); tr2 <- -le$d2ld(rho)
+    rs1 <- all(abs(Matrix::rowSums(W) - 1) < 1e-12)          # every row sums to 1: mean(S 1) = mean(S W 1) = 1 / (1 - rho)
+    mm <- if (rs1) c(m0 = 1 / (1 - rho), m1 = 1 / (1 - rho), dm0 = 1 / (1 - rho)^2, dm1 = 1 / (1 - rho)^2) else sp_effects_mult(rho, W)
+    nv <- nrow(vars); hasT <- !is.na(vars$t)
+    bk <- beta[vars$b]; th <- ifelse(hasT, beta[ifelse(hasT, vars$t, 1)], 0)
+    d0 <- (n + rho * tr1) / n; d1 <- tr1 / n
+    dir <- bk * d0 + th * d1; tot <- bk * mm[["m0"]] + th * mm[["m1"]]
+    est <- cbind(direct = dir, indirect = tot - dir, total = tot)
+    out <- list(est = est, se = NULL, lo = NULL, hi = NULL, p = NULL, nsim = 0, discarded = 0, method = "none")
+    if (!isTRUE(fit$vcov_ok)) return(out)
+    nm <- c("rho", fit$pnames); V <- fit$vcov[nm, nm, drop = FALSE]; k <- length(nm)
+    # delta method: Jacobian of (direct, total) for each covariate with respect to (rho, b)
+    Jd <- matrix(0, nv, k); Jt <- matrix(0, nv, k)
+    Jd[, 1] <- bk * (tr1 + rho * tr2) / n + th * tr2 / n
+    Jt[, 1] <- bk * mm[["dm0"]] + th * mm[["dm1"]]
+    for (v in seq_len(nv)) {
+        Jd[v, 1 + vars$b[v]] <- d0; Jt[v, 1 + vars$b[v]] <- mm[["m0"]]
+        if (hasT[v]) { Jd[v, 1 + vars$t[v]] <- d1; Jt[v, 1 + vars$t[v]] <- mm[["m1"]] }
     }
+    vse <- function(J) sqrt(pmax(0, rowSums((J %*% V) * J)))
+    out$se <- cbind(vse(Jd), vse(Jt - Jd), vse(Jt))
+    a <- (1 - level) / 2
+    if (nsim > 0) {
+        s <- sqrt(diag(V)); Rc <- tryCatch(chol(V / outer(s, s)), error = function(e) NULL)
+        if (!is.null(Rc)) {
+            set.seed(seed)
+            Z <- matrix(stats::rnorm(nsim * k), nsim, k)
+            D <- sweep(Z %*% (Rc * rep(s, each = k)), 2, c(rho, beta), "+")      # Rc diag(s) is the Cholesky factor of V
+            keep <- D[, 1] > le$lo & D[, 1] < le$hi
+            out$discarded <- sum(!keep); D <- D[keep, , drop = FALSE]
+            B <- nrow(D)
+            if (B >= 2) {
+                rv <- D[, 1]
+                trv <- le$interp(min(rv), max(rv))(rv)
+                mv <- if (rs1) cbind(1 / (1 - rv), 1 / (1 - rv)) else sp_cheb_pieces(function(r) sp_effects_mult(r, W, FALSE), min(rv), max(rv), le$lo, le$hi)(rv)
+                lo <- hi <- pv <- matrix(NA_real_, nv, 3)
+                for (v in seq_len(nv)) {
+                    bs <- D[, 1 + vars$b[v]]; ts <- if (hasT[v]) D[, 1 + vars$t[v]] else 0
+                    ds <- bs * (n + rv * trv) / n + ts * trv / n
+                    to <- bs * mv[, 1] + ts * mv[, 2]
+                    sims <- cbind(ds, to - ds, to)
+                    for (j in 1:3) {
+                        q <- stats::quantile(sims[, j], c(a, 1 - a), names = FALSE)
+                        lo[v, j] <- q[1]; hi[v, j] <- q[2]
+                        pv[v, j] <- min(1, 2 * (min(sum(sims[, j] <= 0), sum(sims[, j] >= 0)) + 1) / (B + 1))
+                    }
+                }
+                out$lo <- lo; out$hi <- hi; out$p <- pv; out$nsim <- B; out$method <- "draws"
+                return(out)
+            }
+        }
+    }
+    z <- stats::qnorm(1 - a)
+    out$lo <- est - z * out$se; out$hi <- est + z * out$se; out$p <- 2 * stats::pnorm(-abs(est / out$se)); out$method <- "delta"
     out
 }

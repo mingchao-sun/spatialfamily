@@ -7,6 +7,7 @@ Corrections (results that can change for an existing user are marked **changes r
 - **SAC** (**changes results**, slightly): several starting values and a final Newton step reach the maximum of the likelihood.
 - **Effects of SAR, SDM and SAC with units that have no neighbours** (**changes results**): the general forms instead of 1 / (1 - rho). Also in the spatial panel analysis.
 - **Effects of SLX and SDEM** (**changes results**): the indirect effect is c times the coefficient of the lagged covariate, c = the mean row sum of W (1 for row-standardised weights without units that have no neighbours). Also in the spatial panel analysis.
+- **Standard errors, limits and p-values of the effects** (**changes results**): delta-method standard errors and z; lower and upper limits and p-values from 50,000 simulations (Cholesky draws), so they no longer depend on the units of the variables. New columns Lower and Upper; the default number of simulations is 50,000 (analyses saved with an earlier version keep their own number, 500 by default). z is estimate / delta-method SE, so near the cutoff it can disagree with the simulated p; the note says to use the limits and p. SLX effects now take their limits and p-values from t with the residual degrees of freedom, as the coefficients table does (normal before); SDEM from the normal. Also in the spatial panel.
 
 # spatialfamily 1.0.1
 

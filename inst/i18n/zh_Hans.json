@@ -1193,12 +1193,6 @@
             "Indirect": [
                 "间接效应"
             ],
-            "Point estimates only (no simulations).": [
-                "仅给出点估计（没有模拟）。"
-            ],
-            "Average effects (LeSage and Pace, 2009); standard errors from %d simulations of rho and the coefficients.": [
-                "平均效应（LeSage and Pace, 2009）；标准误来自对 rho 和系数的 %d 次模拟。"
-            ],
             "Treated unit-periods": [
                 "被处理的“个体-时期”数"
             ],
@@ -1336,9 +1330,6 @@
             ],
             "Adaptive bandwidth: {k} nearest neighbours.": [
                 "自适应带宽：{k} 个最近邻。"
-            ],
-            "Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients.": [
-                "平均效应（LeSage and Pace, 2009）；标准误由对 rho 和系数的 {n} 次模拟得到。"
             ],
             "Balanced panel: {units} units x {periods} periods = {n} observations.": [
                 "平衡面板：{units} 个个体 × {periods} 期 = {n} 个观测值。"
@@ -1612,6 +1603,18 @@
             ],
             "Direct = own coefficient, indirect = c times the coefficient of the spatially lagged covariate, with c = {c} (the mean row sum of W), total = their sum.": [
                 "直接效应 = 自身的系数，间接效应 = c 乘以协变量空间滞后的系数（c = {c}，即 W 行和的均值），总效应 = 两者之和。"
+            ],
+            "Average effects (LeSage and Pace, 2009). Standard errors and z by the delta method. Lower and upper limits: percentiles of {n} simulated effects (draws of rho and the coefficients from their estimated normal distribution); p: twice the smaller share of simulated effects on either side of zero. Near the cutoff z and p may disagree because the simulated effects can be skewed; the limits and p are the ones to use.": [
+                "平均效应（LeSage and Pace, 2009）。标准误和 z 由 delta 方法得到。下限和上限：{n} 个模拟效应的百分位数（从估计的正态分布中抽取 rho 和系数）；p：模拟效应落在零两侧的比例中较小者的两倍。模拟效应可能有偏斜，因此在显著性临界值附近 z 与 p 可能不一致；此时应以上下限和 p 为准。"
+            ],
+            "Average effects (LeSage and Pace, 2009). Standard errors, limits and p-values by the delta method (normal distribution, no simulations).": [
+                "平均效应（LeSage and Pace, 2009）。标准误、上下限和 p 值由 delta 方法得到（正态分布，未做模拟）。"
+            ],
+            "Average effects (LeSage and Pace, 2009); point estimates only, because the covariance matrix could not be computed.": [
+                "平均效应（LeSage and Pace, 2009）；由于无法计算协方差矩阵，只给出点估计。"
+            ],
+            "{discarded} of {n} simulated values of rho ({pct}%) fell outside the admissible interval ({lower}, {upper}) and were discarded; the limits and p-values of the effects use the other {used}.": [
+                "rho 的 {discarded} 个模拟值（共 {n} 个，占 {pct}%）落在允许区间（{lower}, {upper}）之外，已被舍弃；效应的上下限和 p 值使用其余 {used} 个。"
             ]
         }
     }
