@@ -232,18 +232,65 @@ sp_sreg_optim <- function(y, X, W, model, le, Wy) {
         o <- stats::optimize(function(l) conc(0, l)$ll, c(lo, hi), maximum = TRUE, tol = 1e-9)
         lam <- o$maximum; rho <- 0
     } else {
-        st1 <- stats::optimize(function(r) conc(r, 0)$ll, c(lo, hi), maximum = TRUE)$maximum
-        st2 <- stats::optimize(function(l) conc(0, l)$ll, c(lo, hi), maximum = TRUE)$maximum
+        # SAC: starting values are the lag-only maximum (rho, 0), the error-only maximum (0, lambda), zero, their
+        # midpoint and the best two points of a 7 x 7 grid over the square; the four best distinct starts are refined by
+        # Newton steps (sp_newton2), and the best result is kept.
+        f2 <- function(v) { s <- tryCatch(conc(v[1], v[2])$ll, error = function(e) NA); if (is.finite(s)) s else -1e300 }
+        st1 <- stats::optimize(function(r) f2(c(r, 0)), c(lo, hi), maximum = TRUE)$maximum
+        st2 <- stats::optimize(function(l) f2(c(0, l)), c(lo, hi), maximum = TRUE)$maximum
+        gv <- lo + (hi - lo) * c(0.02, 0.15, 0.35, 0.5, 0.65, 0.85, 0.98)
+        G <- expand.grid(r = gv, l = gv); G$v <- mapply(function(r, l) f2(c(r, l)), G$r, G$l)
+        G <- G[order(-G$v), ][1:2, ]
+        cand <- list(c(st1, 0), c(0, st2), c(0, 0), c(st1, st2) / 2, c(G$r[1], G$l[1]), c(G$r[2], G$l[2]))
+        cand <- lapply(cand, function(st) pmin(pmax(st, lo), hi))
+        cand <- cand[order(-vapply(cand, f2, 0))]
+        keep <- list()
+        for (st in cand) if (length(keep) < 4 && all(vapply(keep, function(k) max(abs(k - st)) > 1e-3 * (hi - lo), TRUE))) keep[[length(keep) + 1]] <- st
         best <- NULL
-        for (st in list(c(st1, 0), c(0, st2), c(0.1, 0.1))) {
-            r <- tryCatch(stats::optim(st, function(v) -conc(v[1], v[2])$ll, method = "L-BFGS-B", lower = rep(lo, 2), upper = rep(hi, 2),
-                                       control = list(factr = 1e3, pgtol = 0)), error = function(e) NULL)
-            if (!is.null(r) && (is.null(best) || r$value < best$value)) best <- r
+        for (st in keep) {
+            p <- sp_newton2(f2, st, lo, hi)
+            v <- f2(p)
+            if (v > -1e300 && (is.null(best) || v > best$value)) best <- list(par = p, value = v)
         }
         if (is.null(best)) stop(xl("The spatial lag + error model did not converge."), call. = FALSE)
         rho <- best$par[1]; lam <- best$par[2]
     }
     list(rho = rho, lambda = lam, conc = conc, WX = WX, useRho = useRho, useLam = useLam)
+}
+
+# Newton steps that maximise f(rho, lambda) over the square [lo, hi]^2, in logit coordinates u = logit((p - lo)/(hi - lo))
+# (no bound to stop at, so one parameter can approach an end of the interval without the other being left behind);
+# gradient and Hessian by central differences; an ascent step when the Hessian is not negative definite; backtracking
+# until f does not decrease.
+sp_newton2 <- function(f, p, lo, hi) {
+    w <- hi - lo
+    to_p <- function(u) lo + w * stats::plogis(u)
+    g_u <- function(u) f(to_p(u))
+    u <- stats::qlogis(pmin(pmax((p - lo) / w, 1e-12), 1 - 1e-12)); fu <- g_u(u)
+    h <- 1e-4
+    for (it in seq_len(300)) {
+        fpp <- g_u(u + c(h, h)); fpm <- g_u(u + c(h, -h)); fmp <- g_u(u + c(-h, h)); fmm <- g_u(u - c(h, h))
+        f10 <- g_u(u + c(h, 0)); fm0 <- g_u(u - c(h, 0)); f01 <- g_u(u + c(0, h)); f0m <- g_u(u - c(0, h))
+        g <- c((f10 - fm0) / (2 * h), (f01 - f0m) / (2 * h))
+        H <- matrix(c((f10 - 2 * fu + fm0) / h^2, (fpp - fpm - fmp + fmm) / (4 * h^2), 0, (f01 - 2 * fu + f0m) / h^2), 2)
+        H[1, 2] <- H[2, 1]
+        if (any(!is.finite(c(g, H)))) break
+        ev <- eigen(H, symmetric = TRUE, only.values = TRUE)$values
+        newton <- all(ev < 0)
+        step <- if (newton) -solve(H, g) else g / max(abs(ev), 1)
+        if (newton && sum(g * step) / 2 < 1e-12 * max(1, abs(fu))) break          # Newton decrement: at the maximum
+        if (max(abs(step)) > 5) step <- step * 5 / max(abs(step))
+        t <- 1; improved <- FALSE
+        while (t > 1e-12) {
+            un <- u + t * step; fn <- g_u(un)
+            if (is.finite(fn) && fn > fu) { improved <- TRUE; break }
+            t <- t / 2
+        }
+        if (!improved) break
+        moved <- max(abs(to_p(un) - to_p(u))); u <- un; fu <- fn
+        if (moved < 1e-12 * w) break
+    }
+    to_p(u)
 }
 
 # Covariance of (rho, lambda, beta, sigma2): the inverse of the analytic observed information matrix of the full
@@ -318,6 +365,24 @@ sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen
     out$hit_bound <- (useRho && (rho - lo < 1e-3 * abs(lo) + 1e-6 || hi - rho < 1e-3 * abs(hi) + 1e-6)) ||
                      (useLam && (lam - lo < 1e-3 * abs(lo) + 1e-6 || hi - lam < 1e-3 * abs(hi) + 1e-6))
     cv <- sp_sreg_vcov(y, X, W, Wy, op$WX, le, pnames, rho, lam, beta, s2, useRho, useLam)
+    # SAC: a final Newton step on the analytic score of the concentrated log-likelihood (score of rho
+    # -tr(G_A) + e'BWy/s2, of lambda -tr(G_B) + e'Wr/s2; the inverse Hessian is the (rho, lambda) block of V). Taken only
+    # for an interior estimate, a step below 1% of a standard error, and no loss of likelihood.
+    if (model == "sac" && cv$ok && !isTRUE(out$hit_bound)) {
+        r0 <- y - rho * Wy - as.numeric(X %*% beta); Wr0 <- as.numeric(W %*% r0); e0 <- r0 - lam * Wr0
+        BWy <- Wy - lam * as.numeric(W %*% Wy)
+        sc <- c(-le$tr1(rho) + sum(e0 * BWy) / s2, -le$tr1(lam) + sum(e0 * Wr0) / s2)
+        Vs <- cv$V[c("rho", "lambda"), c("rho", "lambda")]; d <- as.numeric(Vs %*% sc)
+        new <- c(rho, lam) + d
+        if (all(abs(d) < 0.01 * sqrt(diag(Vs))) && all(new > lo & new < hi)) {
+            cn <- op$conc(new[1], new[2])
+            if (is.finite(cn$ll) && cn$ll >= cc$ll) {
+                rho <- new[1]; lam <- new[2]; cc <- cn; beta <- cc$beta; s2 <- cc$s2
+                out$rho <- rho; out$lambda <- lam; out$ll <- cc$ll; out$s2 <- s2; out$beta <- beta
+                cv <- sp_sreg_vcov(y, X, W, Wy, op$WX, le, pnames, rho, lam, beta, s2, useRho, useLam)
+            }
+        }
+    }
     out$vcov_ok <- cv$ok; out$vcov <- cv$V
     tab <- data.frame(term = cv$nm, est = cv$est, se = sqrt(diag(cv$V)), stringsAsFactors = FALSE)
     out$coef <- tab[tab$term != "sigma2", , drop = FALSE]
