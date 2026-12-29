@@ -31,7 +31,9 @@ spanClass <- R6::R6Class(
             sp_ci_title(res$effectsTable, o$level)
             rows <- c(N = xl("Units"), T = xl("Periods"), n = xl("Observations"), ll = xl("Log-likelihood (within-transformed data)"), aic = "AIC", bic = "BIC",
                       sigma = xl("Residual standard deviation"), r2 = xl("R-squared of the transformed model"))
-            if (o$model %in% c("sar", "sem", "sdm", "sdem")) rows <- c(rows, lr = sprintf(xl("Likelihood ratio test against the non-spatial model (%d df)"), 1))
+            # SDM and SDEM: the model without the spatial parameter still has the lagged covariates, so the test is against SLX
+            if (o$model %in% c("sar", "sem")) rows <- c(rows, lr = sprintf(xl("Likelihood ratio test against the non-spatial model (%d df)"), 1))
+            if (o$model %in% c("sdm", "sdem")) rows <- c(rows, lr = jmvcore::format(xl("Likelihood ratio test against the panel SLX model ({df} df)"), df = 1L))
             for (k in names(rows)) res$fit$addRow(rowKey = k, values = list(item = rows[[k]]))
         },
 

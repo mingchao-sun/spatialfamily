@@ -45,7 +45,8 @@ sregClass <- R6::R6Class(
             ft <- res$fit
             rows <- c(n = xl("Observations"), ll = xl("Log-likelihood"), aic = "AIC", bic = "BIC", sigma = xl("Residual standard deviation"),
                       r2 = xl("Pseudo R-squared (squared correlation of y and fitted)"))
-            if (!o$model %in% c("ols", "slx")) rows <- c(rows, lr = sprintf(xl("Likelihood ratio test against OLS (chi-squared, %d df)"), if (o$model == "sac") 2 else 1))
+            if (!o$model %in% c("ols", "slx")) rows <- c(rows, lr = xl("Likelihood ratio test against OLS"))
+            if (o$model %in% c("sdm", "sdem")) rows <- c(rows, lrslx = xl("Likelihood ratio test against SLX"))
             for (k in names(rows)) ft$addRow(rowKey = k, values = list(item = rows[[k]]))
             if (isTRUE(o$diag)) { lt <- res$lmTests; lab <- sp_lm_labels(); for (i in seq_along(lab)) lt$addRow(rowKey = i, values = list(test = lab[i])) }
             if (isTRUE(o$compare)) {
@@ -111,7 +112,14 @@ sregClass <- R6::R6Class(
             setf <- function(key, v, p = NULL) ft$setRow(rowKey = key, values = list(value = v, p = if (is.null(p)) NA else p))
             setf("n", n); setf("ll", ll); setf("aic", -2 * ll + 2 * k); setf("bic", -2 * ll + k * log(n))
             setf("sigma", fit$sigma); setf("r2", r2)
-            if (!is.null(fit$lr)) setf("lr", fit$lr, fit$lr_p)
+            if (!is.null(fit$lr)) {
+                ft$setRow(rowKey = "lr", values = list(item = jmvcore::format(xl("Likelihood ratio test against OLS (chi-squared, {df} df)"), df = as.integer(fit$lr_df)), value = fit$lr, p = fit$lr_p))
+                if (!is.null(fit$lr_slx))
+                    ft$setRow(rowKey = "lrslx", values = list(item = jmvcore::format(xl("Likelihood ratio test against SLX (chi-squared, {df} df)"), df = as.integer(fit$lr_slx_df)), value = fit$lr_slx, p = fit$lr_slx_p))
+                ft$setNote("lr", if (!is.null(fit$lr_slx))
+                    xl("Against OLS: OLS on the covariates without spatial lags (df = the spatial parameter plus the lagged covariates). Against SLX: OLS on the covariates and their spatial lags (df = the spatial parameter).")
+                    else xl("Against OLS: OLS on the same covariates (df = the number of spatial parameters)."))
+            }
 
             # ---- LM diagnostics
             if (isTRUE(o$diag)) {

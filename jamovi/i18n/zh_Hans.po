@@ -2115,10 +2115,6 @@ msgid "Pseudo R-squared (squared correlation of y and fitted)"
 msgstr "伪 R 方（y 与拟合值相关系数的平方）"
 
 #: R/sreg.b.R
-msgid "Likelihood ratio test against OLS (chi-squared, %d df)"
-msgstr "相对于 OLS 的似然比检验（卡方，%d df）"
-
-#: R/sreg.b.R
 msgid "The dependent variable has no variation."
 msgstr "因变量没有变化。"
 
@@ -2683,3 +2679,38 @@ msgid ""
 "The SAC estimate behind this test is at the edge of the admissible range; "
 "the maximum may lie beyond it, so the statistic may be too small."
 msgstr "此检验所依据的 SAC 估计值处于允许范围的边界；最大值可能位于范围之外，因此统计量可能偏小。"
+
+#: R/sreg.b.R
+msgid ""
+"Against OLS: OLS on the covariates without spatial lags (df = the spatial "
+"parameter plus the lagged covariates). Against SLX: OLS on the covariates "
+"and their spatial lags (df = the spatial parameter)."
+msgstr ""
+"相对于 OLS 的检验：以不含空间滞后的协变量做 OLS（df = 空间参数个数加上取滞后的协变量个数）。相对于 SLX 的检验：以协变量及其空间滞后做 "
+"OLS（df = 空间参数个数）。"
+
+#: R/sreg.b.R
+msgid ""
+"Against OLS: OLS on the same covariates (df = the number of spatial "
+"parameters)."
+msgstr "相对于 OLS 的检验：以相同的协变量做 OLS（df = 空间参数个数）。"
+
+#: R/sreg.b.R
+msgid "Likelihood ratio test against OLS"
+msgstr "相对于 OLS 的似然比检验"
+
+#: R/sreg.b.R
+msgid "Likelihood ratio test against OLS (chi-squared, {df} df)"
+msgstr "相对于 OLS 的似然比检验（卡方，{df} df）"
+
+#: R/sreg.b.R
+msgid "Likelihood ratio test against SLX"
+msgstr "相对于 SLX 的似然比检验"
+
+#: R/sreg.b.R
+msgid "Likelihood ratio test against SLX (chi-squared, {df} df)"
+msgstr "相对于 SLX 的似然比检验（卡方，{df} df）"
+
+#: R/span.b.R
+msgid "Likelihood ratio test against the panel SLX model ({df} df)"
+msgstr "相对于面板 SLX 模型的似然比检验（{df} df）"

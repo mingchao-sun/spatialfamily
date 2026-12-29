@@ -374,7 +374,7 @@ sp_sreg_vcov <- function(y, X, W, Wy, WX, le, pnames, rho, lam, beta, s2, useRho
 sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen_max = 1500, ldeng = NULL, Wy = NULL, diag = TRUE) {
     n <- length(y)
     if (is.null(colnames(X))) colnames(X) <- paste0("x", seq_len(ncol(X)))
-    pnames <- colnames(X)
+    pnames <- colnames(X); X0 <- X
     diag_plain <- if (diag) sp_lm_tests(y, X, W) else NULL          # the LM tests always refer to the plain OLS regression
     if (model %in% c("slx", "sdm", "sdem")) {
         if (length(lagcols) == 0) stop(xl("Select at least one numeric covariate to lag (a spatially lagged covariate WX)."), call. = FALSE)
@@ -430,9 +430,13 @@ sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen
     out$fitted <- as.numeric(X %*% beta) + (if (useRho) rho * Wy else 0)
     out$resid <- y - out$fitted
     out$ll_ols <- ll_ols; out$dfres <- n - p
-    # likelihood ratio test of the spatial parameter(s) against OLS
-    out$lr <- 2 * (out$ll - ll_ols); out$lr_df <- cv$nr
-    out$lr_p <- stats::pchisq(out$lr, cv$nr, lower.tail = FALSE)
+    # likelihood ratio tests: against OLS on the covariates without spatial lags (df = the spatial parameters plus the
+    # lagged columns), and for SDM and SDEM also against SLX, OLS on the covariates and their lags (df = 1)
+    nlag <- ncol(X) - ncol(X0)
+    ll_ols0 <- if (nlag > 0) { e0 <- stats::lm.fit(X0, y)$residuals; -n / 2 * (log(2 * pi * (sum(e0^2) / n)) + 1) } else ll_ols
+    out$lr <- 2 * (out$ll - ll_ols0); out$lr_df <- cv$nr + nlag
+    out$lr_p <- stats::pchisq(out$lr, out$lr_df, lower.tail = FALSE)
+    if (nlag > 0) { out$lr_slx <- 2 * (out$ll - ll_ols); out$lr_slx_df <- cv$nr; out$lr_slx_p <- stats::pchisq(out$lr_slx, cv$nr, lower.tail = FALSE) }
     out
 }
 

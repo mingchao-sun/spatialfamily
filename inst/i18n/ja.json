@@ -1253,9 +1253,6 @@
             "Pseudo R-squared (squared correlation of y and fitted)": [
                 "擬似R2（yと当てはめ値の相関の2乗）"
             ],
-            "Likelihood ratio test against OLS (chi-squared, %d df)": [
-                "OLSに対する尤度比検定（カイ2乗、%d df）"
-            ],
             "The dependent variable has no variation.": [
                 "従属変数に変動がありません。"
             ],
@@ -1639,6 +1636,27 @@
             ],
             "The SAC estimate behind this test is at the edge of the admissible range; the maximum may lie beyond it, so the statistic may be too small.": [
                 "この検定のもとになるSACの推定値が許容範囲の端にあります。最大値はその外にあるかもしれないため、統計量が小さすぎる可能性があります。"
+            ],
+            "Against OLS: OLS on the covariates without spatial lags (df = the spatial parameter plus the lagged covariates). Against SLX: OLS on the covariates and their spatial lags (df = the spatial parameter).": [
+                "OLSに対する検定：空間ラグのない共変量によるOLS（df = 空間パラメータの数＋ラグをとった共変量の数）。SLXに対する検定：共変量とその空間ラグによるOLS（df = 空間パラメータの数）。"
+            ],
+            "Against OLS: OLS on the same covariates (df = the number of spatial parameters).": [
+                "OLSに対する検定：同じ共変量によるOLS（df = 空間パラメータの数）。"
+            ],
+            "Likelihood ratio test against OLS": [
+                "OLSに対する尤度比検定"
+            ],
+            "Likelihood ratio test against OLS (chi-squared, {df} df)": [
+                "OLSに対する尤度比検定（カイ2乗、{df} df）"
+            ],
+            "Likelihood ratio test against SLX": [
+                "SLXに対する尤度比検定"
+            ],
+            "Likelihood ratio test against SLX (chi-squared, {df} df)": [
+                "SLXに対する尤度比検定（カイ2乗、{df} df）"
+            ],
+            "Likelihood ratio test against the panel SLX model ({df} df)": [
+                "パネルSLXモデルに対する尤度比検定（{df} df）"
             ]
         }
     }
