@@ -14,6 +14,7 @@ Corrections (results that can change for an existing user are marked **changes r
 - **Missing values**: an option in Spatial Weights, Global, Local, Spatial Regression and GWR: drop the rows (the default, as before) or stop the analysis. The notice about dropped rows says that dropping units changes which units are neighbours.
 - **Notices about the weights**: coordinate variables named like longitude and latitude (lon, lat, ...) with the option off, or swapped, ties at the k-th nearest neighbour, shared locations, higher orders, the order ignored for inverse distance, rows that cannot be row-standardised, shared locations in GWR (the refusal states its 20% threshold).
 - **Local statistics**: a note defines the permutation p-value; a warning when the Bonferroni adjustment cannot flag any unit.
+- **Display**: no "NaN" in empty cells (also in the spatial panel); the Moran scatterplot's line runs through the points; GWR maps of one-sign coefficients show their range; no empty maps with a neighbour list; every class in the cluster map's legend has its colour; whole numbers on the histogram's axes; log-likelihood, AIC and BIC with decimals in the comparison of models; the message for several weights files says how the file list works.
 
 # spatialfamily 1.0.1
 

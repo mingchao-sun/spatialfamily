@@ -38,6 +38,7 @@ spanClass <- R6::R6Class(
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$dep) || length(c(o$covs, o$noLag)) == 0 || is.null(o$timeVar) || is.null(o$idVar) || !sp_ready(o)) {
@@ -110,8 +111,8 @@ spanClass <- R6::R6Class(
                     et$setNote("n", ev$note)
                     if (isTRUE(ev$discarded > 0.01 * o$nsim))
                         sp_notice(self, ".draws", jmvcore::format(xl("{discarded} of {n} simulated values of rho ({pct}%) fell outside the admissible interval ({lower}, {upper}) and were discarded; the limits and p-values of the effects use the other {used}."),
-                                                          discarded = as.integer(ev$discarded), n = as.integer(o$nsim), pct = sprintf("%.1f", 100 * ev$discarded / o$nsim), lower = sp_fmt(fit$bounds[1], 4),
-                                                          upper = sp_fmt(fit$bounds[2], 4), used = as.integer(o$nsim - ev$discarded)), "warning")
+                                                          discarded = sp_count(ev$discarded), n = sp_count(o$nsim), pct = sprintf("%.1f", 100 * ev$discarded / o$nsim), lower = sp_fmt(fit$bounds[1], 4),
+                                                          upper = sp_fmt(fit$bounds[2], 4), used = sp_count(o$nsim - ev$discarded)), "warning")
                 }
             }
         },

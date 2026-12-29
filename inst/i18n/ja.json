@@ -968,9 +968,6 @@
             "Choose a neighbour list file (.csv, .txt, .gal or .gwt).": [
                 "隣接リストファイル（.csv、.txt、.gal、.gwt）を選んでください。"
             ],
-            "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file).": [
-                "境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。"
-            ],
             "The file '%s' needs to be selected again.": [
                 "ファイル「%s」を選び直す必要があります。"
             ],
@@ -1723,6 +1720,9 @@
             ],
             "p-values: two-sided conditional permutation test, p = 2 min(k_ge + 1, k_le + 1) / (R + 1), at most 1, where R = {perms} permutations and k_ge (k_le) counts the permuted statistics at or above (at or below) the observed one. The smallest possible p-value is {pmin}.": [
                 "p値：両側の条件付き順列検定。p = 2 min(k_ge + 1, k_le + 1) / (R + 1)（最大1）。ここで R = {perms} は順列の数、k_ge（k_le）は観測値以上（以下）の順列統計量の数です。p値の最小値は{pmin}です。"
+            ],
+            "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file). Browse adds the files you choose to the list under it: remove the ones you do not want with the × next to their names.": [
+                "境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。Browse で選んだファイルは、その下の一覧に追加されます。不要なファイルは、名前の横の × で削除してください。"
             ]
         }
     }

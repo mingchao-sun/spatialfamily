@@ -244,7 +244,7 @@ sp_pick_files <- function(files, kind) {
     if (length(i) == 0)
         stop(if (kind == "boundary") xl("Choose a shapefile (.shp together with its .dbf file) or a GeoJSON file (.geojson / .json).")
              else xl("Choose a neighbour list file (.csv, .txt, .gal or .gwt)."), call. = FALSE)
-    if (length(i) > 1) stop(xl("Choose one boundary or neighbour list file (a shapefile may come with its .dbf file)."), call. = FALSE)
+    if (length(i) > 1) stop(xl("Choose one boundary or neighbour list file (a shapefile may come with its .dbf file). Browse adds the files you choose to the list under it: remove the ones you do not want with the \u00d7 next to their names."), call. = FALSE)
     main <- files[[i]]
     dbf <- NULL
     if (ext[i] == "shp") {

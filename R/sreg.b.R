@@ -30,7 +30,7 @@ sp_design <- function(df, covs, nolag, lag_factors = FALSE) {
 sp_effects_note <- function(e) {
     if (is.null(e$se)) return(xl("Average effects (LeSage and Pace, 2009); point estimates only, because the covariance matrix could not be computed."))
     if (identical(e$method, "draws"))
-        return(jmvcore::format(xl("Average effects (LeSage and Pace, 2009). Standard errors and z by the delta method. Lower and upper limits: percentiles of {n} simulated effects (draws of rho and the coefficients from their estimated normal distribution); p: twice the smaller share of simulated effects on either side of zero. Near the cutoff z and p may disagree because the simulated effects can be skewed; the limits and p are the ones to use."), n = as.integer(e$nsim)))
+        return(jmvcore::format(xl("Average effects (LeSage and Pace, 2009). Standard errors and z by the delta method. Lower and upper limits: percentiles of {n} simulated effects (draws of rho and the coefficients from their estimated normal distribution); p: twice the smaller share of simulated effects on either side of zero. Near the cutoff z and p may disagree because the simulated effects can be skewed; the limits and p are the ones to use."), n = sp_count(e$nsim)))
     xl("Average effects (LeSage and Pace, 2009). Standard errors, limits and p-values by the delta method (normal distribution, no simulations).")
 }
 
@@ -59,6 +59,7 @@ sregClass <- R6::R6Class(
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$dep) || length(c(o$covs, o$noLag)) == 0 || !sp_ready(o)) {
@@ -148,8 +149,8 @@ sregClass <- R6::R6Class(
                     et$setNote("n", ev$note)
                     if (isTRUE(ev$discarded > 0.01 * o$nsim))
                         sp_notice(self, ".draws", jmvcore::format(xl("{discarded} of {n} simulated values of rho ({pct}%) fell outside the admissible interval ({lower}, {upper}) and were discarded; the limits and p-values of the effects use the other {used}."),
-                                                          discarded = as.integer(ev$discarded), n = as.integer(o$nsim), pct = sprintf("%.1f", 100 * ev$discarded / o$nsim), lower = sp_fmt(fit$bounds[1], 4),
-                                                          upper = sp_fmt(fit$bounds[2], 4), used = as.integer(o$nsim - ev$discarded)), "warning")
+                                                          discarded = sp_count(ev$discarded), n = sp_count(o$nsim), pct = sprintf("%.1f", 100 * ev$discarded / o$nsim), lower = sp_fmt(fit$bounds[1], 4),
+                                                          upper = sp_fmt(fit$bounds[2], 4), used = sp_count(o$nsim - ev$discarded)), "warning")
                 }
             }
 

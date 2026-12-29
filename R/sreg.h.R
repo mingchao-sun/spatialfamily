@@ -660,7 +660,8 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="ll", 
                         `title`="Log-likelihood", 
-                        `type`="number"),
+                        `type`="number", 
+                        `format`="zto"),
                     list(
                         `name`="k", 
                         `title`="Parameters", 
@@ -668,11 +669,13 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     list(
                         `name`="aic", 
                         `title`="AIC", 
-                        `type`="number"),
+                        `type`="number", 
+                        `format`="zto"),
                     list(
                         `name`="bic", 
                         `title`="BIC", 
-                        `type`="number"))))
+                        `type`="number", 
+                        `format`="zto"))))
             self$add(jmvcore::Output$new(
                 options=options,
                 name="saveFitted",

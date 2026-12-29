@@ -1721,10 +1721,6 @@ msgid "Choose a neighbour list file (.csv, .txt, .gal or .gwt)."
 msgstr "隣接リストファイル（.csv、.txt、.gal、.gwt）を選んでください。"
 
 #: R/engine_w.R
-msgid "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file)."
-msgstr "境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。"
-
-#: R/engine_w.R
 msgid "The file '%s' needs to be selected again."
 msgstr "ファイル「%s」を選び直す必要があります。"
 
@@ -2870,3 +2866,12 @@ msgid ""
 msgstr ""
 "p値：両側の条件付き順列検定。p = 2 min(k_ge + 1, k_le + 1) / (R + 1)（最大1）。ここで R = {perms} "
 "は順列の数、k_ge（k_le）は観測値以上（以下）の順列統計量の数です。p値の最小値は{pmin}です。"
+
+#: R/engine_w.R
+msgid ""
+"Choose one boundary or neighbour list file (a shapefile may come with its "
+".dbf file). Browse adds the files you choose to the list under it: remove "
+"the ones you do not want with the × next to their names."
+msgstr ""
+"境界ファイルまたは隣接リストファイルは1つだけ選んでください（shapefile は .dbf ファイルを添えられます）。Browse "
+"で選んだファイルは、その下の一覧に追加されます。不要なファイルは、名前の横の × で削除してください。"

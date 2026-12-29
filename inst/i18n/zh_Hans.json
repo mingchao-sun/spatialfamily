@@ -968,9 +968,6 @@
             "Choose a neighbour list file (.csv, .txt, .gal or .gwt).": [
                 "请选择邻接列表文件（.csv、.txt、.gal 或 .gwt）。"
             ],
-            "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file).": [
-                "请只选择一个边界文件或邻接列表文件（shapefile 可附带其 .dbf 文件）。"
-            ],
             "The file '%s' needs to be selected again.": [
                 "需要重新选择文件“%s”。"
             ],
@@ -1723,6 +1720,9 @@
             ],
             "p-values: two-sided conditional permutation test, p = 2 min(k_ge + 1, k_le + 1) / (R + 1), at most 1, where R = {perms} permutations and k_ge (k_le) counts the permuted statistics at or above (at or below) the observed one. The smallest possible p-value is {pmin}.": [
                 "p 值：双侧条件排列检验，p = 2 min(k_ge + 1, k_le + 1) / (R + 1)，最大为 1，其中 R = {perms} 为排列次数，k_ge（k_le）为大于等于（小于等于）观测值的排列统计量个数。p 值的最小可能值为 {pmin}。"
+            ],
+            "Choose one boundary or neighbour list file (a shapefile may come with its .dbf file). Browse adds the files you choose to the list under it: remove the ones you do not want with the × next to their names.": [
+                "请只选择一个边界文件或邻接列表文件（shapefile 可附带其 .dbf 文件）。用 Browse 选择的文件会添加到其下方的列表中：不需要的文件请用其名称旁边的 × 删除。"
             ]
         }
     }

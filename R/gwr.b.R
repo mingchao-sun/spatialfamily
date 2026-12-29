@@ -22,6 +22,7 @@ gwrClass <- R6::R6Class(
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$dep) || length(o$covs) == 0 || is.null(o$xVar) || is.null(o$yVar)) {

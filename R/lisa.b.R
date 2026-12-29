@@ -14,6 +14,7 @@ lisaClass <- R6::R6Class(
         },
 
         .run = function() {
+            on.exit(try(sp_na_cells(self$results), silent = TRUE), add = TRUE)   # numeric NA cells shown blank, not "NaN"
             sp_tr_set(self)
             o <- self$options; res <- self$results
             if (is.null(o$var) || !sp_ready(o)) {
@@ -82,7 +83,7 @@ lisaClass <- R6::R6Class(
             pal <- list(levs = levs, cols = unname(sp_cols_lisa[levs]))     # unnamed vectors: jamovi's state storage may drop names
             if (isTRUE(o$map)) {
                 if (!is.null(wt$w$xy)) res$clusterMap$setState(list(st = sp_map_state(wt$w, value = as.character(cls)), pal = pal, label = switch(o$stat, localmoran = "LISA", gistar = "Gi*", gi = "Gi")))
-                else sp_notice(self, ".nomap", xl("A map needs coordinates or a boundary file."))
+                else { res$clusterMap$setVisible(FALSE); sp_notice(self, ".nomap", xl("A map needs coordinates or a boundary file.")) }   # no empty plot
             }
             if (isTRUE(o$scatter)) {
                 zs <- zc / sqrt(sum(zc^2) / n)
@@ -120,8 +121,9 @@ lisaClass <- R6::R6Class(
             sp_tr_set(self)
             s <- image$state
             if (is.null(s)) return(FALSE)
-            p <- sp_scatter_plot(s$z, s$Wz, ggtheme, s$name, cls = xlv(s$cls))
-            print(p + ggplot2::scale_colour_manual(values = stats::setNames(s$pal$cols, xlv(s$pal$levs)), name = NULL, drop = TRUE))
+            pal <- stats::setNames(s$pal$cols, xlv(s$pal$levs))                # the map's classes, colours and order
+            p <- sp_scatter_plot(s$z, s$Wz, ggtheme, s$name, cls = xlv(s$cls), pal = pal)
+            print(p + ggplot2::scale_colour_manual(values = pal, name = NULL, drop = FALSE))
             TRUE
         }
     )

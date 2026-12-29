@@ -990,15 +990,18 @@ write(name, "r", R_HEAD.format(name=name, title=title) + """
           - name: ll
             title: Log-likelihood
             type: number
+            format: zto
           - name: k
             title: Parameters
             type: integer
           - name: aic
             title: AIC
             type: number
+            format: zto
           - name: bic
             title: BIC
             type: number
+            format: zto
 
     - name: saveFitted
       title: Fitted values
