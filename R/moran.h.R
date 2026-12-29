@@ -23,6 +23,7 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
+            missing = "drop",
             inference = "randomisation",
             alt = "two.sided",
             nperm = 999,
@@ -148,6 +149,13 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
+            private$..missing <- jmvcore::OptionList$new(
+                "missing",
+                missing,
+                options=list(
+                    "drop",
+                    "stop"),
+                default="drop")
             private$..inference <- jmvcore::OptionList$new(
                 "inference",
                 inference,
@@ -205,6 +213,7 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
+            self$.addOption(private$..missing)
             self$.addOption(private$..inference)
             self$.addOption(private$..alt)
             self$.addOption(private$..nperm)
@@ -231,6 +240,7 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
+        missing = function() private$..missing$value,
         inference = function() private$..inference$value,
         alt = function() private$..alt$value,
         nperm = function() private$..nperm$value,
@@ -256,6 +266,7 @@ moranOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
+        ..missing = NA,
         ..inference = NA,
         ..alt = NA,
         ..nperm = NA,
@@ -308,6 +319,7 @@ moranResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "vars",
                     "inference",
                     "alt",
@@ -374,6 +386,7 @@ moranResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "vars",
                     "scatter")))}))
 
@@ -419,6 +432,7 @@ moranBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
+#' @param missing .
 #' @param inference .
 #' @param alt .
 #' @param nperm .
@@ -459,6 +473,7 @@ moran <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
+    missing = "drop",
     inference = "randomisation",
     alt = "two.sided",
     nperm = 999,
@@ -501,6 +516,7 @@ moran <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
+        missing = missing,
         inference = inference,
         alt = alt,
         nperm = nperm,

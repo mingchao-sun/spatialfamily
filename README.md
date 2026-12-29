@@ -40,7 +40,7 @@ spatialfamily::moran(data = d, vars = "CRIME", idVar = NULL, xVar = "X", yVar = 
 ```
 
 ## Data format
-One row per spatial unit. Rows with missing values in the analysis variables are dropped and reported. For file-based weights the data need an id column that matches the ids in the file.
+One row per spatial unit. Rows with missing values in the analysis variables are dropped and reported; the weights are then built from the remaining units, so dropping units changes which units are neighbours. In Spatial Weights, Global, Local, Spatial Regression and GWR the option *Missing values* can stop the analysis instead. For file-based weights the data need an id column that matches the ids in the file.
 
 ## Example data
 Shown in jamovi under **Open > Data Library > Spatial Statistics Family** (also `columbus_panel.csv` for the spatial panel, `region_industry.csv`, `gravity_sim.csv` and `spillover_did.csv`, all simulated). `columbus.csv`: 49 Columbus, Ohio neighbourhoods (Anselin, 1988; `CRIME`, `INC`, `HOVAL`, coordinates `X`, `Y`);

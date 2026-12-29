@@ -68,3 +68,9 @@ sp_ref_se <- function(th, ...) {
     Hr <- (4 * H(h / 2) - H(h)) / 3
     sqrt(diag(solve(-Hr)))
 }
+
+# The notices of a headless result, as a named character vector (name = the notice's name).
+sp_notices <- function(res) {
+    n <- Filter(function(x) inherits(x, "Notice"), res$items)
+    vapply(n, function(x) as.character(x$content), "")
+}

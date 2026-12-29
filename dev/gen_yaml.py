@@ -146,6 +146,24 @@ W_A = """
 
 W_CLEAR = ["idVar", "xVar", "yVar", "wSource", "wFile", "wIdField", "wMethod", "wK", "wDist", "wPower", "wCutoff", "wOrder", "wCumul", "wSymm", "wLonLat", "wStyle"]
 
+# Missing values (the five cross-section analyses): drop the rows (the default, as before) or stop the analysis.
+# MISSING is True while those analyses are written, so that their tables are cleared when the option changes.
+MISS_A = """
+    - name: missing
+      title: Missing values
+      type: List
+      options:
+          - name: drop
+            title: Drop the rows
+          - name: stop
+            title: Stop the analysis
+      default: drop
+"""
+MISS_U = """          - type: ComboBox
+            name: missing
+"""
+MISSING = True
+
 LOC_U = """
           - type: TargetLayoutBox
             label: Unit ID
@@ -244,7 +262,7 @@ items:
 
 
 def clear(extra, weights=True):
-    items = (W_CLEAR if weights else []) + extra
+    items = (W_CLEAR + (["missing"] if MISSING else []) if weights else []) + extra
     return "      clearWith:\n" + "".join("          - %s\n" % i for i in items)
 
 
@@ -260,7 +278,7 @@ def a_head(name, title, sub, mt, ms):
 
 # ============================================================================ swm
 name, title = "swm", "Spatial Weights"
-write(name, "a", a_head(name, title, "Weights", "Spatial Weights", "Neighbours and weights matrix") + LOC_A + W_A + """
+write(name, "a", a_head(name, title, "Weights", "Spatial Weights", "Neighbours and weights matrix") + LOC_A + W_A + MISS_A + """
     - name: linkPlot
       title: Connectivity map
       type: Bool
@@ -325,7 +343,7 @@ children:
     - type: VariableSupplier
       persistentItems: false
       stretchFactor: 1
-      children:""" + LOC_U + W_U + """    - type: CollapseBox
+      children:""" + LOC_U + W_U + MISS_U + """    - type: CollapseBox
       label: Plots
       collapsed: false
       children:
@@ -345,7 +363,7 @@ write(name, "a", a_head(name, title, "Autocorrelation", "Global (Moran, Geary, G
           - continuous
       permitted:
           - numeric
-""" + LOC_A + W_A + """
+""" + LOC_A + W_A + MISS_A + """
     - name: inference
       title: Inference
       type: List
@@ -456,7 +474,7 @@ children:
             children:
                 - type: VariablesListBox
                   name: vars
-                  isTarget: true""" + LOC_U + W_U + """    - type: CollapseBox
+                  isTarget: true""" + LOC_U + W_U + MISS_U + """    - type: CollapseBox
       label: Statistics
       collapsed: false
       children:
@@ -496,7 +514,7 @@ write(name, "a", a_head(name, title, "Autocorrelation", "Local (LISA, Getis-Ord 
           - continuous
       permitted:
           - numeric
-""" + LOC_A + W_A + """
+""" + LOC_A + W_A + MISS_A + """
     - name: stat
       title: Statistic
       type: List
@@ -683,7 +701,7 @@ children:
                 - type: VariablesListBox
                   name: var
                   isTarget: true
-                  maxItemCount: 1""" + LOC_U + W_U + """    - type: CollapseBox
+                  maxItemCount: 1""" + LOC_U + W_U + MISS_U + """    - type: CollapseBox
       label: Statistic and Inference
       collapsed: false
       children:
@@ -759,7 +777,7 @@ write(name, "a", a_head(name, title, "Regression", "Spatial Regression", "SAR, S
       permitted:
           - numeric
           - factor
-""" + LOC_A + W_A + """
+""" + LOC_A + W_A + MISS_A + """
     - name: model
       title: Model
       type: List
@@ -1025,7 +1043,7 @@ children:
                 - type: VariablesListBox
                   name: noLag
                   isTarget: true
-                  height: small""" + LOC_U + W_U + """    - type: CollapseBox
+                  height: small""" + LOC_U + W_U + MISS_U + """    - type: CollapseBox
       label: Model
       collapsed: false
       children:
@@ -1068,6 +1086,7 @@ children:
 """ + OUTPUT_U)
 
 # =========================================================================== span
+MISSING = False          # the panel analysis keeps dropping rows with missing values, without the option
 name, title = "span", "Spatial Panel Regression"
 SPAN_CLEAR = ["dep", "covs", "noLag", "timeVar", "model", "panelEffects"]
 write(name, "a", a_head(name, title, "Regression", "Spatial Panel Regression", "Fixed effects SAR, SEM, SDM, SDEM, SLX (maximum likelihood)") + """

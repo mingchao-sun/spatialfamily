@@ -22,6 +22,7 @@ swmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
+            missing = "drop",
             linkPlot = TRUE,
             histPlot = FALSE, ...) {
 
@@ -135,6 +136,13 @@ swmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
+            private$..missing <- jmvcore::OptionList$new(
+                "missing",
+                missing,
+                options=list(
+                    "drop",
+                    "stop"),
+                default="drop")
             private$..linkPlot <- jmvcore::OptionBool$new(
                 "linkPlot",
                 linkPlot,
@@ -160,6 +168,7 @@ swmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
+            self$.addOption(private$..missing)
             self$.addOption(private$..linkPlot)
             self$.addOption(private$..histPlot)
         }),
@@ -180,6 +189,7 @@ swmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
+        missing = function() private$..missing$value,
         linkPlot = function() private$..linkPlot$value,
         histPlot = function() private$..histPlot$value),
     private = list(
@@ -199,6 +209,7 @@ swmOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
+        ..missing = NA,
         ..linkPlot = NA,
         ..histPlot = NA)
 )
@@ -244,7 +255,8 @@ swmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wCumul",
                     "wSymm",
                     "wLonLat",
-                    "wStyle"),
+                    "wStyle",
+                    "missing"),
                 columns=list(
                     list(
                         `name`="item", 
@@ -278,7 +290,8 @@ swmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wCumul",
                     "wSymm",
                     "wLonLat",
-                    "wStyle"),
+                    "wStyle",
+                    "missing"),
                 columns=list(
                     list(
                         `name`="k", 
@@ -316,7 +329,8 @@ swmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wCumul",
                     "wSymm",
                     "wLonLat",
-                    "wStyle")))
+                    "wStyle",
+                    "missing")))
             self$add(jmvcore::Image$new(
                 options=options,
                 name="nbHist",
@@ -341,7 +355,8 @@ swmResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wCumul",
                     "wSymm",
                     "wLonLat",
-                    "wStyle")))}))
+                    "wStyle",
+                    "missing")))}))
 
 swmBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "swmBase",
@@ -384,6 +399,7 @@ swmBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
+#' @param missing .
 #' @param linkPlot .
 #' @param histPlot .
 #' @return A results object containing:
@@ -420,6 +436,7 @@ swm <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
+    missing = "drop",
     linkPlot = TRUE,
     histPlot = FALSE) {
 
@@ -454,6 +471,7 @@ swm <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
+        missing = missing,
         linkPlot = linkPlot,
         histPlot = histPlot)
 

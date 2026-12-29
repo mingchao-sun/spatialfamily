@@ -46,9 +46,20 @@ sp_sample <- function(data, vars, o) {
     df <- data[, need, drop = FALSE]
     keep <- stats::complete.cases(df)
     n_drop <- sum(!keep)
+    sp_missing_stop(df, keep, o)
     df <- df[keep, , drop = FALSE]
     if (nrow(df) < 10) stop(xl("Fewer than 10 complete observations."), call. = FALSE)
     list(df = df, n_drop = n_drop)
+}
+
+# Option "Missing values" set to "Stop the analysis" (the five cross-section analyses; the others have no such option and
+# drop the rows): stops with the number of rows and the variables when any row is incomplete.
+sp_missing_stop <- function(df, keep, o) {
+    miss <- tryCatch(o$missing, error = function(e) NULL)            # jmvcore stops on an option the analysis does not have
+    if (!identical(miss, "stop") || all(keep)) return(invisible(NULL))
+    which <- names(df)[vapply(df, function(x) any(is.na(x)), logical(1))]
+    stop(jmvcore::format(xl("{n} row(s) have missing values in {vars}. The analysis stops, because dropping rows would change which units are neighbours (the weights are built from the rows that are used). Fill in the missing values, exclude those rows with a filter if leaving them out is intended, or set Missing values to Drop the rows."),
+                         n = sum(!keep), vars = paste(which, collapse = ", ")), call. = FALSE)
 }
 
 # Builds the weights for the sample. Returns list(w = weights object, W = styled matrix, desc).
@@ -68,12 +79,16 @@ sp_weights_notices <- function(self, wt, n_drop = 0) {
     sp_notice(self, ".weights", paste(wt$w$desc, style, jmvcore::format(xl("{n} units with {mean} neighbours on average."), n = sm$n, mean = sprintf("%.1f", sm$mean))))
     if (sm$islands > 0)
         sp_notice(self, ".islands", sprintf(xl("%d unit(s) have no neighbours; their local statistics are not defined and they add nothing to the global ones."), sm$islands), "warning")
-    sp_notice_dropped(self, n_drop)
+    sp_notice_dropped(self, n_drop, weights = TRUE)
     invisible(sm)
 }
 
-sp_notice_dropped <- function(self, n_drop) {
-    if (n_drop > 0) sp_notice(self, ".dropped", sprintf(xl("%d observation(s) with missing values were dropped."), n_drop))
+# weights = TRUE (the analyses that build weights or kernels from the rows used) adds that dropping units changes which
+# units are neighbours.
+sp_notice_dropped <- function(self, n_drop, weights = FALSE) {
+    if (n_drop > 0) sp_notice(self, ".dropped", if (weights)
+        jmvcore::format(xl("{n} observation(s) with missing values were dropped. The weights are built from the remaining units, so dropping units changes which units are neighbours."), n = n_drop)
+        else sprintf(xl("%d observation(s) with missing values were dropped."), n_drop))
 }
 
 

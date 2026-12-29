@@ -16,7 +16,7 @@ Expected with a manual adaptive bandwidth of 25 (identical to GWmodel::gwr.basic
 
 ## Data layout
 
-One row per location with numeric coordinates (x, y or longitude, latitude; tick the longitude/latitude option for degrees, distances are then great-circle kilometres). Rows with missing values are dropped. At most 4000 units.
+One row per location with numeric coordinates (x, y or longitude, latitude; tick the longitude/latitude option for degrees, distances are then great-circle kilometres). Rows with missing values are dropped (or the analysis stops, with *Missing values*). At most 4000 units.
 
 ## Options
 

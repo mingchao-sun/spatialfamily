@@ -24,6 +24,7 @@ items:
           - bwType
           - bwMethod
           - bw
+          - missing
       columns:
           - name: term
             title: ''
@@ -66,6 +67,7 @@ items:
           - bwType
           - bwMethod
           - bw
+          - missing
       columns:
           - name: item
             title: ''
@@ -91,6 +93,7 @@ items:
           - bwType
           - bwMethod
           - bw
+          - missing
           - idVar
           - showLocal
       columns:
@@ -131,6 +134,7 @@ items:
           - bwType
           - bwMethod
           - bw
+          - missing
           - maps
           - mapStat
 
@@ -151,6 +155,7 @@ items:
           - bwType
           - bwMethod
           - bw
+          - missing
           - maps
           - mapStat
 
@@ -170,6 +175,7 @@ items:
           - bwType
           - bwMethod
           - bw
+          - missing
 
     - name: saveResid
       title: Residuals
@@ -187,3 +193,4 @@ items:
           - bwType
           - bwMethod
           - bw
+          - missing

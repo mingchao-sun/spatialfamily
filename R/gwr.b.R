@@ -30,7 +30,9 @@ gwrClass <- R6::R6Class(
             }
             vars <- c(o$dep, o$covs, o$xVar, o$yVar, o$idVar)
             df <- self$data[, unique(vars), drop = FALSE]
-            keep <- stats::complete.cases(df); n_drop <- sum(!keep); df <- df[keep, , drop = FALSE]
+            keep <- stats::complete.cases(df); n_drop <- sum(!keep)
+            sp_guard(sp_missing_stop(df, keep, o))
+            df <- df[keep, , drop = FALSE]
             n <- nrow(df)
             if (n < 20) jmvcore::reject(xl("Fewer than 20 complete observations."), code = "")
             y <- sp_num(df[[o$dep]])
@@ -51,7 +53,7 @@ gwrClass <- R6::R6Class(
             tick <- function() private$.checkpoint(FALSE)
             fit <- sp_guard(sp_gwr(y, X, xy, o$wLonLat, o$kernel, adaptive, bw, if (identical(o$bwMethod, "cv")) "cv" else "aicc", tick))
 
-            sp_notice_dropped(self, n_drop)
+            sp_notice_dropped(self, n_drop, weights = TRUE)
             size <- jmvcore::format(xl("{n} observations."), n = n)
             kern <- switch(o$kernel, bisquare = xl("Bi-square kernel."), gaussian = xl("Gaussian kernel."), exponential = xl("Exponential kernel."),
                            tricube = xl("Tricube kernel."), boxcar = xl("Box-car kernel."))

@@ -1660,6 +1660,21 @@
             ],
             "Factors are not lagged in the panel analysis: {vars} enter(s) without a spatial lag.": [
                 "パネル分析では因子のラグをとりません。{vars} は空間ラグなしで入ります。"
+            ],
+            "Drop the rows": [
+                "行を除く"
+            ],
+            "Missing values": [
+                "欠測値"
+            ],
+            "Stop the analysis": [
+                "分析を止める"
+            ],
+            "{n} observation(s) with missing values were dropped. The weights are built from the remaining units, so dropping units changes which units are neighbours.": [
+                "欠測のある{n}個の観測を除きました。重みは残りの個体から作るため、個体を除くと、どの個体が隣接個体になるかが変わります。"
+            ],
+            "{n} row(s) have missing values in {vars}. The analysis stops, because dropping rows would change which units are neighbours (the weights are built from the rows that are used). Fill in the missing values, exclude those rows with a filter if leaving them out is intended, or set Missing values to Drop the rows.": [
+                "{n}行に欠測があります（変数：{vars}）。行を除くと、どの個体が隣接個体になるかが変わるため（重みは使われる行から作ります）、分析を止めます。欠測を埋めるか、それらの行を除くことが意図どおりならフィルターで除外するか、「欠測値」を「行を除く」に設定してください。"
             ]
         }
     }

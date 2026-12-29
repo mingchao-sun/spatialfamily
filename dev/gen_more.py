@@ -2,7 +2,7 @@
 
 # ============================================================================ gwr
 name, title = "gwr", "Geographically Weighted Regression"
-GWR_CLEAR = ["dep", "covs", "xVar", "yVar", "wLonLat", "kernel", "bwType", "bwMethod", "bw"]
+GWR_CLEAR = ["dep", "covs", "xVar", "yVar", "wLonLat", "kernel", "bwType", "bwMethod", "bw", "missing"]
 write(name, "a", a_head(name, title, "Regression", "Geographically Weighted Regression", "Local coefficients that vary over space (GWR)") + """
     - name: dep
       title: Dependent variable
@@ -48,7 +48,7 @@ write(name, "a", a_head(name, title, "Regression", "Geographically Weighted Regr
       title: Coordinates are longitude / latitude (distances in km)
       type: Bool
       default: false
-
+""" + MISS_A + """
     - name: kernel
       title: Kernel
       type: List
@@ -291,7 +291,7 @@ children:
             label: Manual bandwidth (neighbours, or distance)
             format: number
             enable: (bwMethod:manual)
-    - type: CollapseBox
+""" + MISS_U + """    - type: CollapseBox
       label: Results
       collapsed: false
       children:

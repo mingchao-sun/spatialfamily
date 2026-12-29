@@ -11,6 +11,7 @@ Corrections (results that can change for an existing user are marked **changes r
 - **Remaining spatial dependence** (**changes results**): Moran's I of the residuals is kept after OLS and SLX; after SAR and SEM the table shows a likelihood ratio test against SAC; after SDM, SDEM and SAC no test is shown.
 - **Likelihood ratio test against OLS of SDM and SDEM** (**changes results**): it is now against OLS (df = 1 + the lagged covariates); a second row gives the test against SLX. In the spatial panel the SDM and SDEM test is unchanged and is now labelled as what it is, a test against the panel SLX model.
 - **Factors among the lagged covariates** (**changes results**): each dummy gets its spatial lag in SLX, SDM and SDEM. The panel analysis says that it does not lag factors.
+- **Missing values**: an option in Spatial Weights, Global, Local, Spatial Regression and GWR: drop the rows (the default, as before) or stop the analysis. The notice about dropped rows says that dropping units changes which units are neighbours.
 
 # spatialfamily 1.0.1
 

@@ -1660,6 +1660,21 @@
             ],
             "Factors are not lagged in the panel analysis: {vars} enter(s) without a spatial lag.": [
                 "面板分析不对因子变量取滞后：{vars} 不带空间滞后进入模型。"
+            ],
+            "Drop the rows": [
+                "剔除行"
+            ],
+            "Missing values": [
+                "缺失值"
+            ],
+            "Stop the analysis": [
+                "停止分析"
+            ],
+            "{n} observation(s) with missing values were dropped. The weights are built from the remaining units, so dropping units changes which units are neighbours.": [
+                "已剔除有缺失值的 {n} 个观测。权重由剩余的个体构建，因此剔除个体会改变哪些个体互为邻居。"
+            ],
+            "{n} row(s) have missing values in {vars}. The analysis stops, because dropping rows would change which units are neighbours (the weights are built from the rows that are used). Fill in the missing values, exclude those rows with a filter if leaving them out is intended, or set Missing values to Drop the rows.": [
+                "有 {n} 行在 {vars} 中有缺失值。由于剔除行会改变哪些个体互为邻居（权重由所用的行构建），分析已停止。请填补缺失值；如果确实要排除这些行，请用筛选将其排除；或者把“缺失值”设为“剔除行”。"
             ]
         }
     }

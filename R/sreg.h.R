@@ -25,6 +25,7 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             wSymm = FALSE,
             wLonLat = FALSE,
             wStyle = "W",
+            missing = "drop",
             model = "sar",
             level = 95,
             diag = TRUE,
@@ -169,6 +170,13 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "B",
                     "C"),
                 default="W")
+            private$..missing <- jmvcore::OptionList$new(
+                "missing",
+                missing,
+                options=list(
+                    "drop",
+                    "stop"),
+                default="drop")
             private$..model <- jmvcore::OptionList$new(
                 "model",
                 model,
@@ -239,6 +247,7 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..wSymm)
             self$.addOption(private$..wLonLat)
             self$.addOption(private$..wStyle)
+            self$.addOption(private$..missing)
             self$.addOption(private$..model)
             self$.addOption(private$..level)
             self$.addOption(private$..diag)
@@ -270,6 +279,7 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         wSymm = function() private$..wSymm$value,
         wLonLat = function() private$..wLonLat$value,
         wStyle = function() private$..wStyle$value,
+        missing = function() private$..missing$value,
         model = function() private$..model$value,
         level = function() private$..level$value,
         diag = function() private$..diag$value,
@@ -300,6 +310,7 @@ sregOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..wSymm = NA,
         ..wLonLat = NA,
         ..wStyle = NA,
+        ..missing = NA,
         ..model = NA,
         ..level = NA,
         ..diag = NA,
@@ -361,6 +372,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -417,6 +429,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -459,6 +472,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -505,6 +519,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -570,6 +585,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -623,6 +639,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -680,6 +697,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -708,6 +726,7 @@ sregResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "wSymm",
                     "wLonLat",
                     "wStyle",
+                    "missing",
                     "dep",
                     "covs",
                     "noLag",
@@ -757,6 +776,7 @@ sregBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param wSymm .
 #' @param wLonLat .
 #' @param wStyle .
+#' @param missing .
 #' @param model .
 #' @param level .
 #' @param diag .
@@ -806,6 +826,7 @@ sreg <- function(
     wSymm = FALSE,
     wLonLat = FALSE,
     wStyle = "W",
+    missing = "drop",
     model = "sar",
     level = 95,
     diag = TRUE,
@@ -855,6 +876,7 @@ sreg <- function(
         wSymm = wSymm,
         wLonLat = wLonLat,
         wStyle = wStyle,
+        missing = missing,
         model = model,
         level = level,
         diag = diag,
