@@ -28,7 +28,7 @@
 エンジンは base R と Matrix のみで書かれ、R パッケージ `spdep`、`spatialreg` と照合済みです（`tests/testthat/`）：Moran の I、Geary の C、大域 G の分散と p 値、局所 Moran（Ii、E、Var、z）、Gi と Gi\*、LM 検定、SAR/SEM/SDM/SDEM/SAC/SLX の最尤推定（対数尤度、係数、rho、lambda、観測情報標準誤差）と直接・間接効果が表示精度で一致します。`tests/testthat/` は shapefile／GeoJSON の読み込み、クイーン／ルーク隣接、高次隣接、k 近傍、距離帯、GAL の読み込みを `spdep` と `sf` に照合します。さらに `splm`、`GWmodel`、`fixest` および Stata 19（`spregress`、`spxtregress`、`ppmlhdfe`、`reghdfe`）と一致することを確認済みです。サンプルデータ：Columbus 市の近隣犯罪（49 単位）、ノースカロライナ州の郡別 SIDS（100 郡）、およびシミュレーションの空間パネル、地域別産業雇用、二国間貿易、波及 DID。
 
 ## 制限
-空間パネルは均衡パネルと固定効果のみ（変量効果・動学パネルなし）。GWR は 4000 単位まで、非定常性のモンテカルロ検定はありません。空間 RD は `rdfamily` の地理 RD を使ってください。Duranton-Overman の距離ベース集積指標（事業所座標が必要）は含まれません。1500 単位を超える空間回帰は行基準化ウェイトが必要です。jamovi にはインタラクティブな地図がないため地図は静止画です。ポリゴンの shapefile と GeoJSON のみ読み込めます。
+空間パネルは均衡パネルと固定効果のみ（変量効果・動学パネルなし）。GWR は 4000 単位まで、非定常性のモンテカルロ検定はありません。空間 RD は `rdfamily` の地理 RD を使ってください。Duranton-Overman の距離ベース集積指標（事業所座標が必要）は含まれません。1500 単位を超える空間回帰では、行列式の対数を評価のたびに疎な LU 分解で厳密に計算し、密なウェイト（打ち切りのない逆距離など）は受け付けません。jamovi にはインタラクティブな地図がないため地図は静止画です。ポリゴンの shapefile と GeoJSON のみ読み込めます。
 
 ## インストール
 - **jamovi ライブラリ**：jamovi 右上のモジュールボタンから *jamovi library* を開き、検索してインストール（モジュール公開後）。

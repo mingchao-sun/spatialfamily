@@ -905,9 +905,6 @@
             "Covariate(s) without variation after removing the fixed effects: %s. Remove them (a time-invariant covariate cannot be estimated with unit fixed effects).": [
                 "去除固定效应之后没有变化的协变量：%s。请把它们去掉（不随时间变化的协变量无法在个体固定效应下估计）。"
             ],
-            "With more than 1500 units the spatial regression needs row-standardised weights (style W).": [
-                "个体数超过 1500 时，空间回归需要行标准化权重（形式 W）。"
-            ],
             "LM error": [
                 "LM 检验（误差）"
             ],
@@ -1175,9 +1172,6 @@
             "Put at least one numeric covariate in the first covariate box to lag it.": [
                 "要取滞后，请在第一个协变量框中至少放入一个数值协变量。"
             ],
-            "With more than 1500 units the spatial regression needs row-standardised weights.": [
-                "个体数超过 1500 时，空间回归需要行标准化权重。"
-            ],
             "The covariance matrix could not be computed; standard errors are missing.": [
                 "无法计算协方差矩阵，因此没有标准误。"
             ],
@@ -1279,9 +1273,6 @@
             ],
             "Units without neighbours are in the sample; the spatial terms are not identified for them.": [
                 "样本中含有没有邻居的个体；对它们来说，空间项无法识别。"
-            ],
-            "With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised).": [
-                "个体数超过 1500 时，空间回归需要行标准化权重（请把形式设为行标准化）。"
             ],
             "Tests on the residuals of the OLS regression of the dependent variable on the covariates (no spatial lags).": [
                 "对因变量关于协变量做 OLS 回归（不含空间滞后）所得残差的检验。"
@@ -1414,9 +1405,6 @@
             ],
             "Maximum likelihood (Elhorst, 2014); the spatial lags are computed before the within transformation.": [
                 "最大似然估计（Elhorst, 2014）；空间滞后项在组内变换之前计算。"
-            ],
-            "Maximum likelihood; the log-determinant is computed by a sparse LU grid with a spline.": [
-                "最大似然估计；对数行列式由稀疏 LU 分解网格加样条插值计算。"
             ],
             "Maximum likelihood; the log-determinant is computed from eigenvalues.": [
                 "最大似然估计；对数行列式由特征值计算。"
@@ -1559,9 +1547,6 @@
             "W × Treatment": [
                 "W × 处理"
             ],
-            "With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%).": [
-                "个体超过 1500 个时，直接效应使用随机迹近似（误差低于 1%）。"
-            ],
             "With staggered adoption or effects that differ over time, two-way fixed effects can be biased (Goodman-Bacon, 2021). Spillovers also contaminate the control group when the rings are too small.": [
                 "当处理分批实施或效应随时间变化时，双向固定效应可能有偏（Goodman-Bacon, 2021）。环带过小时，溢出效应还会污染对照组。"
             ],
@@ -1618,6 +1603,15 @@
             ],
             "The covariance matrix could not be computed (the information matrix is not positive definite, for example when an estimate is at the edge of its admissible range); standard errors are missing.": [
                 "无法计算协方差矩阵（信息矩阵不是正定的，例如估计值处于允许范围的边界时），因此没有标准误。"
+            ],
+            "Maximum likelihood; the log-determinant is computed exactly by a sparse LU decomposition at every evaluation.": [
+                "最大似然估计；对数行列式在每次求值时由稀疏 LU 分解精确计算。"
+            ],
+            "The weights are dense ({pct}% of all pairs of units are neighbours, for example inverse distance without a cutoff). With more than 1500 units the spatial regression needs sparse weights: set a distance cutoff, or use nearest neighbours or a distance band.": [
+                "权重是稠密的（所有个体对中有 {pct}% 互为邻居，例如不设截断的反距离）。个体数超过 1500 时，空间回归需要稀疏权重：请设置距离截断，或使用近邻或距离带。"
+            ],
+            "The weights have no links at all; check the settings.": [
+                "权重中没有任何连接；请检查设置。"
             ]
         }
     }

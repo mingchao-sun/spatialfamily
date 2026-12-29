@@ -56,7 +56,6 @@ spanClass <- R6::R6Class(
             dz <- sp_guard(sp_design(df, o$covs, o$noLag))
             X <- dz$X[, -1, drop = FALSE]; lagcols <- dz$lagcols - 1
             y <- sp_num(df[[o$dep]])
-            if (!identical(o$wStyle, "W") && N > 1500) jmvcore::reject(xl("With more than 1500 units the spatial regression needs row-standardised weights."), code = "")
 
             sm <- sp_weights_notices(self, wt, 0)
             sp_notice(self, ".panel", jmvcore::format(xl("Balanced panel: {units} units x {periods} periods = {n} observations."), units = N, periods = T, n = N * T))

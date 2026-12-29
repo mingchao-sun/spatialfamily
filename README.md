@@ -59,7 +59,7 @@ The test suite also runs every analysis headless, including bad input. `dev/perf
 - Spatial panel models need a balanced panel and fixed effects (no random effects, no dynamic panels, no Lee-Yu bias correction). Geographically weighted regression has no Monte Carlo test of non-stationarity and is limited to 4,000 units; GWR maps are point maps.
 - Not included: spatial RD (use the geographic RD of the `rdfamily` module), the Duranton-Overman distance-based concentration measure (needs plant coordinates), multiscale GWR, spatial multilevel models.
 - The Ellison-Glaeser index approximates the plant Herfindahl from establishment counts; plant-level data give exact values.
-- Spatial regression with more than 1,500 units needs row-standardised weights (the log-determinant then comes from a sparse decomposition and the direct effects from a stochastic trace approximation, error below 1%).
+- Spatial regression up to 1,500 units uses the eigenvalues of W; above 1,500 units the log-determinant and its derivatives are computed exactly by a sparse LU decomposition at every evaluation, for any style, and dense weights (for example inverse distance without a cutoff) are refused.
 - Standard errors come from the analytic observed information matrix; spatialreg's default reports the asymptotic ones, which differ slightly in small samples.
 - jamovi has no interactive map; maps are static images. Shapefiles must be polygons; point and line shapefiles and other formats (GeoPackage, KML) are not read.
 - The total effect with non-row-standardised weights follows LeSage and Pace (the mean row sum of the multiplier matrix); spatialreg reports a different quantity for binary weights.

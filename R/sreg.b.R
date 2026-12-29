@@ -68,8 +68,6 @@ sregClass <- R6::R6Class(
             sm <- sp_weights_notices(self, wt, sp$n_drop)
             if (sm$islands > 0 && model %in% c("sar", "sdm", "sac", "sem", "sdem"))
                 sp_notice(self, ".islandsmodel", xl("Units without neighbours are in the sample; the spatial terms are not identified for them."), "warning")
-            if (!identical(o$wStyle, "W") && n > 1500)
-                jmvcore::reject(xl("With more than 1500 units the spatial regression needs row-standardised weights (set the style to Row-standardised)."), code = "")
 
             tick <- function() private$.checkpoint(FALSE)
             ldeng <- NULL
@@ -79,7 +77,7 @@ sregClass <- R6::R6Class(
             if (isFALSE(fit$vcov_ok)) sp_notice(self, ".vcov", xl("The covariance matrix could not be computed (the information matrix is not positive definite, for example when an estimate is at the edge of its admissible range); standard errors are missing."), "warning")
             if (isTRUE(fit$hit_bound)) sp_notice(self, ".bound", xl("A spatial parameter is at the edge of its admissible range; check the weights."), "warning")
             if (!is.null(fit$ldmethod)) sp_notice(self, ".ml", paste(if (identical(fit$ldmethod, "eigenvalues")) xl("Maximum likelihood; the log-determinant is computed from eigenvalues.")
-                else xl("Maximum likelihood; the log-determinant is computed by a sparse LU grid with a spline."),
+                else xl("Maximum likelihood; the log-determinant is computed exactly by a sparse LU decomposition at every evaluation."),
                 xl("Standard errors are from the analytic observed information matrix of the full log-likelihood.")))
 
             # ---- coefficients
@@ -171,8 +169,7 @@ sregClass <- R6::R6Class(
                 e <- sp_effects(fit, vars, W, nsim = o$nsim, seed = o$seed)
                 return(list(est = e$est, se = e$se, names = nm0[cols],
                             note = paste(c(if (is.null(e$se)) xl("Point estimates only (no simulations).")
-                                       else jmvcore::format(xl("Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients."), n = e$nsim),
-                                       if (is.null(fit$ldeng$ev)) xl("With more than 1500 units the direct effects use a stochastic trace approximation (error below 1%).")), collapse = " ")))
+                                       else jmvcore::format(xl("Average effects (LeSage and Pace, 2009); standard errors from {n} simulations of rho and the coefficients."), n = e$nsim)), collapse = " ")))
             }
             # SLX / SDEM: linear in the coefficients
             V <- fit$vcov

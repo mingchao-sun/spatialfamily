@@ -28,7 +28,7 @@
 引擎只用基础 R 和 Matrix，已与 R 包 `spdep`、`spatialreg` 对照（`tests/testthat/`）：Moran's I、Geary's C、全局 G 及其方差与 p 值，局部 Moran（Ii、E、Var、z）、Gi 与 Gi\*，LM 检验，SAR/SEM/SDM/SDEM/SAC/SLX 的极大似然估计（对数似然、系数、rho、lambda、观测信息标准误）以及直接/间接效应，均在显示精度内一致。`tests/testthat/` 将 shapefile 与 GeoJSON 读取、Queen/Rook 邻接、高阶邻接、k 近邻、距离带和 GAL 读取与 `spdep`、`sf` 对照。另与 `splm`、`GWmodel`、`fixest` 以及 Stata 19（`spregress`、`spxtregress`、`ppmlhdfe`、`reghdfe`）对照一致（`tests/`、`../stata_validation/07_spatial.do`）。示例数据：哥伦布市邻里犯罪（49 个单位）、北卡罗来纳县 SIDS（100 个县），以及模拟的空间面板、地区产业就业、双边贸易和溢出 DID 数据。
 
 ## 局限
-空间面板需要平衡面板和固定效应（无随机效应、动态面板）；GWR 最多 4000 个单位，无非平稳性的蒙特卡洛检验；空间断点回归请用 `rdfamily` 的地理 RD；Duranton-Overman 距离型集聚指标（需要企业坐标）未包含。超过 1500 个单位时空间回归要求行标准化权重。jamovi 无交互式地图，地图为静态图；仅读取多边形 shapefile 与 GeoJSON。
+空间面板需要平衡面板和固定效应（无随机效应、动态面板）；GWR 最多 4000 个单位，无非平稳性的蒙特卡洛检验；空间断点回归请用 `rdfamily` 的地理 RD；Duranton-Overman 距离型集聚指标（需要企业坐标）未包含。超过 1500 个单位时，空间回归在每次求值时用稀疏 LU 分解精确计算对数行列式，不接受稠密权重（如不设截断的反距离）。jamovi 无交互式地图，地图为静态图；仅读取多边形 shapefile 与 GeoJSON。
 
 ## 安装
 - **jamovi 模块库**：在 jamovi 右上角打开模块按钮，进入 *jamovi library*，搜索并安装（模块上架后）。

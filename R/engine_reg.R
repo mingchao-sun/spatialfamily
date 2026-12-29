@@ -11,29 +11,152 @@ if (!exists("xl", mode = "function")) xl <- function(text) text   # translator; 
 
 # ------------------------------------------------------------ log-determinant --
 
-# Returns list(ld = function(r), dld = function(r), d2ld = function(r), lo, hi, method, ev)
-# dld and d2ld are the first and second derivatives of ld: dld(r) = -tr(G), d2ld(r) = -tr(G^2), G = W (I - r W)^-1.
+# Returns list(ld = function(r), dld = function(r), d2ld = function(r), tr1 = function(r), interp = function(a, b), lo, hi,
+# method, ev, rs). dld and d2ld are the first and second derivatives of ld: dld(r) = -tr(G), d2ld(r) = -tr(G^2),
+# G = W (I - r W)^-1; tr1(r) = tr(G). interp(a, b) returns a function that gives tr(G) at many values of r in [a, b]
+# (for the simulated effects).
+# Up to eigen_max units: the eigenvalues of W, and the interval from 1 / (smallest real eigenvalue) to 1 / (largest).
+# Above: the exact log-determinant by a sparse LU decomposition at every evaluation (Pace and Barry, 1997), and the
+# interval (-1/tau, 1/tau), tau the spectral radius of W or an upper bound for it (1 for row-standardised weights).
+# Both intervals are moved inside by 1e-4 of each end. Weights with more than 10% of all pairs linked are refused above
+# eigen_max units, because every evaluation would need a dense decomposition.
 sp_logdet_engine <- function(W, rowstd, eigen_max = 1500) {
     n <- nrow(W)
+    eps <- 1e-4
     if (n <= eigen_max) {
         ev <- eigen(as.matrix(W), only.values = TRUE)$values
         real <- Re(ev[abs(Im(ev)) < 1e-8])
         lo <- if (any(real < 0)) 1 / min(real) else -1
         hi <- if (any(real > 0)) 1 / max(real) else 1
-        eps <- 1e-4
+        tr1 <- function(r) sum(Re(ev / (1 - r * ev)))
         list(ld = function(r) sum(log(Mod(1 - r * ev))),
-             dld = function(r) sum(Re(-ev / (1 - r * ev))),
+             dld = function(r) -tr1(r),
              d2ld = function(r) sum(Re(-ev^2 / (1 - r * ev)^2)),
+             tr1 = tr1, interp = function(a, b) function(rv) vapply(rv, tr1, 0),
              lo = lo + eps * abs(lo), hi = hi - eps * abs(hi), method = "eigenvalues", ev = ev, rs = rowstd)
     } else {
-        if (!rowstd) stop(xl("With more than 1500 units the spatial regression needs row-standardised weights (style W)."), call. = FALSE)
-        lo <- -0.99; hi <- 0.99
-        gr <- seq(lo, hi, length.out = 81)
-        I <- Matrix::Diagonal(n)
-        ld <- vapply(gr, function(r) as.numeric(Matrix::determinant(I - r * W, logarithm = TRUE)$modulus), 0)
-        f <- stats::splinefun(gr, ld, method = "natural")
-        list(ld = function(r) f(r), dld = function(r) f(r, deriv = 1), d2ld = function(r) f(r, deriv = 2), lo = lo, hi = hi, method = "sparse LU grid + spline", ev = NULL, rs = rowstd)
+        W <- methods::as(W, "CsparseMatrix")
+        if (length(W@x) > 0.1 * n * n)
+            stop(jmvcore::format(xl("The weights are dense ({pct}% of all pairs of units are neighbours, for example inverse distance without a cutoff). With more than 1500 units the spatial regression needs sparse weights: set a distance cutoff, or use nearest neighbours or a distance band."),
+                                 pct = sprintf("%.0f", 100 * length(W@x) / (n * n))), call. = FALSE)
+        tau <- sp_spectral_bound(W)
+        le <- sp_logdet_sparse(W, -1 / tau, 1 / tau)
+        le$lo <- le$lo + eps * abs(le$lo); le$hi <- le$hi - eps * abs(le$hi)
+        c(le, list(method = "sparse LU decomposition at every evaluation", ev = NULL, rs = rowstd))
     }
+}
+
+# Chebyshev interpolation on [-1, 1]: nodes, coefficients of the interpolant through values at the nodes, coefficients
+# of its derivative, and evaluation (Clenshaw).
+sp_cheb_nodes <- function(N = 15L) cos(pi * (seq_len(N) - 0.5) / N)
+sp_cheb_coef <- function(f) {
+    N <- length(f); j <- seq_len(N) - 0.5
+    a <- vapply(0:(N - 1), function(k) 2 / N * sum(f * cos(pi * k * j / N)), 0)
+    a[1] <- a[1] / 2
+    a
+}
+sp_cheb_der <- function(a) {
+    N <- length(a)
+    if (N < 2) return(0)
+    cc <- numeric(N + 1)
+    for (k in (N - 1):1) cc[k] <- cc[k + 2] + 2 * k * a[k + 1]
+    b <- cc[seq_len(N - 1)]; b[1] <- b[1] / 2
+    b
+}
+sp_cheb_eval <- function(a, t) {
+    N <- length(a); b1 <- b2 <- 0 * t
+    if (N >= 2) for (k in (N - 1):1) { b0 <- a[k + 1] + 2 * t * b1 - b2; b2 <- b1; b1 <- b0 }
+    a[1] + t * b1 - b2
+}
+
+# Upper bound on the spectral radius of a sparse W (Collatz-Wielandt: tau(W) <= tau(|W|) <= max_i (|W| x)_i / x_i for
+# every positive x). The largest row sum of |W| when the row sums are equal (row-standardised, k nearest neighbours);
+# otherwise tightened with x from shifted inverse iteration.
+sp_spectral_bound <- function(W, maxit = 30L) {
+    A <- W; A@x <- abs(A@x); n <- nrow(A)
+    rs <- as.numeric(Matrix::rowSums(A))
+    ub <- max(rs)
+    if (ub <= 0) stop(xl("The weights have no links at all; check the settings."), call. = FALSE)
+    pos <- rs[rs > 0]
+    if (max(pos) - min(pos) <= 1e-12 * ub) return(ub)
+    mv <- function(x) as.numeric(A %*% x)
+    x <- rep(1, n)
+    for (it in seq_len(20)) { x <- mv(x) + x; x <- x / max(x); ub <- min(ub, max(mv(x) / x)) }
+    I <- Matrix::Diagonal(n)
+    for (it in seq_len(maxit)) {
+        s <- ub * (1 + 1e-10)
+        x2 <- tryCatch(as.numeric(Matrix::solve(s * I - A, x)), error = function(e) NULL)
+        if (is.null(x2) || any(!is.finite(x2)) || any(x2 <= 0)) break
+        x <- pmax(x2 / max(x2), .Machine$double.xmin)
+        new <- max(mv(x) / x)
+        done <- ub - new <= 1e-13 * ub
+        ub <- min(ub, new)
+        if (done) break
+    }
+    ub
+}
+
+# Exact log-determinant of I - r W by a sparse LU decomposition, and its derivatives from a Chebyshev interpolant of 15
+# exact log-determinants on a short interval around r (half-width min(0.1 R, d / 4), R the half-width of (lo, hi), d the
+# distance to the nearer end that is a singularity). An end is a singularity only when it is the reciprocal of an
+# eigenvalue; each end is tested once (near a singularity log|I - rW| changes by more than 1 between 1e-6 R and 1e-3 R
+# from it). Next to a regular end the interval keeps its width and is shifted inside.
+sp_logdet_sparse <- function(W, lo, hi) {
+    n <- nrow(W); R <- (hi - lo) / 2
+    I <- Matrix::Diagonal(n)
+    # I - rW has the same pattern for every r: its fill-reducing column ordering is computed once (at r = 0.5 hi) and
+    # reused, which makes each factorisation about a third faster and leaves |det| unchanged
+    q <- Matrix::lu(I - 0.5 * hi * W)@q + 1L
+    Iq <- methods::as(I, "CsparseMatrix")[, q, drop = FALSE]; Wq <- W[, q, drop = FALSE]
+    cache <- new.env(hash = TRUE)
+    ld <- function(r) {
+        if (!(r > lo && r < hi)) return(-Inf)
+        key <- sprintf("%.17g", r)
+        v <- cache[[key]]
+        if (is.null(v)) {
+            v <- tryCatch({ f <- Matrix::lu(Iq - r * Wq, order = FALSE); sum(log(abs(Matrix::diag(f@U)))) }, error = function(e) -Inf)
+            assign(key, v, envir = cache)
+        }
+        v
+    }
+    mg <- 1e-12 * R
+    sing <- function(e, dir) { a <- ld(e - dir * 1e-6 * R); b <- ld(e - dir * 1e-3 * R); !(is.finite(a) && is.finite(b) && abs(a - b) <= 1) }
+    lo_sing <- sing(lo, -1); hi_sing <- sing(hi, 1)
+    dist <- function(c) min(if (lo_sing) c - lo else Inf, if (hi_sing) hi - c else Inf)
+    place <- function(c, h) {
+        if (c - h < lo + mg) c <- lo + mg + h
+        if (c + h > hi - mg) c <- hi - mg - h
+        c(c, h)
+    }
+    traces <- function(r, N = 15L) {
+        ch <- place(r, min(0.1 * R, dist(r) / 4)); c <- ch[1]; h <- ch[2]
+        f <- vapply(c + h * sp_cheb_nodes(N), ld, 0)
+        a1 <- sp_cheb_der(sp_cheb_coef(f)); a2 <- sp_cheb_der(a1); t0 <- (r - c) / h
+        c(tr1 = -sp_cheb_eval(a1, t0) / h, tr2 = -sp_cheb_eval(a2, t0) / h^2)
+    }
+    # tr(G) at many values of r in [a, b]: piecewise Chebyshev interpolants of the exact log-determinant (15 nodes per
+    # piece, half-width min(0.5 R, d / 3), d the distance of the piece's centre to the nearer singular end).
+    interp <- function(a, b, N = 15L) {
+        a <- max(a, lo + 1e-12 * R); b <- min(b, hi - 1e-12 * R)
+        hfun <- function(c) min(0.5 * R, dist(c) / 3)
+        pieces <- list(); x <- a
+        repeat {
+            c <- stats::uniroot(function(c) c - hfun(c) - x, c(x, if (hi_sing) min(x + 0.55 * R, (x + hi) / 2) else x + 0.55 * R), tol = 1e-14 * R)$root
+            ch <- place(c, hfun(c)); c <- ch[1]; h <- ch[2]
+            f <- vapply(c + h * sp_cheb_nodes(N), ld, 0)
+            pieces[[length(pieces) + 1]] <- list(c = c, h = h, a1 = sp_cheb_der(sp_cheb_coef(f)))
+            x <- c + h
+            if (x >= b || length(pieces) > 400) break
+        }
+        left <- vapply(pieces, function(p) p$c - p$h, 0)
+        function(rv) {
+            k <- pmax(1L, findInterval(rv, left)); out <- numeric(length(rv))
+            for (j in unique(k)) { i <- which(k == j); p <- pieces[[j]]; out[i] <- -sp_cheb_eval(p$a1, (rv[i] - p$c) / p$h) / p$h }
+            out
+        }
+    }
+    list(ld = ld, dld = function(r) -traces(r)[["tr1"]], d2ld = function(r) -traces(r)[["tr2"]],
+         tr1 = function(r) traces(r)[["tr1"]], interp = interp, lo = lo, hi = hi)
 }
 
 # ------------------------------------------------------------- OLS diagnostics --
@@ -214,20 +337,8 @@ sp_sreg <- function(y, X, W, model = "sar", lagcols = NULL, rowstd = TRUE, eigen
 
 # ----------------------------------------------------------- impact measures ---
 
-# Traces of W^k, k = 0..K: exact from eigenvalues when available, Hutchinson estimate otherwise.
-sp_traces <- function(W, ev = NULL, K = 60, probes = 40) {
-    n <- nrow(W)
-    if (!is.null(ev)) return(list(tr = vapply(0:K, function(k) Re(sum(ev^k)), 0), exact = TRUE))
-    set.seed(1)
-    V <- matrix(sample(c(-1, 1), n * probes, TRUE), n, probes)
-    tr <- numeric(K + 1); P <- V
-    tr[1] <- n
-    for (k in seq_len(K)) { P <- as.matrix(W %*% P); tr[k + 1] <- mean(colSums(V * P)) }
-    list(tr = tr, exact = FALSE)
-}
-
 # Average direct / indirect / total effects for the covariates (rows of `vars`: name, beta index, theta index or NA).
-# `par` holds rho, beta (all columns of X).
+# `par` holds rho, beta (all columns of X). `tr` is tr(G) at rho when it is known already (the simulations).
 sp_effects_point <- function(rho, beta, vars, W, ldeng, tr = NULL) {
     n <- nrow(W)
     I <- Matrix::Diagonal(n)
@@ -237,16 +348,10 @@ sp_effects_point <- function(rho, beta, vars, W, ldeng, tr = NULL) {
         a <- as.numeric(Matrix::solve(A, one))
         b <- as.numeric(Matrix::solve(A, as.numeric(W %*% one)))
     }
-    if (!is.null(ldeng$ev)) {
-        ev <- ldeng$ev
-        d0 <- Re(sum(1 / (1 - rho * ev))) / n
-        d1 <- Re(sum(ev / (1 - rho * ev))) / n
-    } else {
-        K <- length(tr$tr) - 1
-        pw <- rho^(0:K)
-        d0 <- sum(pw * tr$tr) / n
-        d1 <- sum(pw[1:K] * tr$tr[2:(K + 1)]) / n
-    }
+    # tr(S) = n + rho tr(G) and tr(SW) = tr(G), S = (I - rho W)^-1
+    if (is.null(tr)) tr <- ldeng$tr1(rho)
+    d0 <- (n + rho * tr) / n
+    d1 <- tr / n
     m0 <- mean(a); m1 <- mean(b)
     if (isTRUE(ldeng$rs)) { m0 <- 1 / (1 - rho); m1 <- m0 }
     res <- lapply(seq_len(nrow(vars)), function(v) {
@@ -260,8 +365,7 @@ sp_effects_point <- function(rho, beta, vars, W, ldeng, tr = NULL) {
 # Simulated inference (draws from the asymptotic normal distribution of rho and beta).
 sp_effects <- function(fit, vars, W, nsim = 500, seed = 1) {
     n <- nrow(W)
-    tr <- if (is.null(fit$ldeng$ev)) sp_traces(W) else NULL
-    est <- sp_effects_point(fit$rho, fit$beta, vars, W, fit$ldeng, tr)
+    est <- sp_effects_point(fit$rho, fit$beta, vars, W, fit$ldeng)
     out <- list(est = est, se = NULL, sims = NULL)
     if (isTRUE(fit$vcov_ok) && nsim > 0) {
         nm <- c("rho", fit$pnames)
@@ -279,7 +383,8 @@ sp_effects <- function(fit, vars, W, nsim = 500, seed = 1) {
             keep[[length(keep) + 1]] <- D; tries <- tries + 1
         }
         D <- do.call(rbind, keep); D <- D[seq_len(min(nrow(D), nsim)), , drop = FALSE]
-        sims <- lapply(seq_len(nrow(D)), function(s) sp_effects_point(D[s, 1], D[s, -1], vars, W, fit$ldeng, tr))
+        tr <- fit$ldeng$interp(min(D[, 1]), max(D[, 1]))(D[, 1])
+        sims <- lapply(seq_len(nrow(D)), function(s) sp_effects_point(D[s, 1], D[s, -1], vars, W, fit$ldeng, tr[s]))
         arr <- simplify2array(sims)                      # vars x 3 x nsim
         out$se <- apply(arr, c(1, 2), stats::sd)
         out$nsim <- nrow(D)
