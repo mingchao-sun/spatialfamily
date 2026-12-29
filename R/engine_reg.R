@@ -409,7 +409,10 @@ sp_effects_point <- function(rho, beta, vars, W, ldeng, tr = NULL) {
     I <- Matrix::Diagonal(n)
     A <- I - rho * W
     one <- rep(1, n)
-    if (isTRUE(ldeng$rs)) { a <- b <- one } else {
+    # The closed form mean(S 1) = mean(S W 1) = 1 / (1 - rho) holds only when every row of W sums to 1: with
+    # row-standardised weights and units without neighbours (rows of zeros) the general form is needed.
+    rs1 <- all(abs(Matrix::rowSums(W) - 1) < 1e-12)
+    if (rs1) { a <- b <- one } else {
         a <- as.numeric(Matrix::solve(A, one))
         b <- as.numeric(Matrix::solve(A, as.numeric(W %*% one)))
     }
@@ -418,7 +421,7 @@ sp_effects_point <- function(rho, beta, vars, W, ldeng, tr = NULL) {
     d0 <- (n + rho * tr) / n
     d1 <- tr / n
     m0 <- mean(a); m1 <- mean(b)
-    if (isTRUE(ldeng$rs)) { m0 <- 1 / (1 - rho); m1 <- m0 }
+    if (rs1) { m0 <- 1 / (1 - rho); m1 <- m0 }
     res <- lapply(seq_len(nrow(vars)), function(v) {
         bk <- beta[vars$b[v]]; th <- if (is.na(vars$t[v])) 0 else beta[vars$t[v]]
         dir <- bk * d0 + th * d1; tot <- bk * m0 + th * m1

@@ -5,6 +5,7 @@ Corrections (results that can change for an existing user are marked **changes r
 - **Spatial Regression, standard errors** (**changes results**): from the analytic observed information matrix instead of a numerical Hessian with a fixed step; they no longer go missing or wrong when the variables are in large or small units (prices in dollars). OLS and SLX invert X'X with scaled columns. Also in the spatial panel analysis.
 - **Above 1,500 units** (**changes results**): exact log-determinant, traces and effects by a sparse LU decomposition instead of a spline and stochastic traces; weights that are not row-standardised are accepted when they are sparse; dense weights (for example inverse distance without a cutoff), which earlier versions fitted when row-standardised, are refused. Also in the spatial panel analysis.
 - **SAC** (**changes results**, slightly): several starting values and a final Newton step reach the maximum of the likelihood.
+- **Effects of SAR, SDM and SAC with units that have no neighbours** (**changes results**): the general forms instead of 1 / (1 - rho). Also in the spatial panel analysis.
 
 # spatialfamily 1.0.1
 
