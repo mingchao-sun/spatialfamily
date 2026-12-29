@@ -126,22 +126,31 @@ sp_local_moran <- function(x, W, nperm = 999, alt = "two.sided", tick = NULL) {
     E <- -wi / (n - 1)
     V <- wi2 * (n - b2) / (n - 1) + (wi^2 - wi2) * (2 * b2 - n) / ((n - 1) * (n - 2)) - wi^2 / (n - 1)^2
     zscore <- (Ii - E) / sqrt(V)
-    # conditional permutation through the neighbour lists
+    # conditional permutation through the neighbour lists (one set of nperm rows of neighbour positions for all units
+    # with the same number of neighbours, each unit's own value held out; sp_perm_sums)
     Wc <- as(W, "CsparseMatrix")
     nb <- sp_neighbours(Wc)
     wts <- lapply(seq_len(n), function(i) { j <- nb[[i]]; if (length(j)) as.numeric(Wc[i, j]) else numeric(0) })
-    pp <- numeric(n); Wzs <- vector("list", n)
-    for (i in seq_len(n)) {
-        if (!is.null(tick)) tick()
-        j <- nb[[i]]; k <- length(j)
-        if (k == 0) { pp[i] <- NA; next }
-        pool <- z[-i]
-        sims <- numeric(nperm)
-        for (b in seq_len(nperm)) sims[b] <- sum(wts[[i]] * pool[sample.int(n - 1, k)])
-        simI <- z[i] * sims / m2
-        pp[i] <- sp_perm_p(Ii[i], simI, alt)
-    }
+    pp <- rep(NA_real_, n)
+    sp_perm_sums(z, wts, nperm, function(i, sims) pp[i] <<- sp_perm_p(Ii[i], z[i] * sims / m2, alt), tick)
     list(Ii = Ii, E = E, V = V, z = zscore, p = pp, Wz = Wz, zs = z, m2 = m2)
+}
+
+# Conditional permutation sums for the local statistics. For every number of neighbours k one matrix P of nperm rows,
+# each k positions drawn without replacement from 1..(n - 1), is shared by all units with k neighbours; for unit i the
+# positions map to the other units (position p -> p + (p >= i)), so its own value is held out. Calls fun(i, sims) with
+# sims = the nperm permuted weighted sums sum_j w_ij x_perm(j) of unit i.
+sp_perm_sums <- function(x, wts, nperm, fun, tick = NULL) {
+    n <- length(x); kk <- lengths(wts)
+    for (k in sort(unique(kk[kk > 0]))) {
+        P <- matrix(vapply(seq_len(nperm), function(b) sample.int(n - 1L, k), integer(k)), nrow = nperm, byrow = TRUE)
+        for (i in which(kk == k)) {
+            if (!is.null(tick) && i %% 50 == 0) tick()
+            idx <- P + (P >= i)
+            fun(i, as.numeric(matrix(x[idx], nperm, k) %*% wts[[i]]))
+        }
+    }
+    invisible(NULL)
 }
 
 # Getis-Ord Gi / Gi*: z-score of the local sum, analytical; permutation p-values conditional on x_i.
@@ -166,23 +175,17 @@ sp_local_g <- function(x, B, style = "W", star = TRUE, nperm = 999, alt = "two.s
     }
     zv <- (lag - Ei) / sqrt(Vi)
     Wc <- as(Ws, "CsparseMatrix"); nb <- sp_neighbours(Wc)
-    pp <- numeric(n)
+    pp <- rep(NA_real_, n)
+    # the self term (Gi*) is part of the neighbour list and stays in place; the other neighbours are permuted (sp_perm_sums)
+    wo <- vector("list", n); wself <- numeric(n)
     for (i in seq_len(n)) {
-        if (!is.null(tick)) tick()
-        j <- nb[[i]]; k <- length(j)
-        if (k == 0) { pp[i] <- NA; next }
+        j <- nb[[i]]
+        if (length(j) == 0) { wo[[i]] <- numeric(0); next }
         w <- as.numeric(Wc[i, j])
-        if (star) {
-            # the self term is part of the neighbour list; keep x_i in place, shuffle the rest
-            jself <- which(j == i); jo <- j[j != i]; wo <- w[j != i]; wself <- if (length(jself)) w[jself] else 0
-            ko <- length(jo); pool <- x[-i]
-            sims <- vapply(seq_len(nperm), function(b) wself * x[i] + sum(wo * pool[sample.int(n - 1, ko)]), 0)
-        } else {
-            pool <- x[-i]
-            sims <- vapply(seq_len(nperm), function(b) sum(w * pool[sample.int(n - 1, k)]), 0)
-        }
-        pp[i] <- sp_perm_p(lag[i], sims, alt)
+        if (star) { wself[i] <- if (any(j == i)) w[j == i] else 0; wo[[i]] <- w[j != i] } else wo[[i]] <- w
     }
+    sp_perm_sums(x, wo, nperm, function(i, sims) pp[i] <<- sp_perm_p(lag[i], wself[i] * x[i] + sims, alt), tick)
+    if (star) pp[lengths(wo) == 0 & lengths(nb) > 0] <- 1               # only itself in its list: nothing to permute
     list(G = zv, lag = lag, p = pp, E = Ei)
 }
 
